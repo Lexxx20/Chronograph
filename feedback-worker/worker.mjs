@@ -88,7 +88,7 @@ export default {
       if (!await reserve(request)) return respond(429,{error:'rate_limited'},origin);
       const message = await fetch('https://api.telegram.org/bot'+token+'/sendMessage',{
         method:'POST',
-        redirect:'error',
+        redirect:'manual',
         headers:{'Content-Type':'application/json'},
         body:JSON.stringify({
           chat_id:chat,
@@ -105,4 +105,3 @@ export default {
     }
   }
 };
-
