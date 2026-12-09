@@ -2,7 +2,7 @@
     package="ru.chronograph.quiz" android:versionCode="2" android:versionName="1.1">
     <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="35" />
     <application android:label="Хронограф" android:icon="@mipmap/ic_launcher"
-        android:theme="@android:style/Theme.Material.Light.NoActionBar"
+        android:theme="@style/Theme.Chronograph"
         android:allowBackup="true" android:usesCleartextTraffic="false">
         <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden">
             <intent-filter>
@@ -12,5 +12,3 @@
         </activity>
     </application>
 </manifest>
-
-

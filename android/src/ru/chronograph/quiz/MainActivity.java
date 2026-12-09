@@ -8,7 +8,6 @@ import android.graphics.Insets;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.view.View;
 import android.view.WindowInsets;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -42,12 +41,6 @@ public final class MainActivity extends Activity {
                 view.setPadding(safe.left, safe.top, safe.right, safe.bottom);
                 return insets;
             });
-            getWindow().getInsetsController().setSystemBarsAppearance(
-                android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS |
-                android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,
-                android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS |
-                android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
-            );
         }
 
         web = new WebView(this);
@@ -134,5 +127,3 @@ public final class MainActivity extends Activity {
         else super.onBackPressed();
     }
 }
-
-
