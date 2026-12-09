@@ -1,6 +1,20 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>Хронограф — исторический квиз</title><meta name="description" content="Исторический квиз по векам, регионам и темам."><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="style.css"><script defer src="events.js"></script><script defer src="app.js"></script></head>
 <body><header><div class="bar"><a class="brand" href="#home"><span class="seal">◈</span> Хронограф</a><nav aria-label="Разделы"><a href="#home" data-nav="home">Квиз</a><a href="#progress" data-nav="progress">Мой прогресс</a></nav><a class="streak" href="#progress">♨ <span id="streak">0 дней</span></a></div></header>
-<main id="app"></main><footer><span>◈ &nbsp; Хронограф</span><span>1501–2000 · История Нового и Новейшего времени</span></footer>
+<main id="app"></main><footer><span>◈ &nbsp; Хронограф</span><button class="feedback-launch" id="feedback-launch" type="button">Сообщить о баге</button></footer>
+<dialog class="feedback-dialog" id="feedback-dialog" aria-labelledby="feedback-title">
+  <form id="feedback-form">
+    <div class="feedback-heading"><span class="feedback-seal" aria-hidden="true">✹</span><h2 id="feedback-title">Чумной дозор</h2></div>
+    <p>Поймали баг или придумали улучшение? Оставьте запись в журнале тестирования.</p>
+    <label for="feedback-kind">Тип записи</label>
+    <select id="feedback-kind" name="kind"><option value="bug">Баг</option><option value="idea">Предложение</option></select>
+    <label for="feedback-subject">Краткий заголовок</label>
+    <input required maxlength="80" id="feedback-subject" name="subject" placeholder="Например, не открывается тест дня">
+    <label for="feedback-details">Что произошло?</label>
+    <textarea required maxlength="600" rows="4" id="feedback-details" name="details" placeholder="Что вы сделали и что увидели?"></textarea>
+    <p class="meta">Черновик откроется в GitHub. Для отправки нужен аккаунт. Запись после публикации будет общедоступной.</p>
+    <div class="actions"><button type="button" class="secondary" id="feedback-close">Закрыть</button><button type="submit" class="primary">Открыть черновик</button></div>
+  </form>
+</dialog>
 </body></html>
 

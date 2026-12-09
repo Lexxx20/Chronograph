@@ -90,9 +90,11 @@ public final class MainActivity extends Activity {
         String host = uri.getHost();
         String path = uri.getPath();
         boolean wiki = "ru.wikipedia.org".equals(host) && path != null && path.startsWith("/wiki/");
-        boolean update = "github.com".equals(host)
-                && "/__RELEASE_REPOSITORY__/releases/latest".equals(path);
-        if ("https".equals(uri.getScheme()) && (wiki || update)) {
+        boolean githubPage = "github.com".equals(host) && (
+                "/__RELEASE_REPOSITORY__/releases/latest".equals(path)
+                || "/__RELEASE_REPOSITORY__/issues/new".equals(path)
+        );
+        if ("https".equals(uri.getScheme()) && (wiki || githubPage)) {
             try {
                 startActivity(new Intent(Intent.ACTION_VIEW, uri));
             } catch (ActivityNotFoundException ignored) {

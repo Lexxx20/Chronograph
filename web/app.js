@@ -102,7 +102,45 @@ function dailyRandom(day) {
 
 const MAX_LEVEL = 150;
 const playerLevel = rounds => Math.min(MAX_LEVEL, rounds.reduce((sum,r) => sum + 1 + r.score, 0));
-const updateUrl = 'https://github.com/__RELEASE_REPOSITORY__/releases/latest';
+const repositoryUrl = 'https://github.com/__RELEASE_REPOSITORY__';
+const appVersion = '__APP_VERSION__';
+const updateUrl = repositoryUrl + '/releases/latest';
+
+function feedbackIssueUrl(kind, subject, details) {
+  const issue = new URL(repositoryUrl + '/issues/new');
+  issue.searchParams.set('title', (kind === 'idea' ? 'Предложение: ' : 'Баг: ') + subject);
+  issue.searchParams.set('body', details + '\n\nВерсия: ' + appVersion);
+  return issue.toString();
+}
+
+const feedbackDialog = document.querySelector('#feedback-dialog');
+const feedbackForm = document.querySelector('#feedback-form');
+const feedbackLaunch = document.querySelector('#feedback-launch');
+
+feedbackLaunch.addEventListener('click', () => {
+  if (typeof feedbackDialog.showModal === 'function') feedbackDialog.showModal();
+  else feedbackDialog.setAttribute('open', '');
+  feedbackForm.elements.kind.focus();
+});
+
+document.querySelector('#feedback-close').addEventListener('click', () => {
+  if (typeof feedbackDialog.close === 'function') feedbackDialog.close();
+  else feedbackDialog.removeAttribute('open');
+  feedbackLaunch.focus();
+});
+
+feedbackForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const {kind, subject, details} = feedbackForm.elements;
+  for (const field of [subject, details]) {
+    if (!field.value.trim()) {
+      field.value = '';
+      field.reportValidity();
+      return;
+    }
+  }
+  location.assign(feedbackIssueUrl(kind.value, subject.value.trim(), details.value.trim()));
+});
 const isAndroidApp = location.hostname === 'appassets.androidplatform.net';
 const wikiLink = daily => '<a class="source" href="'+daily.url+'">Факты в Википедии</a>';
 const levelMeter = n => '<div class="meter" role="progressbar" aria-label="Уровень" aria-valuenow="'+n+'" aria-valuemax="150"><span style="width:'+n/MAX_LEVEL*100+'%"></span></div>';
@@ -248,7 +286,7 @@ function showProgress() {
   <div class="stats"><div><strong>${progress.length}</strong>Завершено раундов</div><div><strong>${best}/10</strong>Лучший результат</div><div><strong>${numDays(stats.current)}</strong>Текущая серия · рекорд ${numDays(stats.best)}</div></div>
   </section><section class="panel"><h2>Награды</h2><div class="awards">${badges.map(([icon,name,rule,check])=> `<article class="award ${check(progress)?'':'locked'}"><span class="symbol" aria-hidden="true">${icon}</span><strong>${name}</strong><p class="meta">${rule}</p><small>${check(progress)?'Получена':'Не получена'}</small></article>`).join('')}</div></section>
   <section class="panel"><h2>Последние раунды</h2>${history.length ? '<ul class="history">'+history.map(r=>'<li><strong>'+r.score+'/10</strong> · '+(r.dailyTitle || description(r))+' · '+r.date+'</li>').join('')+'</ul>' : '<p>Здесь появятся результаты после первого раунда.</p>'}</section>
-  ${isAndroidApp ? `<section class="panel"><h2>Версия __APP_VERSION__</h2><p class="sub">Откроется страница скачивания. Новую версию можно установить поверх текущей.</p><a class="primary" href="${updateUrl}">Обновление</a></section>` : `<section class="panel"><h2>Установка на телефон</h2><p class="sub">На iPhone откройте приложение в Safari, нажмите «Поделиться» и выберите «На экран Домой». На Android в меню Chrome выберите «Установить приложение» или «Добавить на главный экран».</p><button class="secondary" data-action="install">Установить приложение</button><p class="meta" id="install-status" aria-live="polite"></p> <a class="secondary" href="${updateUrl}">Скачать APK</a></section>`}
+  ${isAndroidApp ? `<section class="panel"><h2>Версия ${appVersion}</h2><p class="sub">Откроется страница скачивания. Новую версию можно установить поверх текущей.</p><a class="primary" href="${updateUrl}">Обновление</a></section>` : `<section class="panel"><h2>Установка на телефон</h2><p class="sub">На iPhone откройте приложение в Safari, нажмите «Поделиться» и выберите «На экран Домой». На Android в меню Chrome выберите «Установить приложение» или «Добавить на главный экран».</p><button class="secondary" data-action="install">Установить приложение</button><p class="meta" id="install-status" aria-live="polite"></p> <a class="secondary" href="${updateUrl}">Скачать APK</a></section>`}
   </div>`;
 }
 
