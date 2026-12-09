@@ -1,0 +1,39 @@
+name: Выпуск APK
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apk-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Установить компоненты Android SDK
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Собрать, подписать и проверить APK
+        shell: pwsh
+        env:
+          CHRONOGRAPH_SIGNING_P12_B64: ${{ secrets.CHRONOGRAPH_SIGNING_P12_B64 }}
+          CHRONOGRAPH_APK_SIGNING: ${{ secrets.CHRONOGRAPH_APK_SIGNING }}
+        run: |
+          ./scripts/build-apk.ps1 -VersionTag $env:GITHUB_REF_NAME -Repository $env:GITHUB_REPOSITORY -SdkRoot $env:ANDROID_HOME
+      - name: Опубликовать GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/chronograph.apk --verify-tag --title "Хронограф ${GITHUB_REF_NAME#v}" --generate-notes
