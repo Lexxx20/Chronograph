@@ -13,7 +13,7 @@ jobs:
         env:
           FEEDBACK_URL: https://chronograph-feedback.cloudflare-chronograph.workers.dev
         run: |
-          set -e
+          set -euo pipefail
           curl --fail-with-body --silent --show-error --max-time 25 "$FEEDBACK_URL/health" | jq -e '.available'
           origin='https://appassets.androidplatform.net'
           curl --fail-with-body --silent --show-error --max-time 25 -D headers.log -o /dev/null -X OPTIONS \
@@ -24,4 +24,6 @@ jobs:
           curl --fail-with-body --silent --show-error --max-time 25 -X POST -H "Origin: $origin" \
             -H 'Content-Type: application/json' \
             --data '{"kind":"bug","subject":"Контрольный отзыв «Чумного дозора»","details":"Проверка доставки тестового отзыва с Android через Cloudflare без входа. Это тестовое сообщение.","version":"1.2.5"}' \
-            "$FEEDBACK_URL/feedback" | jq -e '.number | numbers'
+            "$FEEDBACK_URL/feedback" -o telemetry.json || { cat telemetry.json; exit 1; }
+          jq -e '.number | numbers' telemetry.json
+
