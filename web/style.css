@@ -18,3 +18,7 @@
 .feedback-dialog .actions{gap:8px;justify-content:flex-end}
 .feedback-dialog .primary{background:#783631}
 .feedback-dialog :is(input,textarea,select):focus-visible{outline:2px solid #8e493c;outline-offset:2px}
+
+.rank{display:flex;align-items:center;gap:12px;margin:12px 0}
+.rank-icon{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:10px;border:1px solid #e6d9bf;background:#f3e8d2;font-size:1.35rem}
+.rank strong,.rank .meta{display:block}

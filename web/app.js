@@ -101,7 +101,37 @@ function dailyRandom(day) {
 }
 
 const MAX_LEVEL = 150;
-const playerLevel = rounds => Math.min(MAX_LEVEL, rounds.reduce((sum,r) => sum + 1 + r.score, 0));
+const LEVELS_PER_TITLE = 10;
+const titles = [
+  ['📜','Новичок'],
+  ['🪶','Писец'],
+  ['📖','Летописец'],
+  ['🗝️','Архивариус'],
+  ['🧭','Картограф'],
+  ['🏺','Хранитель музея'],
+  ['🔍','Историограф'],
+  ['🎓','Магистр'],
+  ['⚖️','Советник'],
+  ['🕊️','Посол'],
+  ['🏰','Наместник'],
+  ['🛡️','Барон'],
+  ['🦅','Граф'],
+  ['💎','Герцог'],
+  ['⚜️','Король'],
+  ['👑','Император']
+];
+const playerLevel = rounds => Math.min(MAX_LEVEL, rounds.length);
+const titleIndex = n => Math.floor(n / LEVELS_PER_TITLE);
+
+function displayTitle(n, promoted = false) {
+  const index = titleIndex(n);
+  const [icon, name] = titles[index];
+  const next = titles[index+1];
+  return `<div class="rank"><span class="rank-icon" aria-hidden="true">${icon}</span><div>
+    ${promoted ? '<span class="meta">Новый титул</span>' : ''}<strong>${name}</strong>
+    ${next ? `<span class="meta">На уровне ${(index+1)*LEVELS_PER_TITLE} — ${next[1]}</span>` : '<span class="meta">Высший титул</span>'}
+  </div></div>`;
+}
 const repositoryUrl = 'https://github.com/__RELEASE_REPOSITORY__';
 const appVersion = '__APP_VERSION__';
 const updateUrl = repositoryUrl + '/releases/latest';
@@ -197,7 +227,7 @@ function home() {
   <div class="form-grid">${select('century','Век',{...centuries,all:'Все века'})}${select('slice','Период',slices)}${select('region','Регион',regions)}</div>
   <fieldset><legend>Тематика</legend><div class="topics">${Object.entries(topics).map(([k,t]) => `<button class="topic" data-topic="${k}" aria-pressed="${settings.topic===k}"><img alt="" src="${k}.jpg"><span>${t}</span></button>`).join('')}</div></fieldset>
   <div class="actions"><button class="primary" data-action="start" type="button">Начать раунд</button><p class="meta" id="availability" aria-live="polite"></p></div></section>
-  <aside class="aside"><section class="panel"><h3>Уровень ${playerLevel(progress)} / 150</h3>${levelMeter(playerLevel(progress))}<p>+1 за раунд и +1 за каждый верный ответ.</p></section><section class="panel"><div class="mini"><span class="symbol" aria-hidden="true">♨</span><strong>Серия дней</strong></div><h3>${numDays(streak(progress).current)} подряд</h3><p>Завершайте хотя бы один раунд в день, чтобы продлить серию.</p></section>
+  <aside class="aside"><section class="panel"><h3>Уровень ${playerLevel(progress)} / 150</h3>${levelMeter(playerLevel(progress))}${displayTitle(playerLevel(progress))}<p>+1 уровень за завершённый раунд.</p></section><section class="panel"><div class="mini"><span class="symbol" aria-hidden="true">♨</span><strong>Серия дней</strong></div><h3>${numDays(streak(progress).current)} подряд</h3><p>Завершайте хотя бы один раунд в день, чтобы продлить серию.</p></section>
   <section class="panel"><div class="mini"><span class="symbol" aria-hidden="true">★</span><strong>Награды</strong></div><h3>${earned()} из ${badges.length} получено</h3><a href="#progress">Мой прогресс</a></section></aside></div>`;
   updateSetup();
 }
@@ -263,6 +293,7 @@ function finish() {
   result.badges = earned()-before;
   result.level = playerLevel(progress);
   result.gain = result.level-previousLevel;
+  result.promoted = titleIndex(result.level) > titleIndex(previousLevel);
   session = null;
   go('result');
 }
@@ -271,7 +302,7 @@ function summary() {
   const r = result;
   const mistakes = r.review.filter(item => item.selected !== item.correct);
   app.innerHTML = `<div class="quiz"><p class="meta">${r.dailyTitle || description(r)}</p><h1>${level(r.score)}</h1>
-  <section class="panel"><h2>${r.score} из 10</h2><p><strong>Уровень ${r.level} / 150</strong> ${r.gain ? `· +${r.gain} за раунд` : ''}</p>${levelMeter(r.level)}
+  <section class="panel"><h2>${r.score} из 10</h2><p><strong>Уровень ${r.level} / 150</strong> ${r.gain ? `· +${r.gain} за раунд` : ''}</p>${levelMeter(r.level)}${displayTitle(r.level, r.promoted)}
   <div class="stats"><div><strong>${r.hints}</strong>Подсказок</div><div><strong>${streak(progress).current}</strong>Дней подряд</div><div><strong>${r.badges}</strong>Новых наград</div></div>
   ${r.unsaved ? '<p role="status">Браузер заблокировал сохранение прогресса.</p>':''}
   <div class="actions">${r.dailyTitle ? `<a class="primary" href="#home">К выбору режима</a>${wikiLink({url:r.dailyArticle})}` : '<button class="primary" data-action="start">Сыграть ещё</button><a class="secondary" href="#home">Настроить раунд</a>'}</div></section>
@@ -282,7 +313,7 @@ function showProgress() {
   const stats = streak(progress);
   const best = Math.max(0,...progress.map(r=>r.score));
   const history = progress.slice(-10).reverse();
-  app.innerHTML = `<div class="progress"><h1>Мой прогресс</h1><section class="panel"><h2>Уровень ${playerLevel(progress)} / 150</h2>${levelMeter(playerLevel(progress))}<p class="sub">+1 за завершённый раунд и ещё +1 за каждый правильный ответ.</p>
+  app.innerHTML = `<div class="progress"><h1>Мой прогресс</h1><section class="panel"><h2>Уровень ${playerLevel(progress)} / 150</h2>${levelMeter(playerLevel(progress))}${displayTitle(playerLevel(progress))}<p class="sub">+1 уровень за завершённый раунд.</p>
   <div class="stats"><div><strong>${progress.length}</strong>Завершено раундов</div><div><strong>${best}/10</strong>Лучший результат</div><div><strong>${numDays(stats.current)}</strong>Текущая серия · рекорд ${numDays(stats.best)}</div></div>
   </section><section class="panel"><h2>Награды</h2><div class="awards">${badges.map(([icon,name,rule,check])=> `<article class="award ${check(progress)?'':'locked'}"><span class="symbol" aria-hidden="true">${icon}</span><strong>${name}</strong><p class="meta">${rule}</p><small>${check(progress)?'Получена':'Не получена'}</small></article>`).join('')}</div></section>
   <section class="panel"><h2>Последние раунды</h2>${history.length ? '<ul class="history">'+history.map(r=>'<li><strong>'+r.score+'/10</strong> · '+(r.dailyTitle || description(r))+' · '+r.date+'</li>').join('')+'</ul>' : '<p>Здесь появятся результаты после первого раунда.</p>'}</section>
