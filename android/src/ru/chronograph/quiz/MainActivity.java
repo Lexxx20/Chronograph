@@ -23,6 +23,7 @@ import java.util.Collections;
 
 public final class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
+    private static final String FEEDBACK = "https://chronograph-feedback.gamper947341.chatgpt.site/feedback";
     private static final String START = "https://" + HOST + "/index.html";
     private WebView web;
 
@@ -65,6 +66,10 @@ public final class MainActivity extends Activity {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 Uri uri = request.getUrl();
+                String method = request.getMethod();
+                if (FEEDBACK.equals(uri.toString()) && ("POST".equals(method) || "OPTIONS".equals(method))) {
+                    return null;
+                }
                 String file = uri.getLastPathSegment();
                 if (isLocal(uri) && file != null && uri.getPathSegments().size() == 1
                         && file.matches("[a-z0-9.-]+") && !file.equals(".") && !file.equals("..")) {
@@ -90,10 +95,8 @@ public final class MainActivity extends Activity {
         String host = uri.getHost();
         String path = uri.getPath();
         boolean wiki = "ru.wikipedia.org".equals(host) && path != null && path.startsWith("/wiki/");
-        boolean githubPage = "github.com".equals(host) && (
-                "/__RELEASE_REPOSITORY__/releases/latest".equals(path)
-                || "/__RELEASE_REPOSITORY__/issues/new".equals(path)
-        );
+        boolean githubPage = "github.com".equals(host)
+                && "/__RELEASE_REPOSITORY__/releases/latest".equals(path);
         if ("https".equals(uri.getScheme()) && (wiki || githubPage)) {
             try {
                 startActivity(new Intent(Intent.ACTION_VIEW, uri));

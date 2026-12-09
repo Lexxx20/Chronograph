@@ -136,18 +136,14 @@ const repositoryUrl = 'https://github.com/__RELEASE_REPOSITORY__';
 const appVersion = '__APP_VERSION__';
 const updateUrl = repositoryUrl + '/releases/latest';
 
-function feedbackIssueUrl(kind, subject, details) {
-  const issue = new URL(repositoryUrl + '/issues/new');
-  issue.searchParams.set('title', (kind === 'idea' ? 'Предложение: ' : 'Баг: ') + subject);
-  issue.searchParams.set('body', details + '\n\nВерсия: ' + appVersion);
-  return issue.toString();
-}
+const feedbackEndpoint = 'https://chronograph-feedback.gamper947341.chatgpt.site/feedback';
 
 const feedbackDialog = document.querySelector('#feedback-dialog');
 const feedbackForm = document.querySelector('#feedback-form');
 const feedbackLaunch = document.querySelector('#feedback-launch');
 
 feedbackLaunch.addEventListener('click', () => {
+  if (feedbackDialog.hasAttribute('open')) return;
   if (typeof feedbackDialog.showModal === 'function') feedbackDialog.showModal();
   else feedbackDialog.setAttribute('open', '');
   feedbackForm.elements.kind.focus();
@@ -159,17 +155,46 @@ document.querySelector('#feedback-close').addEventListener('click', () => {
   feedbackLaunch.focus();
 });
 
-feedbackForm.addEventListener('submit', event => {
+const feedbackStatus = document.querySelector('#feedback-status');
+const feedbackSend = feedbackForm.querySelector('button[type="submit"]');
+feedbackForm.addEventListener('submit', async event => {
   event.preventDefault();
+  if (feedbackSend.disabled) return;
   const {kind, subject, details} = feedbackForm.elements;
-  for (const field of [subject, details]) {
+  for (const field of [subject,details]) {
     if (!field.value.trim()) {
       field.value = '';
       field.reportValidity();
       return;
     }
   }
-  location.assign(feedbackIssueUrl(kind.value, subject.value.trim(), details.value.trim()));
+  feedbackSend.disabled = true;
+  feedbackStatus.textContent = 'Отправляем…';
+  try {
+    const response = await fetch(feedbackEndpoint,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        kind:kind.value,
+        subject:subject.value.trim(),
+        details:details.value.trim(),
+        version:appVersion
+      })
+    });
+    if (response.status === 429) {
+      feedbackStatus.textContent = 'Слишком много сообщений. Попробуйте чуть позже.';
+      return;
+    }
+    if (!response.ok) throw new Error('Feedback delivery failed');
+    const {number} = await response.json();
+    if (!Number.isInteger(number)) throw new Error('Issue number missing');
+    feedbackForm.reset();
+    feedbackStatus.textContent = 'Спасибо! Отзыв отправлен. Запись №'+number+'.';
+  } catch {
+    feedbackStatus.textContent = 'Не удалось отправить. Проверьте подключение и повторите.';
+  } finally {
+    feedbackSend.disabled = false;
+  }
 });
 const isAndroidApp = location.hostname === 'appassets.androidplatform.net';
 const wikiLink = daily => '<a class="source" href="'+daily.url+'">Факты в Википедии</a>';
