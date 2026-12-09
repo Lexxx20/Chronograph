@@ -1,0 +1,27 @@
+name: Проверка доставки отзыва
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  telegram:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Проверить Worker и отправить один тестовый отзыв
+        env:
+          FEEDBACK_URL: https://chronograph-feedback.cloudflare-chronograph.workers.dev
+        run: |
+          set -e
+          curl --fail-with-body --silent --show-error --max-time 25 "$FEEDBACK_URL/health" | jq -e '.available'
+          origin='https://appassets.androidplatform.net'
+          curl --fail-with-body --silent --show-error --max-time 25 -D headers.log -o /dev/null -X OPTIONS \
+            -H "Origin: $origin" \
+            -H 'Access-Control-Request-Method: POST' \
+            -H 'Access-Control-Request-Headers: content-type' "$FEEDBACK_URL/feedback"
+          tr -d '\r' < headers.log | grep -iFx "access-control-allow-origin: $origin"
+          curl --fail-with-body --silent --show-error --max-time 25 -X POST -H "Origin: $origin" \
+            -H 'Content-Type: application/json' \
+            --data '{"kind":"bug","subject":"Контрольный отзыв «Чумного дозора»","details":"Проверка доставки тестового отзыва с Android через Cloudflare без входа. Это тестовое сообщение.","version":"1.2.5"}' \
+            "$FEEDBACK_URL/feedback" | jq -e '.number | numbers'
