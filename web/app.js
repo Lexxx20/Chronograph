@@ -136,7 +136,7 @@ const repositoryUrl = 'https://github.com/__RELEASE_REPOSITORY__';
 const appVersion = '__APP_VERSION__';
 const updateUrl = repositoryUrl + '/releases/latest';
 
-const feedbackEndpoint = 'https://chronograph-feedback.gamper947341.chatgpt.site/feedback';
+const feedbackEndpoint = 'https://chronograph-feedback.cloudflare-chronograph.workers.dev/feedback';
 
 const feedbackDialog = document.querySelector('#feedback-dialog');
 const feedbackForm = document.querySelector('#feedback-form');
@@ -418,8 +418,3 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 render();
-
-
-
-
-

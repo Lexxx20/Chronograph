@@ -23,7 +23,7 @@ import java.util.Collections;
 
 public final class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
-    private static final String FEEDBACK = "https://chronograph-feedback.gamper947341.chatgpt.site/feedback";
+    private static final String FEEDBACK = "https://chronograph-feedback.cloudflare-chronograph.workers.dev/feedback";
     private static final String START = "https://" + HOST + "/index.html";
     private WebView web;
 
