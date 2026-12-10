@@ -85,7 +85,7 @@
 
 .topic[hidden]{display:none}
 .topic-instructions{margin-bottom:8px}
-#topic-change:not(:empty){margin-bottom:8px}
+.selection-note{margin-top:8px}
 
 .round-screen{font-family:Roboto,"Segoe UI",system-ui,sans-serif}
 .quiz .round-top{display:flex;align-items:center;gap:12px}

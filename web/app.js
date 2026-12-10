@@ -169,44 +169,32 @@ function preferFresh(candidates,random = Math.random) {
 
 }
 
-function pickRound(candidates, random=Math.random) {
+function pickRound(candidates, random=Math.random, priority=()=>0) {
+  const available=preferFresh(candidates,random)
+    .map(question=>({question,rank:priority(question)}))
+    .sort((a,b)=>a.rank-b.rank);
   const picked=[];
   const seen=new Set();
   const identities=new Set();
-  const sorted = preferFresh(candidates,random);
-  let dateCount=0;
-  const eligible = question => !identities.has(questionIdentity(question)) && (!question.dateQuestion || !dateCount);
-  const choose = question => {
-    if (question.dateQuestion) dateCount++;
+  let dateShown=false;
+  for (const difficulty of roundOrder) {
+    const choices=available.filter(({question})=>question.difficulty===difficulty &&
+      !identities.has(questionIdentity(question)) && (!question.dateQuestion || !dateShown));
+    if (!choices.length) return null;
+    const bestRank=choices[0].rank;
+    const {question}=choices.find(item=>item.rank===bestRank && !seen.has(item.question.event.id)) || choices[0];
     picked.push(question);
     seen.add(question.event.id);
     identities.add(questionIdentity(question));
-  };
-  for (const [difficulty,count] of mix) {
-    let remaining=count;
-    const choices=sorted.filter(q=>q.difficulty===difficulty);
-    for (const question of choices) {
-      if (seen.has(question.event.id) || !eligible(question)) continue;
-      choose(question);
-      if (--remaining===0) break;
-    }
+    dateShown ||= Boolean(question.dateQuestion);
   }
-  for (const [difficulty,count] of mix) {
-    let remaining = count-picked.filter(q=>q.difficulty===difficulty).length;
-    if (!remaining) continue;
-    for (const question of sorted) {
-      if (question.difficulty!==difficulty || !eligible(question)) continue;
-      choose(question);
-      if (--remaining===0) break;
-    }
-    if (remaining) return null;
-  }
-  const byDifficulty = new Map(mix.map(([difficulty])=>[difficulty,picked.filter(q=>q.difficulty===difficulty)]));
-  return roundOrder.map(difficulty=>byDifficulty.get(difficulty).shift());
+  return picked;
 }
 
 function replacements(s,q) {
-  return freshQuestions(s.candidates).filter(other=>other.difficulty===q.difficulty && (!other.dateQuestion || !s.dateShown) && (s.settings.topic !== 'all' ? [].concat(s.settings.topic).some(topic=>inTopic(q.event,topic) && inTopic(other.event,topic)) : other.event.topic===q.event.topic) &&
+  return freshQuestions(s.candidates).filter(other=>other.difficulty===q.difficulty &&
+    (!s.priority || s.priority(other)<=s.priority(q)) && (!other.dateQuestion || !s.dateShown) &&
+    (s.settings.topic!=='all' && (!s.priority || s.priority(q)===0) ? [].concat(s.settings.topic).some(topic=>inTopic(q.event,topic) && inTopic(other.event,topic)) : other.event.topic===q.event.topic) &&
     !s.seen.has(other.event.id) && !s.questions.some(item=>questionIdentity(item)===questionIdentity(other)));
 }
 
@@ -490,12 +478,14 @@ const levelMeter = n => '<div class="meter" role="progressbar" aria-label="Ур�
 function dailyCard() {
   const daily = challenge();
   const completed = progress.find(r => r.dailyDay === daily.day);
-  const available = pickRound(freshQuestions(daily.questions),()=>0.5);
+  const plan = planRound(settings,daily,()=>0.5);
+  const available = plan.picked;
   return `<section class="daily-card panel" aria-labelledby="daily-title">
     <img alt="" src="${daily.image}.jpg">
     <div><p class="meta">Ежедневный тематический тест</p><h2 id="daily-title">${daily.title}</h2>
-    <div class="actions">${completed ? '<strong>Первый результат · '+completed.score+'/10</strong>'+(available ? '<button class="secondary" data-action="daily">Новый раунд</button>' : '')+(completed.review ? '<button class="secondary" data-action="daily-review">Разбор ошибок</button>' : '') : available ? '<button class="primary" data-action="daily">Тест дня</button>' : '<p class="meta">На сегодня не хватает новых вопросов по этой теме.</p>'}
-    ${wikiLink(daily)}</div></div></section>`;
+    <div class="actions">${completed ? '<strong>Первый результат · '+completed.score+'/10</strong>'+(available ? '<button class="secondary" data-action="daily">Новый раунд</button>' : '')+(completed.review ? '<button class="secondary" data-action="daily-review">Разбор ошибок</button>' : '') : available ? '<button class="primary" data-action="daily">Тест дня</button>' : '<p class="meta">'+bankExhausted+'</p>'}
+    ${wikiLink(daily)}</div>
+    ${plan.extra ? '<p class="meta selection-note">'+expansionNote(plan)+'</p>' : ''}</div></section>`;
 }
 
 function periodBounds(s) {
@@ -527,9 +517,40 @@ function pool(s) {
   return bank.filter(q => q.related.every(matches));
 }
 
-function availableTopics(config) {
-  return Object.keys(topics).filter(topic=>pickRound(pool({...config,topic}),()=>0.5));
+function planRound(config,daily=null,random=Math.random) {
+  const exact=new Set(daily ? daily.questions : pool(config));
+  const [from,to]=daily ? [daily.from,daily.to] : periodBounds(config);
+  const region=daily ? daily.region : config.region;
+  const topic=daily ? (daily.topic || 'all') : config.topic;
+  const priority=q=>{
+    if (exact.has(q)) return 0;
+    const samePeriod=q.related.every(event=>event.year>=from && event.year<=to);
+    const sameRegion=q.related.every(event=>region==='all' || event.region===region);
+    const sameTopic=q.related.every(event=>inTopic(event,topic));
+    if (daily && sameRegion && samePeriod && sameTopic) return 1;
+    if (sameTopic && sameRegion) return 2;
+    if (sameTopic && samePeriod) return 3;
+    if (sameTopic) return 4;
+    if (sameRegion && samePeriod) return 5;
+    if (samePeriod || sameRegion) return 6;
+    return 7;
+  };
+  const candidates=freshQuestions(bank);
+  const picked=pickRound(candidates,random,priority);
+  return {candidates,picked,priority,extra:picked?.filter(q=>priority(q)>0).length ?? 0};
 }
+
+function questionScope(question) {
+  const century=String(Math.ceil(question.event.year/100));
+  const {region,topic}=question.event;
+  return [centuries[century],regionOptions({century,slice:'all'})[region],topics[topic]].join(' · ');
+}
+
+const expansionNote=plan=>plan.extra
+  ? 'Вне точной подборки: '+plan.extra+' из 10. У этих вопросов будет указана их тема и период.'
+  : '';
+const bankExhausted='На сегодня не хватает свежих вопросов нужной сложности во всём банке.';
+
 
 function dayNumber(date = new Date()) {
   return Math.floor(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()) / 86400000);
@@ -618,7 +639,7 @@ function showHelp() {
       <h2>Как выбрать раунд</h2>
       <p>Откройте «Квиз» и найдите «Свободный выбор». Выберите век, регион и одну или несколько тем, затем нажмите «Начать раунд».</p>
       <p>Выберите «Все века», «Все регионы» или «Все темы», чтобы объединить подборки по этому фильтру. Название региона зависит от эпохи. Например, для XIX века доступна «Российская империя», а для XX — «Россия и СССР».</p>
-      <p>В списке остаются темы, по которым для выбранных века и региона можно собрать полный раунд. В «Тесте дня» тема уже выбрана. После прохождения можно посмотреть ошибки или сыграть с новыми вопросами по теме дня, если их хватает. Первый результат засчитывается в прогресс.</p>
+      <p>Если в выбранных фильтрах мало свежих вопросов нужной сложности, недостающие добавляются из более широких подборок. Перед стартом вы увидите, сколько таких вопросов будет. У каждого будет указан его период и тема. В «Тесте дня» тема уже выбрана. После прохождения можно посмотреть ошибки или сыграть с новыми вопросами по теме дня, если их хватает. Первый результат засчитывается в прогресс.</p>
     </section>
     <section class="panel">
       <h2>Какие бывают вопросы</h2>
@@ -646,7 +667,7 @@ function home() {
   ${dailyCard()}
   <div class="layout"><section class="panel"><h2>Свободный выбор</h2>
   <div class="form-grid">${filterButton('century')}${filterButton('region')}</div>
-  <fieldset><legend>Тематика</legend><p class="meta topic-instructions">Отметьте одну или несколько тем.</p><p id="topic-change" class="meta" aria-live="polite"></p><div class="topics">${Object.entries(topics).map(([k,t]) => `<button class="topic" data-topic="${k}" aria-pressed="${topicSelected(k)}"><img alt="" src="${k}.jpg"><span>${t}</span><span class="topic-check" aria-hidden="true">✓</span></button>`).join('')}</div></fieldset>
+  <fieldset><legend>Тематика</legend><p class="meta topic-instructions">Отметьте одну или несколько тем.</p><div class="topics">${Object.entries(topics).map(([k,t]) => `<button class="topic" data-topic="${k}" aria-pressed="${topicSelected(k)}"><img alt="" src="${k}.jpg"><span>${t}</span><span class="topic-check" aria-hidden="true">✓</span></button>`).join('')}</div></fieldset>
   <div class="actions"><button class="primary" data-action="start" type="button">Начать раунд</button><p class="meta" id="availability" aria-live="polite"></p></div></section>
   <aside class="aside"><section class="panel"><h3>Уровень ${playerLevel(progress)} / 150</h3>${levelMeter(playerLevel(progress))}${displayTitle(playerLevel(progress))}<p>+1 уровень за завершённый раунд.</p></section><section class="panel"><div class="mini"><span class="symbol" aria-hidden="true">♨</span><strong>Серия дней</strong></div><h3>${numDays(streak(progress).current)} подряд</h3><p>Завершайте хотя бы один раунд в день, чтобы продлить серию.</p></section>
   <section class="panel"><div class="mini"><span class="symbol" aria-hidden="true">★</span><strong>Награды</strong></div><h3>${earned()} из ${badges.length} получено</h3><a href="#progress">Мой прогресс</a></section></aside></div>`;
@@ -654,31 +675,21 @@ function home() {
 }
 
 function updateSetup() {
-  const allowed = availableTopics(settings);
-  const selected = [].concat(settings.topic);
-  const active = selected.filter(key=>allowed.includes(key));
-  const removed = selected.filter(key=>key!=='all' && !active.includes(key));
-  if (removed.length) settings.topic = active.length ? active : 'all';
-  app.querySelector('#topic-change').textContent = removed.length ? 'Для раунда 5 / 3 / 2 пока не хватает вопросов по темам: '+removed.map(key=>topics[key]).join(', ')+'.' : '';
-  const candidates = pool(settings);
-  const available = Boolean(pickRound(freshQuestions(candidates),()=>0.5));
+  const plan=planRound(settings,null,()=>0.5);
   for (const name of Object.keys(filterLabels)) app.querySelector('#value-'+name).textContent = filterOptions(name)[settings[name]];
-  app.querySelector('[data-action="start"]').disabled = !available;
-  app.querySelector('#availability').textContent = available ? '5 простых · 3 средних · 2 сложных' : 'Не хватает свежих вопросов нужной сложности. Выберите более широкую подборку.';
+  app.querySelector('[data-action="start"]').disabled = !plan.picked;
+  app.querySelector('#availability').textContent = plan.picked ?
+    (expansionNote(plan) || '5 простых · 3 средних · 2 сложных') : bankExhausted;
   app.querySelectorAll('[data-topic]').forEach(button => {
-    const key = button.dataset.topic;
-    button.hidden = !allowed.includes(key);
-    button.setAttribute('aria-pressed',String(topicSelected(key)));
+    button.setAttribute('aria-pressed',String(topicSelected(button.dataset.topic)));
   });
 }
 
 function start(daily = null) {
-  const candidates = daily ? daily.questions : pool(settings);
   const random=daily ? dailyRandom(daily.day) : Math.random;
-  const fresh = freshQuestions(candidates);
-  const picked = pickRound(fresh,random);
+  const {candidates,picked,priority,extra}=planRound(settings,daily,random);
   if (!picked) return;
-  session={settings:{...settings},daily,candidates,initialQuestions:picked.map(questionIdentity),
+  session={settings:{...settings},daily,candidates,priority,extra,initialQuestions:picked.map(questionIdentity),
     questions:picked.map(q=>({...q,choices:shuffle(q.options,random)})),seen:new Set(picked.map(q=>q.event.id)),
     index:0,selected:null,hidden:[],clue:false,hints:0,score:0,review:[],dateShown:picked.some(q=>q.dateQuestion)};
   go('round');
@@ -695,7 +706,7 @@ function round() {
   app.innerHTML = `<div class="quiz round-screen">
   <section class="panel" aria-labelledby="question">
     <div class="round-top"><button class="secondary round-exit" data-action="exit">Выйти</button>
-      <p class="meta">${s.daily ? s.daily.title : description(s.settings)}</p></div>
+      <p class="meta">${s.priority?.(q) > 0 ? questionScope(q) : s.daily ? s.daily.title : description(s.settings)}</p></div>
     <div class="actions round-status"><strong>Вопрос ${s.index+1} из 10 · ${difficultyNames[q.difficulty]}</strong><span>Верно: ${s.score}</span></div>
     <div class="meter" role="progressbar" aria-label="Прогресс раунда" aria-valuenow="${s.index+Number(answered)}" aria-valuemax="10"><span style="width:${(s.index+Number(answered))*10}%"></span></div>
     <h1 class="question" id="question">${q.prompt}</h1>
@@ -753,7 +764,7 @@ function mistakeList(review) {
   return `<ol class="history">${mistakes.map(m => `<li><strong>${m.prompt}</strong>${m.subject ? '<br>'+m.subject : ''}<br>Ваш ответ — ${m.selected}. Верный — ${m.correct}.</li>`).join('')}</ol>`;
 }
 
-const dailyRetry = (className='secondary') => pickRound(freshQuestions(challenge().questions),()=>0.5)
+const dailyRetry = (className='secondary') => planRound(settings,challenge(),()=>0.5).picked
   ? '<button class="'+className+'" data-action="daily">Новый раунд</button>' : '';
 
 function dailyReview() {
@@ -772,7 +783,7 @@ function summary() {
   <section class="panel"><h2>${r.score} из 10</h2><p><strong>Уровень ${r.level} / 150</strong> ${r.gain ? `· +${r.gain} за раунд` : ''}</p>${levelMeter(r.level)}${displayTitle(r.level, r.promoted)}
   <div class="stats"><div><strong>${r.hints}</strong>Подсказок</div><div><strong>${streak(progress).current}</strong>Дней подряд</div><div><strong>${r.badges}</strong>Новых наград</div></div>
   ${r.unsaved ? '<p role="status">Браузер заблокировал сохранение прогресса.</p>':''}
-  <div class="actions">${r.dailyTitle ? `<a class="primary" href="#home">К выбору режима</a>${wikiLink({url:r.dailyArticle})}${r.dailyDay===dayNumber() ? dailyRetry() : ""}` : (pickRound(freshQuestions(pool(settings)),()=>0.5) ? '<button class="primary" data-action="start">Сыграть ещё</button>' : '')+'<a class="secondary" href="#home">Настроить раунд</a>'}</div></section>
+  <div class="actions">${r.dailyTitle ? `<a class="primary" href="#home">К выбору режима</a>${wikiLink({url:r.dailyArticle})}${r.dailyDay===dayNumber() ? dailyRetry() : ""}` : (planRound(settings,null,()=>0.5).picked ? '<button class="primary" data-action="start">Сыграть ещё</button>' : '')+'<a class="secondary" href="#home">Настроить раунд</a>'}</div></section>
   ${r.score < 10 ? `<section class="panel"><h2>Разбор ошибок</h2>${mistakeList(r.review)}</section>` : ''}</div>`;
 }
 
@@ -862,7 +873,7 @@ function toggleTopic(key) {
 app.addEventListener('click', async event => {
   const button = event.target.closest('button');
   if (!button) return;
-  if (button.dataset.topic && !button.hidden) {toggleTopic(button.dataset.topic); return;}
+  if (button.dataset.topic) {toggleTopic(button.dataset.topic); return;}
   if (button.dataset.filter) {openFilter(button.dataset.filter); return;}
   if (button.dataset.action === 'update') {checkUpdate(); return;}
   if (button.dataset.action === 'install') {
