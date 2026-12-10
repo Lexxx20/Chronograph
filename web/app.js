@@ -144,7 +144,7 @@ window.quizBank=bank;
 const mix=[['easy',5],['medium',3],['hard',2]];
 const difficultyNames={easy:'Простой',medium:'Средний',hard:'Сложный'};
 const roundOrder=['easy','medium','easy','hard','easy','medium','easy','hard','easy','medium'];
-const HINT_LIMIT=2;
+const HINT_LIMIT=3;
 const questionIdentity = q => q.identity;
 
 function freshQuestions(candidates, day = dayNumber()) {
@@ -649,7 +649,7 @@ function showHelp() {
     </section>
     <section class="panel">
       <h2>Подсказки</h2>
-      <p>За раунд можно использовать две подсказки на выбор. Они доступны до ответа на вопрос.</p>
+      <p>За раунд можно использовать три подсказки на выбор. Они доступны до ответа на вопрос.</p>
       <dl>
         <dt>50/50</dt><dd>Убирает два неверных варианта.</dd>
         <dt>Историческая справка</dt><dd>Даёт короткую подсказку о событии, человеке или эпохе.</dd>
@@ -704,11 +704,18 @@ function round() {
   const hint=s.hidden.length>0;
   const canReplace=hintsLeft>0 && replacements(s,q).length>0;
   app.innerHTML = `<div class="quiz round-screen">
-  <section class="panel" aria-labelledby="question">
-    <div class="round-top"><button class="secondary round-exit" data-action="exit">Выйти</button>
-      <p class="meta">${s.priority?.(q) > 0 ? questionScope(q) : s.daily ? s.daily.title : description(s.settings)}</p></div>
+  <div class="round-top">
+    <div class="brand"><span class="seal" aria-hidden="true">◈</span> Хронограф</div>
+    <button class="secondary round-exit" data-action="exit">Выйти</button>
+  </div>
+  <div class="round-progress">
+    <p class="meta">${s.priority?.(q) > 0 ? questionScope(q) : s.daily ? s.daily.title : description(s.settings)}</p>
     <div class="actions round-status"><strong>Вопрос ${s.index+1} из 10 · ${difficultyNames[q.difficulty]}</strong><span>Верно: ${s.score}</span></div>
-    <div class="meter" role="progressbar" aria-label="Прогресс раунда" aria-valuenow="${s.index+Number(answered)}" aria-valuemax="10"><span style="width:${(s.index+Number(answered))*10}%"></span></div>
+    <div class="round-segments" role="progressbar" aria-label="Прогресс раунда" aria-valuemin="0" aria-valuenow="${s.index+Number(answered)}" aria-valuemax="10">
+      ${s.questions.map((_,i)=>'<span'+(i<s.index+Number(answered)?' class="complete"':'')+'></span>').join('')}
+    </div>
+  </div>
+  <section class="round-body" aria-labelledby="question">
     <h1 class="question" id="question">${q.prompt}</h1>
     ${q.subject ? '<p class="round-subject"><strong>'+q.subject+'</strong></p>' : ''}
     <div class="answers">${q.choices.map((choice,i) => {
