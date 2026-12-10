@@ -42,7 +42,7 @@ function shuffle(items, random = Math.random) {
 
 const baseEvents = window.events.filter(event => event.year >= 1501);
 const eventsByKey = new Map(baseEvents.map(e=>[[e.year,e.region,e.topic].join('|'),e]));
-const extraRows = [...window.extraHistory,...window.storyHistory,...window.contextFacts].map((line,index) => {
+const extraRows = [...window.extraHistory,...window.storyHistory,...window.contextFacts,...window.balanceFacts].map((line,index) => {
   const [year,region,tags,title,prompt,answer,...rest] = line.split('|');
   const topics = tags.split(',');
   if (topics.includes('discoveries')) topics.push('culture');
@@ -143,7 +143,7 @@ const bank = [...new Map([...authored.filter(q=>!asksForDate(q)),...contextual,.
 window.quizBank=bank;
 const mix=[['easy',5],['medium',3],['hard',2]];
 const difficultyNames={easy:'Простой',medium:'Средний',hard:'Сложный'};
-const difficultyOrder=Object.keys(difficultyNames);
+const roundOrder=['easy','medium','easy','hard','easy','medium','easy','hard','easy','medium'];
 const HINT_LIMIT=2;
 const questionIdentity = q => q.identity;
 
@@ -169,7 +169,7 @@ function preferFresh(candidates,random = Math.random) {
 
 }
 
-function pickRound(candidates, random=Math.random, allowDifferentMix=false) {
+function pickRound(candidates, random=Math.random) {
   const picked=[];
   const seen=new Set();
   const identities=new Set();
@@ -199,24 +199,14 @@ function pickRound(candidates, random=Math.random, allowDifferentMix=false) {
       choose(question);
       if (--remaining===0) break;
     }
-    if (remaining && !allowDifferentMix) return null;
+    if (remaining) return null;
   }
-  if (allowDifferentMix) {
-    for (const question of sorted) {
-      if (picked.length===10) break;
-      if (!seen.has(question.event.id) && eligible(question)) choose(question);
-    }
-    for (const question of sorted) {
-      if (picked.length===10) break;
-      if (eligible(question)) choose(question);
-    }
-  }
-  if (picked.length<10) return null;
-  return picked.sort((a,b)=>difficultyOrder.indexOf(a.difficulty)-difficultyOrder.indexOf(b.difficulty));
+  const byDifficulty = new Map(mix.map(([difficulty])=>[difficulty,picked.filter(q=>q.difficulty===difficulty)]));
+  return roundOrder.map(difficulty=>byDifficulty.get(difficulty).shift());
 }
 
 function replacements(s,q) {
-  return s.candidates.filter(other=>other.difficulty===q.difficulty && (!other.dateQuestion || !s.dateShown) && (s.settings.topic !== 'all' ? [].concat(s.settings.topic).some(topic=>inTopic(q.event,topic) && inTopic(other.event,topic)) : other.event.topic===q.event.topic) &&
+  return freshQuestions(s.candidates).filter(other=>other.difficulty===q.difficulty && (!other.dateQuestion || !s.dateShown) && (s.settings.topic !== 'all' ? [].concat(s.settings.topic).some(topic=>inTopic(q.event,topic) && inTopic(other.event,topic)) : other.event.topic===q.event.topic) &&
     !s.seen.has(other.event.id) && !s.questions.some(item=>questionIdentity(item)===questionIdentity(other)));
 }
 
@@ -500,11 +490,11 @@ const levelMeter = n => '<div class="meter" role="progressbar" aria-label="Ур�
 function dailyCard() {
   const daily = challenge();
   const completed = progress.find(r => r.dailyDay === daily.day);
-  const available = pickRound(daily.questions,()=>0.5,true);
+  const available = pickRound(freshQuestions(daily.questions),()=>0.5);
   return `<section class="daily-card panel" aria-labelledby="daily-title">
     <img alt="" src="${daily.image}.jpg">
     <div><p class="meta">Ежедневный тематический тест</p><h2 id="daily-title">${daily.title}</h2>
-    <div class="actions">${completed ? '<strong>Первый результат · '+completed.score+'/10</strong><button class="secondary" data-action="daily">Пройти ещё раз</button>'+(completed.review ? '<button class="secondary" data-action="daily-review">Разбор ошибок</button>' : '') : available ? '<button class="primary" data-action="daily">Тест дня</button>' : '<p class="meta">На сегодня не хватает новых вопросов по этой теме.</p>'}
+    <div class="actions">${completed ? '<strong>Первый результат · '+completed.score+'/10</strong>'+(available ? '<button class="secondary" data-action="daily">Новый раунд</button>' : '')+(completed.review ? '<button class="secondary" data-action="daily-review">Разбор ошибок</button>' : '') : available ? '<button class="primary" data-action="daily">Тест дня</button>' : '<p class="meta">На сегодня не хватает новых вопросов по этой теме.</p>'}
     ${wikiLink(daily)}</div></div></section>`;
 }
 
@@ -538,7 +528,7 @@ function pool(s) {
 }
 
 function availableTopics(config) {
-  return Object.keys(topics).filter(topic=>pool({...config,topic}).filter(q=>!q.dateQuestion).length>=10);
+  return Object.keys(topics).filter(topic=>pickRound(pool({...config,topic}),()=>0.5));
 }
 
 function dayNumber(date = new Date()) {
@@ -628,11 +618,11 @@ function showHelp() {
       <h2>Как выбрать раунд</h2>
       <p>Откройте «Квиз» и найдите «Свободный выбор». Выберите век, регион и одну или несколько тем, затем нажмите «Начать раунд».</p>
       <p>Выберите «Все века», «Все регионы» или «Все темы», чтобы объединить подборки по этому фильтру. Название региона зависит от эпохи. Например, для XIX века доступна «Российская империя», а для XX — «Россия и СССР».</p>
-      <p>В списке остаются темы, по которым для выбранных века и региона можно собрать полный раунд. В «Тесте дня» тема уже выбрана. После прохождения можно посмотреть ошибки или пройти его ещё раз. Первый результат засчитывается в прогресс.</p>
+      <p>В списке остаются темы, по которым для выбранных века и региона можно собрать полный раунд. В «Тесте дня» тема уже выбрана. После прохождения можно посмотреть ошибки или сыграть с новыми вопросами по теме дня, если их хватает. Первый результат засчитывается в прогресс.</p>
     </section>
     <section class="panel">
       <h2>Какие бывают вопросы</h2>
-      <p>В раунде 10 вопросов и четыре варианта ответа на каждый. Вопрос на точную дату может быть только сложным и встречается максимум один раз за раунд. Состав по сложности зависит от подборки.</p>
+      <p>В раунде 5 простых, 3 средних и 2 сложных вопроса. Вопросы разной сложности чередуются. Показанные вопросы исключаются на 10 календарных дней, даже если вы сменили тему или вышли из раунда.</p>
       <p>«Государство» — правители, реформы и договоры. «Войны» — сражения и кампании. «Культура и наука» — книги, искусство и исследования. В отдельных подборках есть открытия, изобретения, исторические личности и неожиданные факты.</p>
       <p>Можно встретить вопрос о том, кто взошёл на престол, зачем был нужен старинный прибор или где произошло важное событие.</p>
     </section>
@@ -669,12 +659,12 @@ function updateSetup() {
   const active = selected.filter(key=>allowed.includes(key));
   const removed = selected.filter(key=>key!=='all' && !active.includes(key));
   if (removed.length) settings.topic = active.length ? active : 'all';
-  app.querySelector('#topic-change').textContent = removed.length ? 'Для этой выборки не хватает вопросов: '+removed.map(key=>topics[key]).join(', ')+'.' : '';
+  app.querySelector('#topic-change').textContent = removed.length ? 'Для раунда 5 / 3 / 2 пока не хватает вопросов по темам: '+removed.map(key=>topics[key]).join(', ')+'.' : '';
   const candidates = pool(settings);
-  const available = Boolean(pickRound(candidates,()=>0.5,true));
+  const available = Boolean(pickRound(freshQuestions(candidates),()=>0.5));
   for (const name of Object.keys(filterLabels)) app.querySelector('#value-'+name).textContent = filterOptions(name)[settings[name]];
   app.querySelector('[data-action="start"]').disabled = !available;
-  app.querySelector('#availability').textContent = available ? '10 вопросов' : 'Подборка пока недоступна.';
+  app.querySelector('#availability').textContent = available ? '5 простых · 3 средних · 2 сложных' : 'Не хватает свежих вопросов нужной сложности. Выберите более широкую подборку.';
   app.querySelectorAll('[data-topic]').forEach(button => {
     const key = button.dataset.topic;
     button.hidden = !allowed.includes(key);
@@ -685,11 +675,8 @@ function updateSetup() {
 function start(daily = null) {
   const candidates = daily ? daily.questions : pool(settings);
   const random=daily ? dailyRandom(daily.day) : Math.random;
-  const previous = daily && progress.find(r=>r.dailyDay===daily.day);
-  const saved = previous?.dailyQuestions?.map(identity=>candidates.find(q=>q.identity===identity));
   const fresh = freshQuestions(candidates);
-  const picked = saved?.length===10 && saved.every(Boolean)
-    ? saved : pickRound(fresh,random,true) || pickRound(candidates,random,true);
+  const picked = pickRound(fresh,random);
   if (!picked) return;
   session={settings:{...settings},daily,candidates,initialQuestions:picked.map(questionIdentity),
     questions:picked.map(q=>({...q,choices:shuffle(q.options,random)})),seen:new Set(picked.map(q=>q.event.id)),
@@ -766,12 +753,15 @@ function mistakeList(review) {
   return `<ol class="history">${mistakes.map(m => `<li><strong>${m.prompt}</strong>${m.subject ? '<br>'+m.subject : ''}<br>Ваш ответ — ${m.selected}. Верный — ${m.correct}.</li>`).join('')}</ol>`;
 }
 
+const dailyRetry = (className='secondary') => pickRound(freshQuestions(challenge().questions),()=>0.5)
+  ? '<button class="'+className+'" data-action="daily">Новый раунд</button>' : '';
+
 function dailyReview() {
   const completed = progress.find(r => r.dailyDay === dayNumber());
   if (!completed?.review) {home(); return;}
   app.innerHTML = `<div class="quiz"><p class="meta">${completed.dailyTitle}</p><h1>Разбор ошибок</h1>
     <section class="panel"><h2>${completed.reviewScore ?? completed.score} из 10</h2>${mistakeList(completed.review)}
-    <div class="actions"><button class="primary" data-action="daily">Пройти ещё раз</button><a class="secondary" href="#home">К выбору режима</a></div>
+    <div class="actions">${dailyRetry("primary")}<a class="secondary" href="#home">К выбору режима</a></div>
     </section></div>`;
 }
 
@@ -782,7 +772,7 @@ function summary() {
   <section class="panel"><h2>${r.score} из 10</h2><p><strong>Уровень ${r.level} / 150</strong> ${r.gain ? `· +${r.gain} за раунд` : ''}</p>${levelMeter(r.level)}${displayTitle(r.level, r.promoted)}
   <div class="stats"><div><strong>${r.hints}</strong>Подсказок</div><div><strong>${streak(progress).current}</strong>Дней подряд</div><div><strong>${r.badges}</strong>Новых наград</div></div>
   ${r.unsaved ? '<p role="status">Браузер заблокировал сохранение прогресса.</p>':''}
-  <div class="actions">${r.dailyTitle ? `<a class="primary" href="#home">К выбору режима</a>${wikiLink({url:r.dailyArticle})}<button class="secondary" data-action="daily">Пройти ещё раз</button>` : '<button class="primary" data-action="start">Сыграть ещё</button><a class="secondary" href="#home">Настроить раунд</a>'}</div></section>
+  <div class="actions">${r.dailyTitle ? `<a class="primary" href="#home">К выбору режима</a>${wikiLink({url:r.dailyArticle})}${r.dailyDay===dayNumber() ? dailyRetry() : ""}` : (pickRound(freshQuestions(pool(settings)),()=>0.5) ? '<button class="primary" data-action="start">Сыграть ещё</button>' : '')+'<a class="secondary" href="#home">Настроить раунд</a>'}</div></section>
   ${r.score < 10 ? `<section class="panel"><h2>Разбор ошибок</h2>${mistakeList(r.review)}</section>` : ''}</div>`;
 }
 
