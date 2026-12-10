@@ -128,3 +128,14 @@
 
 #update-notes{white-space:pre-line;line-height:1.45}
 #update-status:empty{margin:0}
+
+.reference-mode{margin-top:16px}
+.reference-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
+.reference-options button{text-align:left;padding:8px 10px;line-height:1.25}
+.reference-options button span{display:block;color:var(--muted);font-size:.77rem;margin-top:3px}
+.reference-options [aria-pressed=true]{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+.answer-reference{margin-top:7px;font-size:.86rem}
+.answer-reference summary{cursor:pointer;color:var(--green);font-weight:700;width:fit-content;padding:4px 0}
+.answer-reference summary:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.answer-reference p{margin:5px 0;color:var(--muted);line-height:1.4}
+.answer-reference .source{display:inline-block;margin:2px 0 4px;overflow-wrap:anywhere}

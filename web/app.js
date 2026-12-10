@@ -14,6 +14,12 @@ const badges = [
 ];
 const settings = {century:'16',slice:'all',region:'all',topic:'all'};
 const key = 'chronograph-rounds-v1';
+const referenceModeKey = 'chronograph-reference-mode';
+let referenceMode = 'chronicle';
+try {
+  if (localStorage.getItem(referenceModeKey)==='reading-room') referenceMode='reading-room';
+} catch {}
+
 let progress;
 try { progress = JSON.parse(localStorage.getItem(key)) || []; } catch { progress = []; }
 const questionHistoryKey = 'chronograph-question-history-v1';
@@ -648,6 +654,14 @@ function showHelp() {
       <p>Можно встретить вопрос о том, кто взошёл на престол, зачем был нужен старинный прибор или где произошло важное событие.</p>
     </section>
     <section class="panel">
+      <h2>Режимы исторической справки</h2>
+      <dl>
+        <dt>Хроника</dt><dd>Краткое пояснение к ответу доступно офлайн. Этот режим включён по умолчанию.</dd>
+        <dt>Читальный зал</dt><dd>То же пояснение со ссылкой на источник или поиск в Википедии. Интернет нужен, чтобы открыть ссылку.</dd>
+      </dl>
+      <p>Выберите режим в разделе «Свободный выбор» на главной. Настройка сохраняется и действует также в тесте дня. После ответа нажмите «Историческая справка». Её просмотр не расходует подсказки раунда.</p>
+    </section>
+    <section class="panel">
       <h2>Подсказки</h2>
       <p>За раунд можно использовать три подсказки на выбор. Они доступны до ответа на вопрос.</p>
       <dl>
@@ -660,12 +674,47 @@ function showHelp() {
   </div>`;
 }
 
+function referenceSettings() {
+  const options = [['chronicle','Хроника','Краткая справка офлайн'],['reading-room','Читальный зал','Справка и ссылки онлайн']];
+  return `<div class="reference-mode">
+    <strong id="reference-mode-label">Справка после ответа</strong>
+    <div class="reference-options" role="group" aria-labelledby="reference-mode-label">
+      ${options.map(([value,label,caption])=>'<button type="button" class="secondary" data-reference-mode="'+value+'" aria-pressed="'+(referenceMode===value)+'"><strong>'+label+'</strong><span>'+caption+'</span></button>').join('')}
+    </div>
+  </div>`;
+}
+
+function setReferenceMode(mode) {
+  if (mode!=='chronicle' && mode!=='reading-room') return;
+  referenceMode=mode;
+  try {localStorage.setItem(referenceModeKey,mode);} catch {}
+  app.querySelectorAll('[data-reference-mode]').forEach(button=>{
+    button.setAttribute('aria-pressed',String(button.dataset.referenceMode===mode));
+  });
+}
+
+function answerReference(question) {
+  const {event}=question;
+  const text=question.explanation || event.title+' · '+event.year+' год.';
+  let link='';
+  if (referenceMode==='reading-room') {
+    const source=window.referenceSources.find(([pattern])=>pattern.test(event.title));
+    if (source) link='<a class="source" href="'+source[1]+'">Подробнее · '+source[2]+'</a>';
+    else {
+      const term=event.title.slice(0,110)+' '+event.year;
+      link='<a class="source" href="https://ru.wikipedia.org/wiki/Special:Search?search='+encodeURIComponent(term)+'">Найти материалы в Википедии</a>';
+    }
+  }
+  return `<details class="answer-reference"><summary>Историческая справка</summary><p>${text}</p>${link}</details>`;
+}
+
 function home() {
   app.innerHTML = `
   <section class="hero-wrap"><div class="hero"><div><p class="eyebrow">Исторический квиз</p><h1>Проверьте<br>знание истории</h1><p>Выберите век, регион и тему. В каждом раунде вас ждут 10 вопросов.</p></div></div>
   ${factCard()}</section>
   ${dailyCard()}
   <div class="layout"><section class="panel"><h2>Свободный выбор</h2>
+  ${referenceSettings()}
   <div class="form-grid">${filterButton('century')}${filterButton('region')}</div>
   <fieldset><legend>Тематика</legend><p class="meta topic-instructions">Отметьте одну или несколько тем.</p><div class="topics">${Object.entries(topics).map(([k,t]) => `<button class="topic" data-topic="${k}" aria-pressed="${topicSelected(k)}"><img alt="" src="${k}.jpg"><span>${t}</span><span class="topic-check" aria-hidden="true">✓</span></button>`).join('')}</div></fieldset>
   <div class="actions"><button class="primary" data-action="start" type="button">Начать раунд</button><p class="meta" id="availability" aria-live="polite"></p></div></section>
@@ -722,7 +771,8 @@ function round() {
       const cls = answered && choice === q.options[0] ? 'good' : answered && s.selected === choice ? 'bad' : s.hidden.includes(choice) ? 'eliminated' : '';
       return `<button class="answer ${cls}" data-answer="${i}" ${answered || s.hidden.includes(choice) ? 'disabled' : ''}><b>${'АБВГ'[i]}</b><span>${choice}</span></button>`;
     }).join('')}</div>
-    <p class="feedback" aria-live="polite">${answered ? (s.selected===q.options[0] ? '<strong>Верно.</strong>' : '<strong>Правильный ответ — '+'АБВГ'[q.choices.indexOf(q.options[0])]+'.</strong>') + (q.explanation ? ' '+q.explanation : '') : hint ? 'Два неверных варианта исключены.' : ''}</p>
+    <p class="feedback" aria-live="polite">${answered ? (s.selected===q.options[0] ? '<strong>Верно.</strong>' : '<strong>Правильный ответ — '+'АБВГ'[q.choices.indexOf(q.options[0])]+'.</strong>') : hint ? 'Два неверных варианта исключены.' : ''}</p>
+    ${answered ? answerReference(q) : ""}
     <div class="actions round-controls">${answered ? `<button class="primary" data-action="next">${s.index===9?'Показать результат':'Следующий вопрос'}</button>` : `<div class="hint-tools">
       <p class="meta">Подсказки · ${hintsLeft} из ${HINT_LIMIT} доступно</p>
       <div class="hint-buttons">
@@ -768,7 +818,7 @@ function finish() {
 function mistakeList(review) {
   const mistakes = review.filter(item => item.selected !== item.correct);
   if (!mistakes.length) return '<p>Все ответы верны.</p>';
-  return `<ol class="history">${mistakes.map(m => `<li><strong>${m.prompt}</strong>${m.subject ? '<br>'+m.subject : ''}<br>Ваш ответ — ${m.selected}. Верный — ${m.correct}.</li>`).join('')}</ol>`;
+  return `<ol class="history">${mistakes.map(m => `<li><strong>${m.prompt}</strong>${m.subject ? '<br>'+m.subject : ''}<br>Ваш ответ — ${m.selected}. Верный — ${m.correct}.${m.identity && bank.some(q=>q.identity===m.identity) ? answerReference(bank.find(q=>q.identity===m.identity)) : ''}</li>`).join('')}</ol>`;
 }
 
 const dailyRetry = (className='secondary') => planRound(settings,challenge(),()=>0.5).picked
@@ -880,6 +930,7 @@ function toggleTopic(key) {
 app.addEventListener('click', async event => {
   const button = event.target.closest('button');
   if (!button) return;
+  if (button.dataset.referenceMode) {setReferenceMode(button.dataset.referenceMode); return;}
   if (button.dataset.topic) {toggleTopic(button.dataset.topic); return;}
   if (button.dataset.filter) {openFilter(button.dataset.filter); return;}
   if (button.dataset.action === 'update') {checkUpdate(); return;}
@@ -898,7 +949,7 @@ app.addEventListener('click', async event => {
     s.selected = q.choices[Number(button.dataset.answer)];
     if (s.hidden.includes(s.selected)) {s.selected = null; return;}
     s.score += Number(s.selected === q.options[0]);
-    s.review.push({prompt:q.prompt,subject:q.subject,correct:q.options[0],selected:s.selected});
+    s.review.push({prompt:q.prompt,subject:q.subject,correct:q.options[0],selected:s.selected,identity:q.identity});
     round();
     const next = app.querySelector('[data-action="next"]');
     next.focus({preventScroll:true});
