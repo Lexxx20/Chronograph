@@ -626,20 +626,20 @@ function round() {
   const hintsLeft=HINT_LIMIT-s.hints;
   const hint=s.hidden.length>0;
   const canReplace=hintsLeft>0 && replacements(s,q).length>0;
-  app.innerHTML = `<div class="quiz">
-  <button class="secondary" data-action="exit">Выйти из раунда</button>
+  app.innerHTML = `<div class="quiz round-screen">
   <section class="panel" aria-labelledby="question">
-    <p class="meta">${s.daily ? s.daily.title : description(s.settings)}</p>
-    <div class="actions"><strong>Вопрос ${s.index+1} из 10 · ${difficultyNames[q.difficulty]}</strong><span>Верно: ${s.score}</span></div>
+    <div class="round-top"><button class="secondary round-exit" data-action="exit">Выйти</button>
+      <p class="meta">${s.daily ? s.daily.title : description(s.settings)}</p></div>
+    <div class="actions round-status"><strong>Вопрос ${s.index+1} из 10 · ${difficultyNames[q.difficulty]}</strong><span>Верно: ${s.score}</span></div>
     <div class="meter" role="progressbar" aria-label="Прогресс раунда" aria-valuenow="${s.index+Number(answered)}" aria-valuemax="10"><span style="width:${(s.index+Number(answered))*10}%"></span></div>
     <h1 class="question" id="question">${q.prompt}</h1>
-    ${q.subject ? '<p><strong>'+q.subject+'</strong></p>' : ''}
+    ${q.subject ? '<p class="round-subject"><strong>'+q.subject+'</strong></p>' : ''}
     <div class="answers">${q.choices.map((choice,i) => {
       const cls = answered && choice === q.options[0] ? 'good' : answered && s.selected === choice ? 'bad' : s.hidden.includes(choice) ? 'eliminated' : '';
       return `<button class="answer ${cls}" data-answer="${i}" ${answered || s.hidden.includes(choice) ? 'disabled' : ''}><b>${'АБВГ'[i]}</b><span>${choice}</span></button>`;
     }).join('')}</div>
-    <p class="feedback" aria-live="polite">${answered ? (s.selected===q.options[0] ? 'Верно. ' : 'Правильный ответ — '+q.options[0]+'. ') + (q.explanation || '') : hint ? 'Два неверных варианта исключены.' : ''}</p>
-    <div class="actions">${answered ? `<button class="primary" data-action="next">${s.index===9?'Показать результат':'Следующий вопрос'}</button>` : `<div class="hint-tools">
+    <p class="feedback" aria-live="polite">${answered ? (s.selected===q.options[0] ? '<strong>Верно.</strong>' : '<strong>Правильный ответ — '+'АБВГ'[q.choices.indexOf(q.options[0])]+'.</strong>') + (q.explanation ? ' '+q.explanation : '') : hint ? 'Два неверных варианта исключены.' : ''}</p>
+    <div class="actions round-controls">${answered ? `<button class="primary" data-action="next">${s.index===9?'Показать результат':'Следующий вопрос'}</button>` : `<div class="hint-tools">
       <p class="meta">Подсказки · ${hintsLeft} из ${HINT_LIMIT} доступно</p>
       <div class="hint-buttons">
         <button class="secondary" data-action="hint" ${!hintsLeft || hint?'disabled':''}>50/50</button>
@@ -725,6 +725,7 @@ function go(page) {
 }
 function render() {
   const page = location.hash.slice(1);
+  document.documentElement.dataset.screen = page==='round' && session ? 'round' : '';
   document.querySelector('#streak').textContent = numDays(streak(progress).current);
   document.querySelectorAll('[data-nav]').forEach(link => {
     const active = link.dataset.nav === (['progress','help'].includes(page) ? page : 'home');
@@ -811,7 +812,9 @@ app.addEventListener('click', async event => {
     s.score += Number(s.selected === q.options[0]);
     s.review.push({prompt:q.prompt,subject:q.subject,correct:q.options[0],selected:s.selected});
     round();
-    app.querySelector('[data-action="next"]').focus({preventScroll:true});
+    const next = app.querySelector('[data-action="next"]');
+    next.focus({preventScroll:true});
+    app.querySelector('.feedback').scrollIntoView?.({block:'nearest'});
   }
   const action=button.dataset.action;
   if (s.hints<HINT_LIMIT && s.selected===null && ['hint','clue','replace'].includes(action)) {
