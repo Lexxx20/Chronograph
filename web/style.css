@@ -45,3 +45,15 @@
 
 .exit-dialog h2{margin-top:0}
 .exit-dialog .actions{margin-top:16px}
+
+.fact-card{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px;padding:14px 18px}
+.fact-card .symbol{border-radius:50%;width:42px;height:42px;font-size:21px}
+.fact-card h2{font-size:1.2rem}
+.fact-card p{margin:4px 0 0;max-width:70ch;color:var(--ink)}
+.help h2{font-size:1.45rem}
+.help p:last-child,.help dl:last-child{margin-bottom:0}
+.help dt{font-weight:700}
+.help dd{margin:2px 0 12px;color:var(--muted)}
+.help dd:last-child{margin-bottom:0}
+@media(max-width:750px){.bar{height:auto;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}.bar nav{order:3;flex-wrap:wrap;width:100%;column-gap:16px;row-gap:0}}
+@media(max-width:560px){.fact-card{padding:12px;gap:10px}.fact-card .symbol{width:36px;height:36px}}
