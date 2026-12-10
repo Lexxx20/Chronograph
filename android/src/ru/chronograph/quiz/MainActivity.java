@@ -9,6 +9,8 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -20,17 +22,24 @@ import android.widget.Toast;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.util.Collections;
+import org.json.JSONObject;
 
 public final class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private static final String FEEDBACK = "https://chronograph-feedback.cloudflare-chronograph.workers.dev/feedback";
     private static final String START = "https://" + HOST + "/index.html";
+    private static final String RELEASE_API =
+            "https://api.github.com/repos/__RELEASE_REPOSITORY__/releases/latest";
+    private static final String LATEST_APK =
+            "https://github.com/__RELEASE_REPOSITORY__/releases/latest/download/chronograph.apk";
     private WebView web;
+    private FrameLayout root;
+    private UpdateInstaller updater;
 
     @Override
     public void onCreate(Bundle state) {
         super.onCreate(state);
-        FrameLayout root = new FrameLayout(this);
+        root = new FrameLayout(this);
         root.setBackgroundColor(Color.rgb(246, 243, 235));
 
         if (Build.VERSION.SDK_INT >= 30) {
@@ -50,6 +59,9 @@ public final class MainActivity extends Activity {
         settings.setDomStorageEnabled(true);
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
+        updater = new UpdateInstaller(this, LATEST_APK, (message, retry) ->
+                web.evaluateJavascript("window.reportInstallStatus(" + JSONObject.quote(message) + "," + retry + ")", null));
+        web.addJavascriptInterface(new AndroidControls(), "ChronographAndroid");
         web.setWebChromeClient(new WebChromeClient());
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -67,6 +79,9 @@ public final class MainActivity extends Activity {
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 Uri uri = request.getUrl();
                 String method = request.getMethod();
+                if (RELEASE_API.equals(uri.toString()) && ("GET".equals(method) || "OPTIONS".equals(method))) {
+                    return null;
+                }
                 if (FEEDBACK.equals(uri.toString()) && ("POST".equals(method) || "OPTIONS".equals(method))) {
                     return null;
                 }
@@ -88,6 +103,36 @@ public final class MainActivity extends Activity {
         root.addView(web, new FrameLayout.LayoutParams(-1, -1));
         setContentView(root);
         if (state == null || web.restoreState(state) == null) web.loadUrl(START);
+    }
+
+    public final class AndroidControls {
+        @JavascriptInterface
+        public void installLatest() {
+            runOnUiThread(() -> updater.download());
+        }
+
+        @JavascriptInterface
+        public void setDarkTheme(boolean dark) {
+            runOnUiThread(() -> {
+                int background = dark ? Color.rgb(22, 33, 30) : Color.rgb(246, 243, 235);
+                root.setBackgroundColor(background);
+                web.setBackgroundColor(background);
+                if (Build.VERSION.SDK_INT >= 30) {
+                    WindowInsetsController controller = root.getWindowInsetsController();
+                    if (controller != null) {
+                        int flags = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                                | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+                        controller.setSystemBarsAppearance(dark ? 0 : flags, flags);
+                    }
+                }
+            });
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == UpdateInstaller.SETTINGS_REQUEST) updater.afterPermission();
     }
 
     private boolean handleNavigation(Uri uri) {

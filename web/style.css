@@ -22,3 +22,23 @@
 .rank{display:flex;align-items:center;gap:12px;margin:12px 0}
 .rank-icon{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:10px;border:1px solid #e6d9bf;background:#f3e8d2;font-size:1.35rem}
 .rank strong,.rank .meta{display:block}
+
+.nav-tool{border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font-weight:650;font-size:.875rem;align-self:center;padding:5px 8px;white-space:nowrap}
+.nav-tool[hidden],#update-install[hidden]{display:none}
+.hint-tools{display:grid;gap:8px;width:100%}.hint-buttons{display:flex;flex-wrap:wrap;gap:7px}.hint-buttons button{padding:7px 10px}.secondary:disabled{opacity:.48}
+.hint-note{margin:0;padding:10px 12px;border-left:3px solid var(--green);background:var(--cream)}
+@media(max-width:730px){.bar{height:auto;min-height:65px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}.bar nav{order:3;width:100%;gap:7px 12px;flex-wrap:wrap}}
+:root[data-theme=dark]{color-scheme:dark;--ink:#f1ece0;--muted:#c0cbc3;--cream:#16211e;--paper:#202e29;--line:#45564b;--green:#a4d8bc;--accent:#e7ad87}
+[data-theme=dark] header,[data-theme=dark] .secondary{background:#202e29}
+[data-theme=dark] .seal,[data-theme=dark] .primary{background:#abd8bd;color:#14251d}
+[data-theme=dark] .primary:hover{background:#c9e6d3}
+[data-theme=dark] .streak,[data-theme=dark] .symbol,[data-theme=dark] .rank-icon{background:#43352a;color:#f1cda8;border-color:#66503c}
+[data-theme=dark] select,[data-theme=dark] .topic,[data-theme=dark] .answer,[data-theme=dark] .award.locked{background:#283831;color:var(--ink)}
+[data-theme=dark] .topic[aria-pressed=true],[data-theme=dark] .answer:hover:not(:disabled){background:#344f41;border-color:#7cad93}
+[data-theme=dark] .answer.good{background:#2b513b;border-color:#88bb92}
+[data-theme=dark] .answer.bad{background:#54372f;border-color:#d9957c}
+[data-theme=dark] .meter{background:#435147}
+[data-theme=dark] .meter span{background:#96c4a8}
+[data-theme=dark] .feedback-dialog{background:#2a3028;color:#f5eadd;border-color:#596351}
+[data-theme=dark] .feedback-dialog input,[data-theme=dark] .feedback-dialog textarea,[data-theme=dark] .feedback-dialog select{background:#222a22;border-color:#616a5d;color:#f5eadd}
+[data-theme=dark] .feedback-dialog .primary{background:#abd8bd;color:#14251d}

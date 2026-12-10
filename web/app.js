@@ -34,18 +34,31 @@ function shuffle(items, random = Math.random) {
 }
 
 const corpus = window.events.filter(event => event.year >= 1501);
+const periodClue = year => {
+  const part = (year-1)%100;
+  const range = Math.floor(part/25)*25 + Math.floor((year-1)/100)*100 + 1;
+  return 'Это произошло в период '+range+'–'+(range+24)+' годов.';
+};
+const eventKey = e => [e.year,e.region,e.topic].join('|');
+const eventsByKey = new Map(corpus.map(e=>[eventKey(e),e]));
+const authored = window.factRows.map(line => {
+  const [year,region,topic,prompt,answer,a,b,c,clue] = line.split('|');
+  const event = eventsByKey.get([year,region,topic].join('|'));
+  if (!event || !clue || new Set([answer,a,b,c]).size !== 4) throw new Error('Invalid authored question: '+line);
+  return {event,prompt,options:[answer,a,b,c],difficulty:'easy',related:[event],clue,explanation:event.title+' · '+year+' год.'};
+});
 const direct = corpus.flatMap(event => {
-  const {year, title} = event;
-  const near = corpus.filter(other => other.year !== year).sort((a,b) => (
-    Number(b.region === event.region) * 12 - Number(a.region === event.region) * 12 +
-    Math.abs(a.year-year) - Math.abs(b.year-year)
-  ));
-  const years = [...new Set(near.map(other => other.year))].slice(0, 3);
-  const sameYear = corpus.filter(other => other.year === year);
-  return [
-    {event, prompt:'В каком году произошло это событие?', subject:title, options:[String(year), ...years.map(String)], related:[event]},
-    {event, prompt:'Какое событие произошло в этом году?', subject:String(year), options:[title, ...near.slice(0,3).map(other => other.title)], related:sameYear.filter(other => other === event)}
-  ];
+  const {year,title} = event;
+  const near = corpus.filter(other => other.year !== year).sort((a,b) => Math.abs(a.year-year)-Math.abs(b.year-year));
+  const decades = [...new Set(near.map(other=>Math.floor(other.year/10)*10))].filter(y=>y!==Math.floor(year/10)*10).slice(0,3);
+  const decade = y => y+'-е годы';
+  const years = [...new Set(near.map(other=>other.year))].slice(0,3);
+  const medium = {event,prompt:'К какому десятилетию относится это событие?',subject:title,
+    options:[decade(Math.floor(year/10)*10),...decades.map(decade)],difficulty:'medium',
+    related:[event],clue:periodClue(year),explanation:year+' год.'};
+  const hard = {event,prompt:'В каком году произошло это событие?',subject:title,options:[String(year),...years.map(String)],
+    difficulty:'hard',related:[event],clue:periodClue(year)};
+  return [medium,hard];
 });
 const chronology = [];
 const optionSets = new Set();
@@ -55,23 +68,52 @@ for (const event of corpus) {
     (Number(b.topic === event.topic) - Number(a.topic === event.topic)) * 20 +
     Math.abs(a.year-event.year) - Math.abs(b.year-event.year)
   ));
-  for (let offset = 0; offset < 12; offset++) {
-    const set = [event];
+  for (let offset=0;offset<12;offset++) {
+    const set=[event];
     for (const other of peers.slice(offset)) {
-      if (set.every(item => item.year !== other.year)) set.push(other);
-      if (set.length === 4) break;
+      if (set.every(item=>item.year!==other.year)) set.push(other);
+      if (set.length===4) break;
     }
-    const signature = set.map(item => item.id).sort((a,b) => a-b).join(',');
+    const signature=set.map(item=>item.id).sort((a,b)=>a-b).join(',');
     if (optionSets.has(signature)) continue;
     optionSets.add(signature);
-    const latest = (event.id + offset) % 2 === 0;
-    set.sort((a,b) => latest ? b.year-a.year : a.year-b.year);
-    chronology.push({event:set[0], prompt:latest ? 'Какое событие произошло позже остальных?' : 'Какое событие произошло раньше остальных?', options:set.map(item => item.title), related:set, offset});
+    const latest=(event.id+offset)%2===0;
+    set.sort((a,b)=>latest ? b.year-a.year : a.year-b.year);
+    chronology.push({event:set[0],prompt:latest?'Какое событие произошло позже остальных?':'Какое событие произошло раньше остальных?',
+      options:set.map(item=>item.title),difficulty:'hard',related:set,offset,
+      clue:set[1].title+' · '+set[1].year+' год.',explanation:set[0].year+' год.'});
   }
 }
-chronology.sort((a,b) => a.offset - b.offset);
-const bank = [...direct, ...chronology.slice(0, 1000-direct.length)].map((q,id) => ({...q,id}));
-window.quizBank = bank;
+chronology.sort((a,b)=>a.offset-b.offset);
+const bank=[...authored,...direct,...chronology.slice(0,1000-authored.length-direct.length)].map((q,id)=>({...q,id}));
+window.quizBank=bank;
+const mix=[['easy',5],['medium',3],['hard',2]];
+const difficultyNames={easy:'Простой',medium:'Средний',hard:'Сложный'};
+const HINT_LIMIT=2;
+const questionIdentity=q=>q.prompt+'|'+(q.subject || (q.difficulty==='hard' ? q.options.slice().sort().join('|') : ''));
+
+function pickRound(candidates, random=Math.random) {
+  const picked=[];
+  const seen=new Set();
+  for (const [difficulty,count] of mix) {
+    let remaining=count;
+    const choices=shuffle(candidates.filter(q=>q.difficulty===difficulty),random);
+    for (const question of choices) {
+      if (seen.has(question.event.id)) continue;
+      seen.add(question.event.id);
+      picked.push(question);
+      if (--remaining===0) break;
+    }
+    if (remaining) return null;
+  }
+  return picked;
+}
+
+function replacements(s,q) {
+  return s.candidates.filter(other=>other.difficulty===q.difficulty && other.event.topic===q.event.topic &&
+    !s.seen.has(other.event.id) && !s.questions.some(item=>questionIdentity(item)===questionIdentity(other)));
+}
+
 const dailyThemes = [
   {title:'Европа эпохи Реформации', article:'Реформация', region:'eu', from:1517, to:1598, topic:'state', image:'state'},
   {title:'Европа XVII века', article:'XVII_век', region:'eu', from:1601, to:1700, image:'war'},
@@ -197,6 +239,76 @@ feedbackForm.addEventListener('submit', async event => {
   }
 });
 const isAndroidApp = location.hostname === 'appassets.androidplatform.net';
+const themeButton=document.querySelector('#theme-toggle');
+const systemTheme=window.matchMedia('(prefers-color-scheme: dark)');
+let savedTheme;
+try {savedTheme=localStorage.getItem('chronograph-theme');} catch {}
+
+function applyTheme() {
+  const dark=savedTheme ? savedTheme==='dark' : systemTheme.matches;
+  document.documentElement.dataset.theme=dark?'dark':'light';
+  document.querySelector('meta[name="theme-color"]').content=dark?'#16211e':'#f6f3eb';
+  themeButton.textContent=dark?'Светлая тема':'Тёмная тема';
+  themeButton.setAttribute('aria-pressed',String(dark));
+  window.ChronographAndroid?.setDarkTheme(dark);
+}
+
+themeButton.addEventListener('click',()=>{
+  savedTheme=document.documentElement.dataset.theme==='dark'?'light':'dark';
+  try {localStorage.setItem('chronograph-theme',savedTheme);} catch {}
+  applyTheme();
+});
+if (systemTheme.addEventListener) systemTheme.addEventListener('change',applyTheme);
+else systemTheme.addListener(applyTheme);
+applyTheme();
+
+const updateButton=document.querySelector('#update-open');
+const updateDialog=document.querySelector('#update-dialog');
+const updateStatus=document.querySelector('#update-status');
+const updateInstall=document.querySelector('#update-install');
+updateButton.hidden=!isAndroidApp;
+const versionCode = version => {
+  const match=/^v?(\d+)\.(\d+)\.(\d+)$/.exec(version);
+  return match ? Number(match[1])*1000000+Number(match[2])*1000+Number(match[3]) : 0;
+};
+async function checkUpdate() {
+  if (typeof updateDialog.showModal==='function') updateDialog.showModal();
+  else updateDialog.setAttribute('open','');
+  updateStatus.textContent='Проверяем обновления…';
+  updateInstall.hidden=true;
+  updateInstall.disabled=false;
+  try {
+    const response=await fetch('https://api.github.com/repos/__RELEASE_REPOSITORY__/releases/latest',{
+      headers:{Accept:'application/vnd.github+json'}
+    });
+    if (!response.ok) throw new Error('Release check failed');
+    const release=await response.json();
+    const available=versionCode(release.tag_name)>versionCode(appVersion) &&
+      Array.isArray(release.assets) && release.assets.some(asset=>asset.name==='chronograph.apk');
+    updateStatus.textContent=available?'Доступна версия '+release.tag_name.slice(1)+'.':'У вас последняя версия '+appVersion+'.';
+    updateInstall.hidden=!available;
+  } catch {
+    updateStatus.textContent='Не удалось проверить обновления. Проверьте подключение к интернету.';
+  }
+}
+
+updateButton.addEventListener('click',checkUpdate);
+document.querySelector('#update-close').addEventListener('click',()=>{
+  if (typeof updateDialog.close==='function') updateDialog.close();
+  else updateDialog.removeAttribute('open');
+  updateButton.focus();
+});
+updateInstall.addEventListener('click',()=>{
+  if (!window.ChronographAndroid) return;
+  updateInstall.disabled=true;
+  updateStatus.textContent='Скачиваем и проверяем APK…';
+  window.ChronographAndroid.installLatest();
+});
+window.reportInstallStatus=(message,retry)=>{
+  updateStatus.textContent=message;
+  updateInstall.disabled=!retry;
+};
+
 const wikiLink = daily => '<a class="source" href="'+daily.url+'">Факты в Википедии</a>';
 const levelMeter = n => '<div class="meter" role="progressbar" aria-label="Уровень" aria-valuenow="'+n+'" aria-valuemax="150"><span style="width:'+n/MAX_LEVEL*100+'%"></span></div>';
 
@@ -238,7 +350,19 @@ function streak(rounds) {
 
 const numDays = n => n+' '+(n%100>=11 && n%100<=14 ? 'дней' : n%10===1 ? 'день' : [2,3,4].includes(n%10) ? 'дня' : 'дней');
 const earned = () => badges.filter(b => b[3](progress)).length;
-const level = score => score >= 9 ? 'Эксперт' : score >= 7 ? 'Знаток истории' : score >= 4 ? 'Уверенное начало' : 'Начинающий исследователь';
+const scoreMessages = [
+  ['У каждого историка был первый раунд','Начните с разбора одного вопроса. В следующем раунде он уже не застанет вас врасплох.'],
+  ['Ну ничего, ещё наверстаете','Первый верный ответ уже есть. От него и оттолкнёмся.'],
+  ['Две находки в архиве','Посмотрите разбор. Пара новых фактов пригодится в следующем раунде.'],
+  ['Знакомые имена уже встречаются','Попробуйте ещё одну эпоху или перечитайте ответы к этому раунду.'],
+  ['Уверенное начало','Четыре верных ответа на вопросы разной сложности — хороший шаг.'],
+  ['Половина хроники прочитана','Пять из десяти. Ещё немного, и знакомых событий будет больше, чем загадок.'],
+  ['Хорошо ориентируетесь','Шесть верных ответов. Основные события уже складываются в картину.'],
+  ['Знаток эпохи','Семь из десяти. Вы хорошо разбираетесь в теме.'],
+  ['Почти без пробелов','Восемь верных ответов. Осталось уточнить пару деталей.'],
+  ['Один шаг до идеала','Девять из десяти. Посмотрите, какой единственный вопрос отделил вас от максимума.'],
+  ['Вы — доктор исторических наук!','Десять из десяти. Даже сложные вопросы вас не остановили.']
+];
 const period = s => s.century === 'all' ? 'Все века' : centuries[s.century] + (s.slice === 'all' ? '' : ' · '+slices[s.slice].toLowerCase());
 const description = s => [period(s),regions[s.region],topics[s.topic]].join(' · ');
 const optionTags = (values, selected) => Object.entries(values).map(([v,t]) => '<option value="'+v+'" '+(v===selected?'selected':'')+'>'+t+'</option>').join('');
@@ -258,23 +382,22 @@ function home() {
 }
 
 function updateSetup() {
-  const n = pool(settings).length;
+  const available = Boolean(pickRound(pool(settings),()=>0.5));
   app.querySelector('[data-setting="slice"]').disabled = settings.century === 'all';
-  app.querySelector('[data-action="start"]').disabled = n < 10;
-  app.querySelector('#availability').textContent = n < 10 ? 'Доступно '+n+' из 10. Расширьте период, регион или тему.' : '10 за раунд · '+n+' в этой подборке';
+  app.querySelector('[data-action="start"]').disabled = !available;
+  app.querySelector('#availability').textContent = available ? '5 простых · 3 средних · 2 сложных' : 'Для 10 разных вопросов расширьте период, регион или тему.';
   app.querySelectorAll('[data-topic]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.topic === settings.topic)));
 }
 
 function start(daily = null) {
   if (daily && progress.some(r => r.dailyDay === daily.day)) return;
   const candidates = daily ? daily.questions : pool(settings);
-  if (candidates.length < 10) return;
-  const random = daily ? dailyRandom(daily.day) : Math.random;
-  const available = shuffle(candidates, random);
-  const unique = [...new Map(available.map(q => [q.event.id,q])).values()];
-  const picked = shuffle(unique, random).slice(0,10);
-  if (picked.length < 10) picked.push(...available.filter(q => !picked.includes(q)).slice(0,10-picked.length));
-  session = {settings:{...settings},daily,questions:picked.map(q => ({...q,choices:shuffle(q.options,random)})), index:0, selected:null, hidden:[], hints:0, score:0, review:[]};
+  const random=daily ? dailyRandom(daily.day) : Math.random;
+  const picked=pickRound(candidates,random);
+  if (!picked) return;
+  session={settings:{...settings},daily,candidates,
+    questions:picked.map(q=>({...q,choices:shuffle(q.options,random)})),seen:new Set(picked.map(q=>q.event.id)),
+    index:0,selected:null,hidden:[],clue:false,hints:0,score:0,review:[]};
   go('round');
 }
 
@@ -282,12 +405,14 @@ function round() {
   const s = session;
   const q = s.questions[s.index];
   const answered = s.selected !== null;
-  const hint = s.hidden.length > 0;
+  const hintsLeft=HINT_LIMIT-s.hints;
+  const hint=s.hidden.length>0;
+  const canReplace=hintsLeft>0 && replacements(s,q).length>0;
   app.innerHTML = `<div class="quiz">
   <button class="secondary" data-action="exit">Выйти из раунда</button>
   <section class="panel" aria-labelledby="question">
     <p class="meta">${s.daily ? s.daily.title : description(s.settings)}</p>
-    <div class="actions"><strong>Вопрос ${s.index+1} из 10</strong><span>Верно: ${s.score}</span></div>
+    <div class="actions"><strong>Вопрос ${s.index+1} из 10 · ${difficultyNames[q.difficulty]}</strong><span>Верно: ${s.score}</span></div>
     <div class="meter" role="progressbar" aria-label="Прогресс раунда" aria-valuenow="${s.index+Number(answered)}" aria-valuemax="10"><span style="width:${(s.index+Number(answered))*10}%"></span></div>
     <h1 class="question" id="question">${q.prompt}</h1>
     ${q.subject ? '<p><strong>'+q.subject+'</strong></p>' : ''}
@@ -295,8 +420,17 @@ function round() {
       const cls = answered && choice === q.options[0] ? 'good' : answered && s.selected === choice ? 'bad' : s.hidden.includes(choice) ? 'eliminated' : '';
       return `<button class="answer ${cls}" data-answer="${i}" ${answered || s.hidden.includes(choice) ? 'disabled' : ''}><b>${'АБВГ'[i]}</b><span>${choice}</span></button>`;
     }).join('')}</div>
-    <p class="feedback" aria-live="polite">${answered ? (s.selected===q.options[0] ? 'Верно. ' : 'Правильный ответ — '+q.options[0]+'. ') + (q.subject ? '' : q.event.year+' год.') : hint ? 'Два неверных варианта исключены.' : ''}</p>
-    <div class="actions">${answered ? `<button class="primary" data-action="next">${s.index===9?'Показать результат':'Следующий вопрос'}</button>` : `<button class="secondary" data-action="hint" ${hint?'disabled':''}>Подсказка 50/50</button>`}</div>
+    <p class="feedback" aria-live="polite">${answered ? (s.selected===q.options[0] ? 'Верно. ' : 'Правильный ответ — '+q.options[0]+'. ') + (q.explanation || '') : hint ? 'Два неверных варианта исключены.' : ''}</p>
+    <div class="actions">${answered ? `<button class="primary" data-action="next">${s.index===9?'Показать результат':'Следующий вопрос'}</button>` : `<div class="hint-tools">
+      <p class="meta">Подсказки · ${hintsLeft} из ${HINT_LIMIT} доступно</p>
+      <div class="hint-buttons">
+        <button class="secondary" data-action="hint" ${!hintsLeft || hint?'disabled':''}>50/50</button>
+        <button class="secondary" data-action="clue" ${!hintsLeft || s.clue?'disabled':''}>Историческая справка</button>
+        <button class="secondary" data-action="replace" ${!canReplace?'disabled':''}>Заменить вопрос</button>
+      </div>
+      ${s.clue ? '<p class="hint-note">'+q.clue+'</p>' : ''}
+      ${hintsLeft && !canReplace ? '<p class="meta">В этой подборке нет замены той же темы и сложности.</p>' : ''}
+    </div>`}</div>
   </section></div>`;
 }
 
@@ -326,7 +460,8 @@ function finish() {
 function summary() {
   const r = result;
   const mistakes = r.review.filter(item => item.selected !== item.correct);
-  app.innerHTML = `<div class="quiz"><p class="meta">${r.dailyTitle || description(r)}</p><h1>${level(r.score)}</h1>
+  const [headline,praise]=scoreMessages[r.score];
+  app.innerHTML = `<div class="quiz"><p class="meta">${r.dailyTitle || description(r)}</p><h1>${headline}</h1><p class="sub">${praise}</p>
   <section class="panel"><h2>${r.score} из 10</h2><p><strong>Уровень ${r.level} / 150</strong> ${r.gain ? `· +${r.gain} за раунд` : ''}</p>${levelMeter(r.level)}${displayTitle(r.level, r.promoted)}
   <div class="stats"><div><strong>${r.hints}</strong>Подсказок</div><div><strong>${streak(progress).current}</strong>Дней подряд</div><div><strong>${r.badges}</strong>Новых наград</div></div>
   ${r.unsaved ? '<p role="status">Браузер заблокировал сохранение прогресса.</p>':''}
@@ -342,7 +477,7 @@ function showProgress() {
   <div class="stats"><div><strong>${progress.length}</strong>Завершено раундов</div><div><strong>${best}/10</strong>Лучший результат</div><div><strong>${numDays(stats.current)}</strong>Текущая серия · рекорд ${numDays(stats.best)}</div></div>
   </section><section class="panel"><h2>Награды</h2><div class="awards">${badges.map(([icon,name,rule,check])=> `<article class="award ${check(progress)?'':'locked'}"><span class="symbol" aria-hidden="true">${icon}</span><strong>${name}</strong><p class="meta">${rule}</p><small>${check(progress)?'Получена':'Не получена'}</small></article>`).join('')}</div></section>
   <section class="panel"><h2>Последние раунды</h2>${history.length ? '<ul class="history">'+history.map(r=>'<li><strong>'+r.score+'/10</strong> · '+(r.dailyTitle || description(r))+' · '+r.date+'</li>').join('')+'</ul>' : '<p>Здесь появятся результаты после первого раунда.</p>'}</section>
-  ${isAndroidApp ? `<section class="panel"><h2>Версия ${appVersion}</h2><p class="sub">Откроется страница скачивания. Новую версию можно установить поверх текущей.</p><a class="primary" href="${updateUrl}">Обновление</a></section>` : `<section class="panel"><h2>Установка на телефон</h2><p class="sub">На iPhone откройте приложение в Safari, нажмите «Поделиться» и выберите «На экран Домой». На Android в меню Chrome выберите «Установить приложение» или «Добавить на главный экран».</p><button class="secondary" data-action="install">Установить приложение</button><p class="meta" id="install-status" aria-live="polite"></p> <a class="secondary" href="${updateUrl}">Скачать APK</a></section>`}
+  ${isAndroidApp ? `<section class="panel"><h2>Версия ${appVersion}</h2><p class="sub">Обновление можно установить поверх текущей версии.</p><button class="primary" data-action="update" type="button">Проверить обновления</button></section>` : `<section class="panel"><h2>Установка на телефон</h2><p class="sub">На iPhone откройте приложение в Safari, нажмите «Поделиться» и выберите «На экран Домой». На Android в меню Chrome выберите «Установить приложение» или «Добавить на главный экран».</p><button class="secondary" data-action="install">Установить приложение</button><p class="meta" id="install-status" aria-live="polite"></p> <a class="secondary" href="${updateUrl}">Скачать APK</a></section>`}
   </div>`;
 }
 
@@ -375,6 +510,7 @@ app.addEventListener('click', async event => {
   const button = event.target.closest('button');
   if (!button) return;
   if (button.dataset.topic) {settings.topic = button.dataset.topic; updateSetup(); return;}
+  if (button.dataset.action === 'update') {checkUpdate(); return;}
   if (button.dataset.action === 'install') {
     if (installPrompt) {await installPrompt.prompt(); installPrompt = null;}
     else document.querySelector('#install-status').textContent = 'Для установки воспользуйтесь меню браузера.';
@@ -393,15 +529,32 @@ app.addEventListener('click', async event => {
     round();
     app.querySelector('[data-action="next"]').focus({preventScroll:true});
   }
-  if (button.dataset.action === 'hint' && !s.hidden.length && s.selected === null) {
-    s.hidden = shuffle(q.options.slice(1)).slice(0,2);
+  const action=button.dataset.action;
+  if (s.hints<HINT_LIMIT && s.selected===null && ['hint','clue','replace'].includes(action)) {
+    if (action==='hint') {
+      if (s.hidden.length) return;
+      s.hidden=shuffle(q.options.slice(1)).slice(0,2);
+    }
+    if (action==='clue') {
+      if (s.clue) return;
+      s.clue=true;
+    }
+    if (action==='replace') {
+      const choices=replacements(s,q);
+      if (!choices.length) return;
+      const replacement=shuffle(choices)[0];
+      s.questions[s.index]={...replacement,choices:shuffle(replacement.options)};
+      s.seen.add(replacement.event.id);
+      s.hidden=[];
+      s.clue=false;
+    }
     s.hints++;
     round();
     app.querySelector('.answer:not(:disabled)').focus({preventScroll:true});
   }
   if (button.dataset.action === 'next' && s.selected !== null) {
     if (s.index === 9) {finish(); return;}
-    s.index++; s.selected = null; s.hidden = []; round();
+    s.index++; s.selected = null; s.hidden = []; s.clue = false; round();
     const question = app.querySelector('#question');
     question.tabIndex = -1;
     question.focus();
