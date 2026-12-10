@@ -46,7 +46,11 @@
 .exit-dialog h2{margin-top:0}
 .exit-dialog .actions{margin-top:16px}
 
-.fact-card{margin-bottom:12px}
+.hero-wrap{position:relative}
+.hero-wrap .hero{padding-top:56px}
+.hero-wrap .eyebrow{max-width:calc(100% - 45px)}
+.fact-card summary{position:absolute;z-index:1;top:12px;right:12px}
+
 .fact-card summary{margin-left:auto;border-radius:50%;width:44px;height:44px;font-size:21px;cursor:pointer;list-style:none}
 .fact-card summary::-webkit-details-marker{display:none}
 .fact-card summary:focus-visible{outline:3px solid #b27846;outline-offset:3px}
@@ -59,3 +63,26 @@
 .help dd{margin:2px 0 12px;color:var(--muted)}
 .help dd:last-child{margin-bottom:0}
 @media(max-width:750px){.bar{height:auto;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}.bar nav{order:3;flex-wrap:wrap;width:100%;column-gap:16px;row-gap:0}}
+
+.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.filter-field{min-width:0;font-size:.9rem;font-weight:700}
+.filter-button,.filter-option{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--cream)}
+.filter-button{min-height:44px;margin-top:5px;padding:8px 12px}
+.filter-option{min-height:48px;padding:10px 12px}
+.filter-option[aria-pressed=true]{border-color:var(--green);color:var(--green);font-weight:700}
+.filter-options{display:grid;gap:8px;margin-top:16px}
+.filter-dialog{color:var(--ink);background:var(--paper);border-color:var(--line)}
+[data-theme=dark] .filter-dialog{color:var(--ink);background:var(--paper);border-color:var(--line)}
+.feedback-kind{display:flex;flex-wrap:wrap;gap:10px}
+.feedback-dialog .feedback-kind label{margin:0;display:flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line);border-radius:8px}
+.feedback-dialog .feedback-kind input{width:auto;accent-color:var(--green)}
+.topic-instructions{margin-bottom:10px}
+.topic{display:flex;flex-direction:column}
+.topic .topic-check{display:grid;place-items:center;position:absolute;top:6px;right:6px;width:24px;height:24px;padding:0;border-radius:50%;background:var(--paper);color:var(--green);border:1px solid var(--line);font-size:14px;opacity:.85}
+.topic[aria-pressed=false] .topic-check{color:transparent}
+.topic[aria-pressed=true] .topic-check{color:var(--paper);background:var(--green);opacity:1}
+@media(max-width:560px){.hero-wrap .hero{padding-top:57px}.form-grid{grid-template-columns:1fr}}
+
+.topic[hidden]{display:none}
+.topic-instructions{margin-bottom:8px}
+#topic-change:not(:empty){margin-bottom:8px}
