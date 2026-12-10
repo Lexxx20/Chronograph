@@ -71,9 +71,9 @@ const authored = window.factRows.map(line => {
 });
 for (const {event,prompt,answer,rest} of extraRows) {
   if (!prompt) continue;
-  const [a,b,c,clue,level] = rest;
+  const [a,b,c,clue,level,explanation] = rest;
   if (!clue || new Set([answer,a,b,c]).size !== 4) throw new Error('Invalid authored question: '+prompt);
-  authored.push({event,prompt,options:[answer,a,b,c],difficulty:level || 'easy',authored:true,related:[event],clue,explanation:event.title+' · '+event.year+' год.'});
+  authored.push({event,prompt,options:[answer,a,b,c],difficulty:level || 'easy',authored:true,related:[event],clue,explanation:explanation || event.title+' · '+event.year+' год.'});
 }
 for (const event of corpus) {
   if (/экспедици|впервые|первый|первое|первую|издал|напечат|отлил|театр|изобрет|пожар|бунт|чума|казн|ссылк/i.test(event.title)) eventTopics.get(event.id).add('trivia');
