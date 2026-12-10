@@ -119,3 +119,6 @@
   .round-screen .feedback{font-size:.83rem;margin-top:7px}
   .round-screen .round-controls{margin-top:8px}
 }
+
+#update-notes{white-space:pre-line;line-height:1.45}
+#update-status:empty{margin:0}

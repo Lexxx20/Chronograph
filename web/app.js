@@ -377,29 +377,108 @@ const versionCode = version => {
   const match=/^v?(\d+)\.(\d+)\.(\d+)$/.exec(version);
   return match ? Number(match[1])*1000000+Number(match[2])*1000+Number(match[3]) : 0;
 };
-async function checkUpdate() {
+const updateTitle=document.querySelector('#update-title');
+const updateNotes=document.querySelector('#update-notes');
+const updateClose=document.querySelector('#update-close');
+const updateDayKey='chronograph-update-check-day';
+let lastUpdateDay;
+try {lastUpdateDay=Number(localStorage.getItem(updateDayKey));} catch {}
+let releaseRequest;
+let pendingUpdate;
+let manualUpdateCheck=0;
+
+function latestRelease() {
+  if (!releaseRequest) {
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),8000);
+    releaseRequest=fetch('https://api.github.com/repos/__RELEASE_REPOSITORY__/releases/latest',{
+      headers:{Accept:'application/vnd.github+json'},signal:controller.signal
+    }).then(response=>{
+      if (!response.ok) throw new Error('Release check failed');
+      return response.json();
+    }).finally(()=>{
+      clearTimeout(timeout);
+      releaseRequest=null;
+    });
+  }
+  return releaseRequest;
+}
+
+function isNewRelease(release) {
+  return versionCode(release.tag_name)>versionCode(appVersion) &&
+    Array.isArray(release.assets) && release.assets.some(asset=>asset.name==='chronograph.apk');
+}
+
+function conciseUpdateNotes(body) {
+  const clean=(typeof body==='string' ? body : '').split(/^#{1,6}\s+(?:What[’']s Changed|New Contributors|Full Changelog)\b|^\*\*Full Changelog\*\*:/im)[0];
+  return clean.split(/\r?\n/).map(line=>line.trim().replace(/^[-*]\s+/,''))
+    .filter(line=>line && !/^(?:#|Доступна версия|Новая версия|https?:\/\/)/i.test(line))
+    .slice(0,3).join('\n').slice(0,320).trim();
+}
+
+function openUpdateDialog() {
+  if (updateDialog.hasAttribute('open')) return;
   if (typeof updateDialog.showModal==='function') updateDialog.showModal();
   else updateDialog.setAttribute('open','');
+}
+
+function showRelease(release) {
+  updateTitle.textContent='Доступна версия '+release.tag_name.replace(/^v/,'');
+  updateNotes.textContent=conciseUpdateNotes(release.body);
+  updateNotes.hidden=!updateNotes.textContent;
+  updateStatus.textContent='';
+  updateClose.textContent='Позже';
+  updateInstall.hidden=false;
+  updateInstall.disabled=false;
+  openUpdateDialog();
+}
+
+async function checkUpdate() {
+  const requestId=++manualUpdateCheck;
+  pendingUpdate=null;
+  updateTitle.textContent='Обновление';
+  updateNotes.hidden=true;
+  updateClose.textContent='Закрыть';
   updateStatus.textContent='Проверяем обновления…';
   updateInstall.hidden=true;
-  updateInstall.disabled=false;
+  openUpdateDialog();
   try {
-    const response=await fetch('https://api.github.com/repos/__RELEASE_REPOSITORY__/releases/latest',{
-      headers:{Accept:'application/vnd.github+json'}
-    });
-    if (!response.ok) throw new Error('Release check failed');
-    const release=await response.json();
-    const available=versionCode(release.tag_name)>versionCode(appVersion) &&
-      Array.isArray(release.assets) && release.assets.some(asset=>asset.name==='chronograph.apk');
-    updateStatus.textContent=available?'Доступна версия '+release.tag_name.slice(1)+'.':'У вас последняя версия '+appVersion+'.';
-    updateInstall.hidden=!available;
+    const release=await latestRelease();
+    if (requestId!==manualUpdateCheck || !updateDialog.hasAttribute('open')) return;
+    if (isNewRelease(release)) showRelease(release);
+    else updateStatus.textContent='У вас последняя версия.';
   } catch {
-    updateStatus.textContent='Не удалось проверить обновления. Проверьте подключение к интернету.';
+    if (requestId===manualUpdateCheck && updateDialog.hasAttribute('open')) {
+      updateStatus.textContent='Не удалось проверить обновления. Проверьте подключение к интернету.';
+    }
   }
 }
 
+function showPendingUpdate() {
+  if (pendingUpdate && !document.hidden && !session && !document.querySelector('dialog[open]')) {
+    showRelease(pendingUpdate);
+    pendingUpdate=null;
+  }
+}
+
+async function checkUpdateOnEntry() {
+  if (!isAndroidApp || document.hidden || session || document.querySelector('dialog[open]')) return;
+  showPendingUpdate();
+  const day=dayNumber();
+  if (lastUpdateDay===day) return;
+  lastUpdateDay=day;
+  try {localStorage.setItem(updateDayKey,String(day));} catch {}
+  const requestId=manualUpdateCheck;
+  try {
+    const release=await latestRelease();
+    if (requestId!==manualUpdateCheck || !isNewRelease(release)) return;
+    pendingUpdate=release;
+    showPendingUpdate();
+  } catch {}
+}
+
 updateButton.addEventListener('click',checkUpdate);
-document.querySelector('#update-close').addEventListener('click',()=>{
+updateClose.addEventListener('click',()=>{
   if (typeof updateDialog.close==='function') updateDialog.close();
   else updateDialog.removeAttribute('open');
   updateButton.focus();
@@ -739,6 +818,7 @@ function render() {
   else if (page === 'help') showHelp();
   else home();
   window.scrollTo(0,0);
+  showPendingUpdate();
 }
 
 const exitDialog = document.querySelector('#exit-dialog');
@@ -865,5 +945,7 @@ document.addEventListener('visibilitychange', () => {
     displayedDay = now;
     if (location.hash !== '#round') render();
   }
+  if (!document.hidden) checkUpdateOnEntry();
 });
 render();
+checkUpdateOnEntry();

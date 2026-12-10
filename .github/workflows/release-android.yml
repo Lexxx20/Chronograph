@@ -48,5 +48,11 @@ jobs:
       - name: Опубликовать GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/chronograph.apk --verify-tag --title "Хронограф ${GITHUB_REF_NAME#v}" --generate-notes
+        run: |
+          notes="release-notes/$GITHUB_REF_NAME.md"
+          if [[ -f "$notes" ]]; then
+            gh release create "$GITHUB_REF_NAME" dist/chronograph.apk --verify-tag --title "Хронограф ${GITHUB_REF_NAME#v}" --notes-file "$notes"
+          else
+            gh release create "$GITHUB_REF_NAME" dist/chronograph.apk --verify-tag --title "Хронограф ${GITHUB_REF_NAME#v}" --generate-notes
+          fi
 
