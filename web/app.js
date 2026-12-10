@@ -329,7 +329,6 @@ feedbackForm.addEventListener('submit', async event => {
   }
 });
 const isAndroidApp = location.hostname === 'appassets.androidplatform.net';
-const themeButton=document.querySelector('#theme-toggle');
 const systemTheme=window.matchMedia('(prefers-color-scheme: dark)');
 let savedTheme;
 try {savedTheme=localStorage.getItem('chronograph-theme');} catch {}
@@ -338,25 +337,24 @@ function applyTheme() {
   const dark=savedTheme ? savedTheme==='dark' : systemTheme.matches;
   document.documentElement.dataset.theme=dark?'dark':'light';
   document.querySelector('meta[name="theme-color"]').content=dark?'#16211e':'#f6f3eb';
-  themeButton.textContent=dark?'Светлая тема':'Тёмная тема';
-  themeButton.setAttribute('aria-pressed',String(dark));
+  const themeButton=app.querySelector('[data-action=theme]');
+  if (themeButton) themeButton.textContent=dark?'Светлая тема':'Тёмная тема';
+  themeButton?.setAttribute('aria-pressed',String(dark));
   window.ChronographAndroid?.setDarkTheme(dark);
 }
 
-themeButton.addEventListener('click',()=>{
+function toggleTheme() {
   savedTheme=document.documentElement.dataset.theme==='dark'?'light':'dark';
   try {localStorage.setItem('chronograph-theme',savedTheme);} catch {}
   applyTheme();
-});
+}
 if (systemTheme.addEventListener) systemTheme.addEventListener('change',applyTheme);
 else systemTheme.addListener(applyTheme);
 applyTheme();
 
-const updateButton=document.querySelector('#update-open');
 const updateDialog=document.querySelector('#update-dialog');
 const updateStatus=document.querySelector('#update-status');
 const updateInstall=document.querySelector('#update-install');
-updateButton.hidden=!isAndroidApp;
 const versionCode = version => {
   const match=/^v?(\d+)\.(\d+)\.(\d+)$/.exec(version);
   return match ? Number(match[1])*1000000+Number(match[2])*1000+Number(match[3]) : 0;
@@ -461,11 +459,10 @@ async function checkUpdateOnEntry() {
   } catch {}
 }
 
-updateButton.addEventListener('click',checkUpdate);
 updateClose.addEventListener('click',()=>{
   if (typeof updateDialog.close==='function') updateDialog.close();
   else updateDialog.removeAttribute('open');
-  updateButton.focus();
+  app.querySelector('[data-action=update]')?.focus();
 });
 updateInstall.addEventListener('click',()=>{
   if (!window.ChronographAndroid) return;
@@ -487,9 +484,8 @@ function dailyCard() {
   const plan = planRound(settings,daily,()=>0.5);
   const available = plan.picked;
   return `<section class="daily-card panel" aria-labelledby="daily-title">
-    <img alt="" src="${daily.image}.jpg">
     <div><p class="meta">Ежедневный тематический тест</p><h2 id="daily-title">${daily.title}</h2>
-    <div class="actions">${completed ? '<strong>Первый результат · '+completed.score+'/10</strong>'+(available ? '<button class="secondary" data-action="daily">Новый раунд</button>' : '')+(completed.review ? '<button class="secondary" data-action="daily-review">Разбор ошибок</button>' : '') : available ? '<button class="primary" data-action="daily">Тест дня</button>' : '<p class="meta">'+bankExhausted+'</p>'}
+    <div class="actions">${completed ? (available ? '<button class="primary play-day" data-action="daily">Играть</button>' : '')+'<strong>Первый результат · '+completed.score+'/10</strong>'+(completed.review ? '<button class="secondary" data-action="daily-review">Разбор ошибок</button>' : '') : available ? '<button class="primary play-day" data-action="daily">Играть</button>' : '<p class="meta">'+bankExhausted+'</p>'}
     ${wikiLink(daily)}</div>
     ${plan.extra ? '<p class="meta selection-note">'+expansionNote(plan)+'</p>' : ''}</div></section>`;
 }
@@ -633,7 +629,7 @@ function dailyFact(day = dayNumber()) {
 
 function factCard() {
   return `<details class="fact-card">
-    <summary class="symbol" aria-label="Факт дня" title="Факт дня"><span aria-hidden="true">💡</span></summary>
+    <summary class="symbol" aria-label="Факт дня" title="Факт дня"><span aria-hidden="true">💡</span> Факт дня</summary>
     <div class="panel fact-content"><h2>Факт дня</h2><p>${dailyFact()}</p></div>
   </details>`;
 }
@@ -643,7 +639,7 @@ function showHelp() {
     <h1>Справка</h1>
     <section class="panel">
       <h2>Как выбрать раунд</h2>
-      <p>Откройте «Квиз» и найдите «Свободный выбор». Выберите век, регион и одну или несколько тем, затем нажмите «Начать раунд».</p>
+      <p>На вкладке «Квиз» нажмите «Выбрать темы». Выберите век, регион и одну или несколько тем, затем нажмите «Начать раунд».</p>
       <p>Выберите «Все века», «Все регионы» или «Все темы», чтобы объединить подборки по этому фильтру. Название региона зависит от эпохи. Например, для XIX века доступна «Российская империя», а для XX — «Россия и СССР».</p>
       <p>Если в выбранных фильтрах мало свежих вопросов нужной сложности, недостающие добавляются из более широких подборок. Перед стартом вы увидите, сколько таких вопросов будет. У каждого будет указан его период и тема. В «Тесте дня» тема уже выбрана. После прохождения можно посмотреть ошибки или сыграть с новыми вопросами по теме дня, если их хватает. Первый результат засчитывается в прогресс.</p>
     </section>
@@ -659,7 +655,7 @@ function showHelp() {
         <dt>Хроника</dt><dd>Краткое пояснение к ответу доступно офлайн. Этот режим включён по умолчанию.</dd>
         <dt>Читальный зал</dt><dd>То же пояснение со ссылкой на источник или поиск в Википедии. Интернет нужен, чтобы открыть ссылку.</dd>
       </dl>
-      <p>Выберите режим в разделе «Свободный выбор» на главной. Настройка сохраняется и действует также в тесте дня. После ответа нажмите «Историческая справка». Её просмотр не расходует подсказки раунда.</p>
+      <p>Выберите режим на вкладке «Настройки». Настройка сохраняется и действует также в тесте дня. После ответа нажмите «Историческая справка». Её просмотр не расходует подсказки раунда.</p>
     </section>
     <section class="panel">
       <h2>Подсказки</h2>
@@ -709,17 +705,20 @@ function answerReference(question) {
 }
 
 function home() {
+  const level=playerLevel(progress);
   app.innerHTML = `
-  <section class="hero-wrap"><div class="hero"><div><p class="eyebrow">Исторический квиз</p><h1>Проверьте<br>знание истории</h1><p>Выберите век, регион и тему. В каждом раунде вас ждут 10 вопросов.</p></div></div>
-  ${factCard()}</section>
-  ${dailyCard()}
+    ${dailyCard()}
+    <div class="home-actions"><a class="secondary" href="#setup">Выбрать темы</a>${factCard()}</div>
+    <section class="panel home-progress"><h2>Уровень ${level} / 150</h2>${levelMeter(level)}${displayTitle(level)}<a class="source" href="#progress">Мой прогресс</a></section>`;
+}
+
+function showSetup() {
+  app.innerHTML = `
   <div class="layout"><section class="panel"><h2>Свободный выбор</h2>
-  ${referenceSettings()}
   <div class="form-grid">${filterButton('century')}${filterButton('region')}</div>
   <fieldset><legend>Тематика</legend><p class="meta topic-instructions">Отметьте одну или несколько тем.</p><div class="topics">${Object.entries(topics).map(([k,t]) => `<button class="topic" data-topic="${k}" aria-pressed="${topicSelected(k)}"><img alt="" src="${k}.jpg"><span>${t}</span><span class="topic-check" aria-hidden="true">✓</span></button>`).join('')}</div></fieldset>
   <div class="actions"><button class="primary" data-action="start" type="button">Начать раунд</button><p class="meta" id="availability" aria-live="polite"></p></div></section>
-  <aside class="aside"><section class="panel"><h3>Уровень ${playerLevel(progress)} / 150</h3>${levelMeter(playerLevel(progress))}${displayTitle(playerLevel(progress))}<p>+1 уровень за завершённый раунд.</p></section><section class="panel"><div class="mini"><span class="symbol" aria-hidden="true">♨</span><strong>Серия дней</strong></div><h3>${numDays(streak(progress).current)} подряд</h3><p>Завершайте хотя бы один раунд в день, чтобы продлить серию.</p></section>
-  <section class="panel"><div class="mini"><span class="symbol" aria-hidden="true">★</span><strong>Награды</strong></div><h3>${earned()} из ${badges.length} получено</h3><a href="#progress">Мой прогресс</a></section></aside></div>`;
+  </div>`;
   updateSetup();
 }
 
@@ -749,6 +748,7 @@ function round() {
   const q = s.questions[s.index];
   rememberQuestion(q);
   const answered = s.selected !== null;
+  const correct = answered && s.selected === q.options[0];
   const hintsLeft=HINT_LIMIT-s.hints;
   const hint=s.hidden.length>0;
   const canReplace=hintsLeft>0 && replacements(s,q).length>0;
@@ -769,9 +769,9 @@ function round() {
     ${q.subject ? '<p class="round-subject"><strong>'+q.subject+'</strong></p>' : ''}
     <div class="answers">${q.choices.map((choice,i) => {
       const cls = answered && choice === q.options[0] ? 'good' : answered && s.selected === choice ? 'bad' : s.hidden.includes(choice) ? 'eliminated' : '';
-      return `<button class="answer ${cls}" data-answer="${i}" ${answered || s.hidden.includes(choice) ? 'disabled' : ''}><b>${'АБВГ'[i]}</b><span>${choice}</span></button>`;
+      return `<button class="answer ${cls}" data-answer="${i}" ${answered || s.hidden.includes(choice) ? 'disabled' : ''}><b>${'АБВГ'[i]}</b><span>${choice}</span>${cls==='good' ? '<span class="answer-mark" aria-hidden="true">✓</span>' : cls==='bad' ? '<span class="answer-mark" aria-hidden="true">×</span>' : ''}</button>`;
     }).join('')}</div>
-    <p class="feedback" aria-live="polite">${answered ? (s.selected===q.options[0] ? '<strong>Верно.</strong>' : '<strong>Правильный ответ — '+'АБВГ'[q.choices.indexOf(q.options[0])]+'.</strong>') : hint ? 'Два неверных варианта исключены.' : ''}</p>
+    <p class="feedback ${answered ? (correct ? 'feedback-correct' : 'feedback-wrong') : ''}" role="status">${answered ? (correct ? '<strong>Верно!</strong>' : '<strong>Неверно. Правильный ответ — '+'АБВГ'[q.choices.indexOf(q.options[0])]+'.</strong>') : hint ? 'Два неверных варианта исключены.' : ''}</p>
     ${answered ? answerReference(q) : ""}
     <div class="actions round-controls">${answered ? `<button class="primary" data-action="next">${s.index===9?'Показать результат':'Следующий вопрос'}</button>` : `<div class="hint-tools">
       <p class="meta">Подсказки · ${hintsLeft} из ${HINT_LIMIT} доступно</p>
@@ -840,7 +840,7 @@ function summary() {
   <section class="panel"><h2>${r.score} из 10</h2><p><strong>Уровень ${r.level} / 150</strong> ${r.gain ? `· +${r.gain} за раунд` : ''}</p>${levelMeter(r.level)}${displayTitle(r.level, r.promoted)}
   <div class="stats"><div><strong>${r.hints}</strong>Подсказок</div><div><strong>${streak(progress).current}</strong>Дней подряд</div><div><strong>${r.badges}</strong>Новых наград</div></div>
   ${r.unsaved ? '<p role="status">Браузер заблокировал сохранение прогресса.</p>':''}
-  <div class="actions">${r.dailyTitle ? `<a class="primary" href="#home">К выбору режима</a>${wikiLink({url:r.dailyArticle})}${r.dailyDay===dayNumber() ? dailyRetry() : ""}` : (planRound(settings,null,()=>0.5).picked ? '<button class="primary" data-action="start">Сыграть ещё</button>' : '')+'<a class="secondary" href="#home">Настроить раунд</a>'}</div></section>
+  <div class="actions">${r.dailyTitle ? `<a class="primary" href="#home">К выбору режима</a>${wikiLink({url:r.dailyArticle})}${r.dailyDay===dayNumber() ? dailyRetry() : ""}` : (planRound(settings,null,()=>0.5).picked ? '<button class="primary" data-action="start">Сыграть ещё</button>' : '')+'<a class="secondary" href="#setup">Настроить раунд</a>'}</div></section>
   ${r.score < 10 ? `<section class="panel"><h2>Разбор ошибок</h2>${mistakeList(r.review)}</section>` : ''}</div>`;
 }
 
@@ -852,8 +852,16 @@ function showProgress() {
   <div class="stats"><div><strong>${progress.length}</strong>Завершено раундов</div><div><strong>${best}/10</strong>Лучший результат</div><div><strong>${numDays(stats.current)}</strong>Текущая серия · рекорд ${numDays(stats.best)}</div></div>
   </section><section class="panel"><h2>Награды</h2><div class="awards">${badges.map(([icon,name,rule,check])=> `<article class="award ${check(progress)?'':'locked'}"><span class="symbol" aria-hidden="true">${icon}</span><strong>${name}</strong><p class="meta">${rule}</p><small>${check(progress)?'Получена':'Не получена'}</small></article>`).join('')}</div></section>
   <section class="panel"><h2>Последние раунды</h2>${history.length ? '<ul class="history">'+history.map(r=>'<li><strong>'+r.score+'/10</strong> · '+(r.dailyTitle || description(r))+' · '+r.date+'</li>').join('')+'</ul>' : '<p>Здесь появятся результаты после первого раунда.</p>'}</section>
-  ${isAndroidApp ? `<section class="panel"><h2>Версия ${appVersion}</h2><p class="sub">Обновление можно установить поверх текущей версии.</p><button class="primary" data-action="update" type="button">Проверить обновления</button></section>` : `<section class="panel"><h2>Установка на телефон</h2><p class="sub">На iPhone откройте приложение в Safari, нажмите «Поделиться» и выберите «На экран Домой». На Android в меню Chrome выберите «Установить приложение» или «Добавить на главный экран».</p><button class="secondary" data-action="install">Установить приложение</button><p class="meta" id="install-status" aria-live="polite"></p> <a class="secondary" href="${updateUrl}">Скачать APK</a></section>`}
   </div>`;
+}
+
+function showSettings() {
+  app.innerHTML = `<div class="quiz settings"><h1>Настройки</h1>
+  <section class="panel"><h2>Оформление</h2><button class="secondary" data-action="theme" type="button"></button></section>
+  <section class="panel">${referenceSettings()}</section>
+  ${isAndroidApp ? `<section class="panel"><h2>Версия ${appVersion}</h2><p class="sub">Обновление можно установить поверх текущей версии.</p><button class="primary" data-action="update" type="button">Проверить обновления</button></section>` : `<section class="panel"><h2>Установка на телефон</h2><p class="sub">На iPhone откройте приложение в Safari, нажмите «Поделиться» и выберите «На экран Домой». На Android в меню Chrome выберите «Установить приложение» или «Добавить на главный экран».</p><button class="secondary" data-action="install">Установить приложение</button><p class="meta" id="install-status" aria-live="polite"></p> <a class="secondary" href="${updateUrl}">Скачать APK</a></section>`}
+  <section class="panel"><a class="source" href="#help">Справка</a></section></div>`;
+  applyTheme();
 }
 
 function go(page) {
@@ -865,7 +873,7 @@ function render() {
   document.documentElement.dataset.screen = page==='round' && session ? 'round' : '';
   document.querySelector('#streak').textContent = numDays(streak(progress).current);
   document.querySelectorAll('[data-nav]').forEach(link => {
-    const active = link.dataset.nav === (['progress','help'].includes(page) ? page : 'home');
+    const active = link.dataset.nav === (page === 'help' ? 'settings' : ['progress','settings'].includes(page) ? page : 'home');
     link.classList.toggle('active',active);
     if(active) link.setAttribute('aria-current','page'); else link.removeAttribute('aria-current');
   });
@@ -873,6 +881,8 @@ function render() {
   else if (page === 'result' && result) summary();
   else if (page === 'daily-review') dailyReview();
   else if (page === 'progress') showProgress();
+  else if (page === 'setup') showSetup();
+  else if (page === 'settings') showSettings();
   else if (page === 'help') showHelp();
   else home();
   window.scrollTo(0,0);
@@ -933,6 +943,7 @@ app.addEventListener('click', async event => {
   if (button.dataset.referenceMode) {setReferenceMode(button.dataset.referenceMode); return;}
   if (button.dataset.topic) {toggleTopic(button.dataset.topic); return;}
   if (button.dataset.filter) {openFilter(button.dataset.filter); return;}
+  if (button.dataset.action === 'theme') {toggleTheme(); return;}
   if (button.dataset.action === 'update') {checkUpdate(); return;}
   if (button.dataset.action === 'install') {
     if (installPrompt) {await installPrompt.prompt(); installPrompt = null;}

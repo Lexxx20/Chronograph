@@ -139,3 +139,27 @@
 .answer-reference summary:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 .answer-reference p{margin:5px 0;color:var(--muted);line-height:1.4}
 .answer-reference .source{display:inline-block;margin:2px 0 4px;overflow-wrap:anywhere}
+
+/* Home, bottom navigation and answer feedback */
+.bottom-nav{position:fixed;z-index:5;inset:auto 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:5px max(12px,calc((100% - 650px)/2)) calc(5px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);font-size:.875rem}
+.bottom-nav a{min-height:44px;display:grid;place-items:center;padding:5px;border-radius:8px;white-space:nowrap}
+.bottom-nav .active{background:var(--cream)}
+body{padding-bottom:calc(55px + env(safe-area-inset-bottom))}
+:root[data-screen=round] .bottom-nav{display:none}
+:root[data-screen=round] body{padding-bottom:0}
+.bar .seal{width:auto;height:auto;background:none;color:var(--green)}
+.daily-card{grid-template-columns:1fr;margin-top:0}
+.play-day{width:100%;font-size:1.16rem}
+.home-actions{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:12px;margin:14px 0}
+.fact-card summary{position:static;width:auto;min-height:44px;padding:8px 12px;border-radius:8px;font-size:.95rem;display:flex;gap:6px;justify-content:center}
+.home-progress .source{display:inline-block;margin-top:10px}
+.settings [data-action=theme]{margin-top:12px}
+.answer-mark{margin-inline-start:auto;flex:none;font-weight:800;font-size:1.15em}
+.feedback-correct,.answer.good .answer-mark{color:#23623b}
+.feedback-wrong,.answer.bad .answer-mark{color:#833724}
+[data-theme=dark] .feedback-correct,[data-theme=dark] .answer.good .answer-mark{color:#b4e4be}
+[data-theme=dark] .feedback-wrong,[data-theme=dark] .answer.bad .answer-mark{color:#ffbda8}
+@media(prefers-reduced-motion:no-preference){
+  .answer.good .answer-mark{animation:answer-check 220ms ease-out}
+}
+@keyframes answer-check{from{transform:scale(.55);opacity:.35}to{transform:scale(1);opacity:1}}
