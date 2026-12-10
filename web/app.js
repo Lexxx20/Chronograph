@@ -1,9 +1,9 @@
 'use strict';
 const app = document.querySelector('#app');
-const topics = {all:'Все темы',state:'Государство',war:'Войны',culture:'Культура и наука'};
+const topics = {all:'Все темы',state:'Государство',war:'Войны',culture:'Культура и наука',trivia:'Интересные факты',discoveries:'Открытия и изобретения',people:'Исторические личности'};
 const regions = {all:'Все регионы',eu:'Европа',ru:'Россия и СССР',as:'Азия и Ближний Восток',am:'Америка'};
 const centuries = {16:'XVI век',17:'XVII век',18:'XVIII век',19:'XIX век',20:'XX век'};
-const slices = {all:'Весь век',h1:'Первая половина',h2:'Вторая половина',q1:'Первая четверть',q2:'Вторая четверть',q3:'Третья четверть',q4:'Четвёртая четверть'};
+const topicImages = {trivia:'all',discoveries:'culture',people:'state'};
 const spans = {all:[1,100],h1:[1,50],h2:[51,100],q1:[1,25],q2:[26,50],q3:[51,75],q4:[76,100]};
 const badges = [
   ['✦','Первый раунд','Завершить один раунд', p => p.length > 0],
@@ -41,20 +41,45 @@ function shuffle(items, random = Math.random) {
   return shuffled;
 }
 
-const corpus = window.events.filter(event => event.year >= 1501);
+const baseEvents = window.events.filter(event => event.year >= 1501);
+const eventsByKey = new Map(baseEvents.map(e=>[[e.year,e.region,e.topic].join('|'),e]));
+const extraRows = window.extraHistory.map((line,index) => {
+  const [year,region,tags,title,prompt,answer,...rest] = line.split('|');
+  const topics = tags.split(',');
+  if (topics.includes('discoveries')) topics.push('culture');
+  const existing = title.startsWith('@') && eventsByKey.get([year,region,title.slice(1)].join('|'));
+  if (title.startsWith('@') && !existing) throw new Error('Missing event: '+line);
+  const event = existing || {id:window.events.length+index,year:Number(year),region,topic:topics[0],title};
+  return {event,topics,prompt,answer,rest};
+
+});
+const corpus = [...new Set([...baseEvents,...extraRows.map(row=>row.event)])];
+const eventTopics = new Map(corpus.map(e=>[e.id,new Set([e.topic])]));
+for (const {event,topics} of extraRows) for (const topic of topics) eventTopics.get(event.id).add(topic);
+const inTopic = (event,topic) => topic === 'all' || eventTopics.get(event.id).has(topic);
 const periodClue = year => {
   const part = (year-1)%100;
   const range = Math.floor(part/25)*25 + Math.floor((year-1)/100)*100 + 1;
   return 'Это произошло в период '+range+'–'+(range+24)+' годов.';
 };
-const eventKey = e => [e.year,e.region,e.topic].join('|');
-const eventsByKey = new Map(corpus.map(e=>[eventKey(e),e]));
 const authored = window.factRows.map(line => {
   const [year,region,topic,prompt,answer,a,b,c,clue] = line.split('|');
   const event = eventsByKey.get([year,region,topic].join('|'));
   if (!event || !clue || new Set([answer,a,b,c]).size !== 4) throw new Error('Invalid authored question: '+line);
-  return {event,prompt,options:[answer,a,b,c],difficulty:'easy',related:[event],clue,explanation:event.title+' · '+year+' год.'};
+  eventTopics.get(event.id).add('trivia');
+  if (/^(Кто |Како[йя] (король|царь|император|царица|императрица|полководец|писатель|художник|мореплаватель|учёный|президент|султан|сёгун|шах|правитель) )/.test(prompt)) eventTopics.get(event.id).add('people');
+  return {event,prompt,options:[answer,a,b,c],difficulty:'easy',authored:true,related:[event],clue,explanation:event.title+' · '+year+' год.'};
 });
+for (const {event,prompt,answer,rest} of extraRows) {
+  if (!prompt) continue;
+  const [a,b,c,clue] = rest;
+  if (!clue || new Set([answer,a,b,c]).size !== 4) throw new Error('Invalid authored question: '+prompt);
+  authored.push({event,prompt,options:[answer,a,b,c],difficulty:'easy',authored:true,related:[event],clue,explanation:event.title+' · '+event.year+' год.'});
+}
+for (const event of corpus) {
+  if (/экспедици|впервые|первый|первое|первую|издал|напечат|отлил|театр|изобрет|пожар|бунт|чума|казн|ссылк/i.test(event.title)) eventTopics.get(event.id).add('trivia');
+  if (/(взош|вступил|отречен|унаследовал|избран|родился|умер|погиб|казн|опубликовал|получил|совершил|основал|под командованием)/i.test(event.title)) eventTopics.get(event.id).add('people');
+}
 const direct = corpus.flatMap(event => {
   const {year,title} = event;
   const near = corpus.filter(other => other.year !== year).sort((a,b) => Math.abs(a.year-year)-Math.abs(b.year-year));
@@ -66,7 +91,11 @@ const direct = corpus.flatMap(event => {
     related:[event],clue:periodClue(year),explanation:year+' год.'};
   const hard = {event,prompt:'В каком году произошло это событие?',subject:title,options:[String(year),...years.map(String)],
     difficulty:'hard',related:[event],clue:periodClue(year)};
-  return [medium,hard];
+  const wrongEvents = near.filter(e=>e.region===event.region && e.year!==year && e.title!==title);
+  const decoys = [...new Set(wrongEvents.map(e=>e.title))].slice(0,3);
+  const recognition = {event,prompt:'Какое событие произошло в '+year+' году?',answerIdentity:title,
+    options:[title,...decoys],difficulty:'easy',related:[event],clue:'Тема события — '+topics[event.topic].toLowerCase()+'.',explanation:title+'.'};
+  return [recognition,medium,hard];
 });
 const chronology = [];
 const optionSets = new Set();
@@ -76,12 +105,15 @@ for (const event of corpus) {
     (Number(b.topic === event.topic) - Number(a.topic === event.topic)) * 20 +
     Math.abs(a.year-event.year) - Math.abs(b.year-event.year)
   ));
-  for (let offset=0;offset<12;offset++) {
+  const regional = peers.filter(e=>e.region===event.region && Math.ceil(e.year/100)===Math.ceil(event.year/100));
+  const groups = [regional.filter(e=>e.topic===event.topic),regional];
+  for (const group of groups) for (let offset=0;offset<3;offset++) {
     const set=[event];
-    for (const other of peers.slice(offset)) {
-      if (set.every(item=>item.year!==other.year)) set.push(other);
+    for (const other of group.slice(offset)) {
+      if (set.every(item=>item.year!==other.year && item.title!==other.title)) set.push(other);
       if (set.length===4) break;
     }
+    if (set.length!==4) continue;
     const signature=set.map(item=>item.id).sort((a,b)=>a-b).join(',');
     if (optionSets.has(signature)) continue;
     optionSets.add(signature);
@@ -93,12 +125,17 @@ for (const event of corpus) {
   }
 }
 chronology.sort((a,b)=>a.offset-b.offset);
-const bank=[...authored,...direct,...chronology.slice(0,1000-authored.length-direct.length)].map((q,id)=>({...q,id}));
+function questionKey(q) {
+  return q.prompt+'|'+(q.subject || q.answerIdentity || (q.difficulty==='hard' ? q.options.slice().sort().join('|') : ''));
+}
+const bank = [...new Map([...authored,...direct,...chronology].map(q=>[questionKey(q),q])).entries()]
+  .map(([identity,q],id)=>({...q,identity,id}));
 window.quizBank=bank;
 const mix=[['easy',5],['medium',3],['hard',2]];
 const difficultyNames={easy:'Простой',medium:'Средний',hard:'Сложный'};
+const difficultyOrder=Object.keys(difficultyNames);
 const HINT_LIMIT=2;
-const questionIdentity=q=>q.prompt+'|'+(q.subject || (q.difficulty==='hard' ? q.options.slice().sort().join('|') : ''));
+const questionIdentity = q => q.identity;
 
 function freshQuestions(candidates, day = dayNumber()) {
   return candidates.filter(q => (questionHistory.get(questionIdentity(q)) ?? -Infinity) <= day-repeatWindow);
@@ -107,48 +144,72 @@ function freshQuestions(candidates, day = dayNumber()) {
 function rememberQuestion(question) {
   const identity = questionIdentity(question);
   const day = dayNumber();
-  if (questionHistory.get(identity) === day) return;
+  if (question.shownDay === day) return;
+  question.shownDay = day;
+  questionHistory.delete(identity);
   questionHistory.set(identity,day);
   for (const [key,lastSeen] of questionHistory) if (lastSeen <= day-repeatWindow) questionHistory.delete(key);
   try {localStorage.setItem(questionHistoryKey,JSON.stringify([...questionHistory]));} catch {}
 }
 
+function preferFresh(candidates,random = Math.random) {
+  const order = new Map([...questionHistory.keys()].map((identity,index)=>[identity,index]));
+  const recency = q => order.get(questionIdentity(q)) ?? -1;
+  return shuffle(candidates,random).sort((a,b) => recency(a)-recency(b) || Number(!!b.authored)-Number(!!a.authored));
+
+}
+
 function pickRound(candidates, random=Math.random) {
   const picked=[];
   const seen=new Set();
+  const identities=new Set();
+  const sorted = preferFresh(candidates,random);
+  const choose = question => {
+    picked.push(question);
+    seen.add(question.event.id);
+    identities.add(questionIdentity(question));
+  };
   for (const [difficulty,count] of mix) {
     let remaining=count;
-    const choices=shuffle(candidates.filter(q=>q.difficulty===difficulty),random);
+    const choices=sorted.filter(q=>q.difficulty===difficulty);
     for (const question of choices) {
-      if (seen.has(question.event.id)) continue;
-      seen.add(question.event.id);
-      picked.push(question);
+      if (seen.has(question.event.id) || identities.has(questionIdentity(question))) continue;
+      choose(question);
+      if (--remaining===0) break;
+    }
+  }
+  for (const [difficulty,count] of mix) {
+    let remaining = count-picked.filter(q=>q.difficulty===difficulty).length;
+    if (!remaining) continue;
+    for (const question of sorted) {
+      if (question.difficulty!==difficulty || identities.has(questionIdentity(question))) continue;
+      choose(question);
       if (--remaining===0) break;
     }
     if (remaining) return null;
   }
-  return picked;
+  return picked.sort((a,b)=>difficultyOrder.indexOf(a.difficulty)-difficultyOrder.indexOf(b.difficulty));
 }
 
 function replacements(s,q) {
-  return s.candidates.filter(other=>other.difficulty===q.difficulty && other.event.topic===q.event.topic &&
+  return s.candidates.filter(other=>other.difficulty===q.difficulty && (s.settings.topic !== 'all' ? inTopic(other.event,s.settings.topic) : other.event.topic===q.event.topic) &&
     !s.seen.has(other.event.id) && !s.questions.some(item=>questionIdentity(item)===questionIdentity(other)));
 }
 
 const dailyThemes = [
-  {title:'Европа эпохи Реформации', article:'Реформация', region:'eu', from:1517, to:1598, topic:'state', image:'state'},
+  {title:'Европа эпохи Реформации', article:'Реформация', region:'eu', from:1517, to:1598, image:'state', eventPattern:/Лютер|Вормс|Шпайер|супрематии|Тридент|Аугсбург|Нантск|Шмалькальд|единообразии|Варфоломеевск/i},
   {title:'Европа XVII века', article:'XVII_век', region:'eu', from:1601, to:1700, image:'war'},
   {title:'Россия при Романовых', article:'Дом_Романовых', region:'ru', from:1613, to:1917, image:'state'},
-  {title:'Становление США', article:'История_США', region:'am', from:1607, to:1865, exclude:[1804,1822], image:'all'},
+  {title:'Становление США', article:'История_США', region:'am', from:1607, to:1865, image:'all', eventPattern:/США|Джеймстаун|Мэйфлауэр|Гарвард|Салем|Бостон|Йорктауне|Лексингтоне|Самтер|Геттисберг|Линкольн|Франклин|Морзе|Пенсильвани|Виргини|Саратог|Сент-Луис|Массачусетс/i},
   {title:'Европа XIX века', article:'XIX_век', region:'eu', from:1801, to:1900, image:'culture'},
   {title:'Азия в XIX–XX веках', article:'История_Азии', region:'as', from:1801, to:2000, image:'war'},
-  {title:'Научная революция и Просвещение', article:'Научная_революция', region:'eu', from:1501, to:1799, topic:'culture', image:'culture'}
+  {title:'Научная революция и Просвещение', article:'Научная_революция', region:'eu', from:1501, to:1800, topic:'discoveries', image:'culture'}
 ];
 
 function challenge(day = dayNumber()) {
   const theme = dailyThemes[(day % dailyThemes.length + dailyThemes.length) % dailyThemes.length];
   const matches = e => e.region === theme.region && e.year >= theme.from && e.year <= theme.to &&
-    (!theme.topic || e.topic === theme.topic) && !theme.exclude?.includes(e.year);
+    (!theme.topic || inTopic(e,theme.topic)) && (!theme.eventPattern || theme.eventPattern.test(e.title));
   return {...theme, day, questions:bank.filter(q => q.related.every(matches)),
     url:'https://ru.wikipedia.org/wiki/' + encodeURIComponent(theme.article)};
 }
@@ -336,11 +397,11 @@ const levelMeter = n => '<div class="meter" role="progressbar" aria-label="Ур�
 function dailyCard() {
   const daily = challenge();
   const completed = progress.find(r => r.dailyDay === daily.day);
-  const available = pickRound(freshQuestions(daily.questions),()=>0.5);
+  const available = pickRound(daily.questions,()=>0.5);
   return `<section class="daily-card panel" aria-labelledby="daily-title">
     <img alt="" src="${daily.image}.jpg">
     <div><p class="meta">Ежедневный тематический тест</p><h2 id="daily-title">${daily.title}</h2>
-    <div class="actions">${completed ? '<strong>Пройден · '+completed.score+'/10</strong>' : available ? '<button class="primary" data-action="daily">Тест дня</button>' : '<p class="meta">На сегодня не хватает новых вопросов по этой теме.</p>'}
+    <div class="actions">${completed ? '<strong>Первый результат · '+completed.score+'/10</strong><button class="secondary" data-action="daily">Пройти ещё раз</button>'+(completed.review ? '<button class="secondary" data-action="daily-review">Разбор ошибок</button>' : '') : available ? '<button class="primary" data-action="daily">Тест дня</button>' : '<p class="meta">На сегодня не хватает новых вопросов по этой теме.</p>'}
     ${wikiLink(daily)}</div></div></section>`;
 }
 
@@ -369,7 +430,7 @@ function regionOptions(s) {
 function pool(s) {
   const [from,to] = periodBounds(s);
   const matches = e => e.year >= from && e.year <= to &&
-    (s.region === 'all' || e.region === s.region) && (s.topic === 'all' || e.topic === s.topic);
+    (s.region === 'all' || e.region === s.region) && inTopic(e,s.topic);
   return bank.filter(q => q.related.every(matches));
 }
 
@@ -406,7 +467,7 @@ const scoreMessages = [
   ['Один шаг до идеала','Девять из десяти. Посмотрите, какой единственный вопрос отделил вас от максимума.'],
   ['Вы — доктор исторических наук!','Десять из десяти. Даже сложные вопросы вас не остановили.']
 ];
-const period = s => s.century === 'all' ? 'Все века' : centuries[s.century] + (s.slice === 'all' ? '' : ' · '+slices[s.slice].toLowerCase());
+const period = s => s.century === 'all' ? 'Все века' : centuries[s.century] + (s.slice && s.slice !== 'all' ? ' · '+periodBounds(s).join('–') : '');
 const description = s => [period(s),regionOptions(s)[s.region],topics[s.topic]].join(' · ');
 const optionTags = (values, selected) => Object.entries(values).map(([v,t]) => '<option value="'+v+'" '+(v===selected?'selected':'')+'>'+t+'</option>').join('');
 const select = (name,label,values) => '<label>'+label+'<span class="select-wrap"><select data-setting="'+name+'">'+optionTags(values,settings[name])+'</select></span></label>';
@@ -416,35 +477,32 @@ function home() {
   <section class="hero"><div><p class="eyebrow">Исторический квиз</p><h1>Проверьте<br>знание истории</h1><p>Выберите век, регион и тему. В каждом раунде вас ждут 10 вопросов.</p></div></section>
   ${dailyCard()}
   <div class="layout"><section class="panel"><h2>Свободный выбор</h2>
-  <div class="form-grid">${select('century','Век',{...centuries,all:'Все века'})}${select('slice','Период',slices)}${select('region','Регион',regionOptions(settings))}</div>
-  <fieldset><legend>Тематика</legend><div class="topics">${Object.entries(topics).map(([k,t]) => `<button class="topic" data-topic="${k}" aria-pressed="${settings.topic===k}"><img alt="" src="${k}.jpg"><span>${t}</span></button>`).join('')}</div></fieldset>
-  <div class="actions"><button class="primary" data-action="start" type="button">Начать раунд</button><button class="secondary" data-action="broaden" type="button" hidden>Расширить выборку</button><p class="meta" id="availability" aria-live="polite"></p></div></section>
+  <div class="form-grid">${select('century','Век',{...centuries,all:'Все века'})}${select('region','Регион',regionOptions(settings))}</div>
+  <fieldset><legend>Тематика</legend><div class="topics">${Object.entries(topics).map(([k,t]) => `<button class="topic" data-topic="${k}" aria-pressed="${settings.topic===k}"><img alt="" src="${topicImages[k] || k}.jpg"><span>${t}</span></button>`).join('')}</div></fieldset>
+  <div class="actions"><button class="primary" data-action="start" type="button">Начать раунд</button><p class="meta" id="availability" aria-live="polite"></p></div></section>
   <aside class="aside"><section class="panel"><h3>Уровень ${playerLevel(progress)} / 150</h3>${levelMeter(playerLevel(progress))}${displayTitle(playerLevel(progress))}<p>+1 уровень за завершённый раунд.</p></section><section class="panel"><div class="mini"><span class="symbol" aria-hidden="true">♨</span><strong>Серия дней</strong></div><h3>${numDays(streak(progress).current)} подряд</h3><p>Завершайте хотя бы один раунд в день, чтобы продлить серию.</p></section>
   <section class="panel"><div class="mini"><span class="symbol" aria-hidden="true">★</span><strong>Награды</strong></div><h3>${earned()} из ${badges.length} получено</h3><a href="#progress">Мой прогресс</a></section></aside></div>`;
   updateSetup();
 }
 
-const allQuestions = {century:'all',slice:'all',region:'all',topic:'all'};
-
 function updateSetup() {
   const candidates = pool(settings);
-  const available = Boolean(pickRound(freshQuestions(candidates),()=>0.5));
-  const recentQuestions = freshQuestions(candidates).length < candidates.length;
+  const available = Boolean(pickRound(candidates,()=>0.5));
   app.querySelector('[data-setting="region"]').innerHTML = optionTags(regionOptions(settings),settings.region);
-  app.querySelector('[data-action="broaden"]').hidden = available || !pickRound(freshQuestions(pool(allQuestions)),()=>0.5);
-  app.querySelector('[data-setting="slice"]').disabled = settings.century === 'all';
   app.querySelector('[data-action="start"]').disabled = !available;
-  app.querySelector('#availability').textContent = available ? '5 простых · 3 средних · 2 сложных' : recentQuestions ? 'Для раунда не хватает вопросов, которые вы не видели за последние 10 дней.' : 'Для 10 разных вопросов расширьте период, регион или тему.';
+  app.querySelector('#availability').textContent = available ? '10 вопросов' : 'Подборка пока недоступна.';
   app.querySelectorAll('[data-topic]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.topic === settings.topic)));
 }
 
 function start(daily = null) {
-  if (daily && progress.some(r => r.dailyDay === daily.day)) return;
-  const candidates = freshQuestions(daily ? daily.questions : pool(settings));
+  const candidates = daily ? daily.questions : pool(settings);
   const random=daily ? dailyRandom(daily.day) : Math.random;
-  const picked=pickRound(candidates,random);
-  if (!picked) {go('home'); return;}
-  session={settings:{...settings},daily,candidates,
+  const previous = daily && progress.find(r=>r.dailyDay===daily.day);
+  const saved = previous?.dailyQuestions?.map(identity=>candidates.find(q=>q.identity===identity));
+  const picked = saved?.length===10 && saved.every(Boolean)
+    ? saved : pickRound(freshQuestions(candidates),random) || pickRound(candidates,random);
+  if (!picked) return;
+  session={settings:{...settings},daily,candidates,initialQuestions:picked.map(questionIdentity),
     questions:picked.map(q=>({...q,choices:shuffle(q.options,random)})),seen:new Set(picked.map(q=>q.event.id)),
     index:0,selected:null,hidden:[],clue:false,hints:0,score:0,review:[]};
   go('round');
@@ -494,10 +552,16 @@ function finish() {
     result.dailyDay = s.daily.day;
     result.dailyTitle = s.daily.title;
     result.dailyArticle = s.daily.url;
+    result.dailyQuestions = s.initialQuestions;
   }
   const {review, ...record} = result;
-  const alreadyCompleted = s.daily && progress.some(r => r.dailyDay === s.daily.day);
-  if (!alreadyCompleted) progress.push(record);
+  const previous = s.daily && progress.find(r => r.dailyDay === s.daily.day);
+  if (!previous) progress.push(s.daily ? {...record,review} : record);
+  else {
+    previous.dailyQuestions = s.initialQuestions;
+    previous.review = review;
+    previous.reviewScore = s.score;
+  }
   try {localStorage.setItem(key,JSON.stringify(progress));} catch {result.unsaved = true;}
   result.badges = earned()-before;
   result.level = playerLevel(progress);
@@ -507,16 +571,30 @@ function finish() {
   go('result');
 }
 
+function mistakeList(review) {
+  const mistakes = review.filter(item => item.selected !== item.correct);
+  if (!mistakes.length) return '<p>Все ответы верны.</p>';
+  return `<ol class="history">${mistakes.map(m => `<li><strong>${m.prompt}</strong>${m.subject ? '<br>'+m.subject : ''}<br>Ваш ответ — ${m.selected}. Верный — ${m.correct}.</li>`).join('')}</ol>`;
+}
+
+function dailyReview() {
+  const completed = progress.find(r => r.dailyDay === dayNumber());
+  if (!completed?.review) {home(); return;}
+  app.innerHTML = `<div class="quiz"><p class="meta">${completed.dailyTitle}</p><h1>Разбор ошибок</h1>
+    <section class="panel"><h2>${completed.reviewScore ?? completed.score} из 10</h2>${mistakeList(completed.review)}
+    <div class="actions"><button class="primary" data-action="daily">Пройти ещё раз</button><a class="secondary" href="#home">К выбору режима</a></div>
+    </section></div>`;
+}
+
 function summary() {
   const r = result;
-  const mistakes = r.review.filter(item => item.selected !== item.correct);
   const [headline,praise]=scoreMessages[r.score];
   app.innerHTML = `<div class="quiz"><p class="meta">${r.dailyTitle || description(r)}</p><h1>${headline}</h1><p class="sub">${praise}</p>
   <section class="panel"><h2>${r.score} из 10</h2><p><strong>Уровень ${r.level} / 150</strong> ${r.gain ? `· +${r.gain} за раунд` : ''}</p>${levelMeter(r.level)}${displayTitle(r.level, r.promoted)}
   <div class="stats"><div><strong>${r.hints}</strong>Подсказок</div><div><strong>${streak(progress).current}</strong>Дней подряд</div><div><strong>${r.badges}</strong>Новых наград</div></div>
   ${r.unsaved ? '<p role="status">Браузер заблокировал сохранение прогресса.</p>':''}
-  <div class="actions">${r.dailyTitle ? `<a class="primary" href="#home">К выбору режима</a>${wikiLink({url:r.dailyArticle})}` : '<button class="primary" data-action="start">Сыграть ещё</button><a class="secondary" href="#home">Настроить раунд</a>'}</div></section>
-  ${mistakes.length ? `<section class="panel"><h2>Разбор ошибок</h2><ol class="history">${mistakes.map(m => `<li><strong>${m.subject || m.prompt}</strong><br>Ваш ответ — ${m.selected}. Верный — ${m.correct}.</li>`).join('')}</ol></section>` : ''}</div>`;
+  <div class="actions">${r.dailyTitle ? `<a class="primary" href="#home">К выбору режима</a>${wikiLink({url:r.dailyArticle})}<button class="secondary" data-action="daily">Пройти ещё раз</button>` : '<button class="primary" data-action="start">Сыграть ещё</button><a class="secondary" href="#home">Настроить раунд</a>'}</div></section>
+  ${r.score < 10 ? `<section class="panel"><h2>Разбор ошибок</h2>${mistakeList(r.review)}</section>` : ''}</div>`;
 }
 
 function showProgress() {
@@ -545,10 +623,30 @@ function render() {
   });
   if (page === 'round' && session) round();
   else if (page === 'result' && result) summary();
+  else if (page === 'daily-review') dailyReview();
   else if (page === 'progress') showProgress();
   else home();
   window.scrollTo(0,0);
 }
+
+const exitDialog = document.querySelector('#exit-dialog');
+let exitDestination = 'home';
+function confirmExit(destination) {
+  exitDestination = destination;
+  if (!exitDialog.open) exitDialog.showModal();
+}
+document.querySelector('#exit-cancel').addEventListener('click',()=>exitDialog.close());
+document.querySelector('#exit-confirm').addEventListener('click',()=>{
+  exitDialog.close();
+  session = null;
+  go(exitDestination);
+});
+document.addEventListener('click',event=>{
+  const link = event.target.closest('a[href^="#"]');
+  if (location.hash !== '#round' || !session || !link || link.hash === '#round') return;
+  event.preventDefault();
+  confirmExit(link.hash.slice(1));
+});
 
 app.addEventListener('change', event => {
   const field = event.target.dataset.setting;
@@ -566,12 +664,8 @@ app.addEventListener('click', async event => {
     else document.querySelector('#install-status').textContent = 'Для установки воспользуйтесь меню браузера.';
     return;
   }
+  if (button.dataset.action === 'daily-review') {go('daily-review'); return;}
   if (button.dataset.action === 'daily') {start(challenge()); return;}
-  if (button.dataset.action === 'broaden') {
-    Object.assign(settings,allQuestions);
-    home();
-    return;
-  }
   if (button.dataset.action === 'start') {start(); return;}
   if (!session) return;
   const s = session;
@@ -597,7 +691,7 @@ app.addEventListener('click', async event => {
     if (action==='replace') {
       const choices=replacements(s,q);
       if (!choices.length) return;
-      const replacement=shuffle(choices)[0];
+      const replacement=preferFresh(choices)[0];
       s.questions[s.index]={...replacement,choices:shuffle(replacement.options)};
       s.seen.add(replacement.event.id);
       s.hidden=[];
@@ -614,9 +708,17 @@ app.addEventListener('click', async event => {
     question.tabIndex = -1;
     question.focus();
   }
-  if (button.dataset.action === 'exit' && window.confirm('Выйти? Ответы в этом раунде не сохранятся.')) {session = null; go('home');}
+  if (button.dataset.action === 'exit') confirmExit('home');
 });
-window.addEventListener('hashchange',render);
+window.addEventListener('hashchange',()=>{
+  if (session && location.hash !== '#round') {
+    const destination = location.hash.slice(1) || 'home';
+    history.pushState(null,'','#round');
+    confirmExit(destination);
+    return;
+  }
+  render();
+});
 let displayedDay = dayNumber();
 document.addEventListener('visibilitychange', () => {
   const now = dayNumber();

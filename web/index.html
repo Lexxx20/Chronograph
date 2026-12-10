@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>Хронограф — исторический квиз</title><meta name="description" content="Исторический квиз по векам, регионам и темам."><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="style.css"><script defer src="events.js"></script><script defer src="facts.js"></script><script defer src="app.js"></script></head>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>Хронограф — исторический квиз</title><meta name="description" content="Исторический квиз по векам, регионам и темам."><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="style.css"><script defer src="events.js"></script><script defer src="facts.js"></script><script defer src="extra-history.js"></script><script defer src="app.js"></script></head>
 <body><header><div class="bar"><a class="brand" href="#home"><span class="seal">◈</span> Хронограф</a><nav aria-label="Разделы"><a href="#home" data-nav="home">Квиз</a><a href="#progress" data-nav="progress">Мой прогресс</a><button class="nav-tool" id="update-open" type="button" hidden>Обновления</button><button class="nav-tool" id="theme-toggle" type="button" aria-pressed="false">Тёмная тема</button></nav><a class="streak" href="#progress">♨ <span id="streak">0 дней</span></a></div></header>
 <main id="app"></main><footer><span>◈ &nbsp; Хронограф</span><button class="feedback-launch" id="feedback-launch" type="button">Сообщить о баге</button></footer>
 <dialog class="feedback-dialog" id="update-dialog" aria-labelledby="update-title">
@@ -21,5 +21,10 @@
     <p id="feedback-status" class="meta" role="status" aria-live="polite"></p>
     <div class="actions"><button type="button" class="secondary" id="feedback-close">Закрыть</button><button type="submit" class="primary">Отправить</button></div>
   </form>
+</dialog>
+<dialog class="feedback-dialog exit-dialog" id="exit-dialog" aria-labelledby="exit-title" aria-describedby="exit-description">
+  <h2 id="exit-title">Выйти из раунда?</h2>
+  <p id="exit-description">Ответы этого раунда пропадут. Результаты завершённых раундов сохранятся.</p>
+  <div class="actions"><button type="button" class="secondary" id="exit-confirm">Выйти</button><button type="button" class="primary" id="exit-cancel" autofocus>Продолжить раунд</button></div>
 </dialog>
 </body></html>

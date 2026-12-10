@@ -42,3 +42,6 @@
 [data-theme=dark] .feedback-dialog{background:#2a3028;color:#f5eadd;border-color:#596351}
 [data-theme=dark] .feedback-dialog input,[data-theme=dark] .feedback-dialog textarea,[data-theme=dark] .feedback-dialog select{background:#222a22;border-color:#616a5d;color:#f5eadd}
 [data-theme=dark] .feedback-dialog .primary{background:#abd8bd;color:#14251d}
+
+.exit-dialog h2{margin-top:0}
+.exit-dialog .actions{margin-top:16px}
