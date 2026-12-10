@@ -1,4 +1,4 @@
-const cacheName = 'chronograph-v6';
+const cacheName = 'chronograph-v7';
 const assets = ['./index.html','./style.css','./events.js','./facts.js','./app.js','./manifest.webmanifest','./hero.jpg','./all.jpg','./state.jpg','./war.jpg','./culture.jpg','./icon-192.png','./icon-512.png'];
 self.addEventListener('install', event => event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(assets)).then(() => self.skipWaiting())));
 self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('chronograph-') && key !== cacheName).map(key => caches.delete(key)))).then(() => self.clients.claim())));
