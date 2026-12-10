@@ -17,6 +17,14 @@ const settings = {century:'16',slice:'all',region:'all',topic:'all'};
 const key = 'chronograph-rounds-v1';
 let progress;
 try { progress = JSON.parse(localStorage.getItem(key)) || []; } catch { progress = []; }
+const questionHistoryKey = 'chronograph-question-history-v1';
+const repeatWindow = 10;
+const questionHistory = new Map();
+try {
+  for (const [identity,day] of JSON.parse(localStorage.getItem(questionHistoryKey) || '[]')) {
+    if (typeof identity === 'string' && Number.isInteger(day)) questionHistory.set(identity,day);
+  }
+} catch {}
 let session = null;
 let result = null;
 let installPrompt;
@@ -91,6 +99,19 @@ const mix=[['easy',5],['medium',3],['hard',2]];
 const difficultyNames={easy:'Простой',medium:'Средний',hard:'Сложный'};
 const HINT_LIMIT=2;
 const questionIdentity=q=>q.prompt+'|'+(q.subject || (q.difficulty==='hard' ? q.options.slice().sort().join('|') : ''));
+
+function freshQuestions(candidates, day = dayNumber()) {
+  return candidates.filter(q => (questionHistory.get(questionIdentity(q)) ?? -Infinity) <= day-repeatWindow);
+}
+
+function rememberQuestion(question) {
+  const identity = questionIdentity(question);
+  const day = dayNumber();
+  if (questionHistory.get(identity) === day) return;
+  questionHistory.set(identity,day);
+  for (const [key,lastSeen] of questionHistory) if (lastSeen <= day-repeatWindow) questionHistory.delete(key);
+  try {localStorage.setItem(questionHistoryKey,JSON.stringify([...questionHistory]));} catch {}
+}
 
 function pickRound(candidates, random=Math.random) {
   const picked=[];
@@ -315,17 +336,39 @@ const levelMeter = n => '<div class="meter" role="progressbar" aria-label="Ур�
 function dailyCard() {
   const daily = challenge();
   const completed = progress.find(r => r.dailyDay === daily.day);
+  const available = pickRound(freshQuestions(daily.questions),()=>0.5);
   return `<section class="daily-card panel" aria-labelledby="daily-title">
     <img alt="" src="${daily.image}.jpg">
     <div><p class="meta">Ежедневный тематический тест</p><h2 id="daily-title">${daily.title}</h2>
-    <div class="actions">${completed ? '<strong>Пройден · '+completed.score+'/10</strong>' : '<button class="primary" data-action="daily">Тест дня</button>'}
+    <div class="actions">${completed ? '<strong>Пройден · '+completed.score+'/10</strong>' : available ? '<button class="primary" data-action="daily">Тест дня</button>' : '<p class="meta">На сегодня не хватает новых вопросов по этой теме.</p>'}
     ${wikiLink(daily)}</div></div></section>`;
 }
 
+function periodBounds(s) {
+  if (s.century === 'all') return [1501,2000];
+  const [first,last] = spans[s.slice] || spans.all;
+  const base = (Number(s.century)-1)*100;
+  return [base+first,base+last];
+}
+
+function regionOptions(s) {
+  const [from,to] = periodBounds(s);
+  const eras = [
+    [1501,1546,'Московское государство'],
+    [1547,1720,'Русское царство'],
+    [1721,1916,'Российская империя'],
+    [1917,1921,'Россия'],
+    [1922,1991,'СССР'],
+    [1992,2000,'Россия']
+  ];
+  const names = eras.filter(([first,last]) => first <= to && last >= from).map(era => era[2]);
+  const ru = names.length > 1 && names.includes('СССР') ? 'Россия и СССР' : names.join(' и ');
+  return {...regions,ru:ru || 'Россия'};
+}
+
 function pool(s) {
-  const [first, last] = spans[s.slice];
-  const base = (Number(s.century) - 1) * 100;
-  const matches = e => (s.century === 'all' || (e.year >= base+first && e.year <= base+last)) &&
+  const [from,to] = periodBounds(s);
+  const matches = e => e.year >= from && e.year <= to &&
     (s.region === 'all' || e.region === s.region) && (s.topic === 'all' || e.topic === s.topic);
   return bank.filter(q => q.related.every(matches));
 }
@@ -364,7 +407,7 @@ const scoreMessages = [
   ['Вы — доктор исторических наук!','Десять из десяти. Даже сложные вопросы вас не остановили.']
 ];
 const period = s => s.century === 'all' ? 'Все века' : centuries[s.century] + (s.slice === 'all' ? '' : ' · '+slices[s.slice].toLowerCase());
-const description = s => [period(s),regions[s.region],topics[s.topic]].join(' · ');
+const description = s => [period(s),regionOptions(s)[s.region],topics[s.topic]].join(' · ');
 const optionTags = (values, selected) => Object.entries(values).map(([v,t]) => '<option value="'+v+'" '+(v===selected?'selected':'')+'>'+t+'</option>').join('');
 const select = (name,label,values) => '<label>'+label+'<span class="select-wrap"><select data-setting="'+name+'">'+optionTags(values,settings[name])+'</select></span></label>';
 
@@ -373,28 +416,34 @@ function home() {
   <section class="hero"><div><p class="eyebrow">Исторический квиз</p><h1>Проверьте<br>знание истории</h1><p>Выберите век, регион и тему. В каждом раунде вас ждут 10 вопросов.</p></div></section>
   ${dailyCard()}
   <div class="layout"><section class="panel"><h2>Свободный выбор</h2>
-  <div class="form-grid">${select('century','Век',{...centuries,all:'Все века'})}${select('slice','Период',slices)}${select('region','Регион',regions)}</div>
+  <div class="form-grid">${select('century','Век',{...centuries,all:'Все века'})}${select('slice','Период',slices)}${select('region','Регион',regionOptions(settings))}</div>
   <fieldset><legend>Тематика</legend><div class="topics">${Object.entries(topics).map(([k,t]) => `<button class="topic" data-topic="${k}" aria-pressed="${settings.topic===k}"><img alt="" src="${k}.jpg"><span>${t}</span></button>`).join('')}</div></fieldset>
-  <div class="actions"><button class="primary" data-action="start" type="button">Начать раунд</button><p class="meta" id="availability" aria-live="polite"></p></div></section>
+  <div class="actions"><button class="primary" data-action="start" type="button">Начать раунд</button><button class="secondary" data-action="broaden" type="button" hidden>Расширить выборку</button><p class="meta" id="availability" aria-live="polite"></p></div></section>
   <aside class="aside"><section class="panel"><h3>Уровень ${playerLevel(progress)} / 150</h3>${levelMeter(playerLevel(progress))}${displayTitle(playerLevel(progress))}<p>+1 уровень за завершённый раунд.</p></section><section class="panel"><div class="mini"><span class="symbol" aria-hidden="true">♨</span><strong>Серия дней</strong></div><h3>${numDays(streak(progress).current)} подряд</h3><p>Завершайте хотя бы один раунд в день, чтобы продлить серию.</p></section>
   <section class="panel"><div class="mini"><span class="symbol" aria-hidden="true">★</span><strong>Награды</strong></div><h3>${earned()} из ${badges.length} получено</h3><a href="#progress">Мой прогресс</a></section></aside></div>`;
   updateSetup();
 }
 
+const allQuestions = {century:'all',slice:'all',region:'all',topic:'all'};
+
 function updateSetup() {
-  const available = Boolean(pickRound(pool(settings),()=>0.5));
+  const candidates = pool(settings);
+  const available = Boolean(pickRound(freshQuestions(candidates),()=>0.5));
+  const recentQuestions = freshQuestions(candidates).length < candidates.length;
+  app.querySelector('[data-setting="region"]').innerHTML = optionTags(regionOptions(settings),settings.region);
+  app.querySelector('[data-action="broaden"]').hidden = available || !pickRound(freshQuestions(pool(allQuestions)),()=>0.5);
   app.querySelector('[data-setting="slice"]').disabled = settings.century === 'all';
   app.querySelector('[data-action="start"]').disabled = !available;
-  app.querySelector('#availability').textContent = available ? '5 простых · 3 средних · 2 сложных' : 'Для 10 разных вопросов расширьте период, регион или тему.';
+  app.querySelector('#availability').textContent = available ? '5 простых · 3 средних · 2 сложных' : recentQuestions ? 'Для раунда не хватает вопросов, которые вы не видели за последние 10 дней.' : 'Для 10 разных вопросов расширьте период, регион или тему.';
   app.querySelectorAll('[data-topic]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.topic === settings.topic)));
 }
 
 function start(daily = null) {
   if (daily && progress.some(r => r.dailyDay === daily.day)) return;
-  const candidates = daily ? daily.questions : pool(settings);
+  const candidates = freshQuestions(daily ? daily.questions : pool(settings));
   const random=daily ? dailyRandom(daily.day) : Math.random;
   const picked=pickRound(candidates,random);
-  if (!picked) return;
+  if (!picked) {go('home'); return;}
   session={settings:{...settings},daily,candidates,
     questions:picked.map(q=>({...q,choices:shuffle(q.options,random)})),seen:new Set(picked.map(q=>q.event.id)),
     index:0,selected:null,hidden:[],clue:false,hints:0,score:0,review:[]};
@@ -404,6 +453,7 @@ function start(daily = null) {
 function round() {
   const s = session;
   const q = s.questions[s.index];
+  rememberQuestion(q);
   const answered = s.selected !== null;
   const hintsLeft=HINT_LIMIT-s.hints;
   const hint=s.hidden.length>0;
@@ -517,6 +567,11 @@ app.addEventListener('click', async event => {
     return;
   }
   if (button.dataset.action === 'daily') {start(challenge()); return;}
+  if (button.dataset.action === 'broaden') {
+    Object.assign(settings,allQuestions);
+    home();
+    return;
+  }
   if (button.dataset.action === 'start') {start(); return;}
   if (!session) return;
   const s = session;
