@@ -43,7 +43,7 @@ function shuffle(items, random = Math.random) {
 
 const baseEvents = window.events.filter(event => event.year >= 1501);
 const eventsByKey = new Map(baseEvents.map(e=>[[e.year,e.region,e.topic].join('|'),e]));
-const extraRows = window.extraHistory.map((line,index) => {
+const extraRows = [...window.extraHistory,...window.storyHistory].map((line,index) => {
   const [year,region,tags,title,prompt,answer,...rest] = line.split('|');
   const topics = tags.split(',');
   if (topics.includes('discoveries')) topics.push('culture');
@@ -126,10 +126,53 @@ for (const event of corpus) {
 }
 chronology.sort((a,b)=>a.offset-b.offset);
 function questionKey(q) {
-  return q.prompt+'|'+(q.subject || q.answerIdentity || (q.difficulty==='hard' ? q.options.slice().sort().join('|') : ''));
+  return q.prompt+'|'+(q.subject || q.answerIdentity || (q.related.length>1 ? q.options.slice().sort().join('|') : ''));
 }
-const bank = [...new Map([...authored,...direct,...chronology].map(q=>[questionKey(q),q])).entries()]
-  .map(([identity,q],id)=>({...q,identity,id}));
+const questionMap = new Map([...authored,...direct,...chronology].map(q=>[questionKey(q),q]));
+const minimumSelectionSize = 75;
+
+function addChronologyPractice(events, existingCount, random) {
+  const shuffled = shuffle(events,random);
+  let needed = minimumSelectionSize - existingCount;
+  for (let a=0; a<shuffled.length-3 && needed>0; a++) {
+    for (let b=a+1; b<shuffled.length-2 && needed>0; b++) {
+      for (let c=b+1; c<shuffled.length-1 && needed>0; c++) {
+        for (let d=c+1; d<shuffled.length && needed>0; d++) {
+          const set = [shuffled[a],shuffled[b],shuffled[c],shuffled[d]].sort((x,y)=>x.year-y.year);
+          if (new Set(set.map(e=>e.year)).size!==4 || new Set(set.map(e=>e.title)).size!==4) continue;
+          for (const related of [set,[...set].reverse()]) {
+            const [event,next] = related;
+            const earlier = event.year < next.year;
+            const options = related.map(e=>e.title);
+            const question = {event,related,options,difficulty:'medium',
+              prompt:earlier ? 'Какое событие произошло раньше остальных?' : 'Какое событие произошло позже остальных?',
+              clue:next.title+' · '+next.year+' год.',explanation:event.year+' год.'};
+            const key = questionKey(question);
+            if (questionMap.has(key)) continue;
+            questionMap.set(key,question);
+            if (--needed===0) return;
+          }
+        }
+      }
+    }
+  }
+}
+
+for (const century of Object.keys(centuries)) {
+  for (const region of Object.keys(regions).slice(1)) {
+    const regional = corpus.filter(e=>e.region===region && Math.ceil(e.year/100)===Number(century));
+    for (const [topicIndex,topic] of Object.keys(topics).slice(1).entries()) {
+      const events = regional.filter(event=>inTopic(event,topic));
+      const ids = new Set(events.map(e=>e.id));
+      const available = [...questionMap.values()].filter(q=>q.related.every(event=>ids.has(event.id))).length;
+      if (available < minimumSelectionSize) {
+        addChronologyPractice(events,available,dailyRandom(Number(century)*100 + topicIndex*10 + region.charCodeAt(0)));
+      }
+    }
+  }
+}
+
+const bank = [...questionMap].map(([identity,q],id)=>({...q,identity,id}));
 window.quizBank=bank;
 const mix=[['easy',5],['medium',3],['hard',2]];
 const difficultyNames={easy:'Простой',medium:'Средний',hard:'Сложный'};
@@ -159,7 +202,7 @@ function preferFresh(candidates,random = Math.random) {
 
 }
 
-function pickRound(candidates, random=Math.random) {
+function pickRound(candidates, random=Math.random, allowDifferentMix=false) {
   const picked=[];
   const seen=new Set();
   const identities=new Set();
@@ -186,8 +229,19 @@ function pickRound(candidates, random=Math.random) {
       choose(question);
       if (--remaining===0) break;
     }
-    if (remaining) return null;
+    if (remaining && !allowDifferentMix) return null;
   }
+  if (allowDifferentMix) {
+    for (const question of sorted) {
+      if (picked.length===10) break;
+      if (!seen.has(question.event.id) && !identities.has(questionIdentity(question))) choose(question);
+    }
+    for (const question of sorted) {
+      if (picked.length===10) break;
+      if (!identities.has(questionIdentity(question))) choose(question);
+    }
+  }
+  if (picked.length<10) return null;
   return picked.sort((a,b)=>difficultyOrder.indexOf(a.difficulty)-difficultyOrder.indexOf(b.difficulty));
 }
 
@@ -499,8 +553,9 @@ function start(daily = null) {
   const random=daily ? dailyRandom(daily.day) : Math.random;
   const previous = daily && progress.find(r=>r.dailyDay===daily.day);
   const saved = previous?.dailyQuestions?.map(identity=>candidates.find(q=>q.identity===identity));
+  const fresh = freshQuestions(candidates);
   const picked = saved?.length===10 && saved.every(Boolean)
-    ? saved : pickRound(freshQuestions(candidates),random) || pickRound(candidates,random);
+    ? saved : pickRound(fresh,random,true) || pickRound(candidates,random);
   if (!picked) return;
   session={settings:{...settings},daily,candidates,initialQuestions:picked.map(questionIdentity),
     questions:picked.map(q=>({...q,choices:shuffle(q.options,random)})),seen:new Set(picked.map(q=>q.event.id)),
