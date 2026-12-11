@@ -73,13 +73,13 @@ const authored = window.factRows.map(line => {
   if (!event || !clue || new Set([answer,a,b,c]).size !== 4) throw new Error('Invalid authored question: '+line);
   eventTopics.get(event.id).add('trivia');
   if (/^(Кто |Како[йя] (король|царь|император|царица|императрица|полководец|писатель|художник|мореплаватель|учёный|президент|султан|сёгун|шах|правитель) )/.test(prompt)) eventTopics.get(event.id).add('people');
-  return {event,prompt,options:[answer,a,b,c],difficulty:'easy',authored:true,related:[event],clue,explanation:event.title+' · '+year+' год.'};
+  return {event,prompt,options:[answer,a,b,c],difficulty:'easy',authored:true,related:[event],clue,explanation:''};
 });
 for (const {event,prompt,answer,rest} of extraRows) {
   if (!prompt) continue;
   const [a,b,c,clue,level,explanation] = rest;
   if (!clue || new Set([answer,a,b,c]).size !== 4) throw new Error('Invalid authored question: '+prompt);
-  authored.push({event,prompt,options:[answer,a,b,c],difficulty:level || 'easy',authored:true,related:[event],clue,explanation:explanation || event.title+' · '+event.year+' год.'});
+  authored.push({event,prompt,options:[answer,a,b,c],difficulty:level || 'easy',authored:true,related:[event],clue,explanation});
 }
 for (const event of corpus) {
   if (/экспедици|впервые|первый|первое|первую|издал|напечат|отлил|театр|изобрет|пожар|бунт|чума|казн|ссылк/i.test(event.title)) eventTopics.get(event.id).add('trivia');
@@ -87,20 +87,15 @@ for (const event of corpus) {
 }
 // Use facts as the source for missing names, places and titles.
 const firstNames = /^(?:Александр|Алексей|Анна|Андрей|Александ[рф]|Авраам|Альваро|Александр|Бенджамин|Бартоломе|Блез|Василий|Валентина|Вильгельм|Витус|Владимир|Генрих|Георг|Грегор|Габриэль|Джеймс|Джон|Джозеф|Джордж|Жак|Евгений|Елизавета|Екатерина|Ёсида|Жан|Иван|Исаак|Карл|Кузьма|Лев|Леонардо|Луи|Людовик|Маргарет|Маттео|Майкл|Михаил|Мигель|Николай|Надир|Наполеон|Оле|Пётр|Педро|Ричард|Роберт|Роберта|Семён|Самюэль|Сэмюэл|Томас|Тим|Уильям|Франсуа|Франсиско|Фридрих|Ханс|Христиан|Чарльз|Эдвард|Эванджелиста|Эли|Юрий) [А-ЯЁIV][А-ЯЁа-яёIVX-]*(?: [А-ЯЁ][а-яё-]+)?/u;
-const geography = /(?:^|\s)(в|на|под|при|у|из) ([А-ЯЁ][а-яё-]{2,}(?:[ -][А-ЯЁ][а-яё-]{2,})?)(?=\s|[,.;»]|$)/gu;
 const quotedTitle = /«([^»]{3,71})»/u;
 const figureName = start => start.match(firstNames)?.[0];
 function factParts(event) {
   const title = event.title;
   const person = figureName(title);
-  const place = [...title.matchAll(geography)].find(m=>!['Гвардии','Началах','Восток','Запад','Время','Великое','Славной','Реформации','Февральской','Славяно','Королевском','Тридцатилетней','Первой','Второй'].includes(m[2]));
   const named = event.region==='as' ? undefined : title.match(quotedTitle)?.[0];
   const parts=[];
   if (person && title.slice(person.length).trim().length>=20) {
     parts.push({type:'person',answer:person,subject:title.replace(person,'…')});
-  }
-  if (place && title.replace(place[0],'').trim().length>=22) {
-    parts.push({type:place[1],answer:place[2],subject:title.replace(place[0],(place[0].startsWith(' ') ? ' ' : '')+place[1]+' …')});
   }
   if (named && title.replace(named,'').trim().length>=23) {
     parts.push({type:'title',answer:named,subject:title.replace(named,'…')});
@@ -116,10 +111,10 @@ for (const part of parts) {
   peers.sort((a,b)=>Math.abs(a.event.year-event.year)-Math.abs(b.event.year-event.year));
   const alternatives = [...new Set(peers.map(other=>other.answer))].slice(0,3);
   if (alternatives.length!==3) continue;
-  const prompt = contextPrompts[type] || 'Какое место пропущено в описании?';
+  const prompt = contextPrompts[type];
   const illustration = [...new Set(eventTopics.get(event.id))].map(topic=>topics[topic]).slice(0,2).join(' · ');
   contextual.push({event,prompt,subject,options:[answer,...alternatives],difficulty:type==='person'?'easy':'medium',
-    contextType:type,related:[event],clue:illustration+' · '+Math.ceil(event.year/100)+' век.',explanation:event.title+'.'});
+    contextType:type,related:[event],clue:illustration+' · '+Math.ceil(event.year/100)+' век.'});
 }
 const yearQuestions = authored.filter(q=>q.event.region==='eu' && / в (Париже|Лондоне|Риме|Афинах)(?:\b|[ ,.]|$)/u.test(q.event.title)).map(({event})=>{
   const place=event.title.match(/ в (Париже|Лондоне|Риме|Афинах)/u)[1];
@@ -128,7 +123,7 @@ const yearQuestions = authored.filter(q=>q.event.region==='eu' && / в (Пари
   const alternative=['Франция','Великобритания','Италия','Греция'].find(name=>name!==country);
   return {event,prompt:'В какой стране и в каком году произошло это событие?',subject:event.title,
     options:years.map((year,index)=>(index<2?country:alternative)+' · '+year),difficulty:'hard',dateQuestion:true,related:[event],
-    clue:periodClue(event.year),explanation:country+' · '+event.year+' год.'};
+    clue:periodClue(event.year)};
 });
 function questionKey(q) {
   return q.prompt+'|'+(q.subject || '');
@@ -649,10 +644,10 @@ function showHelp() {
     <section class="panel">
       <h2>Режимы исторической справки</h2>
       <dl>
-        <dt>Хроника</dt><dd>Краткое пояснение к ответу доступно офлайн. Этот режим включён по умолчанию.</dd>
+        <dt>Хроника</dt><dd>Исторические справки доступны офлайн. Этот режим включён по умолчанию.</dd>
         <dt>Читальный зал</dt><dd>То же пояснение со ссылкой на источник или поиск в Википедии. Интернет нужен, чтобы открыть ссылку.</dd>
       </dl>
-      <p>Выберите режим на вкладке «Настройки». Настройка сохраняется и действует также в тесте дня. После ответа нажмите «Историческая справка». Её просмотр не расходует подсказки раунда.</p>
+      <p>Выберите режим на вкладке «Настройки». Настройка сохраняется и действует также в тесте дня. После ответа откройте «Историческую справку», если она доступна. Её просмотр не расходует подсказки раунда.</p>
     </section>
     <section class="panel">
       <h2>Подсказки</h2>
@@ -689,7 +684,7 @@ function setReferenceMode(mode) {
 function answerReference(question) {
   const {event}=question;
   const note=window.referenceNotes.find(([pattern])=>pattern.test(event.title));
-  const text=note?.[1] || question.explanation || event.title+' · '+event.year+' год.';
+  const text=note?.[1] || question.explanation;
   let link='';
   if (referenceMode==='reading-room') {
     const source=note?.[2] ? [note[0],note[2],note[3]] : window.referenceSources.find(([pattern])=>pattern.test(event.title));
@@ -699,7 +694,8 @@ function answerReference(question) {
       link='<a class="source" href="https://ru.wikipedia.org/wiki/Special:Search?search='+encodeURIComponent(term)+'">Найти материалы в Википедии</a>';
     }
   }
-  return `<details class="answer-reference"><summary>Историческая справка</summary><p>${text}</p>${link}</details>`;
+  if (!text && !link) return '';
+  return `<details class="answer-reference"><summary>${text ? 'Историческая справка' : 'Источники по теме'}</summary>${text ? '<p>'+text+'</p>' : ''}${link}</details>`;
 }
 
 function home() {
