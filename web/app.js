@@ -94,7 +94,7 @@ function factParts(event) {
   const title = event.title;
   const person = figureName(title);
   const place = [...title.matchAll(geography)].find(m=>!['Гвардии','Началах','Восток','Запад','Время','Великое','Славной','Реформации','Февральской','Славяно','Королевском','Тридцатилетней','Первой','Второй'].includes(m[2]));
-  const named = title.match(quotedTitle)?.[0];
+  const named = event.region==='as' ? undefined : title.match(quotedTitle)?.[0];
   const parts=[];
   if (person && title.slice(person.length).trim().length>=20) {
     parts.push({type:'person',answer:person,subject:title.replace(person,'…')});
@@ -688,10 +688,11 @@ function setReferenceMode(mode) {
 
 function answerReference(question) {
   const {event}=question;
-  const text=question.explanation || event.title+' · '+event.year+' год.';
+  const note=window.referenceNotes.find(([pattern])=>pattern.test(event.title));
+  const text=note?.[1] || question.explanation || event.title+' · '+event.year+' год.';
   let link='';
   if (referenceMode==='reading-room') {
-    const source=window.referenceSources.find(([pattern])=>pattern.test(event.title));
+    const source=note?.[2] ? [note[0],note[2],note[3]] : window.referenceSources.find(([pattern])=>pattern.test(event.title));
     if (source) link='<a class="source" href="'+source[1]+'">Подробнее · '+source[2]+'</a>';
     else {
       const term=event.title.slice(0,110)+' '+event.year;
