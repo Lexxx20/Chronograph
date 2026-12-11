@@ -229,7 +229,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 :root[data-screen=round] body>header{display:none}
 .edition-home,.edition-archive,.edition-summary,.journal-progress{width:min(100%,650px);margin-inline:auto}
 .edition-home,.edition-archive{display:grid;gap:12px}
-.edition-home{grid-template-rows:auto auto 1fr auto auto}
+.edition-home{grid-template-rows:auto auto 1fr}
 .edition-home .mode-tabs,.edition-home .issue-date,.edition-home .issue-card{width:100%;margin:0}
 .issue-intro{padding:4px 0 2px}
 .issue-intro h1{max-width:22ch;font-size:clamp(2rem,8vw,3.35rem);letter-spacing:-.03em}
@@ -256,6 +256,8 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .issue-subtitle{margin:0 0 7px;line-height:1.4}
 .issue-action{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:47px;margin:14px 0 0}
 .issue-body .source{display:inline-block;margin-top:8px}
+.issue-countdown{display:grid;gap:4px;padding:12px 15px;border-radius:12px;border-inline-start:3px solid var(--accent)}
+.issue-countdown-clock{margin:0;font:700 clamp(1.7rem,6vw,2.1rem)/1.1 var(--serif);font-variant-numeric:tabular-nums}
 .issue-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:7px}
 .issue-links .secondary,.archive-home{display:grid;place-items:center;min-height:44px;text-align:center}
 .issue-empty p{margin:7px 0 12px}

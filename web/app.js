@@ -703,9 +703,22 @@ const bankExhausted='На сегодня не хватает свежих воп
 
 
 const moscowCalendar=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Moscow',year:'numeric',month:'numeric',day:'numeric'});
+const moscowClock=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Moscow',hour:'2-digit',
+  minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+
 function dayNumber(date = new Date()) {
   const values=Object.fromEntries(moscowCalendar.formatToParts(date).map(({type,value})=>[type,Number(value)]));
   return Date.UTC(values.year,values.month-1,values.day)/dayMs;
+}
+
+function updateIssueCountdown(date) {
+  const timer = app.querySelector('#issue-countdown');
+  if (!timer) return;
+  const [hours,minutes,seconds] = moscowClock.format(date).split(':').map(Number);
+  const remaining = dayMs/1000 - hours*3600 - minutes*60 - seconds;
+  const display = [Math.floor(remaining/3600),Math.floor(remaining/60)%60,remaining%60]
+    .map(value=>String(value).padStart(2,'0')).join(':');
+  if (timer.textContent!==display) timer.textContent=display;
 }
 
 function streak(rounds) {
@@ -844,7 +857,8 @@ function answerReference(question) {
 }
 
 function home() {
-  const today = dayNumber();
+  const now = new Date();
+  const today = dayNumber(now);
   const day = featuredDay ?? today;
   app.innerHTML = `<div class="edition-home">
     <section class="issue-intro" aria-labelledby="intro-title">
@@ -855,10 +869,16 @@ function home() {
     <div class="featured-issue"><p class="issue-kicker">${day===today?'Тест дня':'Из архива'}</p>
       ${dailyCard(challenge(day))}
     </div>
+    ${challenge(today+1) ? `<section class="panel issue-countdown" aria-labelledby="countdown-title">
+      <h2 class="issue-kicker" id="countdown-title">До следующего выпуска</h2>
+      <p class="issue-countdown-clock" id="issue-countdown" role="timer" aria-labelledby="countdown-title"></p>
+      <p class="meta">00:00 по Москве</p>
+    </section>` : ''}
     <div class="issue-links"><a class="secondary" href="#archive">Архив тестов</a>
       ${day!==today ? '<button class="secondary" data-action="today">К сегодняшнему</button>' : ''}</div>
     ${modeTabs('home')}
   </div>`;
+  updateIssueCountdown(now);
 }
 
 function showArchive() {
@@ -1333,11 +1353,14 @@ window.addEventListener('hashchange',()=>{
 });
 let displayedDay = dayNumber();
 function refreshDailyTheme() {
-  const now = dayNumber();
-  if (!document.hidden && now !== displayedDay) {
-    displayedDay = now;
+  if (document.hidden) return;
+  const now = new Date();
+  const day = dayNumber(now);
+  if (day !== displayedDay) {
+    displayedDay = day;
     if (['','#home','#archive'].includes(location.hash)) render();
   }
+  updateIssueCountdown(now);
 }
 window.setInterval(refreshDailyTheme,1000);
 document.addEventListener('visibilitychange', () => {
