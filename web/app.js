@@ -121,16 +121,6 @@ for (const part of parts) {
   contextual.push({event,prompt,subject,options:[answer,...alternatives],difficulty:type==='person'?'easy':'medium',
     contextType:type,related:[event],clue:illustration+' · '+Math.ceil(event.year/100)+' век.',explanation:event.title+'.'});
 }
-const contextualLinks = parts.filter(part=>part.type==='person' || part.type==='title').flatMap(({event,answer,type})=>{
-  const normalized=answer.toLowerCase();
-  const decoys=corpus.filter(other=>other.id!==event.id && other.region===event.region &&
-    other.topic===event.topic && !other.title.toLowerCase().includes(normalized) && other.title!==event.title);
-  decoys.sort((a,b)=>Math.abs(a.year-event.year)-Math.abs(b.year-event.year));
-  const options=[event.title,...[...new Set(decoys.map(other=>other.title))].slice(0,3)];
-  if (options.length!==4) return [];
-  return [{event,prompt:'Какое из этих событий связано с указанным '+(type==='person'?'человеком?':'названием?'),subject:answer,
-    options,difficulty:'medium',related:[event],clue:topics[event.topic]+' · '+Math.ceil(event.year/100)+' век.',explanation:event.title+'.'}];
-});
 const yearQuestions = authored.filter(q=>q.event.region==='eu' && / в (Париже|Лондоне|Риме|Афинах)(?:\b|[ ,.]|$)/u.test(q.event.title)).map(({event})=>{
   const place=event.title.match(/ в (Париже|Лондоне|Риме|Афинах)/u)[1];
   const country={Париже:'Франция',Лондоне:'Великобритания',Риме:'Италия',Афинах:'Греция'}[place];
@@ -144,13 +134,15 @@ function questionKey(q) {
   return q.prompt+'|'+(q.subject || '');
 }
 const asksForDate = q => /в каком году|в каком десятилетии|к какому десятилетию|какое событие произошло в \d{4}|в какой последовательности|что произошло раньше/i.test(q.prompt);
-const bank = [...new Map([...authored.filter(q=>!asksForDate(q)),...contextual,...contextualLinks,...yearQuestions].map(q=>[questionKey(q),q]))]
-  .map(([identity,q],id)=>({...q,identity,id}));
+const personPrompt = /^(?:Кто (?!из (?:стран|государств|североамериканских стран))|Чьё имя|Како[йя] (?:король|царь|император|царица|императрица|полководец|писатель|художник|мореплаватель|учёный|президент|султан|сёгун|шах|правитель|русский землепроходец)|Какого мореплавателя|Кого (?:назначили|свергли|избрали|казнили))/iu;
+const bank = [...new Map([...authored.filter(q=>!asksForDate(q)),...contextual,...yearQuestions].map(q=>[questionKey(q),q]))]
+  .map(([identity,q],id)=>({...q,identity,id,personQuestion:q.contextType==='person' || personPrompt.test(q.prompt)}));
 window.quizBank=bank;
 const mix=[['easy',5],['medium',3],['hard',2]];
 const difficultyNames={easy:'Простой',medium:'Средний',hard:'Сложный'};
 const roundOrder=['easy','medium','easy','hard','easy','medium','easy','hard','easy','medium'];
 const HINT_LIMIT=3;
+const PERSON_LIMIT=3;
 const questionIdentity = q => q.identity;
 
 function freshQuestions(candidates, day = dayNumber()) {
@@ -183,13 +175,15 @@ function pickRound(candidates, random=Math.random, priority=()=>0) {
   const seen=new Set();
   const identities=new Set();
   let dateShown=false;
+  let people=0;
   for (const difficulty of roundOrder) {
     const choices=available.filter(({question})=>question.difficulty===difficulty &&
-      !identities.has(questionIdentity(question)) && (!question.dateQuestion || !dateShown));
+      !identities.has(questionIdentity(question)) && (!question.personQuestion || people<PERSON_LIMIT) && (!question.dateQuestion || !dateShown));
     if (!choices.length) return null;
     const bestRank=choices[0].rank;
     const {question}=choices.find(item=>item.rank===bestRank && !seen.has(item.question.event.id)) || choices[0];
     picked.push(question);
+    people+=Number(question.personQuestion);
     seen.add(question.event.id);
     identities.add(questionIdentity(question));
     dateShown ||= Boolean(question.dateQuestion);
@@ -198,7 +192,8 @@ function pickRound(candidates, random=Math.random, priority=()=>0) {
 }
 
 function replacements(s,q) {
-  return freshQuestions(s.candidates).filter(other=>other.difficulty===q.difficulty &&
+  const people=s.questions.filter(item=>item!==q && item.personQuestion).length;
+  return freshQuestions(s.candidates).filter(other=>other.difficulty===q.difficulty && (!other.personQuestion || people<PERSON_LIMIT) &&
     (!s.priority || s.priority(other)<=s.priority(q)) && (!other.dateQuestion || !s.dateShown) &&
     (s.settings.topic!=='all' && (!s.priority || s.priority(q)===0) ? [].concat(s.settings.topic).some(topic=>inTopic(q.event,topic) && inTopic(other.event,topic)) : other.event.topic===q.event.topic) &&
     !s.seen.has(other.event.id) && !s.questions.some(item=>questionIdentity(item)===questionIdentity(other)));
@@ -554,8 +549,10 @@ const expansionNote=plan=>plan.extra
 const bankExhausted='На сегодня не хватает свежих вопросов нужной сложности во всём банке.';
 
 
+const moscowCalendar=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Moscow',year:'numeric',month:'numeric',day:'numeric'});
 function dayNumber(date = new Date()) {
-  return Math.floor(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()) / 86400000);
+  const values=Object.fromEntries(moscowCalendar.formatToParts(date).map(({type,value})=>[type,Number(value)]));
+  return Math.floor(Date.UTC(values.year,values.month-1,values.day)/86400000);
 }
 
 function streak(rounds) {
@@ -641,7 +638,7 @@ function showHelp() {
       <h2>Как выбрать раунд</h2>
       <p>На вкладке «Квиз» нажмите «Выбрать темы». Выберите век, регион и одну или несколько тем, затем нажмите «Начать раунд».</p>
       <p>Выберите «Все века», «Все регионы» или «Все темы», чтобы объединить подборки по этому фильтру. Название региона зависит от эпохи. Например, для XIX века доступна «Российская империя», а для XX — «Россия и СССР».</p>
-      <p>Если в выбранных фильтрах мало свежих вопросов нужной сложности, недостающие добавляются из более широких подборок. Перед стартом вы увидите, сколько таких вопросов будет. У каждого будет указан его период и тема. В «Тесте дня» тема уже выбрана. После прохождения можно посмотреть ошибки или сыграть с новыми вопросами по теме дня, если их хватает. Первый результат засчитывается в прогресс.</p>
+      <p>Если в выбранных фильтрах мало свежих вопросов нужной сложности, недостающие добавляются из более широких подборок. Перед стартом вы увидите, сколько таких вопросов будет. У каждого будет указан его период и тема. Тема «Теста дня» меняется в полночь по Москве. После прохождения можно посмотреть ошибки или сыграть с новыми вопросами по теме дня, если их хватает. Первый результат засчитывается в прогресс.</p>
     </section>
     <section class="panel">
       <h2>Какие бывают вопросы</h2>
@@ -790,7 +787,7 @@ function finish() {
   const s = session;
   const before = earned();
   const previousLevel = playerLevel(progress);
-  result = {score:s.score,hints:s.hints,day:dayNumber(),date:new Date().toLocaleDateString('ru-RU'),...s.settings, review:s.review};
+  result = {score:s.score,hints:s.hints,day:dayNumber(),date:new Date().toLocaleDateString('ru-RU',{timeZone:'Europe/Moscow'}),...s.settings, review:s.review};
   if (s.daily) {
     result.region = s.daily.region;
     result.dailyDay = s.daily.day;
@@ -1009,12 +1006,16 @@ window.addEventListener('hashchange',()=>{
   render();
 });
 let displayedDay = dayNumber();
-document.addEventListener('visibilitychange', () => {
+function refreshDailyTheme() {
   const now = dayNumber();
   if (!document.hidden && now !== displayedDay) {
     displayedDay = now;
     if (location.hash !== '#round') render();
   }
+}
+window.setInterval(refreshDailyTheme,1000);
+document.addEventListener('visibilitychange', () => {
+  refreshDailyTheme();
   if (!document.hidden) checkUpdateOnEntry();
 });
 render();
