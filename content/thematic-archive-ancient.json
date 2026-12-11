@@ -1,0 +1,208 @@
+[
+  {
+    "id": "rome-carthage",
+    "title": "Рим против Карфагена",
+    "subtitle": "Как борьба за Сицилию переросла в войну за Средиземноморье",
+    "epoch": "classic",
+    "region": "Средиземноморье",
+    "fact": "По рассказу историка Полибия, образцом для римского флота стал карфагенский корабль, севший на мель и попавший в руки римлян. Пока суда строили, будущие гребцы отрабатывали согласованные движения на берегу.",
+    "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/1%2A.html",
+    "questions": [
+      "classic:cfw-punic-rivals",
+      "classic:first-punic-sicily",
+      "classic:hannibal-alps",
+      "classic:cfw-first-province-sicilian-allies",
+      "classic:zama-scipio",
+      "classic:cfw-fabius-avoid",
+      "classic:cfw-cannae-region",
+      "classic:cfw-hannibal-numidian-purpose",
+      "classic:cfw-third-punic-fate",
+      "classic:cfw-hannibal-saguntum"
+    ],
+    "reserve": ["classic:cfw-zama-region"]
+  },
+  {
+    "id": "egypt-ptolemies",
+    "title": "Египет Птолемеев",
+    "subtitle": "От полководца Александра до последней Клеопатры",
+    "epoch": "classic",
+    "region": "Египет",
+    "fact": "При дворе Птолемеев астроном Конон связал группу звёзд с именем царицы Береники. По преданию, она посвятила богам прядь волос после возвращения мужа из похода. Когда прядь пропала из храма, Конон указал на неё в небе. Сегодня созвездие называется Волосы Вероники.",
+    "source": "https://journals.sagepub.com/doi/full/10.1177/00218286251369500",
+    "questions": [
+      "classic:ptolemy-alexander-general",
+      "classic:caesarion-co-ruler",
+      "classic:edfu-horus-temple",
+      "classic:rosetta-decree",
+      "classic:cleopatra-caesar-alexandrian-war",
+      "classic:canopus-leap-day-reform",
+      "classic:nile-red-sea-canal-restoration",
+      "classic:ptolemaic-egypt-foreign-coinage",
+      "classic:roman-egypt",
+      "classic:ptolemaic-great-revolt-south"
+    ],
+    "reserve": ["classic:ptolemaic-elephant-corps", "classic:raphia-ptolemy-victory", "classic:zenon-fayum-estate-archive"]
+  },
+  {
+    "id": "gupta-india",
+    "title": "Индия эпохи Гуптов",
+    "subtitle": "Царская власть, ранние храмы, театр и астрономия",
+    "epoch": "classic",
+    "region": "Южная Азия",
+    "fact": "На золотой монете из собрания Индийского музея царь Самудрагупта играет на вине, индийском струнном инструменте. Это необычный монетный портрет для правителя, прославившегося походами: современники видели его и как музыканта.",
+    "source": "https://museumsofindia.gov.in/repository/record/im_kol-I-M4-10429",
+    "questions": [
+      "classic:in-delhi-iron",
+      "classic:in-samudra-south",
+      "classic:in-nalanda-role",
+      "classic:in-final-arya-boat-analogy",
+      "classic:in-shakuntala-token",
+      "classic:in-aryabhata-eclipse",
+      "classic:in-bhitargaon-brick",
+      "classic:in-war-chandra-ii-silver",
+      "classic:in-final-gupta-copper-doc",
+      "classic:in-gupta-garuda-symbol"
+    ],
+    "reserve": ["classic:in-war-chandra-ii-coast", "classic:in-faxian-account", "classic:in-kumara-horse-coin"]
+  },
+  {
+    "id": "roman-arena",
+    "title": "Колизей и римские зрелища",
+    "subtitle": "Что происходило на арене, под ней и на зрительских рядах",
+    "epoch": "classic",
+    "region": "Римская империя",
+    "fact": "Посещение Колизея было бесплатным. Номера обычных входов вырезали на арках и выделяли красной краской, а зрительские жетоны указывали, куда идти. На северной стороне Колизея до сих пор читаются десятки таких номеров.",
+    "source": "https://colosseo.it/en/marvels/the-cavea-of-the-colosseum-and-the-belvedere-terrace/",
+    "questions": [
+      "classic:colosseum-games",
+      {
+        "id": "roman-arena-flavian",
+        "difficulty": "medium",
+        "prompt": "Как назывался Колизей по имени императорской династии, при которой его построили?",
+        "options": ["Амфитеатр Флавиев", "Амфитеатр Антонинов", "Амфитеатр Юлиев-Клавдиев", "Амфитеатр Северов"],
+        "clue": "Строительство начал Веспасиан, отец императоров Тита и Домициана.",
+        "explanation": "Веспасиан, Тит и Домициан принадлежали к династии Флавиев. Позднее закрепилось название «Колизей», связанное с колоссальной статуей, которая стояла рядом.",
+        "source": "https://colosseo.it/en/area/colosseo/"
+      },
+      "classic:spartacus-gladiator-rising",
+      {
+        "id": "roman-arena-nero-lake",
+        "difficulty": "hard",
+        "prompt": "Что находилось на месте Колизея до того, как Флавии построили амфитеатр?",
+        "options": ["Искусственное озеро дворца Нерона", "Рынок у речной пристани", "Сад при термах Агриппы", "Учебное поле для римской пехоты"],
+        "clue": "Долина была частью дворцового комплекса Золотого дома.",
+        "explanation": "Император Нерон велел выкопать озеро среди парковых павильонов своего дворца. При Флавиях долину вернули городу, построив на этом месте общедоступный амфитеатр.",
+        "source": "https://colosseo.it/en/itineraries/walking-in-the-parco-in-neros-footsteps/"
+      },
+      "classic:colosseum-trapdoors",
+      "classic:galen-gladiators",
+      {
+        "id": "roman-arena-prime-seats",
+        "difficulty": "easy",
+        "prompt": "Для кого в Колизее отводили ряды прямо у арены?",
+        "options": ["Для сенаторов", "Для иностранных купцов", "Для рядовых легионеров", "Для жрецов из провинций"],
+        "clue": "С места у арены сразу был заметен высокий статус зрителя.",
+        "explanation": "Места распределяли по общественному положению. Ближе всего к арене сидели сенаторы, а для простых зрителей отводили менее удобные верхние ярусы.",
+        "source": "https://colosseo.it/en/marvels/the-cavea-of-the-colosseum-and-the-belvedere-terrace/"
+      },
+      "classic:kellis-oasis-gladiator-jug",
+      {
+        "id": "roman-arena-awning",
+        "difficulty": "easy",
+        "prompt": "Зачем над зрительскими рядами Колизея натягивали тканевый навес?",
+        "options": ["Чтобы укрыть зрителей от солнца", "Чтобы обозначить вход для сенаторов", "Чтобы скрыть декорации перед выходом", "Чтобы отделить места мужчин от мест женщин"],
+        "clue": "Зрелища могли продолжаться часами под открытым небом.",
+        "explanation": "Зрительские ряды прикрывал от солнца большой навес, веларий. Управлять сложной системой креплений поручали морякам флота из Мизена.",
+        "source": "https://colosseo.it/en/digital_exhibitions/spectacles-colosseum-arena/"
+      },
+      {
+        "id": "roman-arena-training-passage",
+        "difficulty": "medium",
+        "prompt": "Куда вёл крытый проход из Колизея в районе школы Лудус-Магнус?",
+        "options": ["К тренировочным помещениям гладиаторов", "К императорской ложе Большого цирка", "К городскому хранилищу зерна", "К порту на Тибре"],
+        "clue": "Этим путём пользовались участники зрелищ.",
+        "explanation": "К Колизею примыкал целый район тренировочных школ. Крытый проход связывал арену с помещениями, где готовились гладиаторы.",
+        "source": "https://colosseo.it/en/digital_exhibitions/gladiators-in-the-arena-between-colosseum-and-ludus-magnus/"
+      }
+    ],
+    "reserve": ["classic:colosseum-titus-opening"]
+  },
+  {
+    "id": "venice-republic",
+    "title": "Венеция. Город купцов и дожей",
+    "subtitle": "Как торговля, флот и советы управляли республикой на воде",
+    "epoch": "postclassic",
+    "region": "Адриатика и Средиземноморье",
+    "fact": "Кипящая смола в «Божественной комедии» напомнила Данте зимний Венецианский арсенал. Пока суда стояли у берега, там латали корпуса, делали вёсла, крутили канаты и чинили паруса. Так обычная работа городской верфи стала частью картины ада.",
+    "source": "https://worldofdante.iath.virginia.edu/comedy/dante/inferno.xml/1.21",
+    "questions": [
+      "postclassic:pc-venice-republic-form",
+      {
+        "id": "venice-republic-ducat",
+        "difficulty": "medium",
+        "prompt": "Как называли венецианскую золотую монету со святым Марком, вручающим дожу знамя?",
+        "options": ["Дукат", "Флорин", "Нобль", "Солид"],
+        "clue": "Название монеты связано с титулом главы республики.",
+        "explanation": "Дукат служил удобной монетой для торговли. На нём изображали святого Марка, передающего дожу знамя как знак власти.",
+        "source": "https://www.bundesbank.de/en/bundesbank/numismatics/selected-objects/let-this-be-given-to-you-o-christ-616358"
+      },
+      "postclassic:pc-doge-venice-title",
+      {
+        "id": "venice-republic-council",
+        "difficulty": "hard",
+        "prompt": "Как серия реформ на рубеже XIII и XIV веков изменила доступ в Большой совет Венеции?",
+        "options": ["Право заседать всё больше закреплялось за определёнными семьями", "Дож получил возможность единолично назначать всех членов", "Каждому ремесленному цеху гарантировали место", "Места стали разыгрывать среди всех горожан"],
+        "clue": "Главным стало происхождение кандидата.",
+        "explanation": "Ряд законов закрепил доступ к Большому совету за семьями, которые уже участвовали во власти. Даже при сохранении голосований круг участников определялся происхождением.",
+        "source": "https://academic.oup.com/qje/article/129/2/753/1868053"
+      },
+      "postclassic:pc-murano-cristallo-transparency",
+      {
+        "id": "venice-republic-crete",
+        "difficulty": "medium",
+        "prompt": "Какой крупный остров перешёл под власть Венеции после Четвёртого крестового похода и оставался её владением несколько столетий?",
+        "options": ["Крит", "Родос", "Сицилия", "Мальта"],
+        "clue": "Главный город острова венецианцы называли Кандией.",
+        "explanation": "Во время раздела византийских владений Венеция получила права на Крит. Чтобы закрепиться на острове, ей пришлось вытеснить соперников и отправить туда поселенцев.",
+        "source": "https://www.cambridge.org/core/books/abs/literature-and-society-in-renaissance-crete/historical-and-social-context/3E5E130ED7A502B1F219655634C8A719"
+      },
+      {
+        "id": "venice-republic-market",
+        "difficulty": "easy",
+        "prompt": "Чем был знаменит район Риальто в средневековой Венеции?",
+        "options": ["Крупным рынком", "Школой стеклодувов", "Казармами городского флота", "Королевским монетным двором"],
+        "clue": "Сюда горожане и приезжие отправлялись с товаром.",
+        "explanation": "Рынок у Сан-Джакомо ди Риальто существовал с ранних веков города. В Средние века район стал одним из главных торговых центров Венеции.",
+        "source": "https://edizionicafoscari.unive.it/en/edizioni4/libri/978-88-6969-670-1/the-medieval-rialto-the-transformation-of-an-area/"
+      },
+      {
+        "id": "venice-republic-doge-election",
+        "difficulty": "hard",
+        "prompt": "Что происходило с должностью дожа после его смерти?",
+        "options": ["Большой совет запускал процедуру выборов нового дожа", "Должность получал его старший сын", "Нового правителя назначал папа", "Пожизненным дожем становился старший капитан флота"],
+        "clue": "Дож избирался пожизненно, но процедура сохраняла выборность должности.",
+        "explanation": "Дожа избирали через многоступенчатую процедуру, которую начинал Большой совет. Должность была пожизненной, но по её окончании выборы проводили заново.",
+        "source": "https://palazzoducale.visitmuve.it/en/building-and-history/"
+      },
+      {
+        "id": "venice-republic-arsenal",
+        "difficulty": "easy",
+        "prompt": "Какую работу выполняли в Венецианском арсенале?",
+        "options": ["Строили и ремонтировали суда", "Отливали монеты для торговли", "Делали стекло и зеркала", "Печатали городские законы"],
+        "clue": "Арсенал выходил к воде и обслуживал флот.",
+        "explanation": "Арсенал был большим комплексом государственных верфей. Корабли и снасти требовали постоянного ремонта, поэтому в нём работали мастера разных специальностей.",
+        "source": "https://tour.venice.it/venice/what-to-see/details/arsenale-di-venezia"
+      },
+      {
+        "id": "venice-republic-chioggia",
+        "difficulty": "medium",
+        "prompt": "Флот какой республики дошёл до Венецианской лагуны во время войны за Кьоджу?",
+        "options": ["Генуэзской", "Пизанской", "Флорентийской", "Сиенской"],
+        "clue": "Соперник Венеции был морской республикой с портом на Лигурийском море.",
+        "explanation": "Генуэзцы захватили Кьоджу у южного входа в лагуну и поставили Венецию под угрозу. Венецианцы вернули город и сохранили контроль над лагуной.",
+        "source": "https://www.ebsco.com/research-starters/history/venetian-genoese-wars/"
+      }
+    ],
+    "reserve": ["postclassic:pc-venetian-statutes-tiepolo"]
+  }
+]

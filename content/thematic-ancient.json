@@ -1,0 +1,302 @@
+[
+  {
+    "id": "egyptian-pyramids",
+    "title": "Пирамиды Египта",
+    "epoch": "early",
+    "region": "Египет",
+    "fact": "Рядом с Великой пирамидой нашли несколько ям для лодок. Под тяжёлыми известняковыми блоками в одной из них лежало разобранное деревянное судно. Реставраторы собрали его из более чем тысячи деталей: в сухом египетском грунте сохранилась даже древесина.",
+    "source": "https://gem.eg/collection/khufus-boats-museum/",
+    "reserve":["early:sneferu-smooth-pyramid"],
+    "questions": [
+      "early:giza-khufu", "early:saqqara-djoser", "early:giza-sphinx", "early:saqqara-mastabas",
+      {"id":"egyptian-pyramids-tomb","difficulty":"easy","prompt":"Для чего фараоны строили большие пирамиды Древнего царства?","options":["Для погребения правителя","Для хранения запасов зерна","Для защиты царской столицы","Для заседаний суда"],"clue":"В центре комплекса располагалась погребальная камера.","explanation":"Пирамида входила в комплекс с храмами и дорогой между ними. Обряды в храме у пирамиды продолжались и после похорон царя.","source":"https://www.metmuseum.org/ru/essays/egypt-in-the-old-kingdom-ca-2649-2150-b-c"},
+      "early:pyramid-causeway-role",
+      {"id":"egyptian-pyramids-bent","difficulty":"medium","prompt":"Что в силуэте Ломаной пирамиды Снофру объясняет её название?","options":["В верхней части наклон граней становится положе","Одна грань вогнута, а остальные плоские","Основание имеет форму трапеции","Вершина заметно смещена в сторону"],"clue":"Грани меняют угол примерно посередине высоты.","explanation":"Ломаная пирамида сохранила значительную часть гладкой наружной облицовки. Поэтому изменение наклона заметно и сегодня.","source":"https://egymonuments.gov.eg/monuments/the-bent-pyramid/"},
+      {"id":"egyptian-pyramids-workers","difficulty":"medium","prompt":"Что обнаружили археологи рядом с пирамидами Гизы и связали с жизнью их строителей?","options":["Поселение с пекарнями и мастерскими","Царский дворец с тронным залом","Подземный архив строительных чертежей","Каменоломню с железнодорожным путём"],"clue":"Большому числу работников нужно было где-то жить и получать еду.","explanation":"Раскопки в Хейт-эль-Гурабе показали, сколько хозяйственной работы стояло за стройкой. Среди находок есть остатки помещений, хлебных форм, керамики и печатей.","source":"https://aeraweb.org/projects/lost-city/"},
+      "early:senwosret-dahshur-material", "early:merenre-pyramid-text-location"
+    ]
+  },
+  {
+    "id":"egyptian-afterlife",
+    "title":"Мумии и загробный мир Египта",
+    "epoch":"early",
+    "region":"Египет",
+    "fact":"Египетские погребальные свитки составляли для конкретного человека. В папирусе писца Ани его имя вписано в заклинания, а на рисунках он сам предстаёт перед богами. Такие тексты подсказывали умершему, что сказать и как действовать на пути в загробный мир.",
+    "source":"https://artsandculture.google.com/asset/papyrus-from-the-book-of-the-dead-of-ani/UgHfZBaRoZAhvg?hl=en",
+    "reserve":["early:thebes-tutankhamun-necropolis", "early:abydos-royal-tombs"],
+    "questions":[
+      "early:dead-book", "early:early-canopic-purpose", "early:shabti-afterlife-work", "early:maat-feather-symbol", "early:osiris-sisters-resurrect", "early:natron",
+      {"id":"egyptian-afterlife-heart","difficulty":"medium","prompt":"Какую часть тела умершего взвешивали на суде Осириса согласно египетской «Книге мёртвых»?","options":["Сердце","Печень","Правую руку","Голову"],"clue":"Египтяне связывали с ней мысли и поступки человека.","explanation":"Египтяне связывали сердце с мыслями и памятью. В сцене суда чудовище Аммат ждёт у весов: оно готово поглотить сердце того, кто не выдержит испытания.","source":"https://artsandculture.google.com/asset/papyrus-from-the-book-of-the-dead-of-ani/UgHfZBaRoZAhvg?hl=en"},
+      {"id":"egyptian-afterlife-linen","difficulty":"medium","prompt":"Из какого материала делали полосы ткани, которыми оборачивали египетские мумии?","options":["Изо льна","Из хлопка","Из шерсти","Из шёлка"],"clue":"В Египте эту ткань делали из волокон стебля растения.","explanation":"Льняные полосы накладывали после высушивания и обработки тела. В несколько слоёв ткани могли вложить небольшие амулеты.","source":"https://www.amnh.org/exhibitions/mummies/egypt"},
+      "early:dummy-canopics-practice",
+      {"id":"egyptian-afterlife-nested","difficulty":"hard","prompt":"Как могли расположить гроб и каменный саркофаг внутри одной египетской гробницы?","options":["Деревянный гроб ставили внутрь каменного саркофага","Каменный саркофаг ставили внутрь деревянного гроба","Гроб ставили сверху на саркофаг","Гроб и саркофаг соединяли торцами"],"clue":"Более тяжёлая оболочка окружала более лёгкую.","explanation":"Каменный саркофаг иногда окружал деревянный гроб, в котором уже находилась мумия. Несколько оболочек одновременно защищали тело и давали больше поверхностей для надписей и изображений.","source":"https://www.amnh.org/exhibitions/mummies/egypt"}
+    ]
+  },
+  {
+    "id":"alexandrian-science",
+    "title":"Учёные и изобретатели Александрии",
+    "epoch":"classic",
+    "region":"Египет",
+    "fact":"Эратосфен оценил размеры Земли, сравнив высоту летнего Солнца в двух египетских городах. Он использовал угол тени в Александрии и расстояние до Сиены, нынешнего Асуана. Так измерение, доступное на городской улице, стало частью расчёта длины земной окружности.",
+    "source":"https://openstax.org/books/astronomy/pages/2-2-ancient-astronomy",
+    "reserve":[
+      "classic:heron-coin-water-dispenser", "classic:pappus-mathematical-collection",
+      {"id":"alexandrian-science-eratosthenes","difficulty":"hard","prompt":"Чего не хватало Эратосфену для оценки окружности Земли, когда он уже знал разницу высоты Солнца в Александрии и Сиене?","options":["Расстояния между обоими городами","Высоты Александрийского маяка","Глубины Нила у Сиены","Числа часов от восхода до полудня"],"clue":"Угол показывал, какую долю окружности занимает отрезок, но надо было узнать длину этого отрезка.","explanation":"Расстояние от Сиены до Александрии связывало угол тени с длиной дуги на поверхности Земли. Так Эратосфен получил возможность оценить полную окружность.","source":"https://openstax.org/books/astronomy/pages/2-2-ancient-astronomy"}
+    ],
+    "questions":[
+      "classic:euclid-elements-alexandria", "classic:heron-alexandria-steam-device", "classic:ctesibius-water-clock", "classic:alexandria-library-pinakes", "classic:hypatia-alexandria-teaching",
+      "classic:diophantus-arithmetica-equations", "classic:herophilus-human-anatomy", "classic:heron-altar-doors",
+      "classic:apollonius-conics-names", "classic:heron-moon-eclipse-longitude"
+    ]
+  },
+  {
+    "id":"pompeii-city",
+    "title":"Один день в Помпеях",
+    "epoch":"classic",
+    "region":"Римская Италия",
+    "fact":"При раскопках Помпей археологи заметили пустоты в затвердевшем пепле, оставшиеся на месте тел. В XIX веке Джузеппе Фиорелли начал заливать их гипсом. Так сохранившаяся в пепле форма позволила увидеть позы людей и детали одежды спустя почти два тысячелетия.",
+    "source":"https://pompeiisites.org/en/pompeii-map/analysis/the-casts/",
+    "reserve":["classic:pompeii-impluvium-rain", "classic:eumachia-venus-priestess"],
+    "questions":[
+      "classic:pompeii-vesuvius", "classic:pompeii-thermopolium", "classic:pompeii-garum-fish", "classic:pompeii-wall-campaigns", "classic:pompeii-cave-canem-warning",
+      "classic:pompeii-lava-millstones", "classic:alexander-mosaic-floor", "classic:pliny-navy-rescue",
+      "classic:pompeii-municipal-offices", "classic:pompeii-second-style-illusion"
+    ]
+  },
+  {
+    "id":"athenian-democracy",
+    "title":"Как работала афинская демократия",
+    "epoch":"classic",
+    "region":"Греция",
+    "fact":"Афиняне оставляли имена кандидатов на изгнание на обломках посуды. Среди находок есть черепки с именем полководца Фемистокла, сыгравшего важную роль в победе над персами. Военные заслуги сами по себе не защищали политика от решения сограждан.",
+    "source":"https://smarthistory.org/reframing-art-history/war-democracy-art-ancient-greece/",
+    "reserve":["classic:thirty-tyrants-sparta-support"],
+    "questions":[
+      "classic:athenian-assembly", "classic:ostracism-potsherds", "classic:athens-pnyx-assembly", "classic:athenian-metics-political-status", "classic:socrates-trial",
+      "classic:athenian-clepsydra", "classic:pericles-citizenship-parents", "classic:thrasybulus-democracy-restored",
+      "classic:athenian-kleroterion", "classic:athenian-prytaneis-rotation"
+    ]
+  },
+  {
+    "id":"rome-augustus",
+    "title":"Как Август изменил Рим",
+    "epoch":"classic",
+    "region":"Рим",
+    "fact":"Свою власть Август объяснял и через искусство. На разных портретах его показывали в тоге гражданина, в панцире полководца или с покрытой головой как жреца. Статуя передавала зрителю, какую роль император подчёркивал в конкретном месте.",
+    "source":"https://resources.metmuseum.org/resources/metpublications/pdf/Roman_Art_A_Resource_for_Educators.pdf#page=46",
+    "reserve":["classic:actium-octavian"],
+    "questions":[
+      "classic:augustus-title", "classic:augustus-cursus-publicus", "classic:livia-augustus-wife", "classic:augustus-principate-name", "classic:res-gestae-augustus-account",
+      "classic:augustus-frontier-provinces", "classic:second-triumvirate-legal-recognition",
+      {"id":"rome-augustus-actium","difficulty":"medium","prompt":"Какое последствие имела победа Октавиана над Антонием и Клеопатрой у мыса Акций?","options":["Октавиан остался без равных соперников в Риме","Сенат восстановил власть второго триумвирата","Антоний стал соправителем Октавиана","Рим потерял возможность вмешиваться в дела Египта"],"clue":"После поражения Антоний и Клеопатра лишились возможности продолжать борьбу за власть.","explanation":"После Акция Октавиан взял Александрию, а Антоний и Клеопатра погибли. Египет вошёл в состав римских владений. Октавиан смог перестроить власть, опираясь на победившую армию.","source":"https://www.metmuseum.org/art/collection/search/247993"},
+      "classic:augustus-portraits",
+      {"id":"rome-augustus-senate","difficulty":"hard","prompt":"Как Август сохранил видимость преемственности с прежней Римской республикой?","options":["Сохранил сенат и прежние должности, сосредоточив ключевые полномочия у себя","Распустил сенат и заменил его собранием солдат","Объявил все должности наследственными","Восстановил титул царя и подчинил ему выборных консулов"],"clue":"Август представлял свои действия как восстановление республики.","explanation":"Август сочетал полномочия, которые раньше принадлежали разным должностным лицам. Римляне по-прежнему видели знакомые учреждения, но важнейшие решения всё сильнее зависели от одного правителя.","source":"https://assets.press.princeton.edu/chapters/s8693.pdf#page=8"}
+    ]
+  },
+  {
+    "id":"greco-persian-wars",
+    "title":"Персы против греческих полисов",
+    "epoch":"classic",
+    "region":"Греция и Персия",
+    "fact":"В походе Ксеркса против греков у персов сражались и подданные из прибрежных областей. Одним отрядом кораблей при Саламине командовала Артемисия, правительница Галикарнаса. О её действиях известно прежде всего благодаря Геродоту, который сам происходил из этого города.",
+    "source":"https://www.iranicaonline.org/articles/salamis/",
+    "reserve":["classic:xerxes-athos-canal-purpose", "classic:artemisia-salamis", "classic:cp-final-xerxes-hydarnes"],
+    "questions":[
+      "classic:thermopylae-leonidas", "classic:herodotus-persian-wars", "classic:xerxes-athens", "classic:cp-final-plataea-performers", "classic:cfw-marathon-greek-ally",
+      "classic:xerxes-hellespont-pontoons", "classic:cp-final-salamis-narrow-water",
+      {"id":"greco-persian-wars-ionians","difficulty":"medium","prompt":"Почему некоторые греческие города выставили корабли на стороне Ксеркса у Саламина?","options":["Они входили в состав Персидской державы","Они выполняли решение афинского собрания","Их защищал союз со Спартой","Они участвовали в походе как нейтральные наблюдатели"],"clue":"Язык жителей и принадлежность города к державе не всегда совпадали.","explanation":"Во флоте Ксеркса были корабли греческих городов западного побережья Малой Азии. Их участие показывает, что в войне политические границы не совпадали с языковыми.","source":"https://www.iranicaonline.org/articles/salamis/"},
+      {"id":"greco-persian-wars-thermopylae","difficulty":"hard","prompt":"Что позволило персидскому войску обойти защитников Фермопильского прохода?","options":["Переход по горной тропе в их тыл","Захват греческого флота в проливе","Разрушение моста на пути отступления","Переправа через реку ночью"],"clue":"Основной проход остался под охраной греков.","explanation":"Горная тропа выводила к тылу защитников. Когда об обходе стало известно, часть греческих отрядов ушла. Среди оставшихся до конца были спартанцы и феспийцы.","source":"https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Herodotus/7d%2A.html"},
+      {"id":"greco-persian-wars-plataea","difficulty":"hard","prompt":"Почему после успеха греков у Саламина война с Ксерксом продолжилась на суше?","options":["Ксеркс оставил в Греции армию под командованием Мардония","Греки лишились своего сухопутного войска","На сторону персов перешла вся Спарта","Персы захватили корабли победившего греческого флота"],"clue":"Битва остановила часть сил Персии, остальные ещё оставались в Греции.","explanation":"Ксеркс ушёл из Греции после Саламина. Оставшаяся армия Мардония продолжила войну и потерпела поражение при Платеях в следующем походном сезоне.","source":"https://www.iranicaonline.org/articles/salamis/"}
+    ]
+  },
+  {
+    "id":"achaemenid-court",
+    "title":"Дворцы и дороги персидских царей",
+    "epoch":"classic",
+    "region":"Персия",
+    "fact":"Известный рассказ о Дарии и его соперниках высекли высоко на скале в Бехистуне. Сам Дарий сообщал, что историю распространяли и на других материалах. Царская версия событий могла добраться до людей, которые никогда не поднимались к монументу.",
+    "source":"https://www.iranicaonline.org/articles/achaemenid-royal-communication/",
+    "reserve":["classic:persepolis-rations", "classic:darius-statue-egypt", "classic:persepolis-elamite"],
+    "questions":[
+      "classic:satraps", "classic:royal-road", "classic:persepolis", "classic:susa-glazed-brick-art", "classic:apadana-delegations-role",
+      "classic:persepolis-pillars", "classic:achaemenid-courier-relay", "classic:susa-cedar-roof",
+      "classic:persepolis-royal-trilingual", "classic:susa-foundation-rubble"
+    ]
+  },
+  {
+    "id":"alexander-campaign",
+    "title":"Поход Александра Македонского",
+    "epoch":"classic",
+    "region":"Македония, Египет, Персия и Индия",
+    "fact":"Поход Александра оставил след и в быту городов, где его армия останавливалась. Основанная у египетского берега Александрия выросла в большой порт. Через века царские кварталы оказались частично под водой, и археологи исследуют следы древних построек с морского дна.",
+    "source":"https://whc.unesco.org/en/tentativelists/1822",
+    "reserve":["classic:gaugamela-darius-three"],
+    "questions":[
+      "classic:alexander-macedon", "classic:aristotle-alexander-tutor", "classic:cfw-alexander-replaces-persians", "classic:cp-final-gaugamela-open", "classic:susa-weddings-policy",
+      "classic:mazaeus-babylon-alexander", "classic:susa-statues-return",
+      {"id":"alexander-campaign-hyphasis","difficulty":"medium","prompt":"Почему поход Александра по Индийскому субконтиненту не продолжился за реку Гифасис?","options":["Воины отказались идти дальше","Александр погиб в первом бою у реки","Персы вновь заняли Македонию","Птолемей перешёл на сторону индийских царей"],"clue":"Решение повернуть обратно зависело от настроения армии.","explanation":"Армия уже несколько лет находилась в походе. Отказ у Гифасиса показал предел власти Александра над собственным войском вдали от Македонии.","source":"https://revistes.uab.cat/karanos/article/view/sup2-heckel"},
+      "classic:cfw-gaugamela-flat",
+      {"id":"alexander-campaign-porus","difficulty":"hard","prompt":"Как Александр поступил с царём Пором после победы над ним у реки Гидасп?","options":["Оставил ему власть и расширил его владения","Увёз его пленником в Египет","Передал его земли войску Дария","Назначил вместо него македонского царя из своей семьи"],"clue":"Бывший противник оказался полезен Александру на месте.","explanation":"По античным свидетельствам, побеждённый Пор сохранил престол и получил дополнительные территории. Эллинский полководец мог опираться на местного царя, пока его войско двигалось дальше.","source":"https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Asia/India/_Texts/OXFHOI/1/3%2A.html"}
+    ]
+  },
+  {
+    "id":"ashoka-edicts",
+    "title":"Ашока и его каменные послания",
+    "epoch":"classic",
+    "region":"Индия",
+    "fact":"На одной скале в Дхаули над строками царского обращения выступает фигура слона. Такие памятники оставались частью знакомого людям пейзажа. Копии текстов в разных областях иногда различались, поэтому историки сравнивают их между собой.",
+    "source":"https://odishatourism.gov.in/en/places/dhauli-shanti-stupa-dhauli-hills",
+    "reserve":["classic:in-final-ashoka-lumbini", "classic:in-final-ashoka-frontier-language-why", "classic:in-final-ashoka-dhauli-elephant"],
+    "questions":[
+      "classic:india-ashoka-buddhism", "classic:in-ashoka-edict-medium", "classic:in-war-kalinga-people-harm", "classic:in-final-ashoka-pillars-image", "classic:in-final-ashoka-animals",
+      "classic:in-ashoka-brahmi", "classic:in-final-ashoka-delegates", "classic:in-final-ashoka-roadshade",
+      "classic:in-ashoka-languages", "classic:in-final-ashoka-maskiname"
+    ]
+  },
+  {
+    "id":"indus-cities",
+    "title":"Города долины Инда",
+    "epoch":"early",
+    "region":"Индский субконтинент",
+    "fact":"В Дхолавире воду собирали в большие резервуары, часть которых высекли в скале. Это помогало сохранить сезонные осадки в сухом климате. В городе уцелело и необычно много каменных построек, хотя во многих других хараппских городах преобладал кирпич.",
+    "source":"https://whc.unesco.org/en/list/1645/",
+    "reserve":["early:early-harappa-shell-bangles", "early:dholavira-dressed-stone", "early:balakot-clam-shell-processing"],
+    "questions":[
+      "early:indus-drains", "early:indus-seals", "early:mohenjo-bath", "early:dholavira-reservoirs", "early:mohenjo-street-right-angles",
+      "early:harappa-weights", "early:harappa-carnelian", "early:early-lothal-bead-workshop",
+      "early:indus-inference", "early:indus-carnelian-heat-colour"
+    ]
+  },
+  {
+    "id":"qin-empire",
+    "title":"Первый император Китая",
+    "epoch":"classic",
+    "region":"Китай",
+    "fact":"Воины терракотовой армии изначально были расписаны. На раскопках красочный слой, веками скрытый в сырой земле, мог начать отслаиваться при контакте с воздухом. Поэтому работа реставраторов на месте нужна даже тогда, когда глиняная фигура на первый взгляд цела.",
+    "source":"https://www.tum.de/en/news-and-events/all-news/press-releases/details/32291",
+    "reserve":["classic:cn-liye-office-find", "classic:cn-qin-legalism", "classic:cn-lu-buwei-almanac"],
+    "questions":[
+      "classic:cn-qin-states", "classic:cn-qin-appointed-officials", "classic:cn-qin-crossbow-find", "classic:cn-meng-tian-frontier", "classic:cn-qin-entertainers",
+      "classic:cn-qin-standards", "classic:cn-shuihudi-writing", "classic:cn-qin-banliang-method",
+      "classic:cn-shuihudi-administration", "classic:cn-qin-collective-duty"
+    ]
+  },
+  {
+    "id":"han-inventions",
+    "title":"Изобретатели и ремесленники эпохи Хань",
+    "epoch":"classic",
+    "region":"Китай",
+    "fact":"В ханьской гробнице в Чэнду сохранились маленькие деревянные станки и фигурки ткачей. Благодаря этой сцене стало понятнее, как мастера управляли нитями и создавали сложные узоры. Технологию удалось восстановить по модели из погребения спустя две тысячи лет.",
+    "source":"https://www.cambridge.org/core/journals/antiquity/article/earliest-evidence-of-pattern-looms-han-dynasty-tomb-models-from-chengdu-china/50DDD53B5889E6FF4C88FD75F0271C33",
+    "reserve":["classic:cn-han-bronze-mirror", "classic:cn-lacquer-earcups", "classic:cn-safflower-dye"],
+    "questions":[
+      "classic:cn-cai-lun", "classic:cn-zhang-heng", "classic:cn-palace-lamp-function", "classic:cn-han-plow-moldboard", "classic:cn-han-rudder",
+      "classic:cn-pattern-looms", "classic:cn-brine-well-salt", "classic:cn-han-blast-iron",
+      "classic:cn-mawangdui-maps", "classic:cn-han-mirror-symbols"
+    ]
+  },
+  {
+    "id":"bronze-age-china",
+    "title":"Китай в бронзовом веке",
+    "epoch":"early",
+    "region":"Китай",
+    "fact":"В могиле Фу Хао нашли ритуальные сосуды, нефритовые изделия и оружие. О ней известно и по гадательным надписям: там она связана как с обрядами при дворе, так и с военными походами. Редкое сочетание предметов и надписей позволяет разглядеть судьбу конкретного человека.",
+    "source":"https://smarthistory.org/tomb-of-fu-hao/",
+    "questions":[
+      "early:shang-bones", "early:shang-bronze", "early:zhou-conquest", "early:sanxingdui-faces", "early:shang-chariots",
+      "early:anyang", "early:zhou-luoyang", "early:early-shi-qiang-family",
+      "early:oracle-record",
+      {"id":"bronze-age-china-piece-mold","difficulty":"hard","prompt":"Как мастера Шан переносили сложный рельеф на стенки литого бронзового сосуда?","options":["Выдавливали или прорезали рисунок на секциях глиняной формы","Наматывали проволоку поверх уже отлитого сосуда","Вдавливали в остывающий металл деревянные дощечки","Прикрепляли вырезанные узоры отдельными заклёпками"],"clue":"Узор появлялся на сосуде уже при отливке.","explanation":"Мастера собирали литейную форму из отдельных частей. Расплавленный металл заполнял пространство между внешней формой с узором и внутренним сердечником.","source":"https://asia.si.edu/explore-art-culture/interactives/casting-a-shang-bronze/"}
+    ]
+  },
+  {
+    "id":"teotihuacan-city",
+    "title":"Как был устроен Теотиуакан",
+    "epoch":"classic",
+    "region":"Центральная Мексика",
+    "fact":"План Теотиуакана до сих пор читается по его монументальной оси. Вдоль неё выстроили комплексы, которые теперь называют пирамидами Солнца и Луны и храмом Пернатого Змея. Название «Дорога мёртвых» закрепилось позднее: оно не сообщает, как жители самого города называли эту улицу.",
+    "source":"https://whc.unesco.org/en/list/414/",
+    "reserve":["classic:meso-teo-mask-blind-eyes", "classic:meso-teo-stone-standard-feathers", "classic:meso-tetitla-year-sign"],
+    "questions":[
+      "classic:meso-teo-apartments", "classic:meso-teo-serpent-tunnel", "classic:meso-teo-polychromy", "classic:meso-teo-san-juan-river-engineering", "classic:meso-teo-underground-drainage",
+      "classic:meso-teopancazco-gulf", "classic:meso-teo-maya-foreign-wall", "classic:meso-tlailotlacan-origin",
+      "classic:meso-teo-incense-molded-ornaments", "classic:meso-teo-pyrite-mirrors"
+    ]
+  },
+  {
+    "id":"zapotec-monte-alban",
+    "title":"Монте-Альбан и сапотеки",
+    "epoch":"classic",
+    "region":"Оахака",
+    "fact":"Чтобы создать главную площадь Монте-Альбана, строителям пришлось изменить саму вершину холма. Они выровняли её и разместили важные здания по краям. Площадь стала центром столицы, откуда открывается вид сразу на несколько частей долины Оахаки.",
+    "source":"https://www.metmuseum.org/it/essays/monte-albn",
+    "reserve":["classic:meso-monte-alban-elite-central", "classic:final-mesoamerica-canada-fields", "classic:meso-zapotec-cociyo-headdress"],
+    "questions":[
+      "classic:meso-zapotec-center", "classic:meso-monte-alban-capital-height", "classic:meso-zapotec-urn-maize-cobs", "classic:meso-oaxaca-elite-feather-cloaks", "classic:final-mesoamerica-till-west-walls",
+      "classic:meso-zapotec-captives", "classic:meso-monte-alban-tiered-hierarchy", "classic:meso-sola-pacific-route",
+      "classic:meso-monte-alban-conquest", "classic:meso-cuicatlan-abandoned-sites"
+    ]
+  },
+  {
+    "id":"maya-tikal",
+    "title":"Тикаль, город майя в лесах Гватемалы",
+    "epoch":"classic",
+    "region":"Мезоамерика",
+    "fact":"Анализ осадка из резервуара Тикаля показал, что жители использовали для очистки воды кварцевый песок и цеолит. Минеральный фильтр задерживал примеси. Те же свойства цеолита лежат в основе многих современных систем очистки воды.",
+    "source":"https://pmc.ncbi.nlm.nih.gov/articles/PMC7582844/",
+    "reserve":["classic:meso-tikal-ash-reservoir-deposits", "classic:meso-foliated-jaguar-regalia", "classic:meso-tikal-kan-kitam-ancestry"],
+    "questions":[
+      "classic:meso-tikal-zeolite", "classic:meso-tikal-stela31-genealogy", "classic:meso-tikal-royal-north-acropolis", "classic:meso-tikal-kings-reused-names",
+      {"id":"maya-tikal-urban","difficulty":"easy","prompt":"Какие находки показывают, что древний Тикаль был жилым городом, а не только местом церемоний?","options":["Жилые комплексы по соседству с общественными зданиями","Каменные алтари на главной площади","Царские погребения под храмами","Стелы с изображениями правителей"],"clue":"Важны постройки, где проходила повседневная жизнь горожан.","explanation":"Остатки домов встречаются и за пределами центральных площадей. Видимые над лесом храмы составляли только часть большой застройки, в которой жили семьи майя.","source":"https://whc.unesco.org/en/list/064/"},
+      "classic:meso-tikal-burial-fabric-impressions", "classic:meso-tikal-pachuca-green-glass", "classic:meso-tikal-stela-four-accession",
+      "classic:meso-tikal-stela31-warrior", "classic:meso-uaxactun-tikal-outcome-dispute"
+    ]
+  },
+  {
+    "id":"mesopotamia-cuneiform",
+    "title":"Клинопись и таблички Месопотамии",
+    "epoch":"early",
+    "region":"Месопотамия",
+    "fact":"Один из древнейших текстов, похожих на клиентскую жалобу, сохранился на табличке из Ура. Покупатель Нанни возмущался качеством меди и тем, как торговец обошёлся с его посланником. Хозяйственная запись пережила обе стороны сделки почти на четыре тысячи лет.",
+    "source":"https://www.liverpool.ac.uk/archaeology-classics-and-egyptology/blog/2025/oldest-complaint-in-the-world-british-museum/",
+    "reserve":["early:enheduanna-disk-identification", "early:limmu"],
+    "questions":[
+      "early:clay-tablets", "early:hammurabi", "early:early-kanesh-envelope", "early:early-nanni-copper", "early:early-cuneiform-model-copy",
+      "early:cylinder-seal",
+      {"id":"mesopotamia-cuneiform-wedge","difficulty":"medium","prompt":"Как писец получал след в форме клина на мягкой глине?","options":["Вдавливал край заострённой тростниковой палочки","Выцарапывал клин металлическим ножом после обжига","Прижимал к поверхности шнур, натёртый краской","Переносил буквы с металлического штампа целой строкой"],"clue":"Важна форма инструмента и сила нажима на податливую поверхность.","explanation":"Клиновидные вдавливания получались при нажатии тростниковым стилом. Сочетания таких знаков могли передавать слова и звуки разных языков.","source":"https://www.loc.gov/collections/cuneiform-tablets/about-this-collection/"},
+      {"id":"mesopotamia-cuneiform-lists","difficulty":"medium","prompt":"Что представляли собой многие учебные списки, которые переписывали месопотамские писцы?","options":["Группы знаков и слов по темам","Расписания государственных праздников","Списки должников одного квартала","Карты ведущих к городу дорог"],"clue":"Будущему писцу надо было выучить разные знаки и значения.","explanation":"Школьные списки группировали слова, например названия профессий, животных или растений. Для историков это ещё и свидетельство того, как жители Месопотамии делили окружающий мир на категории.","source":"https://oracc.museum.upenn.edu/dcclt/intro/lexical_intro.html"},
+      "early:flood-tablet", "early:uruk-administration"
+    ]
+  },
+  {
+    "id":"assyrian-palaces",
+    "title":"Цари, дворцы и столицы Ассирии",
+    "epoch":"early",
+    "region":"Северная Месопотамия",
+    "fact":"Каменные рельефы на стенах ассирийских дворцов первоначально раскрашивали. На некоторых плитах видны остатки красок, а на других их обнаруживают лишь под увеличением или при анализе. Пустые светлые стены музея передают форму фигур, но не всё впечатление от царских залов.",
+    "source":"https://www.metmuseum.org/it/essays/the-assyrian-sculpture-court",
+    "reserve":["early:early-nineveh-fall"],
+    "questions":[
+      "early:nineveh-library", "early:ashurbanipal-royal-lion-hunt",
+      {"id":"assyrian-palaces-first-capital","difficulty":"easy","prompt":"Как назывался город, ставший первой столицей Ассирии и её важным религиозным центром?","options":["Ашшур","Вавилон","Урук","Сузы"],"clue":"Город носил имя главного бога ассирийцев.","explanation":"После переноса двора в другие города Ашшур сохранил особое значение. Ассирийские цари приезжали туда на коронацию.","source":"https://archeologie.culture.gouv.fr/khorsabad/en/ashur"},
+      {"id":"assyrian-palaces-river","difficulty":"easy","prompt":"На какой реке стояли древние ассирийские столицы Ашшур и Ниневия?","options":["Тигр","Евфрат","Иордан","Нил"],"clue":"Нужна река, которая сегодня протекает через Мосул.","explanation":"Ашшур и Ниневия лежали на Тигре. Ниневия выросла у переправы и впоследствии стала резиденцией царя Синаххериба.","source":"https://whc.unesco.org/en/tentativelists/1465/"},
+      {"id":"assyrian-palaces-baked","difficulty":"easy","prompt":"Что использовали в качестве основного строительного материала стен ассирийских дворцов?","options":["Кирпич из высушенной глины","Сплошные плиты из белого мрамора","Панели из литой бронзы","Крупные блоки из песчаника"],"clue":"Такие блоки формовали из местного грунта.","explanation":"Стены поднимали из сырцового кирпича. Их могли белить гипсом, а часть внутренних поверхностей закрывали рельефными каменными плитами.","source":"https://www.getty.edu/art/exhibitions/assyria/downloads/assyria_gallery_text.pdf#page=4"},
+      "early:nimrud-reliefs", "early:lamassu-five-legs", "early:lachish-palace-relief",
+      "early:jerwan-aqueduct", "early:nimrud-capital-ashurnasirpal"
+    ]
+  },
+  {
+    "id":"early-buddhist-art",
+    "title":"Как создавали буддийские памятники Индии",
+    "epoch":"classic",
+    "region":"Индийский субконтинент",
+    "fact":"В Санчи сюжеты на каменных воротах читаются как рассказы в картинках. В некоторых сценах присутствие Будды передавали через символы, например дерево, колесо или следы. Человек, знакомый с преданием, узнавал эпизод по его деталям.",
+    "source":"https://whc.unesco.org/en/documents/9442",
+    "reserve":["classic:in-enlightenment-bodhi-tree", "classic:in-amaravati-limestone", "classic:in-amara-ayaka"],
+    "questions":[
+      "classic:india-sanchi-relics", "classic:india-ajanta-caves", "classic:in-vihara-cells", "classic:in-buddha-riderless-horse", "classic:in-buddhapada-form",
+      "classic:in-karla-wooden-ribs", "classic:in-sanchi-donors", "classic:in-bharhut-jatakas",
+      "classic:in-gandhara-drum-panel-function", "classic:in-final-ajanta-mud-layer"
+    ]
+  }
+]

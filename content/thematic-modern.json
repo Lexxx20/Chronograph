@@ -1,0 +1,983 @@
+[
+  {
+    "id": "reformation-europe",
+    "title": "Реформация раскалывает Европу",
+    "epoch": "modern",
+    "region": "Европа",
+    "fact": "Тезисы Лютера были подготовлены на латыни для диспута. Печатники размножили их в разных городах, текст перевели на немецкий, и спор вышел за пределы университетов. Вскоре полемику читали в виде коротких и сравнительно дешёвых брошюр, которые можно было пересылать и обсуждать публично.",
+    "source": "https://www.loc.gov/item/2021667736/",
+    "questions": [
+      "Кто обнародовал «95 тезисов», с которыми связывают начало Реформации?|",
+      "Как назывался католический собор, открывшийся в 1545 году в ответ на вызовы Реформации?|",
+      "Как называют массовое убийство гугенотов, начавшееся в Париже в августе 1572 года?|",
+      {
+        "id": "reformation-europe-nantes",
+        "difficulty": "easy",
+        "prompt": "Как назывался эдикт Генриха IV, который помог прекратить религиозные войны во Франции?",
+        "options": [
+          "Нантский эдикт",
+          "Эдикт Фонтенбло",
+          "Вормсский эдикт",
+          "Миланский эдикт"
+        ],
+        "clue": "Закон назван по городу на Луаре в западной Франции.",
+        "explanation": "Нантский эдикт дал французским гугенотам ограниченное право на богослужение и помог завершить религиозные войны. Когда Людовик XIV отменил эдикт, многие протестанты покинули Францию.",
+        "source": "https://museeprotestant.org/en/notice/ledit-de-nantes/"
+      },
+      {
+        "id": "reformation-europe-revocation",
+        "difficulty": "easy",
+        "prompt": "При каком французском короле издали эдикт Фонтенбло и отменили права, дарованные гугенотам Нантским эдиктом?",
+        "options": [
+          "Людовик XIV",
+          "Генрих IV",
+          "Людовик XVI",
+          "Карл IX"
+        ],
+        "clue": "При нём Версаль стал главной резиденцией французского двора.",
+        "explanation": "Нантский эдикт дал французским гугенотам ограниченное право на богослужение и помог завершить религиозные войны. Когда Людовик XIV отменил эдикт, многие протестанты покинули Францию.",
+        "source": "https://museeprotestant.org/en/notice/the-edict-of-fontainebleau-or-the-revocation-1685/"
+      },
+      "Против какого решения выступили князья и города на рейхстаге в Шпайере?|",
+      "Против какой практики Лютер выступил в «95 тезисах»?|",
+      {
+        "id": "reformation-europe-print",
+        "difficulty": "medium",
+        "prompt": "Что помогло сторонникам и противникам Реформации быстро распространить свои доводы?",
+        "options": [
+          "Печатные листки и брошюры",
+          "Выступления в одной городской ратуше",
+          "Рукописные экземпляры для епископов",
+          "Ежегодная рассылка соборных протоколов"
+        ],
+        "clue": "Текст можно было изготовить сразу во множестве экземпляров.",
+        "explanation": "Печатники выпускали и тексты реформаторов, и возражения их оппонентов. Короткие брошюры обращались к более широкой аудитории, чем богословские трактаты для специалистов.",
+        "source": "https://www.deutschlandmuseum.de/en/history/the-reformation/"
+      },
+      "Что Вормсский эдикт предписывал в отношении Мартина Лютера после его отказа отречься от написанного?|",
+      "Что Тридентский собор подтвердил в споре об источниках вероучения?|"
+    ],
+    "reserve": [
+      "В каком городе Мартин Лютер предстал перед имперским рейхстагом в 1521 году?|",
+      {
+        "id": "reformation-europe-augsburg",
+        "difficulty": "hard",
+        "prompt": "Для какой ветви протестантизма Аугсбургский мир установил правовое признание в Священной Римской империи?",
+        "options": [
+          "Лютеранство",
+          "Кальвинизм",
+          "Анабаптизм",
+          "Англиканство"
+        ],
+        "clue": "Кальвинизм признали в Священной Римской империи позднее, по Вестфальскому миру.",
+        "explanation": "Договор позволял правителям имперских земель выбирать между католицизмом и лютеранством. Кальвинизм остался за рамками соглашения, поэтому мир лишь на время снизил религиозное напряжение.",
+        "source": "https://germanhistorydocs.org/en/from-the-reformations-to-the-thirty-years-war-1500-1648/the-religious-peace-of-augsburg-september-25-1555"
+      }
+    ]
+  },
+  {
+    "id": "tokugawa-edo",
+    "title": "Япония сёгунов Токугава",
+    "epoch": "modern",
+    "region": "Япония",
+    "fact": "По дорогам к Эдо шли длинные праздничные процессии князей. В свите даймё из Сацума иногда показывали предметы и людей из королевства Рюкю. Это производило впечатление на зрителей и помогало княжескому дому демонстрировать связи с территориями за пределами Японии.",
+    "source": "https://www.cambridge.org/core/journals/transactions-of-the-royal-historical-society/article/alternate-attendance-parades-in-the-japanese-domain-of-satsuma-seventeenth-to-eighteenth-centuries-pottery-power-and-foreign-spectacle/84445DF1B871376EF7B20A5084863AAB",
+    "questions": [
+      "modern:editorial:em-as-edo-tokyo-name",
+      "modern:editorial:em-as-rangaku-translation",
+      "modern:editorial:em-as-edo-porcelain-global",
+      "modern:editorial:em-as-ukiyoe-street-stars",
+      "modern:editorial:em-as-netsuke-use",
+      "modern:editorial:em-as-kabuki-actor-rules",
+      "modern:editorial:em-as-shamisen-edo-stage",
+      {
+        "id": "tokugawa-edo-post-towns",
+        "difficulty": "medium",
+        "prompt": "Что получали придорожные станции в эпоху поездок князей к сёгуну?",
+        "options": [
+          "Постояльцев и спрос на услуги",
+          "Право самим назначать даймё",
+          "Монополию на европейские товары",
+          "Льготу на любую морскую торговлю"
+        ],
+        "clue": "По дороге свите надо было где-то спать и восстанавливать запасы.",
+        "explanation": "Почтовые станции на больших дорогах обслуживали не только курьеров: регулярное движение княжеских свит стимулировало гостиницы, перевозки и местную торговлю.",
+        "source": "https://www.nippon.com/en/articles/-/13670"
+      },
+      "Чего требовала от даймё система «санкин котай»?|",
+      "Какой торговый канал Япония сохранила для европейцев при ограничениях сёгуната Токугава?|"
+    ],
+    "reserve": [
+      "modern:editorial:em-as-dejima-island-shape",
+      "Чью деятельность регулировал свод «Букэ сёхатто», введённый при ранних Токугава?|"
+    ]
+  },
+  {
+    "id": "spanish-conquest",
+    "title": "Падение столиц ацтеков и инков",
+    "epoch": "modern",
+    "region": "Мезоамерика и Анды",
+    "fact": "Остатки Главного храма ацтеков долго скрывались под улицами Мехико. Раскопки резко ускорились после того, как рабочие электросетей обнаружили каменный диск с богиней Койольшауки. Находка помогла определить, где под современным городом лежит основание храмового комплекса.",
+    "source": "https://lugares.inah.gob.mx/en/node/4463",
+    "questions": [
+      "Какой город был центром империи инков до испанского завоевания?|",
+      "Какой город стал столицей Новой Испании на месте Теночтитлана?|",
+      "modern:editorial:em-am-cortes-capital-siege",
+      "modern:editorial:em-am-tenoch-epidemic",
+      "modern:editorial:em-am-pizarro-american-empire",
+      "modern:editorial:em-am-cuauhtemoc-action",
+      "Как называли верховного правителя Теночтитлана?|",
+      "Какой претендент на инкский престол встретился с Писарро в Кахамарке?|",
+      "Какой внутренний конфликт ослабил империю инков незадолго до пленения Атауальпы?|",
+      "modern:editorial:em-am-texcoco-vessels"
+    ],
+    "reserve": [
+      "modern:editorial:em-am-tlaxcala-chooses"
+    ]
+  },
+  {
+    "id": "american-revolution",
+    "title": "Как американские колонии добились независимости",
+    "epoch": "modern",
+    "region": "Северная Америка",
+    "fact": "Война за независимость породила сеть разведчиков, работавших в занятом британцами Нью-Йорке и вокруг него. Чтобы письмо выглядело обыденным, секретное сообщение наносили невидимыми чернилами. У Вашингтона были отдельные инструкции по применению такого состава.",
+    "source": "https://www.mountvernon.org/george-washington/the-revolutionary-war/spying-and-espionage/spy-techniques-of-the-revolutionary-war",
+    "questions": [
+      {
+        "id": "american-revolution-declaration",
+        "difficulty": "easy",
+        "prompt": "Каким документом тринадцать колоний объявили, что больше не подчиняются британской короне?",
+        "options": [
+          "Декларацию независимости",
+          "Конституцию США",
+          "Билль о правах",
+          "Мэйфлауэрское соглашение"
+        ],
+        "clue": "Основным автором проекта был Томас Джефферсон.",
+        "explanation": "Декларация объясняла разрыв колоний с британской короной через идею естественных прав. Война продолжалась ещё несколько лет, а Великобритания признала независимость США в Парижском мире 1783 года.",
+        "source": "https://www.archives.gov/milestone-documents/declaration-of-independence"
+      },
+      "modern:editorial:em-am-washington-commander",
+      "modern:editorial:em-am-france-official-ally",
+      "modern:editorial:em-am-lexington-concord-events",
+      "modern:editorial:em-am-peace-recognition",
+      "modern:editorial:em-am-paine-common-sense",
+      "modern:editorial:em-am-chesapeake-fleet-purpose",
+      "modern:editorial:em-am-valley-forge-conditions",
+      "modern:editorial:em-am-goddard-declaration-names",
+      "modern:editorial:em-am-burgoyne-hudson-plan"
+    ],
+    "reserve": [
+      "modern:editorial:em-am-lafayette-side",
+      "modern:editorial:em-am-france-war-global",
+      "modern:editorial:em-am-war-after-yorktown"
+    ]
+  },
+  {
+    "id": "peter-reforms",
+    "title": "Пётр I: от школы навигации до Сената",
+    "epoch": "modern",
+    "region": "Российское царство и империя",
+    "fact": "Выбирая новый шрифт для светских книг, Пётр I сам работал с пробными отпечатками: вычёркивал лишние варианты знаков и оставлял нужные. Церковные издания продолжали печатать старой кириллицей. Такое разделение сразу заметно, если положить два издания рядом.",
+    "source": "https://www.prlib.ru/item/315769",
+    "questions": [
+      {
+        "id": "peter-reforms-poltava",
+        "difficulty": "easy",
+        "prompt": "Какая победа войск Петра I стала переломом Северной войны со Швецией?",
+        "options": [
+          "В Полтавском",
+          "В Бородинском",
+          "В Синопском",
+          "В Чесменском"
+        ],
+        "clue": "Событие относится к Северной войне.",
+        "explanation": "Армия Петра I разбила шведские войска Карла XII. Король бежал во владения Османской империи. Полтава стала переломом Северной войны: возможность Швеции вернуть инициативу резко уменьшилась.",
+        "source": "https://academic.oup.com/reference/62399/reference-article-abstract/555387517"
+      },
+      "modern:editorial:em-ru-civil-type-use",
+      "modern:editorial:em-ru-kunstkamera-collection",
+      "modern:editorial:em-ru-recruit-army-change",
+      "modern:editorial:em-ru-vedomosti-public-print",
+      "modern:editorial:em-ru-narva-recovery",
+      "modern:editorial:em-ru-colleges-purpose",
+      "modern:editorial:em-ru-procurator-senate",
+      "Какие виды государственной службы охватывала Табель о рангах Петра I?|",
+      "modern:editorial:em-ru-nystadt-transfer"
+    ],
+    "reserve": [
+      "Какой город Пётр I основал в устье Невы?|",
+      "modern:editorial:em-ru-kunst-library-link",
+      "modern:editorial:em-ru-nikonov-secret-vessel"
+    ]
+  },
+  {
+    "id": "catherine-court",
+    "title": "Двор и реформы Екатерины II",
+    "epoch": "modern",
+    "region": "Российская империя",
+    "fact": "Коллекция для будущего Эрмитажа пополнялась целыми собраниями. Одно из них принадлежало семейству британского премьера Роберта Уолпола и раньше находилось в загородном доме Хоутон-холл. После продажи в Россию вывезли более двухсот картин.",
+    "source": "https://www.ngv.vic.gov.au/wp-content/uploads/2015/07/Hermitage_Labels.pdf#page=165",
+    "questions": [
+      "Кто взошёл на российский престол после свержения Петра III?|",
+      "Начало какому музею положила коллекция живописи, приобретённая Екатериной II?|",
+      "modern:editorial:em-ru-pugachev-imposture",
+      "modern:editorial:em-ru-smolny-who",
+      "modern:editorial:em-ru-catherine-variolation",
+      "modern:editorial:em-ru-nakaz-purpose",
+      "modern:editorial:em-ru-cath-local-courts",
+      {
+        "id": "catherine-court-voltaire-library",
+        "difficulty": "medium",
+        "prompt": "Какое приобретение Екатерины II сохранило книги Вольтера единым собранием?",
+        "options": [
+          "Покупка его личной библиотеки",
+          "Покупка печатного станка его издателя",
+          "Приобретение театра, где шли его пьесы",
+          "Покупка дома, где он родился"
+        ],
+        "clue": "Вещи передали из поместья философа в Петербург.",
+        "explanation": "На многих книгах остались следы чтения — пометы, подчёркивания и закладки. Сохранённое целиком собрание помогает исследовать, что и как читал Вольтер.",
+        "source": "https://nlr.ru/voltaire/RA417/history-library-Voltaire"
+      },
+      "modern:editorial:em-ru-nakaz-montesquieu",
+      "modern:editorial:em-ru-public-welfare-prikaz"
+    ],
+    "reserve": [
+      "modern:editorial:em-ru-city-charter-body",
+      "modern:editorial:em-ru-alaska-orthodox-mission",
+      "modern:editorial:em-ru-catherine-variolation-difference"
+    ]
+  },
+  {
+    "id": "early-modern-astronomy",
+    "title": "Как телескоп изменил карту неба",
+    "epoch": "modern",
+    "region": "Европа и Северная Америка",
+    "fact": "Публикуя открытие четырёх крупных спутников Юпитера, Галилей попробовал назвать их «звёздами Медичи». Посвящение одному из влиятельнейших домов Италии было способом заручиться покровительством и получить возможность заниматься исследованиями при дворе.",
+    "source": "https://www.nasa.gov/general/415-years-ago-astronomer-galileo-discovers-jupiters-moons/",
+    "questions": [
+      "modern:editorial:em-eu-galileo-jupiter-moons",
+      "modern:editorial:em-eu-kepler-orbit-shape",
+      {
+        "id": "early-modern-astronomy-telescope",
+        "difficulty": "easy",
+        "prompt": "Какой прибор Галилей направил на ночное небо, чтобы рассмотреть спутники Юпитера?",
+        "options": [
+          "Телескоп",
+          "Астролябию",
+          "Армиллярную сферу",
+          "Секстант"
+        ],
+        "clue": "Предметы выглядели в нём крупнее.",
+        "explanation": "Галилей усовершенствовал уже известную подзорную трубу и описывал положения замеченных небесных тел из ночи в ночь. Это помогло увидеть, что наблюдаемые точки связаны с Юпитером.",
+        "source": "https://www.nasa.gov/general/415-years-ago-astronomer-galileo-discovers-jupiters-moons/"
+      },
+      "modern:editorial:em-eu-halley-astronomer-role",
+      "modern:editorial:em-eu-huygens-saturn-ring",
+      "modern:editorial:em-eu-galileo-moon-relief",
+      "modern:editorial:em-eu-galileo-venus-phases",
+      "modern:editorial:em-eu-newton-reflector-mirror",
+      "modern:editorial:em-am-rittenhouse-transit",
+      {
+        "id": "early-modern-astronomy-comet",
+        "difficulty": "hard",
+        "prompt": "Почему возвращение кометы Галлея после его смерти стало научным событием?",
+        "options": [
+          "Оно подтвердило предсказание повторного появления кометы",
+          "Оно доказало, что кометы светятся собственным светом",
+          "Оно позволило впервые увидеть кратеры Луны",
+          "Оно показало, что все кометы появляются каждый год"
+        ],
+        "clue": "Астроном счёл несколько описаний наблюдениями одного и того же тела.",
+        "explanation": "Галлей вычислил траектории для комет из старых наблюдений и счёл некоторые из них одной кометой. Её возвращение поддержало объяснение движения таких тел с помощью тяготения.",
+        "source": "https://www.nationalacademies.org/read/10751/chapter/13"
+      }
+    ],
+    "reserve": [
+      "modern:editorial:em-eu-newton-light-prism",
+      "modern:editorial:em-eu-galileo-milky-way-stars"
+    ]
+  },
+  {
+    "id": "pacific-routes",
+    "title": "Как европейцы проложили пути через Тихий океан",
+    "epoch": "modern",
+    "region": "Тихоокеанский регион",
+    "fact": "Команда первой кругосветной экспедиции записывала день за днём. На островах Зелёного Мыса выяснилось, что по местному счёту уже четверг, тогда как на корабле числилась среда. В непрерывном движении на запад экипаж накопил разницу в целые сутки.",
+    "source": "https://webspace.science.uu.nl/~gent0113/idl/idl_discovery.htm",
+    "questions": [
+      "modern:editorial:em-am-magellan-strait",
+      "modern:editorial:em-am-cook-search",
+      "modern:editorial:em-am-cabrillo-coast",
+      "Чьё имя носит пролив между Чукоткой и Аляской?|",
+      {
+        "id": "pacific-routes-victoria",
+        "difficulty": "easy",
+        "prompt": "Какое судно из флотилии Магеллана вернулось в Испанию после кругосветного плавания?",
+        "options": [
+          "«Виктория»",
+          "«Тринидад»",
+          "«Консепсьон»",
+          "«Сантьяго»"
+        ],
+        "clue": "До Испании корабль довёл Хуан Себастьян Элькано.",
+        "explanation": "«Виктория» вернулась из пяти кораблей, вышедших с Магелланом. После его гибели часть команды продолжила путь на запад и вышла из Индийского океана в Атлантический.",
+        "source": "https://artsandculture.google.com/story/the-first-ships-to-circumnavigate-the-globe-fundacion-elkano/qQUBY6gpsDqhKQ?hl=en"
+      },
+      "modern:editorial:em-am-magellan-employer",
+      "modern:editorial:em-eu-cook-k1-at-sea",
+      "modern:editorial:em-as-urdaneta-return-acapulco",
+      "modern:editorial:em-as-urdaneta-pacific-prior-experience",
+      "modern:editorial:em-eu-cook-transit-venus-site"
+    ],
+    "reserve": [
+      "modern:editorial:em-am-bering-land",
+      "modern:editorial:em-ru-steller-wintering",
+      "modern:editorial:em-ru-aleuts-map-pelts"
+    ]
+  },
+  {
+    "id": "french-revolution",
+    "title": "Французская революция",
+    "epoch": "modern",
+    "region": "Франция",
+    "fact": "На заседание, с которого началась новая французская конституционная традиция, депутаты попали в зал для игры в мяч: их обычное помещение оказалось закрыто. Клятва продолжать работу прозвучала среди стен спортивного зала, и именно он стал одним из символов революции.",
+    "source": "https://en.chateauversailles.fr/discover/history/key-dates/jeu-paume-oath-1789",
+    "questions": [
+      {
+        "id": "french-revolution-bastille",
+        "difficulty": "easy",
+        "prompt": "Какую парижскую крепость взяли в начале Французской революции?",
+        "options": [
+          "Бастилию",
+          "Венсенский замок",
+          "Дворец Тюильри",
+          "Дворец Пале-Рояль"
+        ],
+        "clue": "Эта крепость служила тюрьмой.",
+        "explanation": "Парижане искали оружие и порох, а взятие Бастилии быстро превратилось в символ падения королевского произвола.",
+        "source": "https://www.assemblee-nationale.fr/dyn/histoire-et-patrimoine/revolution-francaise"
+      },
+      {
+        "id": "french-revolution-estates",
+        "difficulty": "easy",
+        "prompt": "Как называлось собрание трёх сословий, созванное Людовиком XVI в начале революции?",
+        "options": [
+          "Генеральные штаты",
+          "Национальный конвент",
+          "Совет пятисот",
+          "Якобинский клуб"
+        ],
+        "clue": "Духовенство, дворянство и третье сословие имели собственных депутатов.",
+        "explanation": "Король созвал Генеральные штаты в надежде решить финансовый кризис. Спор о голосовании перерос в борьбу за то, кто вправе говорить от имени всей нации.",
+        "source": "https://en.chateauversailles.fr/discover/history/key-dates/versailles-heart-french-revolution"
+      },
+      {
+        "id": "french-revolution-rights",
+        "difficulty": "easy",
+        "prompt": "Какой документ революции провозгласил, что люди рождаются свободными и равными в правах?",
+        "options": [
+          "Декларация прав человека и гражданина",
+          "Конкордат с папой",
+          "Гражданский кодекс Наполеона",
+          "Конституционная хартия Бурбонов"
+        ],
+        "clue": "Название документа говорит о правах личности.",
+        "explanation": "Декларация закрепила свободу, равенство перед законом и принцип суверенитета нации. Само провозглашение этих норм ещё не дало равных политических прав всем жителям.",
+        "source": "https://www.elysee.fr/en/french-presidency/the-declaration-of-the-rights-of-man-and-of-the-citizen.md"
+      },
+      {
+        "id": "french-revolution-court-retreat",
+        "difficulty": "easy",
+        "prompt": "Куда парижане заставили королевскую семью переехать из Версаля?",
+        "options": [
+          "В Париж",
+          "В Лион",
+          "В Бордо",
+          "В Реймс"
+        ],
+        "clue": "Поход на Версаль начался в столице.",
+        "explanation": "В походе важную роль сыграли парижанки, возмущённые нехваткой хлеба. После возвращения двора в Париж король оказался ближе к центру революционных событий.",
+        "source": "https://en.chateauversailles.fr/discover/history/key-dates/versailles-heart-french-revolution"
+      },
+      {
+        "id": "french-revolution-king",
+        "difficulty": "easy",
+        "prompt": "Какой монарх правил Францией в начале революции?",
+        "options": [
+          "Людовик XVI",
+          "Людовик XIV",
+          "Людовик XVIII",
+          "Карл X"
+        ],
+        "clue": "Именно он в итоге предстал перед судом Конвента.",
+        "explanation": "Людовик XVI сначала оставался королём при новой конституции. После падения монархии депутаты Конвента судили его как гражданина Луи Капета.",
+        "source": "https://www.assemblee-nationale.fr/dyn/histoire-et-patrimoine/revolution-francaise"
+      },
+      {
+        "id": "french-revolution-regime",
+        "difficulty": "medium",
+        "prompt": "Какой строй сохраняла первая конституция Французской революции?",
+        "options": [
+          "Конституционную монархию",
+          "Парламентскую республику",
+          "Военную диктатуру",
+          "Неограниченную монархию"
+        ],
+        "clue": "У страны оставался король с ограниченными полномочиями.",
+        "explanation": "Первая конституция разделила законодательную и исполнительную власть. Король сохранил исполнительные полномочия, но его власть ограничивал принятый порядок.",
+        "source": "https://www.elysee.fr/la-presidence/la-constitution-du-3-septembre-1791"
+      },
+      {
+        "id": "french-revolution-legitimacy",
+        "difficulty": "medium",
+        "prompt": "Кому, согласно Декларации прав человека и гражданина, принадлежит верховная власть?",
+        "options": [
+          "Нации",
+          "Королю по праву рождения",
+          "Трём сословиям по отдельности",
+          "Духовенству"
+        ],
+        "clue": "В документе источник власти связан с народом как политическим целым.",
+        "explanation": "Принцип национального суверенитета менял основание власти. Полномочия должностного лица должны были восходить к нации, а не к наследственному праву.",
+        "source": "https://www.elysee.fr/en/french-presidency/the-declaration-of-the-rights-of-man-and-of-the-citizen.md"
+      },
+      {
+        "id": "french-revolution-convention",
+        "difficulty": "medium",
+        "prompt": "Какой орган упразднил монархию и положил начало Первой французской республике?",
+        "options": [
+          "Национальный конвент",
+          "Генеральные штаты",
+          "Директория",
+          "Императорский сенат"
+        ],
+        "clue": "Его избрали после свержения королевской власти в Париже.",
+        "explanation": "После падения Тюильри избрали новое собрание. Конвент отменил монархию и затем рассматривал дело Людовика XVI.",
+        "source": "https://www.assemblee-nationale.fr/dyn/histoire-et-patrimoine/revolution-francaise"
+      },
+      {
+        "id": "french-revolution-directory",
+        "difficulty": "hard",
+        "prompt": "Как после падения якобинцев устроили исполнительную власть Директории?",
+        "options": [
+          "Её поручили коллегии из пяти директоров",
+          "Её снова передали королю с правом вето",
+          "Её поручили двум наследственным консулам",
+          "Её соединили с председательством в суде"
+        ],
+        "clue": "Название режима относится к коллегиальному органу.",
+        "explanation": "Конституция третьего года разделила власть между двумя законодательными советами и пятью директорами. Конструкция должна была мешать сосредоточению полномочий в одних руках.",
+        "source": "https://www.elysee.fr/la-presidence/la-constitution-du-5-fructidor-an-iii-22-aout-1795"
+      },
+      {
+        "id": "french-revolution-veto",
+        "difficulty": "hard",
+        "prompt": "Каким средством первая революционная конституция позволяла королю задержать принятие закона?",
+        "options": [
+          "Отлагательным вето",
+          "Пожизненным запретом законопроекта",
+          "Роспуском собрания по первому требованию",
+          "Правом самому назначить новый суд по закону"
+        ],
+        "clue": "Полномочие выигрывало время и имело пределы.",
+        "explanation": "Отказ короля утвердить решение мог отсрочить его вступление в силу. Противостояние вокруг такого вето стало одним из признаков конфликта монархии с революционным собранием.",
+        "source": "https://www.elysee.fr/la-presidence/la-constitution-du-3-septembre-1791"
+      }
+    ]
+  },
+  {
+    "id": "meiji-transformation",
+    "title": "Реставрация Мэйдзи и новая Япония",
+    "epoch": "late",
+    "region": "Япония",
+    "fact": "В состав миссии Ивакуры вошли пять девочек, которых отправили учиться в США. Одной из них была Цуда Умэко. Вернувшись в Японию, она занялась образованием женщин и открыла школу, из которой вырос современный Университет Цуда.",
+    "source": "https://www.tsuda.ac.jp/aboutus/history/index.html",
+    "questions": [
+      "Как называется восстановление императорской власти в Японии в 1868 году?|",
+      "late:editorial:xix-as-satsuma-rebels",
+      "late:editorial:xix-as-meiji-prefectures",
+      "late:editorial:xix-as-japan-industries",
+      "late:editorial:xix-as-brunton-lighthouse",
+      "late:editorial:xix-as-saigo-sides",
+      "late:editorial:xix-as-meiji-draft-who",
+      "late:editorial:xix-as-iwakura-study",
+      "Какой институт уступил политическую власть при Реставрации Мэйдзи?|",
+      {
+        "id": "meiji-transformation-treaties",
+        "difficulty": "hard",
+        "prompt": "Какой дипломатической цели миссия Ивакуры не достигла в поездке по США и Европе?",
+        "options": [
+          "Досрочного пересмотра неравноправных договоров",
+          "Первого установления отношений Японии с США",
+          "Вступления Японии в европейскую таможенную систему",
+          "Подписания оборонительного союза с Великобританией"
+        ],
+        "clue": "Соглашения оставляли иностранцам особые права.",
+        "explanation": "Поездка помогла изучить зарубежные учреждения, но попытки начать пересмотр договоров не увенчались успехом. Япония добилась новых условий позже, после длительных переговоров и правовых реформ.",
+        "source": "https://www.u-tokyo.ac.jp/en/whyutokyo/indpt_meiji_018.html"
+      }
+    ],
+    "reserve": [
+      "late:editorial:xix-as-tsuda-child-study",
+      "Из какой страны в Японию ввозили вагоны в первые годы эпохи Мэйдзи?|"
+    ]
+  },
+  {
+    "id": "napoleonic-europe",
+    "title": "Наполеон и Европа",
+    "epoch": "late",
+    "region": "Европа",
+    "fact": "Наполеоновскую двууголку легко узнать по силуэту. Он обычно носил её поперёк головы, хотя многие офицеры носили такие шляпы углами вперёд и назад. Вместе с простым серым сюртуком эта манера превратилась в узнаваемый знак императора.",
+    "source": "https://www.mbam.qc.ca/en/works/46244/",
+    "questions": [
+      {
+        "id": "napoleonic-europe-austerlitz",
+        "difficulty": "easy",
+        "prompt": "Какое сражение Наполеоновских войн вошло в историю как «битва трёх императоров»?",
+        "options": [
+          "При Аустерлице",
+          "При Ватерлоо",
+          "При Лейпциге",
+          "При Бородине"
+        ],
+        "clue": "Сражение произошло в 1805 году в Моравии.",
+        "explanation": "Французская армия заняла Праценские высоты и рассекла силы России и Австрии. Австрия заключила мир во Пресбурге, а в следующем году прекратила существование Священная Римская империя.",
+        "source": "https://www.napoleon.org/en/history-of-the-two-empires/close-up/a-close-up-on-the-epoch-making-battle-of-austerlitz"
+      },
+      {
+        "id": "napoleonic-europe-waterloo",
+        "difficulty": "easy",
+        "prompt": "Какое поражение положило конец возвращению Наполеона к власти, которое называют Ста днями?",
+        "options": [
+          "При Ватерлоо",
+          "При Аустерлице",
+          "При Йене",
+          "При Маренго"
+        ],
+        "clue": "После поражения Наполеона сослали на остров Святой Елены.",
+        "explanation": "Англо-союзная армия Веллингтона и прусские войска Блюхера разбили Наполеона. Его возвращение к власти, известное как Сто дней, закончилось отречением и ссылкой на Святую Елену.",
+        "source": "https://www.nam.ac.uk/explore/battle-waterloo"
+      },
+      "Куда отправили Наполеона после поражения при Ватерлоо?|",
+      "late:editorial:xix-eu-continental-blockade-market",
+      "late:editorial:xix-eu-code-civil-law",
+      "late:editorial:xix-eu-bonaparte-kingdom",
+      "late:editorial:xix-eu-tilsit-prussia-france",
+      "late:editorial:xix-eu-portugal-blockade",
+      "late:editorial:xix-eu-warsaw-duchy-origin",
+      {
+        "id": "napoleonic-europe-bourbons",
+        "difficulty": "hard",
+        "prompt": "Какой порядок зафиксировала хартия Людовика XVIII при первом возвращении Бурбонов?",
+        "options": [
+          "Монархию с двумя законодательными палатами",
+          "Неограниченную монархию без представительного органа",
+          "Режим одного диктатора с военным советом",
+          "Республику с выборным президентом"
+        ],
+        "clue": "Монархия вернулась уже после революции и империи.",
+        "explanation": "Хартия вернула короля, сохранив ряд гражданских свобод и создав две палаты. Людовик XVIII при этом представлял хартию как дар монарха, а не уступку нации.",
+        "source": "https://www.assemblee-nationale.fr/dyn/histoire-et-patrimoine/restauration/la-charte-constitutionnelle"
+      }
+    ],
+    "reserve": [
+      "late:editorial:xix-eu-vienna-restore",
+      "late:editorial:xix-eu-waterloo-return-france"
+    ]
+  },
+  {
+    "id": "railways-century",
+    "title": "Как железные дороги изменили XIX век",
+    "epoch": "late",
+    "region": "Европа, Россия и Северная Америка",
+    "fact": "У часов над входом в старую биржу Бристоля есть две минутные стрелки. Они показывают местное время и время Гринвича. Железнодорожное расписание сделало разницу между городскими часами практической проблемой, которую пришлось решать переходом к общему времени.",
+    "source": "https://www.networkrail.co.uk/wp-content/uploads/2025/10/Timepiece-Designing-Modern-Time.pdf#page=32",
+    "questions": [
+      "Какие города связала Николаевская железная дорога?|",
+      "late:editorial:xix-ru-extra-transsib-corridor",
+      "late:editorial:xix-eu-steam-underground",
+      "late:editorial:xix-am-promontory-railway-joins",
+      "late:editorial:xix-am-fleming-train-time",
+      "late:editorial:xix-ru-cherep-freight",
+      "late:editorial:xix-am-rail-chinese-sierra",
+      "late:editorial:xix-ru-extra-obruch-geology-siberia",
+      "late:editorial:xix-am-pullman-federal-mail",
+      {
+        "id": "railways-century-gauge",
+        "difficulty": "hard",
+        "prompt": "В чём была проблема, если в XIX веке встречались железные дороги с разной шириной колеи?",
+        "options": [
+          "Вагоны одной линии не могли продолжить путь по другой без специальных мер",
+          "У обеих линий становилось невозможно вести единое расписание",
+          "По узкой линии нельзя было перевозить пассажиров",
+          "По широкой линии нельзя было отправлять вагоны одновременно"
+        ],
+        "clue": "У вагона расстояние между колёсами рассчитано на конкретный путь.",
+        "explanation": "В местах стыка двух систем пассажирам приходилось пересаживаться, а грузы перегружать. Для совместимости некоторые участки перестраивали или укладывали дополнительный рельс.",
+        "source": "https://didcotrailwaycentre.org.uk/article.php/453/tuesday-treasures-march-2021"
+      }
+    ],
+    "reserve": [
+      "late:editorial:xix-ru-tsarskoe-line",
+      "late:editorial:xix-am-fleming-meridian"
+    ]
+  },
+  {
+    "id": "us-civil-war",
+    "title": "Гражданская война в США",
+    "epoch": "late",
+    "region": "Северная Америка",
+    "fact": "Обычной солдатской едой были сухари из муки, воды и соли, которые можно было хранить и перевозить. Есть их сухими было трудно. Солдаты размягчали сухари в кофе, крошили в суп или жарили в жире, оставшемся после приготовления солонины.",
+    "source": "https://home.nps.gov/mana/learn/kidsyouth/hardtack-during-the-civil-war.htm",
+    "questions": [
+      {
+        "id": "us-civil-war-gettysburg",
+        "difficulty": "easy",
+        "prompt": "Где Линкольн произнёс речь, в которой связал борьбу за Союз с равенством людей?",
+        "options": [
+          "При Геттисберге",
+          "При Йорктауне",
+          "При Ватерлоо",
+          "При Лексингтоне"
+        ],
+        "clue": "Речь была произнесена на месте сражения в Пенсильвании.",
+        "explanation": "Армия Союза под командованием Джорджа Мида остановила вторжение Роберта Ли на Север. Конфедераты отошли в Виргинию, и их главное наступление на северные штаты так и не повторилось.",
+        "source": "https://www.nps.gov/linc/learn/historyculture/gettysburgaddress.htm"
+      },
+      "late:editorial:xix-am-lincoln-election-party",
+      "late:editorial:xix-am-csa-capital",
+      "late:editorial:xix-am-bullrun-defeat",
+      "late:editorial:xix-am-appomattox-sides",
+      "late:editorial:xix-am-blockade-purpose",
+      "late:editorial:xix-am-atlanta-election",
+      "late:editorial:xix-am-brady-war-photos",
+      "На какие территории первоначально распространялась Прокламация Линкольна об освобождении рабов?|",
+      "late:editorial:xix-am-fort-fisher-port"
+    ],
+    "reserve": [
+      "late:editorial:xix-am-davis-role",
+      "late:editorial:xix-am-antietam-proclamation-opening"
+    ]
+  },
+  {
+    "id": "qing-century",
+    "title": "Империя Цин в XIX веке: войны и реформы",
+    "epoch": "late",
+    "region": "Китай",
+    "fact": "Таможенной службой Цин десятилетиями руководил ирландец Роберт Харт. Служба собирала пошлины в открытых для иностранцев портах и вела подробную статистику торговли, оставаясь учреждением китайского правительства с необычно заметной ролью иностранных сотрудников.",
+    "source": "https://journals.sagepub.com/doi/pdf/10.1177/10323732251368963",
+    "questions": [
+      "С какой страной Китай воевал в Первой опиумной войне?|",
+      "Для какой цели китайские власти создали верфь в Фучжоу в эпоху самоусиления?|",
+      "late:editorial:xix-as-taiping-rulers",
+      "late:editorial:xix-as-nanjing-taiping",
+      "late:editorial:xix-as-boxers-beijing-siege",
+      "late:editorial:xix-as-hong-jesus",
+      "late:editorial:xix-as-treaty-ports",
+      "late:editorial:xix-as-li-shimonoseki",
+      "late:editorial:xix-as-local-armies",
+      "late:editorial:xix-as-cohong-ends"
+    ],
+    "reserve": [
+      "Торговля каким товаром стала поводом для конфликта Британии с Китаем перед Первой опиумной войной?|",
+      "late:editorial:xix-as-boxers-name",
+      "Какую территорию британская корона получила по Нанкинскому договору?|"
+    ]
+  },
+  {
+    "id": "spanish-american-independence",
+    "title": "Независимость Испанской Южной Америки",
+    "epoch": "late",
+    "region": "Южная Америка",
+    "fact": "В Гуаякиле Сан-Мартин и Боливар поговорили за закрытыми дверями. Протокола их личного разговора нет, поэтому историки сравнивают письма и последующие решения обоих. Вскоре Сан-Мартин отошёл от руководства в Перу, а заключительный этап борьбы связан с Боливаром и Сукре.",
+    "source": "https://www.cultura.gob.es/museodeamerica/dam/jcr%3Aaaed8598-607b-456d-bc02-720db72e07ec/09-anales-del-museo-de-america-xxix-2021-141-164.pdf#page=1",
+    "questions": [
+      "late:editorial:xix-am-boyaca-opens-bogota",
+      "late:editorial:xix-am-sanmartin-andes",
+      "late:editorial:xix-am-limaperu-proclamation",
+      "late:editorial:xix-am-guayaquil-negotiators",
+      {
+        "id": "spanish-american-independence-royalists",
+        "difficulty": "easy",
+        "prompt": "Чью власть сторонники независимости пытались свергнуть в Перу?",
+        "options": [
+          "Испанской короны",
+          "Португальской короны",
+          "Нидерландской республики",
+          "Английской Ост-Индской компании"
+        ],
+        "clue": "Перу ещё управлял вице-король.",
+        "explanation": "Перу оставалось одной из главных опор испанской власти в Южной Америке. Независимость, провозглашённую в Лиме, пришлось закреплять победой над королевской армией.",
+        "source": "https://openstax.org/books/world-history-volume-2/pages/8-3-spanish-south-america"
+      },
+      "late:editorial:xix-am-bolivar-angostura",
+      "late:editorial:xix-am-carabobo-venezuela",
+      "late:editorial:xix-am-chacabuco-result",
+      "late:editorial:xix-am-ayacucho-viceroy",
+      "late:editorial:xix-am-junin-peru"
+    ]
+  },
+  {
+    "id": "alexander-reforms",
+    "title": "Великие реформы Александра II",
+    "epoch": "late",
+    "region": "Российская империя",
+    "fact": "Освобождение зависело от того, какую сторону жизни считать главной. Личную свободу крестьянин получал по закону, а за землю приходилось расплачиваться отдельно. В выкупной операции государство авансировало помещику большую часть суммы, и долг переносился на крестьянина на десятилетия.",
+    "source": "https://www.cambridge.org/core/journals/international-review-of-social-history/article/legal-status-of-labour-from-the-seventeenth-to-the-nineteenth-century-russia-in-a-comparative-european-perspective/2EDB14D6376BD47037D735F0873EC7B5",
+    "questions": [
+      {
+        "id": "alexander-reforms-manifesto",
+        "difficulty": "easy",
+        "prompt": "Какой российский император подписал манифест об освобождении крепостных?",
+        "options": [
+          "Александр II",
+          "Николай I",
+          "Александр III",
+          "Николай II"
+        ],
+        "clue": "Его называли царём-освободителем.",
+        "explanation": "Крестьяне получили личную свободу и право заключать сделки. Земельный вопрос решался отдельно: за наделы предусматривался выкуп, а до его оформления могли сохраняться повинности в пользу помещика.",
+        "source": "https://www.prlib.ru/history/619069"
+      },
+      "late:editorial:xix-ru-zemstvo-level",
+      "late:editorial:xix-ru-zemstvo-public-services",
+      "late:editorial:xix-ru-judicial-jury",
+      "late:editorial:xix-ru-conscription-reform",
+      "late:editorial:xix-ru-redemption-why",
+      "late:editorial:xix-ru-zem-elections",
+      "late:editorial:xix-ru-judicial-public-hearing",
+      {
+        "id": "alexander-reforms-temporary",
+        "difficulty": "hard",
+        "prompt": "Какая обязанность перед помещиком могла сохраняться у временнообязанных крестьян после получения личной свободы?",
+        "options": [
+          "Платить оброк или нести барщину за пользование наделом до выкупа",
+          "Просить разрешение на каждый переезд в соседнюю деревню",
+          "Отдавать помещику весь урожай с купленного надела",
+          "Обязательно служить в его доме после окончания полевых работ"
+        ],
+        "clue": "Это был переходный статус до выкупной сделки.",
+        "explanation": "Крестьяне получили личную свободу и право заключать сделки. Земельный вопрос решался отдельно: за наделы предусматривался выкуп, а до его оформления могли сохраняться повинности в пользу помещика.",
+        "source": "https://www.prlib.ru/history/619069"
+      },
+      "Что решали присяжные в предусмотренных судебной реформой уголовных делах?|"
+    ],
+    "reserve": [
+      "late:editorial:xix-ru-serfdom-freedom",
+      "late:editorial:xix-ru-milyutin-reserve"
+    ]
+  },
+  {
+    "id": "impressionist-art",
+    "title": "Импрессионисты меняют правила выставок",
+    "epoch": "late",
+    "region": "Франция",
+    "fact": "Первую совместную выставку группа устроила в бывшей фотостудии Надара на парижском бульваре Капуцинок. В одних помещениях оказались работы очень разных художников. Общим был шаг организовать показ самостоятельно и напрямую представить картины публике.",
+    "source": "https://www.musee-orsay.fr/en/program/whats-on/exhibitions/paris-1874-inventing-impressionism",
+    "questions": [
+      "late:editorial:xix-eu-impressionists-exhibit",
+      {
+        "id": "impressionist-art-sunrise",
+        "difficulty": "easy",
+        "prompt": "Какой художник написал полотно «Впечатление. Восход солнца»?",
+        "options": [
+          "Клод Моне",
+          "Эдгар Дега",
+          "Камиль Писсарро",
+          "Поль Сезанн"
+        ],
+        "clue": "На картине видна гавань Гавра.",
+        "explanation": "Картина изобразила утренний порт в несколько быстрых цветовых пятен. Критик Луи Леруа обыграл её название в насмешливой статье, и слово закрепилось за движением.",
+        "source": "https://museemarmottanmonet.com/en/impression-sunrise/"
+      },
+      {
+        "id": "impressionist-art-ballet",
+        "difficulty": "easy",
+        "prompt": "Кого Эдгар Дега изобразил на картине «Урок танца»?",
+        "options": [
+          "Учениц балета и преподавателя",
+          "Музыкантов симфонического оркестра",
+          "Артистов цирка перед выходом",
+          "Участников уличного шествия"
+        ],
+        "clue": "Это сцена из репетиционного зала.",
+        "explanation": "Дега регулярно изображал балет: внимание к позам и усталости показывало работу танцовщиц, скрытую от зрителя за сценическим блеском.",
+        "source": "https://www.metmuseum.org/art/collection/search/438817"
+      },
+      {
+        "id": "impressionist-art-renoir",
+        "difficulty": "easy",
+        "prompt": "Какой отдых показал Ренуар в «Завтраке гребцов»?",
+        "options": [
+          "Дружескую трапезу на террасе у реки",
+          "Семейный ужин в городской квартире",
+          "Придворный обед в Версале",
+          "Пикник в лесу у охотничьего домика"
+        ],
+        "clue": "Терраса принадлежала заведению, куда ходили любители лодок.",
+        "explanation": "Ренуар использовал в качестве моделей знакомых, среди которых были художники, актёры и завсегдатаи заведения. Картина показывает, как парижане проводили свободное время за городом.",
+        "source": "https://www.phillipscollection.org/collection/luncheon-boating-party"
+      },
+      {
+        "id": "impressionist-art-station",
+        "difficulty": "easy",
+        "prompt": "Что заполняет пространство вокзала Сен-Лазар в серии картин Моне?",
+        "options": [
+          "Пар и дым от локомотивов",
+          "Поднимающаяся от телег дорожная пыль",
+          "Туман над каналом",
+          "Праздничные флаги и транспаранты"
+        ],
+        "clue": "На многих полотнах почти исчезают трубы и колёса поездов.",
+        "explanation": "Вокзал интересовал Моне как современный городской сюжет. Пар менял вид металлического навеса и поездов почти так же быстро, как облака меняют вид пейзажа.",
+        "source": "https://www.nationalgallery.org.uk/paintings/claude-monet-the-gare-st-lazare"
+      },
+      "late:editorial:xix-eu-impression-light-effects",
+      {
+        "id": "impressionist-art-rouen",
+        "difficulty": "medium",
+        "prompt": "Зачем Моне вновь и вновь рисовал один и тот же фасад Руанского собора?",
+        "options": [
+          "Чтобы показать изменения света на одной и той же поверхности",
+          "Чтобы подготовить проект реставрации фасада",
+          "Чтобы восстановить утраченные средневековые статуи",
+          "Чтобы составить точный чертёж архитектурных деталей"
+        ],
+        "clue": "Объект не менялся, но цвет на каждом полотне другой.",
+        "explanation": "Серия позволяла сравнить, как одна и та же архитектура воспринимается утром, днём или в пасмурную погоду. Художник часто дорабатывал полотна после наблюдений.",
+        "source": "https://www.nga.gov/node/856116"
+      },
+      {
+        "id": "impressionist-art-cassatt",
+        "difficulty": "medium",
+        "prompt": "Что повлияло на цветные гравюры Мэри Кассат после парижской выставки японского искусства?",
+        "options": [
+          "Работы японских мастеров укиё-э",
+          "Римская мозаика из Помпей",
+          "Фламандские книжные миниатюры",
+          "Монументальные итальянские фрески"
+        ],
+        "clue": "Художницу привлекла печатная графика из Восточной Азии.",
+        "explanation": "После выставки японских гравюр Кассат попробовала передать бытовые сцены плоскими цветными формами и чёткими контурами. Композиции показывают, как парижские художники переосмысляли чужие приёмы.",
+        "source": "https://www.metmuseum.org/de/essays/mary-stevenson-cassatt-1844-1926"
+      },
+      "late:editorial:xix-eu-postimpression-not-single-style",
+      {
+        "id": "impressionist-art-dealer",
+        "difficulty": "hard",
+        "prompt": "Как торговец Поль Дюран-Рюэль помог импрессионистам обрести покупателей за океаном?",
+        "options": [
+          "Устроил большую выставку их картин в Нью-Йорке",
+          "Договорился о размещении работ на американских почтовых марках",
+          "Выкупил по поручению американского правительства весь Парижский салон",
+          "Нанял художников расписывать общественные здания в Бостоне"
+        ],
+        "clue": "Его работа была связана с галереями и выставками.",
+        "explanation": "Когда французские покупатели сомневались, Дюран-Рюэль покупал работы и искал новый рынок. Нью-йоркский показ помог познакомить американских коллекционеров с французской живописью.",
+        "source": "https://www.nationalgallery.org.uk/exhibitions/past/inventing-impressionism"
+      }
+    ]
+  },
+  {
+    "id": "american-west",
+    "title": "Дорога на запад США",
+    "epoch": "late",
+    "region": "Северная Америка",
+    "fact": "На песчаниковой скале в нынешней Монтане сохранилась подпись Уильяма Кларка. Он оставил её на обратном пути экспедиции и назвал скалу в честь маленького сына Сакагавеи, которого прозвал Помпом. Это редкий материальный след маршрута, оставленный самим участником.",
+    "source": "https://www.nps.gov/places/pompeys-pillar-montana.htm",
+    "questions": [
+      "late:editorial:xix-am-lc-ocean",
+      "late:editorial:xix-am-mexico-cession-west",
+      "late:editorial:xix-am-deere-plow-tool",
+      "late:editorial:xix-am-nez-perce-flight",
+      {
+        "id": "american-west-gold-rush",
+        "difficulty": "easy",
+        "prompt": "Какая находка у лесопилки Саттера вызвала массовый приток переселенцев в Калифорнию?",
+        "options": [
+          "Золото",
+          "Нефть",
+          "Медная руда",
+          "Каменный уголь"
+        ],
+        "clue": "Тысячи людей стали искать этот металл на берегах рек.",
+        "explanation": "Слухи о находке быстро обошли страну. Массовое переселение превратило небольшие поселения в города, а земли коренных народов подверглись захвату.",
+        "source": "https://www.nps.gov/cali/learn/historyculture/california-gold-rush.htm"
+      },
+      "late:editorial:xix-am-sacagawea-shoshone",
+      "late:editorial:xix-am-lc-scientific-notes",
+      "Какую территорию приняли в США свободным штатом по Компромиссу 1850 года?|",
+      "Что вынудило администрацию Джефферсона решить при Луизианской покупке вопрос о полномочиях президента?|",
+      "late:editorial:xix-am-nez-perce-bear-paw"
+    ],
+    "reserve": [
+      "late:editorial:xix-am-transcontinental-telegraph-pony",
+      "Какой ранее установленный запрет на рабство в части земель Луизианской покупки отменил закон Канзас — Небраска?|"
+    ]
+  },
+  {
+    "id": "crimean-war",
+    "title": "Крымская война: осада, госпитали и пресса",
+    "epoch": "late",
+    "region": "Черноморский регион и Европа",
+    "fact": "Фотограф Роджер Фентон привёз в Крым фургон, который служил передвижной лабораторией. Стеклянную пластинку нужно было подготовить и проявить, пока она ещё была влажной. Старинные снимки лагеря и офицеров появились благодаря тому, что тёмную комнату можно было везти за собой.",
+    "source": "https://www.loc.gov/collections/fenton-crimean-war-photographs/about-this-collection/",
+    "questions": [
+      "late:editorial:xix-ru-crimea-coalition",
+      "late:editorial:xix-ru-sevastopol-role",
+      "late:editorial:xix-ru-pirogov-profession",
+      "late:editorial:xix-ru-sevastopol-tolstoy-form",
+      "late:editorial:xix-eu-nightingale-profession",
+      "late:editorial:xix-ru-pirogov-triage-motive",
+      "late:editorial:xix-eu-fenton-photos-medium",
+      "late:editorial:xix-ru-crimean-sardinia-goal",
+      "late:editorial:xix-eu-crimea-black-sea",
+      "late:editorial:xix-eu-crimea-malakhov-sevastopol"
+    ],
+    "reserve": [
+      "late:editorial:xix-ru-pacific-crimea-port",
+      "late:editorial:xix-ru-aland-demilitarized",
+      "late:editorial:xix-eu-balaklava-mission-errors"
+    ]
+  },
+  {
+    "id": "communications-century",
+    "title": "От телеграфных точек до живого голоса",
+    "epoch": "late",
+    "region": "Европа и Северная Америка",
+    "fact": "Поздравление королевы Виктории президенту США Джеймсу Бьюкенену шло по первому трансатлантическому кабелю около шестнадцати часов. Это уже было быстрее пароходной почты, но сама линия проработала меньше месяца. Устойчивая связь через Атлантику заработала лишь после новой прокладки.",
+    "source": "https://blog.sciencemuseum.org.uk/sending-messages-across-the-atlantic-156-years-on-from-the-first-transatlantic-cable/",
+    "questions": [
+      "Какое средство связи использовали для передачи сообщения из Вашингтона в Балтимор в 1844 году?|",
+      "На какое устройство получил патент Александр Белл в 1876 году?|",
+      {
+        "id": "communications-century-atlantic-cable",
+        "difficulty": "easy",
+        "prompt": "Какие части света впервые связала подводная телеграфная линия через Атлантику?",
+        "options": [
+          "Европу и Северную Америку",
+          "Австралию и Европу",
+          "Индию и Японию",
+          "Северную и Южную Америку"
+        ],
+        "clue": "Один конец выходил на берег Ирландии, другой — у Ньюфаундленда.",
+        "explanation": "Подводный кабель сократил доставку сообщений через Атлантику с дней до минут. Первый кабель быстро вышел из строя, а прочная связь заработала после прокладки линии в 1866 году.",
+        "source": "https://blog.sciencemuseum.org.uk/sending-messages-across-the-atlantic-156-years-on-from-the-first-transatlantic-cable/"
+      },
+      "late:editorial:xix-eu-wheatstone-telegraph",
+      "late:editorial:xix-am-photophone-carrier",
+      "late:editorial:xix-eu-atlantic-communications-time",
+      "late:editorial:xix-eu-reis-electric-sound",
+      "late:editorial:xix-am-henry-weather-telegraph",
+      "late:editorial:xix-eu-atlantic-cable-1858-failure",
+      "late:editorial:xix-am-early-phone-exchange"
+    ],
+    "reserve": [
+      "late:editorial:xix-eu-marconi-wireless",
+      "late:editorial:xix-eu-kelvin-cable-detect",
+      "late:editorial:xix-ru-schilling-indicators"
+    ]
+  }
+]

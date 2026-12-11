@@ -1,0 +1,210 @@
+[
+  {
+    "id": "parliament-against-charles",
+    "title": "Англия без короля: от гражданской войны до республики",
+    "epoch": "modern",
+    "region": "Англия",
+    "fact": "Карл I лично явился в Палату общин за пятью депутатами. Их уже предупредили, и они скрылись. Когда король спросил, где они, спикер Уильям Ленталл отказался отвечать: в палате он подчинялся распоряжениям депутатов. В британской Палате общин до сих пор вспоминают этот эпизод как символ её самостоятельности.",
+    "source": "https://www.parliament.uk/globalassets/documents/commons-information-office/publications-2015/the-story-of-parliament-web.pdf#page=4",
+    "questions": [
+      "modern:editorial:em-eu-english-civil-sides",
+      "Какого английского короля казнили в 1649 году?|",
+      "modern:editorial:em-eu-new-model-name",
+      "modern:editorial:em-eu-naseby-victor",
+      {
+        "id": "parliament-against-charles-lords",
+        "difficulty": "easy",
+        "prompt": "Что произошло с Палатой лордов после казни Карла I?",
+        "options": ["Её упразднили", "Ей передали право назначать короля", "Её превратили в верховный суд", "Ей передали полномочия Палаты общин"],
+        "clue": "Новая власть хотела управлять страной через оставшихся депутатов Палаты общин.",
+        "explanation": "Вместе с монархией парламент упразднил и Палату лордов. Англия стала республикой. После восстановления монархии верхняя палата вернулась.",
+        "source": "https://www.parliament.uk/civilwar/"
+      },
+      "modern:editorial:em-eu-marston-moor-geography",
+      "modern:editorial:em-eu-cromwell-protectorship-title",
+      "modern:editorial:em-eu-petition-right-loan",
+      "modern:editorial:em-eu-naseby-royal-papers",
+      {
+        "id": "parliament-against-charles-pride",
+        "difficulty": "hard",
+        "prompt": "Зачем солдаты полковника Томаса Прайда не пустили часть депутатов в Палату общин во время второй гражданской войны?",
+        "options": ["Чтобы убрать депутатов, готовых к соглашению с королём", "Чтобы вернуть в палату королевских министров", "Чтобы обеспечить голосование за роспуск парламентской армии", "Чтобы передать решение о судьбе короля Палате лордов"],
+        "clue": "Командиры армии отказались продолжать переговоры с пленным Карлом I.",
+        "explanation": "Военные убрали депутатов, которые могли помешать суду над королём. Оставшаяся часть палаты учредила верховный суд, перед которым предстал Карл I.",
+        "source": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/parliamentaryauthority/civilwar/overview/prides-purge/"
+      }
+    ]
+  },
+  {
+    "id": "franklin-workshop",
+    "title": "Мастерская Бенджамина Франклина",
+    "epoch": "modern",
+    "region": "Северная Америка",
+    "fact": "Работая на почте, Франклин заметил, что суда из Британии в Америку нередко шли дольше, чем в обратном направлении. Он расспросил своего кузена, капитана Тимоти Фолджера, о течении, хорошо знакомом китобоям. Вместе они выпустили карту Гольфстрима, чтобы капитаны не тратили дни, пытаясь идти против него.",
+    "source": "https://blogs.loc.gov/maps/2016/01/charting-the-gulf-stream/",
+    "questions": [
+      "Что Франклин изучал с помощью воздушного змея?|",
+      "modern:editorial:em-am-franklin-stove",
+      "modern:editorial:em-am-franklin-instrument",
+      "modern:editorial:em-am-franklin-library",
+      "modern:editorial:em-am-franklin-fire",
+      "modern:editorial:em-am-franklin-lenses",
+      "modern:editorial:em-am-aps-purpose",
+      "modern:editorial:em-am-poor-richard-ethic",
+      "modern:editorial:em-am-franklin-letters-form",
+      {
+        "id": "franklin-workshop-banknotes",
+        "difficulty": "hard",
+        "prompt": "Почему в типографии Франклина на бумажные деньги переносили рисунок настоящих листьев?",
+        "options": ["Тонкие прожилки было трудно воспроизвести поддельщикам", "По виду растения различали выпуски разных колоний", "Рисунок должен был исчезать при истечении срока обращения", "Листья показывали, каким товаром обеспечивалась купюра"],
+        "clue": "Каждый лист оставлял сложный рисунок с мелкими деталями.",
+        "explanation": "Обычный наборный орнамент можно было повторить. Неровный рисунок жилок усложнял подделку печатных денег. В сохранившихся купюрах типографии учёные также обнаружили другие защитные особенности бумаги и краски.",
+        "source": "https://www.loc.gov/exhibits/franklin/franklin-printer.html"
+      }
+    ],
+    "reserve": ["modern:editorial:em-am-franklin-rod-protect"]
+  },
+  {
+    "id": "industry-world-fairs",
+    "title": "Что удивляло на всемирных выставках XIX века",
+    "epoch": "late",
+    "region": "Европа и Северная Америка",
+    "fact": "Лондонская выставка закрылась, а часть показанных предметов приобрели для нового музея промышленного искусства. Сам Хрустальный дворец разобрали и собрали в другом месте. Новый музей стал V&A, а вокруг него вырос район музеев и учебных заведений Южного Кенсингтона.",
+    "source": "https://www.vam.ac.uk/articles/the-great-exhibition-of-1851",
+    "questions": [
+      "Как называлось здание, построенное для Всемирной выставки 1851 года в Лондоне?|",
+      "Какое сооружение открылось в Париже к Всемирной выставке 1889 года?|",
+      "late:editorial:xix-am-ferris-fair-ride",
+      "late:editorial:xix-am-cochrane-machine",
+      {
+        "id": "industry-world-fairs-hyde",
+        "difficulty": "easy",
+        "prompt": "В каком лондонском парке прошла первая Всемирная выставка?",
+        "options": ["В Гайд-парке", "В Риджентс-парке", "В Гринвич-парке", "В Сент-Джеймсском парке"],
+        "clue": "Это большой парк, известный также Уголком ораторов.",
+        "explanation": "Выставка работала в Гайд-парке всё лето 1851 года. За пять с половиной месяцев туда пришли больше шести миллионов посетителей.",
+        "source": "https://www.vam.ac.uk/articles/the-great-exhibition-of-1851"
+      },
+      "late:editorial:xix-eu-parkesine-exhibition",
+      "late:editorial:xix-am-chicago-fair-whitecity",
+      "late:editorial:xix-am-ida-wells-fair-protest",
+      "late:editorial:xix-eu-crystal-palace-prefab",
+      {
+        "id": "industry-world-fairs-paxton",
+        "difficulty": "hard",
+        "prompt": "Какое сооружение подсказало Джозефу Пакстону идею здания для первой Всемирной выставки?",
+        "options": ["Оранжерея для водяных лилий", "Крытый рынок в Лондоне", "Вокзал на паровой железной дороге", "Выставочный павильон в Париже"],
+        "clue": "До выставки Пакстон работал с крупными остеклёнными сооружениями для растений.",
+        "explanation": "Пакстон перенёс в Хрустальный дворец идеи из своей более ранней постройки в Чатсуорте. Там он проектировал остеклённое сооружение для водяных лилий.",
+        "source": "https://www.vam.ac.uk/articles/the-great-exhibition-of-1851"
+      }
+    ],
+    "reserve": ["late:editorial:xix-eu-exhibition-albert-purpose"]
+  },
+  {
+    "id": "unifying-italy",
+    "title": "Как объединилась Италия",
+    "epoch": "late",
+    "region": "Италия",
+    "fact": "После провозглашения Итальянского королевства Рим ещё несколько лет оставался под властью папы. Правительство заседало сначала в Турине, затем во Флоренции. Когда Рим стал столицей, король занял Квиринальский дворец, прежде бывший папской резиденцией. Сегодня там работает президент Италии.",
+    "source": "https://archivio.quirinale.it/aspr/mostre-digitali/fare-lo-stato-fare-italiani",
+    "questions": [
+      "late:editorial:xix-eu-piedmont-rival-austria",
+      "late:editorial:xix-eu-garibaldi-sicily",
+      "late:editorial:xix-eu-rome-annexed",
+      {
+        "id": "unifying-italy-shirts",
+        "difficulty": "easy",
+        "prompt": "Какую приметную одежду носили добровольцы Джузеппе Гарибальди?",
+        "options": ["Красные рубахи", "Синие фраки", "Белые мундиры", "Зелёные плащи"],
+        "clue": "Эта деталь одежды дала отрядам прозвище.",
+        "explanation": "Участников экспедиции Гарибальди называли краснорубашечниками. Их поход привёл к падению монархии Бурбонов на юге Италии.",
+        "source": "https://archivio.quirinale.it/aspr/discorsi/HIST-004-000419/presidente/giorgio-napolitano/statement-of-italian-president-giorgio-napolitano-at-the-joint-session-of-parliament-on-the-opening-of-celebrations-of-the-150th"
+      },
+      {
+        "id": "unifying-italy-flag",
+        "difficulty": "easy",
+        "prompt": "Какие цвета стали символом движения за объединение Италии?",
+        "options": ["Зелёный, белый, красный", "Синий, белый, красный", "Чёрный, красный, золотой", "Белый, красный, зелёный, чёрный"],
+        "clue": "Та же тройка цветов осталась на современном флаге Италии.",
+        "explanation": "Триколор использовали в Италии ещё до объединения страны. В эпоху Рисорджименто он стал общим знаком для сторонников национального единства.",
+        "source": "https://www.quirinale.it/it/pagine/italian-tricolour-flag"
+      },
+      {
+        "id": "unifying-italy-plombieres",
+        "difficulty": "medium",
+        "prompt": "Чью военную поддержку Кавур заручился получить на тайной встрече в Пломбьере?",
+        "options": ["Франции", "Великобритании", "Пруссии", "Испании"],
+        "clue": "У этой державы в то время правил император Наполеон III.",
+        "explanation": "Кавур договаривался с Наполеоном III о поддержке Пьемонта в случае войны с Австрией. Позже стороны закрепили договорённости в оборонительном союзе.",
+        "source": "https://www.napoleon.org/en/young-historians/napodoc/timeline-2nd-french-republique-2nd-empire/"
+      },
+      {
+        "id": "unifying-italy-teano",
+        "difficulty": "medium",
+        "prompt": "С кем Гарибальди встретился у Теано, когда его добровольцы уже заняли значительную часть юга Италии?",
+        "options": ["С королём Виктором Эммануилом II", "С императором Наполеоном III", "С австрийским императором Францем Иосифом", "С папой Пием IX"],
+        "clue": "Гарибальди признал верховную власть будущего первого короля объединённой Италии.",
+        "explanation": "Встреча у Теано стала символом соединения двух линий объединения: похода добровольцев на юге и действий королевского правительства Пьемонта на севере.",
+        "source": "https://presidenti.quirinale.it/elementi/182922"
+      },
+      {
+        "id": "unifying-italy-florence",
+        "difficulty": "medium",
+        "prompt": "Какой город стал столицей Итальянского королевства между Турином и Римом?",
+        "options": ["Флоренция", "Милан", "Болонья", "Неаполь"],
+        "clue": "Там итальянский парламент собирался в Палаццо Веккьо.",
+        "explanation": "После Турина король и правительство переехали во Флоренцию. Окончательный перенос учреждений в Рим завершился в 1871 году.",
+        "source": "https://presidenti.quirinale.it/elementi/218231"
+      },
+      "late:editorial:xix-eu-venetia-outcome",
+      "late:editorial:xix-eu-villafranca-lombardy"
+    ],
+    "reserve": ["late:editorial:xix-eu-piedmont-crimea-entry"]
+  },
+  {
+    "id": "indian-rebellion",
+    "title": "Восстание сипаев и конец власти Ост-Индской компании",
+    "epoch": "late",
+    "region": "Индия",
+    "fact": "Сипай Ситарам Панде понимал недовольство сослуживцев, но сам остался верен Ост-Индской компании. Мятежники взяли его в плен, а освободили его люди из британской кавалерии. Его мемуары показывают, какие непростые решения приходилось принимать индийским солдатам по обе стороны восстания.",
+    "source": "https://www.nam.ac.uk/explore/their-own-words-subedar-sitaram-pande",
+    "questions": [
+      "late:editorial:xix-as-india-sepoy",
+      "late:editorial:xix-as-delhi-emperor",
+      "late:editorial:xix-as-crown-instead-company",
+      "late:editorial:xix-as-mughal-exile",
+      {
+        "id": "indian-rebellion-meerut",
+        "difficulty": "easy",
+        "prompt": "В каком гарнизоне рядом с Дели началось большое восстание сипаев?",
+        "options": ["В Мируте", "В Карачи", "В Бомбее", "В Мадрасе"],
+        "clue": "Это гарнизон к северо-востоку от Дели, куда затем двинулись восставшие.",
+        "explanation": "В мае 1857 года открытый мятеж начался в Мируте. Выступление быстро вышло за пределы гарнизона и охватило другие районы Северной и Центральной Индии.",
+        "source": "https://www.nam.ac.uk/explore/why-did-indian-mutiny-happen"
+      },
+      "late:editorial:xix-as-cartridge-taboo",
+      "late:editorial:xix-as-awadh-angry",
+      {
+        "id": "indian-rebellion-lucknow-residency",
+        "difficulty": "medium",
+        "prompt": "Какое здание стало центром длительной осады в Лакхнау во время восстания?",
+        "options": ["Британская резиденция", "Вокзал", "Главный городской храм", "Купеческая биржа"],
+        "clue": "В этом комплексе укрылись британские чиновники, солдаты и мирные жители.",
+        "explanation": "После поражения у Чинхата британские силы отошли в резиденцию. Первая колонна помощи пробилась в комплекс, но не смогла сразу вывести оттуда защитников и мирных жителей.",
+        "source": "https://www.nam.ac.uk/explore/decisive-events-indian-mutiny"
+      },
+      "late:editorial:xix-as-inheritance-jhansi",
+      {
+        "id": "indian-rebellion-divided-goals",
+        "difficulty": "hard",
+        "prompt": "Почему противники британцев в Ауде и сипаи, поддержавшие Бахадур-шаха, не выдвинули единого плана управления Индией?",
+        "options": ["Одни хотели вернуть своего местного правителя, другие — власть Великих Моголов", "Обе стороны хотели сохранить власть компании, но спорили о налогах", "Ауд настаивал на прямом управлении из Лондона, а сипаи поддерживали компанию", "Стороны согласились восстановить Могольскую империю, но не смогли выбрать столицу"],
+        "clue": "У восставших областей были разные правители и разные причины недовольства.",
+        "explanation": "В восстании сошлись разные интересы. Часть сипаев видела опору в Бахадур-шахе, сторонники правителя Ауда хотели восстановить его власть, а участники сопротивления в Джханси отстаивали своё княжество.",
+        "source": "https://www.nam.ac.uk/explore/why-did-indian-mutiny-happen"
+      }
+    ],
+    "reserve": ["late:editorial:xix-as-rani-fought"]
+  }
+]

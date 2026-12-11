@@ -1,0 +1,616 @@
+[
+  {
+    "id": "byzantium-emperors",
+    "reserve": [
+      "postclassic:pc-yarmuk-byzantine-defeat",
+      "postclassic:pc-belisarius-lands-sicily"
+    ],
+    "title": "Византия и её императоры",
+    "epoch": "postclassic",
+    "region": "Средиземноморье",
+    "fact": "В куполе Святой Софии свет проходит через ряд окон у самого основания. Изнутри мощная каменная конструкция кажется почти невесомой. Этот зрительный эффект пережил землетрясения и перестройки собора, а сама постройка продолжала влиять на архитекторов города после его завоевания османами.",
+    "source": "https://eiao.org/wp-content/uploads/2022/11/HAGIA-SOPHIA-EN.pdf#page=35",
+    "questions": [
+      "postclassic:pc-justinian-hagia-sophia",
+      "postclassic:pc-belisarius-justinian-general",
+      "postclassic:pc-justinian-ravenna-capital",
+      "postclassic:pc-heraclius-nineveh-persians",
+      "postclassic:pc-bari-norman-takeover",
+      "postclassic:hagia-pendentives",
+      "postclassic:pc-theodora-restores-icons",
+      "postclassic:pc-manzikert-romanus",
+      "postclassic:kleidion-emperor",
+      {
+        "id": "byzantium-emperors-capital-walls",
+        "difficulty": "hard",
+        "prompt": "Почему система стен Константинополя была труднее для штурма, чем одна высокая стена?",
+        "options": [
+          "За внешней линией обороны оставалась внутренняя",
+          "Перед стеной не было открытого пространства",
+          "Ворота находились ниже уровня земли",
+          "Вся тяжесть обороны ложилась на одну главную башню"
+        ],
+        "clue": "Посмотрите, сколько рубежей нужно было преодолеть.",
+        "explanation": "Феодосиевы стены тянулись через сухопутный подход к городу. Ров и внешние укрепления прикрывали высокую внутреннюю стену, поэтому потеря первого рубежа не означала падения города.",
+        "source": "https://whc.unesco.org/en/list/356"
+      }
+    ]
+  },
+  {
+    "id": "jerusalem-crusades",
+    "reserve": [
+      "postclassic:pc-arsuf-english-king",
+      "postclassic:post-africa-hattin-king-captive"
+    ],
+    "title": "Крестовые походы и борьба за Иерусалим",
+    "epoch": "postclassic",
+    "region": "Восточное Средиземноморье",
+    "fact": "Ибн Джубайр проехал по землям крестоносцев и мусульман и удивился тому, как свободно купцы пересекали границы даже во время войны. Торговый путь из Дамаска в Акру оставался востребованным, пока расположенные вокруг него государства воевали за крепости и порты.",
+    "source": "https://www.metmuseum.org/essays/the-crusades-1095-1291",
+    "questions": [
+      "postclassic:pc-hattin-saladin",
+      "postclassic:pc-urban-clermont-call",
+      "postclassic:pc-first-crusade-jerusalem-goal",
+      "postclassic:pc-fifth-crusade-egypt-target",
+      "postclassic:pc-richard-cyprus-island",
+      "postclassic:pc-jaffa-pilgrims",
+      "postclassic:pc-edessa-loss-second-crusade",
+      "postclassic:pc-frederick-recover-by-treaty",
+      "postclassic:pc-second-crusade-two-kings",
+      {
+        "id": "jerusalem-crusades-jerusalem-hattin-sequence",
+        "difficulty": "hard",
+        "prompt": "Почему поражение при Хаттине облегчило Саладину возвращение Иерусалима?",
+        "options": [
+          "Иерусалимское королевство потеряло основное полевое войско",
+          "Египетский флот уже захватил все гавани крестоносцев",
+          "После битвы в город пришло войско из Эдессы",
+          "Европейские монархи заранее передали город Саладину"
+        ],
+        "clue": "Сражение произошло до осады Иерусалима.",
+        "explanation": "Разгром полевого войска резко ослабил оборону королевства. За Хаттином последовали потери нескольких городов, а затем и капитуляция Иерусалима.",
+        "source": "https://www.metmuseum.org/essays/the-crusades-1095-1291"
+      }
+    ]
+  },
+  {
+    "id": "hundred-years-war",
+    "reserve": [
+      "postclassic:pc-sluys-opening-sea-battle"
+    ],
+    "title": "Столетняя война. От Креси до Жанны д’Арк",
+    "epoch": "postclassic",
+    "region": "Англия и Франция",
+    "fact": "В поход вместе с королевской армией отправлялись писцы, оружейники и кухонные служители. Даже частные хозяйства вельмож двигались вместе с ними. Поэтому осадить город было задачей снабжения и организации не меньше, чем задачей для лучников и рыцарей.",
+    "source": "https://royalarmouries.org/objects-and-stories/stories/the-hundred-years-war-1337-1453",
+    "questions": [
+      "postclassic:pc-hundred-years-main-rivals",
+      "postclassic:pc-crecy-victor",
+      "postclassic:pc-henry-v-army-agincourt",
+      "postclassic:pc-joan-orleans-relief",
+      {
+        "id": "hundred-years-war-english-archers",
+        "difficulty": "easy",
+        "prompt": "Какое оружие особенно прославило английских и валлийских стрелков Столетней войны?",
+        "options": [
+          "Длинный лук",
+          "Короткий охотничий лук",
+          "Осадный арбалет",
+          "Ручная пищаль"
+        ],
+        "clue": "Это было оружие пеших стрелков, а не осадной команды.",
+        "explanation": "Армии Англии ценили обученных лучников и включали их в крупные отряды. При Креси французская сторона выставила генуэзских арбалетчиков.",
+        "source": "https://royalarmouries.org/objects-and-stories/stories/the-hundred-years-war-1337-1453"
+      },
+      "postclassic:pc-joan-reims-coronation",
+      "postclassic:pc-agincourt-exhausting-ground",
+      "postclassic:pc-calais-base-after-crecy",
+      "postclassic:pc-castillon-hundred-years-end",
+      "postclassic:pc-poitiers-french-king-captive"
+    ]
+  },
+  {
+    "id": "early-printing",
+    "reserve": [
+      "postclassic:pc-regiomontanus-calendar-device"
+    ],
+    "title": "Книга до типографии и первые печатники",
+    "epoch": "postclassic",
+    "region": "Европа и Восточная Азия",
+    "fact": "Чёрный текст Библии Гутенберга отпечатали на прессе. Цветные инициалы и завитки в некоторых сохранившихся экземплярах художники добавили вручную. Поэтому две книги одного тиража могут иметь одинаковый набор и выглядеть по-разному.",
+    "source": "https://www.loc.gov/visit/audio-guide/gutenberg-bible/",
+    "questions": [
+      "postclassic:as-pc-diamond-sutra-format",
+      "postclassic:pc-gutenberg-movable-type",
+      "postclassic:pc-europe-woodcut-block",
+      "postclassic:pc-paper-supply-printmaking",
+      {
+        "id": "early-printing-mainz-bible-language",
+        "difficulty": "easy",
+        "prompt": "На каком языке Гутенберг напечатал свою Библию в Майнце?",
+        "options": [
+          "На латыни",
+          "На немецком",
+          "На греческом",
+          "На древнееврейском"
+        ],
+        "clue": "Этим языком пользовались книжники разных стран Западной Европы.",
+        "explanation": "Гутенберг печатал латинскую Вульгату, связанную с переводом Иеронима. Майнцское издание могли читать далеко за пределами немецкоязычных земель.",
+        "source": "https://www.loc.gov/resource/rbc.52002339v1/?sp=4"
+      },
+      "postclassic:as-pc-koreana-woodblocks",
+      "postclassic:as-pc-bisheng-clay-type",
+      "postclassic:as-pc-haeinsa-ventilation",
+      "postclassic:as-pc-xylograph-cut-reverse",
+      {
+        "id": "early-printing-jikji-two-editions",
+        "difficulty": "hard",
+        "prompt": "После корейского издания «Чикчи» металлическим набором появилась версия той же книги с деревянных досок. Что показывает этот случай?",
+        "options": [
+          "Два способа печати применяли параллельно",
+          "Печатники отказались от размножения книг",
+          "Металлические знаки пришли на смену печати только в Европе",
+          "Ксилографией могли печатать только картинки"
+        ],
+        "clue": "Сравните, как изготовили оба издания одного текста.",
+        "explanation": "Корейское издание металлическим набором и издание с деревянных досок появились с разницей примерно в год. Выбор техники зависел от издания, а не только от появления новых инструментов.",
+        "source": "https://www.bnf.fr/en/jikji-treasure-world-printing"
+      }
+    ]
+  },
+  {
+    "id": "mongol-khans",
+    "reserve": [
+      "postclassic:as-pc-mongol-western-xia-end",
+      "postclassic:pc-hulagu-sack-baghdad",
+      "postclassic:as-pc-rubruck-drink"
+    ],
+    "title": "От Чингисхана до Хубилая",
+    "epoch": "postclassic",
+    "region": "Евразия",
+    "fact": "У посланника монгольской власти могла быть металлическая табличка с надписью — пайцза. Табличка позволяла предъявить полномочия людям, которые никогда не видели самого правителя. Один сохранившийся экземпляр времён Юань несёт надпись особым квадратным письмом.",
+    "source": "https://www.metmuseum.org/art/collection/search/39624",
+    "questions": [
+      "postclassic:as-pc-kublai-yuan",
+      "postclassic:as-pc-chinggis-unites",
+      "postclassic:as-pc-yuan-campaign-pagan-burma",
+      "postclassic:as-pc-toluid-civil-war-stake",
+      "postclassic:pc-ayn-jalut-mamluks",
+      "postclassic:as-pc-karakorum-valley",
+      "postclassic:as-pc-yam-relay",
+      "postclassic:as-pc-dali-mongol-yunnan",
+      "postclassic:as-pc-paiza-badge",
+      "postclassic:as-pc-goryeo-ganghwa"
+    ]
+  },
+  {
+    "id": "empire-of-mali",
+    "reserve": [
+      "postclassic:sunjata-written-evidence",
+      "postclassic:mansa-uli-sundiata"
+    ],
+    "title": "Империя Мали. Караваны, золото и эпос",
+    "epoch": "postclassic",
+    "region": "Западная Африка",
+    "fact": "Правителя Мали Мансу Мусу изобразили на Каталонском атласе с золотом в руке. Путешественники Европы могли никогда его не встретить, но картограф изобразил его узнаваемой фигурой. Так рассказ о богатстве Мали стал частью европейской картины мира.",
+    "source": "https://www.bl.uk/stories/blogs/posts/african-kings-on-medieval-and-renaissance-maps",
+    "questions": [
+      "postclassic:timbuktu-book-market",
+      "postclassic:af-pc-tiramaghan-expansion-westward",
+      "postclassic:sundiata-mali-founder",
+      "postclassic:mali-savanna-grain",
+      "postclassic:af-pc-sundiata-exile-allies-tradition",
+      "postclassic:musa-djingareyber-patron",
+      "postclassic:sundiata-balla-role",
+      {
+        "id": "empire-of-mali-cairo-gold-value",
+        "difficulty": "medium",
+        "prompt": "Как, по рассказу историка аль-Умари, изменилась цена золота в Каире после приезда щедро тратившего его правителя Мали?",
+        "options": [
+          "Золото стало дешевле в пересчёте на серебро",
+          "Золото стало дороже в пересчёте на серебро",
+          "Соотношение цен на золото и серебро осталось прежним",
+          "Торговцы временно перестали оценивать золото в серебре"
+        ],
+        "clue": "На рынке неожиданно стало больше одного из этих металлов.",
+        "explanation": "Аль-Умари записал пересказы каирцев уже после паломничества Мансы Мусы. Они связывали падение местной цены золота с тем, сколько его привезла и потратила свита.",
+        "source": "https://eprints.soas.ac.uk/29503/1/10731659.pdf#page=77"
+      },
+      "postclassic:af-pc-mali-sakura-social-origin",
+      "postclassic:post-africa-sosso-bala-instrument"
+    ]
+  },
+  {
+    "id": "ethiopian-churches",
+    "reserve": [
+      "postclassic:aksum-ark-tradition",
+      "postclassic:post-africa-yemrehanna-stone-timber-bands",
+      "postclassic:naakweto-legend-throne"
+    ],
+    "title": "Храмы, книги и предания Эфиопии",
+    "epoch": "postclassic",
+    "region": "Восточная Африка",
+    "fact": "У храмов Лалибэлы есть скрытая часть инженерного замысла. Когда мастера вырубили святилища в скальном массиве, им пришлось отвести от них дождевую воду. Канавы, траншеи и проходы составили подземную сеть, по которой паломники переходят между храмами.",
+    "source": "https://whc.unesco.org/en/list/18",
+    "questions": [
+      "postclassic:ethiopia-mary-zaera",
+      "postclassic:geez-gospels",
+      "postclassic:lalibela-new-jerusalem",
+      "postclassic:lalibela-cross-plan",
+      "postclassic:ethiopia-processional-cross",
+      "postclassic:sensul-fold",
+      "postclassic:ethiopia-openwork-cross",
+      "postclassic:post-africa-lalibela-different-rock-methods",
+      "postclassic:post-africa-garima-manuscripts-method",
+      "postclassic:yagbeu-jerusalem-gifts"
+    ]
+  },
+  {
+    "id": "swahili-ports",
+    "reserve": [
+      "postclassic:af-pc-kilwa-ruler-name-coins",
+      "postclassic:post-africa-kilwa-coral-construction",
+      "postclassic:kilwa-mosque-sulaiman-enlargement"
+    ],
+    "title": "Города суахили и торговля через океан",
+    "epoch": "postclassic",
+    "region": "Восточная Африка",
+    "fact": "В Килве строили из кораллового камня, добытого у побережья. В том же городе пользовались фарфором из Китая и сосудом из Персии. Эти находки напоминают, что африканские порты были самостоятельными участниками торговли Индийского океана.",
+    "source": "https://whc.unesco.org/en/list/144/",
+    "questions": [
+      "postclassic:kilwa-chinese-porcelain-vaults",
+      "postclassic:da-gama-east-africa-route",
+      "postclassic:af-pc-malindi-ming-giraffe-diplomacy",
+      "postclassic:post-africa-kilwa-local-gold-shipping",
+      "postclassic:post-africa-swahili-monsoon-sailing",
+      "postclassic:swahili-sabule-guest",
+      "postclassic:af-pc-mombasa-malindi-divergent-policy",
+      "postclassic:post-africa-zimbabwe-sofala-exchange",
+      "postclassic:kilwa-gold-dinars-sultan",
+      "postclassic:songomnara-beads-slavery-argument"
+    ]
+  },
+  {
+    "id": "inca-empire",
+    "reserve": [
+      "postclassic:post-america-inca-road-stairs-slope",
+      "postclassic:post-america-andean-mine-observation",
+      "postclassic:post-america-huanuco-pampa-ushnu"
+    ],
+    "title": "Дороги и города империи инков",
+    "epoch": "postclassic",
+    "region": "Анды",
+    "fact": "Дороги Капак-Ньян проходили от тихоокеанских пустынь до высокогорных перевалов Анд. Часть маршрутов появилась до инков. Объединив и перестроив их, империя связала старые местные пути со своими центрами, складами и остановками.",
+    "source": "https://whc.unesco.org/en/list/1459/",
+    "questions": [
+      "postclassic:post-america-inca-quipu-records",
+      "postclassic:post-america-machu-picchu-terraces-use",
+      "postclassic:post-america-inca-chasquis-task",
+      "postclassic:post-america-inca-rope-bridge-material",
+      "postclassic:post-america-inca-sacsayhuaman-joints",
+      "postclassic:post-america-inka-storehouse-supply",
+      "postclassic:post-america-inca-drainage-road",
+      "postclassic:post-america-tambo-colorado-coastal-material",
+      "postclassic:post-america-inca-qhapaq-inherited-roads",
+      "postclassic:post-america-inca-storage-ventilation"
+    ]
+  },
+  {
+    "id": "tenochtitlan",
+    "reserve": [
+      "postclassic:post-america-neza-aztec-dike-water",
+      "postclassic:post-america-templo-mayor-war-patron",
+      "postclassic:post-america-atotoztli-uncertain-role"
+    ],
+    "title": "Теночтитлан. Как жила столица ацтеков",
+    "epoch": "postclassic",
+    "region": "Центральная Мексика",
+    "fact": "Поля-чинампы на озёрных мелководьях вокруг столицы иногда называют плавучими садами. На деле грядки были закреплены на месте, а между ними оставались каналы. По воде урожай из района Сочимилько отправляли к жителям Теночтитлана.",
+    "source": "https://science.nasa.gov/earth/earth-observatory/relic-chinampas-in-mexico-city-150719/",
+    "questions": [
+      "postclassic:post-america-mexica-origins-legend",
+      "postclassic:post-america-templo-mayor-twin-shrines",
+      "postclassic:post-america-aztec-market-tlatelolco",
+      "postclassic:post-america-aztec-pochteca-profession",
+      "postclassic:post-america-mexica-stone-suns-cycle",
+      "postclassic:post-america-aztec-tribute-purpose",
+      "postclassic:post-america-aztec-chapultepec-aqueduct",
+      "postclassic:post-america-mexica-tlatoani-title",
+      "postclassic:post-america-ahuizotl-late-flood",
+      "postclassic:post-america-mexica-cihuacoatl-office"
+    ]
+  },
+  {
+    "id": "maya-cities",
+    "reserve": [
+      "postclassic:post-america-tulum-port-location",
+      "postclassic:post-america-mayapan-kept-turkeys",
+      "postclassic:post-america-mayapan-metal-production-work"
+    ],
+    "title": "Города майя. Площади, книги и мастера",
+    "epoch": "postclassic",
+    "region": "Мезоамерика",
+    "fact": "Чичен-Ица хранила следы контактов с Центральной Мексикой. Новые архитектурные мотивы здесь появлялись рядом с местными приёмами строительства. Иногда прошлое города лучше читается по дворам, рельефам и расположению храмов, чем по отдельной найденной вещи.",
+    "source": "https://whc.unesco.org/en/list/483/",
+    "questions": [
+      "postclassic:post-america-chichen-ballcourt",
+      "postclassic:post-america-palenque-aqueduct-under-city",
+      "postclassic:post-america-yucatan-dresden-zero-maya",
+      "postclassic:post-america-maya-mexico-bark-paper",
+      "postclassic:post-america-maya-blue-indigo-source",
+      "postclassic:post-america-pakal-palenque-tomb",
+      "postclassic:post-america-dresden-codex-folding",
+      "postclassic:post-america-sacred-cenote-gold-trade",
+      "postclassic:post-america-maya-codex-authentic-blue",
+      "postclassic:post-america-copan-stair-reconstruct-order"
+    ]
+  },
+  {
+    "id": "samurai-shoguns",
+    "reserve": [
+      "postclassic:as-pc-zeami-stage-patron",
+      "postclassic:as-pc-hojo-shikken"
+    ],
+    "title": "Самураи и первые сёгунаты Японии",
+    "epoch": "postclassic",
+    "region": "Япония",
+    "fact": "При дворе сёгуна Асикаги Ёсимицу выступал актёр и драматург Дзэами. Поддержка двора помогла театру но закрепиться как придворное искусство. Власть военных домов Японии можно проследить и по театральным традициям, а не только по смене столиц.",
+    "source": "https://jpsearch.go.jp/en/gallery/ndl-GO4xzaWzvaI1rv",
+    "questions": [
+      "postclassic:as-pc-kamakura-shogun",
+      "postclassic:as-pc-heike-conflict",
+      {
+        "id": "samurai-shoguns-mounted-yumi",
+        "difficulty": "easy",
+        "prompt": "Каким оружием особенно славились ранние конные самураи Японии?",
+        "options": [
+          "Луком",
+          "Арбалетом",
+          "Метательным топором",
+          "Коротким копьём для строя"
+        ],
+        "clue": "Именно с этим оружием их часто изображали на свитках.",
+        "explanation": "В ранней традиции самурайского боя важное место занимала стрельба с коня. Доспехи всадника защищали корпус, сохраняя подвижность рук.",
+        "source": "https://www.metmuseum.org/exhibitions/listings/2009/art-of-the-samurai/photo-gallery"
+      },
+      {
+        "id": "samurai-shoguns-samurai-yoroi",
+        "difficulty": "easy",
+        "prompt": "Для какого воина предназначался тяжёлый японский доспех ёрой в эпоху Камакура?",
+        "options": [
+          "Конного самурая",
+          "Пикейщика в плотном строю",
+          "Дворцового слуги",
+          "Морского гребца"
+        ],
+        "clue": "Важна роль воина, а не место, где нашли доспех.",
+        "explanation": "В ёрой входили шлем, корпусная защита и широкие наплечники. Такой доспех был особенно связан с конными воинами.",
+        "source": "https://www.metmuseum.org/art/collection/search/35911"
+      },
+      {
+        "id": "samurai-shoguns-shogun-imperial-kyoto",
+        "difficulty": "easy",
+        "prompt": "В каком городе оставался императорский двор, когда военное правительство разместилось в Камакуре?",
+        "options": [
+          "В Киото",
+          "В Наре",
+          "В Осаке",
+          "В Эдо"
+        ],
+        "clue": "К этому городу позже переехали и сёгуны Асикага.",
+        "explanation": "В Камакуре сложился отдельный центр военной власти. Императорский двор продолжал жить в Киото, и отношения между двумя центрами менялись со временем.",
+        "source": "https://www.britannica.com/event/Kamakura-period"
+      },
+      "postclassic:as-pc-dannoura-sea-battle",
+      "postclassic:as-pc-kinkaku-pavilion",
+      "postclassic:as-pc-kamakura-nitta-fall",
+      "postclassic:as-pc-japan-hamon-visual",
+      "postclassic:as-pc-jokyu-result"
+    ]
+  },
+  {
+    "id": "song-city-life",
+    "reserve": [
+      "postclassic:as-pc-song-salt-monopoly",
+      "postclassic:as-pc-song-tomb-shoes"
+    ],
+    "title": "Китай эпохи Сун. Город, рынок и изобретения",
+    "epoch": "postclassic",
+    "region": "Китай",
+    "fact": "На китайских медных монетах оставляли отверстие, чтобы нанизывать их на шнур. Для крупной сделки могла понадобиться тяжёлая связка. Бумажные деньги эпохи Сун упростили расчёты на рынке и показали, что участники сделки могут доверять записи о стоимости.",
+    "source": "https://afe.easia.columbia.edu/songdynasty-module/econ-rev-money.html",
+    "questions": [
+      "postclassic:as-pc-song-paper-money",
+      "postclassic:as-pc-su-song-power",
+      "postclassic:as-pc-song-marine-compass",
+      "postclassic:as-pc-song-public-pharmacy",
+      "postclassic:as-pc-champa-early-rice",
+      "postclassic:as-pc-hangzhou-food-market",
+      "postclassic:as-pc-song-tea-horse-exchange",
+      "postclassic:as-pc-song-taizu-separate-command",
+      "postclassic:as-pc-su-song-escapement",
+      "postclassic:as-pc-song-standard-recipes"
+    ]
+  },
+  {
+    "id": "abbasid-baghdad",
+    "reserve": [
+      "postclassic:pc-mutasim-samarra-iraq",
+      "postclassic:me-pc-abbasid-beveled-repeat",
+      "postclassic:pc-harun-heirs-abbasid-civil-war"
+    ],
+    "title": "Багдад и мир Аббасидов",
+    "epoch": "postclassic",
+    "region": "Ближний Восток",
+    "fact": "Аббасиды задумали Багдад как круглую столицу. Позже двор перебрался в Самарру, и её мастера придумали излюбленный узор своего времени: они скашивали грани орнамента так, что отдельные формы плавно перетекали одна в другую. Из дворцовых стен эта манера перешла на дерево, металл и керамику.",
+    "source": "https://www.metmuseum.org/fr/essays/the-art-of-the-abbasid-period-750-1258",
+    "questions": [
+      "postclassic:me-pc-samarra-spiral-ramp",
+      "postclassic:me-pc-baghdad-oculists-notebook",
+      "postclassic:mena-abbasid-alwarraq-book-use",
+      "postclassic:pc-abbasid-baghdad-capital",
+      "postclassic:pc-khwarizmi-algebra-book",
+      "postclassic:mena-alwarraq-medicine-cookery",
+      "postclassic:pc-abbasid-luster-metal",
+      "postclassic:pc-seljuq-baghdad-keeper",
+      "postclassic:me-pc-ibn-sahl-lens-geometry",
+      "postclassic:pc-samarra-guards-conflict"
+    ]
+  },
+  {
+    "id": "medieval-novgorod",
+    "reserve": [
+      "postclassic:novgorod-bone-craft",
+      "postclassic:psalter-writing-surface"
+    ],
+    "title": "Новгород в берестяных письмах и находках",
+    "epoch": "postclassic",
+    "region": "Русь",
+    "fact": "Новгородский школьник Онфим на бересте упражнялся в письме и рядом рисовал себя верхом на коне. Одиннадцать его листков нашли вместе, словно тот однажды выронил целую пачку. Так случайная потеря стала редким свидетельством детской жизни на Руси.",
+    "source": "https://ar.culture.ru/en/subject/berestyanaya-gramota-malchika-onfima",
+    "questions": [
+      "postclassic:novgorod-payments-in-kind",
+      "postclassic:novgorod-board-game-finds",
+      "postclassic:onfim-material",
+      "postclassic:birch-tool",
+      "postclassic:novgorod-pavement-material",
+      "postclassic:birch-register",
+      "postclassic:novgorod-performance",
+      "postclassic:novgorod-pavement-rings",
+      "postclassic:magdeburg-doors-origin",
+      "postclassic:novgorod-boat-fasteners"
+    ]
+  },
+  {
+    "id": "angkor-khmer",
+    "title": "Ангкор. Как жили в столице кхмеров",
+    "epoch": "postclassic",
+    "region": "Камбоджа",
+    "fact": "Ангкор был устроен как город, в котором воду направляли целой сетью плотин, каналов и водоёмов. У храмов песчаные основания, поэтому уровень грунтовых вод имеет значение даже сейчас. Древняя гидротехника помогает понять, от чего зависит сохранность каменных зданий.",
+    "source": "https://whc.unesco.org/document/135363#page=16",
+    "questions": [
+      "postclassic:as-pc-angkor-empire",
+      "postclassic:as-pc-angkor-hospital-network",
+      "postclassic:as-pc-champa-attack-angkor",
+      {
+        "id": "angkor-khmer-vishnu-temple",
+        "difficulty": "easy",
+        "prompt": "Какому божеству первоначально посвятили храм Ангкор-Ват?",
+        "options": [
+          "Вишну",
+          "Шиве",
+          "Индре",
+          "Ганеше"
+        ],
+        "clue": "В храмовых рельефах заметны сцены, связанные с его подвигами.",
+        "explanation": "Храм построили как святилище Вишну. Позднее он стал также местом буддийского паломничества, а ранние рельефы сохранились.",
+        "source": "https://apsaraauthority.gov.kh/2021/06/14/angkor-wat/"
+      },
+      {
+        "id": "angkor-khmer-moat-cosmos",
+        "difficulty": "easy",
+        "prompt": "Что окружает Ангкор-Ват и символизирует океан вокруг священной горы?",
+        "options": [
+          "Ров с водой",
+          "Пояс садовых террас",
+          "Кольцо башен с лицами",
+          "Каменная площадь для шествий"
+        ],
+        "clue": "Ищите деталь, которая видна на спутниковом снимке.",
+        "explanation": "План Ангкор-Вата связывают с образом горы Меру в индуистской космологии. Водный ров изображает окружающий её океан.",
+        "source": "https://science.nasa.gov/earth/earth-observatory/angkor-wat-5112/"
+      },
+      "postclassic:as-pc-bayon-royal-patron",
+      "postclassic:as-pc-khmer-market-women",
+      "postclassic:as-pc-angkor-ayutthaya-chronicles",
+      "postclassic:as-pc-angkor-west-baray",
+      "postclassic:as-pc-ancient-angkor-earthworks"
+    ]
+  },
+  {
+    "id": "silk-road-caravans",
+    "reserve": [
+      "postclassic:as-pc-yuan-coal-fuel",
+      "postclassic:mena-seljuq-han-finance",
+      "postclassic:as-pc-afrasiab-korean-envoys"
+    ],
+    "title": "Караваны и города Шёлковых путей",
+    "epoch": "postclassic",
+    "region": "Евразия",
+    "fact": "Рабати-Малик стоял между Самаркандом и Бухарой. От средневекового караван-сарая особенно хорошо узнаётся монументальный вход. Масштаб сооружения напоминает, сколько инфраструктуры требовали дальние поездки, даже если на карте они показаны одной линией.",
+    "source": "https://whc.unesco.org/en/tentativelists/5500/",
+    "questions": [
+      "postclassic:as-pc-tang-camel-caravans",
+      "postclassic:as-pc-caravanserai-purpose",
+      "postclassic:as-pc-marco-polo-court",
+      "postclassic:as-pc-dunhuang-star-atlas",
+      {
+        "id": "silk-road-caravans-valuable-cargo",
+        "difficulty": "easy",
+        "prompt": "Какой лёгкий и дорогой товар дал общее название торговым путям между Китаем и Западом?",
+        "options": [
+          "Шёлк",
+          "Фарфор",
+          "Чай",
+          "Лакированная посуда"
+        ],
+        "clue": "Этот товар можно было свернуть в рулон.",
+        "explanation": "Китайский шёлк надолго стал заметным товаром дальнего обмена. Путями двигались и другие товары, а заодно религиозные и технические знания.",
+        "source": "https://whc.unesco.org/en/list/1442/"
+      },
+      "postclassic:as-pc-sogdian-middlemen",
+      "postclassic:as-pc-dunhuang-library-cave",
+      "postclassic:pc-rustichello-records-polo",
+      "postclassic:as-pc-sardoba-water-storage",
+      "postclassic:as-pc-sogdian-pearl-roundels"
+    ]
+  },
+  {
+    "id": "ottoman-rise",
+    "reserve": [
+      "postclassic:pc-topkapi-mehmed-government",
+      "postclassic:pc-hunyadi-kosovo-second-defeat"
+    ],
+    "title": "Как возникла Османская империя",
+    "epoch": "postclassic",
+    "region": "Малая Азия и Балканы",
+    "fact": "После завоевания Константинополя Мехмед II пригласил венецианца Джентиле Беллини написать его портрет. Между Венецией и османами только что завершилась война, и приглашение стало знаком восстановленных отношений. Как и договоры, картина могла работать на дипломатию.",
+    "source": "https://www.metmuseum.org/it/essays/commercial-exchange-diplomacy-and-religious-difference-between-venice-and-the-islamic-world",
+    "questions": [
+      "postclassic:as-pc-ankara-prisoner",
+      "postclassic:pc-mehmed-fall-city",
+      "postclassic:pc-orhan-bursa-conquest",
+      "postclassic:pc-gallipoli-dardanelles-ottomans",
+      "postclassic:pc-ottoman-name-osman",
+      "postclassic:pc-orhan-nicaea-capture",
+      "postclassic:pc-edirne-before-constantinople",
+      "postclassic:pc-mehmed-i-ends-interregnum",
+      "postclassic:pc-mehmed-state-law-codification",
+      "postclassic:varna-ottoman-sultan"
+    ]
+  },
+  {
+    "id": "mamluk-cairo",
+    "reserve": [
+      "postclassic:mena-qalawun-health",
+      "postclassic:pc-lajin-mosque-vow"
+    ],
+    "title": "Каир при мамлюках. Фонтаны, книги и двор",
+    "epoch": "postclassic",
+    "region": "Египет",
+    "fact": "Купцы доставляли мамлюкские ткани, расписное стекло и металл с инкрустацией в порты Средиземноморья. Венецианские мастера перенимали вкусы заказчиков, и следы египетской моды заметны даже на переплётах книг, сделанных по другую сторону моря.",
+    "source": "https://www.metmuseum.org/zh/essays/venices-principal-muslim-trading-partners-the-mamluks-the-ottomans-and-the-safavids",
+    "questions": [
+      "postclassic:me-pc-hasan-iwan-plan",
+      "postclassic:me-pc-mamluk-binding-flap",
+      "postclassic:me-pc-sabil-cistern",
+      "postclassic:mena-cairo-wakala-purpose",
+      "postclassic:pc-mamluk-mosque-lamp-suspend",
+      "postclassic:mena-mamluk-cupbearer-blazon",
+      "postclassic:pc-mamluk-elite-manumission",
+      "postclassic:me-pc-mamluk-layer-enamel-glass",
+      "postclassic:mena-mamluk-laundry-ushnan",
+      "postclassic:pc-baybars-abbasid-symbolic-legitimacy"
+    ]
+  }
+]
