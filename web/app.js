@@ -261,22 +261,27 @@ function replacements(s,q) {
     !s.seen.has(other.event.id) && !s.questions.some(item=>questionIdentity(item)===questionIdentity(other)));
 }
 
-const dailyThemes = [
-  {title:'Европа эпохи Реформации', article:'Реформация', region:'eu', from:1517, to:1598, image:'state', eventPattern:/Лютер|Вормс|Шпайер|супрематии|Тридент|Аугсбург|Нантск|Шмалькальд|единообразии|Варфоломеевск/i},
-  {title:'Европа XVII века', article:'XVII_век', region:'eu', from:1601, to:1700, image:'war'},
-  {title:'Россия при Романовых', article:'Дом_Романовых', region:'ru', from:1613, to:1917, image:'state'},
-  {title:'Становление США', article:'История_США', region:'am', from:1607, to:1865, image:'all', eventPattern:/США|Джеймстаун|Мэйфлауэр|Гарвард|Салем|Бостон|Йорктауне|Лексингтоне|Самтер|Геттисберг|Линкольн|Франклин|Морзе|Пенсильвани|Виргини|Саратог|Сент-Луис|Массачусетс/i},
-  {title:'Европа XIX века', article:'XIX_век', region:'eu', from:1801, to:1900, image:'culture'},
-  {title:'Азия в XIX–XX веках', article:'История_Азии', region:'as', from:1801, to:2000, image:'war'},
-  {title:'Научная революция и Просвещение', article:'Научная_революция', region:'eu', from:1501, to:1800, topic:'discoveries', image:'culture'}
-];
+const dayMs = 86400000;
+const firstDailyDay = Date.UTC(2026,11,1)/dayMs;
+const dailyHistoryKey = 'chronograph-daily-editions-v1';
+const dailyHistory = new Map();
+try {
+  for (const [day, ids] of JSON.parse(localStorage.getItem(dailyHistoryKey) || '[]')) {
+    if (Number.isInteger(day) && Array.isArray(ids) && ids.length === roundOrder.length) dailyHistory.set(day,ids);
+  }
+} catch {}
+const dailyThemes = window.dailyEditions.map(([epoch,region,topic,title,note,url])=>({epoch,region,topic,title,note,url}));
+const dailyPools = dailyThemes.map((theme,index)=>{
+  const earlier = new Set(dailyThemes.slice(0,index).filter(item=>item.epoch===theme.epoch)
+    .map(item=>item.region));
+  return epochCandidates(theme).filter(question=>!question.regions.some(region=>earlier.has(region)));
+});
+const dailyResult = day => progress.find(r=>r.dailyEdition && r.dailyDay===day);
 
 function challenge(day = dayNumber()) {
-  const theme = dailyThemes[(day % dailyThemes.length + dailyThemes.length) % dailyThemes.length];
-  const matches = e => e.region === theme.region && e.year >= theme.from && e.year <= theme.to &&
-    (!theme.topic || inTopic(e,theme.topic)) && (!theme.eventPattern || theme.eventPattern.test(e.title));
-  return {...theme, day, questions:bank.filter(q => q.related.every(matches)),
-    url:'https://ru.wikipedia.org/wiki/' + encodeURIComponent(theme.article)};
+  const offset = day-firstDailyDay;
+  const index = (offset%dailyThemes.length+dailyThemes.length)%dailyThemes.length;
+  return {...dailyThemes[index],day,questions:dailyPools[index]};
 }
 
 function dailyRandom(day) {
@@ -287,6 +292,20 @@ function dailyRandom(day) {
     state ^= state << 5;
     return (state >>> 0) / 4294967296;
   };
+}
+
+function dailyQuestions(daily) {
+  const saved = dailyHistory.get(daily.day) ?? dailyResult(daily.day)?.dailyQuestions;
+  if (saved) {
+    const restored = saved.map(id=>daily.questions.find(q=>q.identity===id));
+    if (restored.every((q,index)=>q?.difficulty===roundOrder[index])) return restored;
+  }
+  return pickEpochRound(daily.questions,dailyRandom(daily.day));
+}
+
+function rememberEdition(daily,picked) {
+  dailyHistory.set(daily.day,picked.map(questionIdentity));
+  try {localStorage.setItem(dailyHistoryKey,JSON.stringify([...dailyHistory]));} catch {}
 }
 
 const MAX_LEVEL = 150;
@@ -532,19 +551,71 @@ window.reportInstallStatus=(message,retry)=>{
   updateInstall.disabled=!retry;
 };
 
-const wikiLink = daily => '<a class="source" href="'+daily.url+'">Факты в Википедии</a>';
 const levelMeter = n => '<div class="meter" role="progressbar" aria-label="Уровень" aria-valuenow="'+n+'" aria-valuemax="150"><span style="width:'+n/MAX_LEVEL*100+'%"></span></div>';
+
+const dailyDate = (day,options)=>new Date(day*dayMs).toLocaleDateString('ru-RU',{...options,timeZone:'UTC'});
+const shortDailyDate = day=>dailyDate(day,{day:'numeric',month:'long'});
+const dailyScope = daily=>[epochNames[daily.epoch],epochRegions[daily.epoch]?.[daily.region] ?? 'Египет',
+  (epochTopics[daily.epoch] || topics)[daily.topic]].join(' · ');
+const monthOf = day=>new Date(day*dayMs).toISOString().slice(0,7);
+let calendarDay;
+let calendarMonth;
+let experiment;
+let focusCalendar = false;
 
 function dailyCard() {
   const daily = challenge();
-  const completed = progress.find(r => r.dailyDay === daily.day);
-  const plan = planRound(settings,daily,()=>0.5);
-  const available = plan.picked;
-  return `<section class="daily-card panel" aria-labelledby="daily-title">
-    <div><p class="meta">Ежедневный тематический тест</p><h2 id="daily-title">${daily.title}</h2>
-    <div class="actions">${completed ? (available ? '<button class="primary play-day" data-action="daily">Играть</button>' : '')+'<strong>Первый результат · '+completed.score+'/10</strong>'+(completed.review ? '<button class="secondary" data-action="daily-review">Разбор ошибок</button>' : '') : available ? '<button class="primary play-day" data-action="daily">Играть</button>' : '<p class="meta">'+bankExhausted+'</p>'}
-    ${wikiLink(daily)}</div>
-    ${plan.extra ? '<p class="meta selection-note">'+expansionNote(plan)+'</p>' : ''}</div></section>`;
+  const completed = dailyResult(daily.day);
+  return `<section class="daily-banner" aria-labelledby="daily-title">
+    <p class="daily-label">Тест дня · ${shortDailyDate(daily.day)}</p>
+    <h1 id="daily-title">${daily.title}</h1>
+    <p class="daily-scope">${dailyScope(daily)}</p>
+    <button class="primary play-day" data-action="daily">Играть</button>
+    ${completed ? `<div class="daily-score"><span>Первый результат · ${completed.score}/10</span>
+      <a href="#daily-review-${daily.day}">Разбор ответов</a></div>` : ''}
+  </section>`;
+}
+
+function modeTabs(active) {
+  const modes = [['home','Тест дня'],['setup','Свободный режим'],['experiment','Эксперимент']];
+  return `<nav class="mode-tabs" aria-label="Режимы игры">${modes.map(([page,label])=>
+    `<a href="#${page}" ${page===active ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav>`;
+}
+
+function calendar(today) {
+  const lower = Math.min(firstDailyDay,today);
+  if (calendarDay === undefined || calendarDay > today) calendarDay = Math.max(lower,today-1);
+  if (!calendarMonth || calendarMonth < monthOf(lower) || calendarMonth > monthOf(today)) calendarMonth = monthOf(calendarDay);
+  const first = new Date(calendarMonth+'-01T00:00:00Z');
+  const start = first.getTime()/dayMs;
+  const offset = (first.getUTCDay()+6)%7;
+  const last = Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,1)/dayMs-1;
+  const daily = calendarDay >= start && calendarDay <= last ? challenge(calendarDay) : null;
+  const completed = daily && dailyResult(daily.day);
+  const dates = Array.from({length:last-start+1},(_,i)=>{
+    const day = start+i;
+    if (day<lower || day>today) return `<span class="calendar-date unavailable">${i+1}</span>`;
+    const score = dailyResult(day);
+    return `<button class="calendar-date" data-calendar-day="${day}" aria-pressed="${day===calendarDay}"${day===today?' aria-current="date"':''}
+      aria-label="${shortDailyDate(day)}${score ? ', пройден' : ''}">${i+1}${score ? '<span aria-hidden="true">✓</span>' : ''}</button>`;
+  }).join('');
+  return `<section class="panel daily-calendar" aria-labelledby="calendar-title">
+    <div class="calendar-heading"><h2 id="calendar-title">Календарь тестов</h2><span class="meta">✓ Пройден</span></div>
+    <div class="calendar-month">
+      <button class="secondary" data-calendar-month="${start-1}" aria-label="Предыдущий месяц" ${start<=lower?'disabled':''}>‹</button>
+      <strong aria-live="polite">${dailyDate(start,{month:'long'})} ${first.getUTCFullYear()}</strong>
+      <button class="secondary" data-calendar-month="${last+1}" aria-label="Следующий месяц" ${last>=today?'disabled':''}>›</button>
+    </div>
+    <div class="calendar-days">
+      ${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(label=>`<span class="calendar-weekday">${label}</span>`).join('')}
+      ${'<span aria-hidden="true"></span>'.repeat(offset)}${dates}
+    </div>
+    ${daily ? `<div class="calendar-selection">
+      <div><p class="meta">${shortDailyDate(daily.day)}${completed ? ' · '+completed.score+'/10' : ''}</p>
+      <strong>${daily.title}</strong>${completed ? `<a class="source calendar-review" href="#daily-review-${daily.day}">Разбор ответов</a>` : ''}</div>
+      <button class="secondary" data-play-day="${daily.day}">${completed?'Повторить':'Играть'}</button>
+    </div>` : ''}
+  </section>`;
 }
 
 function periodBounds(s) {
@@ -576,22 +647,20 @@ function pool(s) {
   return bank.filter(q => q.related.every(matches));
 }
 
-function planRound(config,daily=null,random=Math.random) {
-  if (!daily && config.epoch && epochBank.length) {
+function planRound(config,random=Math.random) {
+  if (config.epoch && epochBank.length) {
     const candidates = freshQuestions(epochCandidates(config));
     const picked = pickEpochRound(candidates, random);
     return {candidates, picked, priority:()=>0, extra:0};
   }
-  const exact=new Set(daily ? daily.questions : pool(config));
-  const [from,to]=daily ? [daily.from,daily.to] : periodBounds(config);
-  const region=daily ? daily.region : config.region;
-  const topic=daily ? (daily.topic || 'all') : config.topic;
+  const exact=new Set(pool(config));
+  const [from,to]=periodBounds(config);
+  const {region,topic}=config;
   const priority=q=>{
     if (exact.has(q)) return 0;
     const samePeriod=q.related.every(event=>event.year>=from && event.year<=to);
     const sameRegion=q.related.every(event=>region==='all' || event.region===region);
     const sameTopic=q.related.every(event=>inTopic(event,topic));
-    if (daily && sameRegion && samePeriod && sameTopic) return 1;
     if (sameTopic && sameRegion) return 2;
     if (sameTopic && samePeriod) return 3;
     if (sameTopic) return 4;
@@ -610,20 +679,17 @@ function questionScope(question) {
   return [centuries[century],regionOptions({century,slice:'all'})[region],topics[topic]].join(' · ');
 }
 
-const expansionNote=plan=>plan.extra
-  ? 'Вне точной подборки: '+plan.extra+' из 10. У этих вопросов будет указана их тема и период.'
-  : '';
 const bankExhausted='На сегодня не хватает свежих вопросов нужной сложности во всём банке.';
 
 
 const moscowCalendar=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Moscow',year:'numeric',month:'numeric',day:'numeric'});
 function dayNumber(date = new Date()) {
   const values=Object.fromEntries(moscowCalendar.formatToParts(date).map(({type,value})=>[type,Number(value)]));
-  return Math.floor(Date.UTC(values.year,values.month-1,values.day)/86400000);
+  return Date.UTC(values.year,values.month-1,values.day)/dayMs;
 }
 
 function streak(rounds) {
-  const days = [...new Set(rounds.map(r => r.day))].sort((a,b) => a-b);
+  const days = [...new Set(rounds.filter(r=>!r.archivedDaily).map(r => r.day))].sort((a,b) => a-b);
   let length = 0;
   let best = 0;
   let previous;
@@ -667,53 +733,17 @@ const filterButton = name => `<div class="filter-field"><span id="label-${name}"
 const topicSelected = key => Array.isArray(settings.topic) ? settings.topic.includes(key) : settings.topic===key;
 
 
-const dailyFacts = [
-  'В 1627 году японская книга «Дзинкоки» учила считать на соробане. В ней были задачи, с которыми люди сталкивались в торговле и повседневной жизни.',
-  'В 1671 году Томас Блад и его сообщники попытались похитить королевские регалии из лондонского Тауэра. Чтобы пронести корону под одеждой, её сплющили молотком.',
-  'В 1781 году Уильям Гершель заметил Уран и сперва принял его за комету. Это была первая планета, открытая с помощью телескопа.',
-  'Во время «Великого зловония» 1858 года жара усилила запах нечистот из Темзы. От реки страдали даже депутаты в Вестминстерском дворце.',
-  'В 1834 году Ефим и Мирон Черепановы построили паровоз для Нижнетагильского завода. Изобретатели были отцом и сыном.',
-  'Фрегат USS Constitution получил прозвище Old Ironsides. По преданию, в бою 1812 года британские ядра отскакивали от его деревянных бортов.',
-  'В 1565 году Иван Фёдоров и Пётр Мстиславец напечатали в Москве «Часовник». Так называли сборник молитв для служб, совершаемых в разные часы дня.',
-  'В 1796 году в корейском Сувоне завершили крепость Хвасон. Тяжёлые камни для её стен поднимали с помощью системы канатов и блоков.',
-  'В 1959 году советская станция «Луна-3» передала первые фотографии обратной стороны Луны. Благодаря снимкам астрономы смогли нанести на карты области, скрытые от прямого наблюдения с Земли.',
-  'В 1814 году Наполеона отправили на Эльбу у берегов Италии. После Ватерлоо местом его последней ссылки стал остров Святой Елены в Южной Атлантике.',
-  'Роберт Гук описал ячейки, которые разглядел в тонком срезе пробки, в книге «Микрография» 1665 года. От этого описания в биологии закрепилось слово «клетка».',
-  'В 1965 году астронавты «Джемини-6А» сыграли Jingle Bells в космосе. С собой у них оказались маленькая губная гармоника и бубенчики.',
-  'В 1602 году в Пекине издали карту Маттео Риччи. Подписи были на китайском языке, а Китай помещался близко к центру карты.',
-  'В 1925 году собачьи упряжки доставили сыворотку против дифтерии в Ном на Аляске. Балто вёл упряжку на последнем участке эстафеты.',
-  'В 1947 году операторы компьютера Harvard Mark II обнаружили мотылька в реле и вклеили его в журнал. Английское слово bug уже употреблялось для обозначения технических неполадок.',
-  'В 1774 году в Японии издали анатомический труд «Кайтай синсё». Его подготовили по нидерландскому переводу европейского учебника.',
-  'В 1958 году приборы американского спутника «Эксплорер-1» собрали данные, которые помогли обнаружить радиационные пояса Земли. Их назвали в честь физика Джеймса Ван Аллена.',
-  'В 1970 году экипаж «Аполлона-13» воспользовался лунным модулем как спасательной шлюпкой. Модуль, рассчитанный на посадку на Луну, помог экипажу вернуться домой.',
-  'В 1963 году Валентина Терешкова полетела в космос на корабле «Восток-6». В радиообмене она использовала позывной «Чайка».',
-  'В 1822 году Шампольон сообщил о прорыве в расшифровке египетских иероглифов. Одной из подсказок стал Розеттский камень с одним указом на греческом и в двух египетских письменностях.',
-  ...window.moreDailyFacts
-];
-
-function dailyFact(day = dayNumber()) {
-  return dailyFacts[((day % dailyFacts.length) + dailyFacts.length) % dailyFacts.length];
-}
-
-function factCard() {
-  return `<details class="fact-card">
-    <summary class="symbol" aria-label="Факт дня" title="Факт дня"><span aria-hidden="true">💡</span> Факт дня</summary>
-    <div class="panel fact-content"><h2>Факт дня</h2><p>${dailyFact()}</p></div>
-  </details>`;
-}
-
 function showHelp() {
   app.innerHTML = `<div class="quiz help">
     <h1>Справка</h1>
     <section class="panel">
       <h2>Как выбрать раунд</h2>
-      <p>На вкладке «Квиз» нажмите «Выбрать темы». Выберите век, регион и одну или несколько тем, затем нажмите «Начать раунд».</p>
-      <p>Выберите «Все века», «Все регионы» или «Все темы», чтобы объединить подборки по этому фильтру. Название региона зависит от эпохи. Например, для XIX века доступна «Российская империя», а для XX — «Россия и СССР».</p>
-      <p>Если в выбранных фильтрах мало свежих вопросов нужной сложности, недостающие добавляются из более широких подборок. Перед стартом вы увидите, сколько таких вопросов будет. У каждого будет указан его период и тема. Тема «Теста дня» меняется в полночь по Москве. После прохождения можно посмотреть ошибки или сыграть с новыми вопросами по теме дня, если их хватает. Первый результат засчитывается в прогресс.</p>
+      <p>Кнопка «Играть» открывает тест дня. Новый выпуск появляется в 00:00 по Москве. В календаре доступны прошлые выпуски и разбор ответов. Первый результат каждого выпуска сохраняется на устройстве.</p>
+      <p>В «Свободном режиме» выберите эпоху, регионы и темы. «Эксперимент» подберёт случайное сочетание, для которого есть полный раунд.</p>
     </section>
     <section class="panel">
       <h2>Какие бывают вопросы</h2>
-      <p>В раунде 5 простых, 3 средних и 2 сложных вопроса. Вопросы разной сложности чередуются. Показанные вопросы исключаются на 10 календарных дней, даже если вы сменили тему или вышли из раунда.</p>
+      <p>В раунде 5 простых, 3 средних и 2 сложных вопроса. Вопросы разной сложности чередуются. Свободный режим и эксперимент исключают показанные вопросы на 10 календарных дней. Открывая выпуск из календаря повторно, вы получаете его исходную подборку.</p>
       <p>«Государство» — правители, реформы и договоры. «Войны» — сражения и кампании. «Культура и наука» — книги, искусство и исследования. В отдельных подборках есть открытия, изобретения, исторические личности и неожиданные факты.</p>
       <p>Можно встретить вопрос о том, кто взошёл на престол, зачем был нужен старинный прибор или где произошло важное событие.</p>
     </section>
@@ -776,11 +806,7 @@ function answerReference(question) {
 }
 
 function home() {
-  const level=playerLevel(progress);
-  app.innerHTML = `
-    ${dailyCard()}
-    <div class="home-actions"><a class="secondary" href="#setup">Выбрать темы</a>${factCard()}</div>
-    <section class="panel home-progress"><h2>Уровень ${level} / 150</h2>${levelMeter(level)}${displayTitle(level)}<a class="source" href="#progress">Мой прогресс</a></section>`;
+  app.innerHTML = `${dailyCard()}${modeTabs('home')}<div id="calendar">${calendar(dayNumber())}</div>`;
 }
 
 function showSetup() {
@@ -788,7 +814,7 @@ function showSetup() {
     `<button type="button" class="epoch-option" data-epoch="${key}" aria-pressed="${settings.epoch===key}">
     <span class="epoch-art" aria-hidden="true"></span><strong>${label}</strong>
     ${epochDates[key] ? '<small>'+epochDates[key]+'</small>' : ''}</button>`).join('')}</div></fieldset>` : '';
-  app.innerHTML = `
+  app.innerHTML = `${dailyCard()}${modeTabs('setup')}
   <div class="layout"><section class="panel"><h2>Свободный выбор</h2>
   ${cards}<div class="form-grid">${settings.epoch ? '' : filterButton('century')}${hasRegionFilter(settings) ? filterButton('region') : ''}</div>
   <fieldset><legend>Тематика</legend><p class="meta topic-instructions">Отметьте одну или несколько тем.</p><div class="topics">${Object.entries(setupTopics(settings)).map(([k,t]) => `<button class="topic" data-topic="${k}" aria-pressed="${topicSelected(k)}"><img alt="" src="${topicImages[k] || k}.jpg"><span>${t}</span><span class="topic-check" aria-hidden="true">✓</span></button>`).join('')}</div></fieldset>
@@ -798,25 +824,49 @@ function showSetup() {
 }
 
 function updateSetup() {
-  const plan=planRound(settings,null,()=>0.5);
+  const plan=planRound(settings,()=>0.5);
   for (const name of Object.keys(filterLabels)) {
     const label = app.querySelector('#value-'+name);
     if (label) label.textContent = selectedLabels(settings[name],filterOptions(name));
   }
   app.querySelector('[data-action="start"]').disabled = !plan.picked;
   app.querySelector('#availability').textContent = plan.picked ?
-    (expansionNote(plan) || '5 простых · 3 средних · 2 сложных') :
+    '5 простых · 3 средних · 2 сложных' :
     settings.epoch ? 'В этой подборке не хватает свежих вопросов нужной сложности.' : bankExhausted;
   app.querySelectorAll('[data-topic]').forEach(button => {
     button.setAttribute('aria-pressed',String(topicSelected(button.dataset.topic)));
   });
 }
 
-function start(daily = null) {
+const experimentOptions = Object.entries(epochRegions).flatMap(([epoch,areas])=>
+  Object.keys(areas).filter(region=>region!=='all').flatMap(region=>
+    Object.keys(epochTopics[epoch] || topics).filter(topic=>topic!=='all')
+      .map(topic=>({epoch,region,topic}))));
+
+function chooseExperiment() {
+  const choices = shuffle(experimentOptions).filter(option=>option!==experiment);
+  if (experiment) choices.push(experiment);
+  experiment = choices.find(option=>planRound(option,()=>0.5).picked);
+}
+
+function showExperiment(withDraw = false) {
+  app.innerHTML = `${dailyCard()}${modeTabs('experiment')}
+    <section class="panel experiment-panel"><h2>Эксперимент</h2>
+      <p class="meta">Случайная эпоха, регион и тема на один раунд.</p>
+      <button class="primary" data-action="experiment">Подобрать случайно</button>
+      ${experiment ? `<p class="experiment-selection" aria-live="polite">${description(experiment)}</p>
+        <button class="secondary" data-action="play-experiment">Начать раунд</button>` :
+        withDraw ? `<p class="meta" role="status">${bankExhausted}</p>` : ''}
+    </section>`;
+}
+
+function start(daily = null, config = settings) {
   const random=daily ? dailyRandom(daily.day) : Math.random;
-  const {candidates,picked,priority,extra}=planRound(settings,daily,random);
+  const {candidates,picked,priority}=daily ?
+    {candidates:daily.questions,picked:dailyQuestions(daily),priority:()=>0} : planRound(config,random);
   if (!picked) return;
-  session={settings:{...settings},daily,candidates,priority,extra,initialQuestions:picked.map(questionIdentity),
+  if (daily) rememberEdition(daily,picked);
+  session={settings:{...config},daily,candidates,priority,startedDay:dayNumber(),initialQuestions:picked.map(questionIdentity),
     questions:picked.map(q=>({...q,choices:shuffle(q.options,random)})),seen:new Set(picked.map(q=>q.event.id)),
     index:0,selected:null,hidden:[],clue:false,hints:0,score:0,review:[],dateShown:picked.some(q=>q.dateQuestion)};
   go('round');
@@ -871,14 +921,18 @@ function finish() {
   const previousLevel = playerLevel(progress);
   result = {score:s.score,hints:s.hints,day:dayNumber(),date:new Date().toLocaleDateString('ru-RU',{timeZone:'Europe/Moscow'}),...s.settings, review:s.review};
   if (s.daily) {
-    result.region = s.daily.region;
+    const {epoch,region,topic} = s.daily;
+    Object.assign(result,{epoch,region,topic});
+    result.dailyEdition = true;
+    result.archivedDaily = s.daily.day < s.startedDay;
+    if (!result.archivedDaily) result.day = s.daily.day;
     result.dailyDay = s.daily.day;
     result.dailyTitle = s.daily.title;
     result.dailyArticle = s.daily.url;
     result.dailyQuestions = s.initialQuestions;
   }
   const {review, ...record} = result;
-  const previous = s.daily && progress.find(r => r.dailyDay === s.daily.day);
+  const previous = s.daily && dailyResult(s.daily.day);
   if (!previous) progress.push(s.daily ? {...record,review} : record);
   else {
     previous.dailyQuestions = s.initialQuestions;
@@ -900,26 +954,41 @@ function mistakeList(review) {
   return `<ol class="history">${mistakes.map(m => `<li><strong>${m.prompt}</strong>${m.subject ? '<br>'+m.subject : ''}<br>Ваш ответ — ${m.selected}. Верный — ${m.correct}.${m.identity && bank.some(q=>q.identity===m.identity) ? answerReference(bank.find(q=>q.identity===m.identity)) : ''}</li>`).join('')}</ol>`;
 }
 
-const dailyRetry = (className='secondary') => planRound(settings,challenge(),()=>0.5).picked
-  ? '<button class="'+className+'" data-action="daily">Новый раунд</button>' : '';
-
-function dailyReview() {
-  const completed = progress.find(r => r.dailyDay === dayNumber());
+function dailyReview(day) {
+  const completed = dailyResult(day);
   if (!completed?.review) {home(); return;}
   app.innerHTML = `<div class="quiz"><p class="meta">${completed.dailyTitle}</p><h1>Разбор ошибок</h1>
     <section class="panel"><h2>${completed.reviewScore ?? completed.score} из 10</h2>${mistakeList(completed.review)}
-    <div class="actions">${dailyRetry("primary")}<a class="secondary" href="#home">К выбору режима</a></div>
+    <div class="actions"><a class="secondary" href="#home">К календарю</a><button class="primary" data-play-day="${day}">Повторить</button></div>
     </section></div>`;
+}
+
+function dailySummary(r) {
+  const daily = challenge(r.dailyDay);
+  app.innerHTML = `<div class="quiz daily-summary">
+    <a class="daily-back" href="#home">‹ К тестам</a>
+    <p class="daily-label">Результат теста дня · ${shortDailyDate(daily.day)}</p>
+    <h1>${daily.title}</h1>
+    <p class="meta">${dailyScope(daily)}</p>
+    <div class="daily-result"><strong>${r.score} / 10</strong><span>верных ответов</span></div>
+    <section class="panel"><h2>Историческая справка</h2><p>${daily.note}</p>
+      ${referenceMode==='reading-room' ? `<a class="source" href="${daily.url}">Источник ↗</a>` : ''}
+    </section>
+    ${r.unsaved ? '<p role="status">Браузер заблокировал сохранение прогресса.</p>':''}
+    <button class="secondary daily-back-calendar" data-action="return-calendar">Открыть календарь</button>
+    ${r.score<10 ? `<details class="panel"><summary>Разбор ошибок</summary>${mistakeList(r.review)}</details>` : ''}
+  </div>`;
 }
 
 function summary() {
   const r = result;
+  if (r.dailyEdition) {dailySummary(r); return;}
   const [headline,praise]=scoreMessages[r.score];
   app.innerHTML = `<div class="quiz"><p class="meta">${r.dailyTitle || description(r)}</p><h1>${headline}</h1><p class="sub">${praise}</p>
   <section class="panel"><h2>${r.score} из 10</h2><p><strong>Уровень ${r.level} / 150</strong> ${r.gain ? `· +${r.gain} за раунд` : ''}</p>${levelMeter(r.level)}${displayTitle(r.level, r.promoted)}
   <div class="stats"><div><strong>${r.hints}</strong>Подсказок</div><div><strong>${streak(progress).current}</strong>Дней подряд</div><div><strong>${r.badges}</strong>Новых наград</div></div>
   ${r.unsaved ? '<p role="status">Браузер заблокировал сохранение прогресса.</p>':''}
-  <div class="actions">${r.dailyTitle ? `<a class="primary" href="#home">К выбору режима</a>${wikiLink({url:r.dailyArticle})}${r.dailyDay===dayNumber() ? dailyRetry() : ""}` : (planRound(settings,null,()=>0.5).picked ? '<button class="primary" data-action="start">Сыграть ещё</button>' : '')+'<a class="secondary" href="#setup">Настроить раунд</a>'}</div></section>
+  <div class="actions">${planRound(settings,()=>0.5).picked ? '<button class="primary" data-action="start">Сыграть ещё</button>' : ''}<a class="secondary" href="#setup">Настроить раунд</a></div></section>
   ${r.score < 10 ? `<section class="panel"><h2>Разбор ошибок</h2>${mistakeList(r.review)}</section>` : ''}</div>`;
 }
 
@@ -950,6 +1019,7 @@ function go(page) {
 function render() {
   const page = location.hash.slice(1);
   document.documentElement.dataset.screen = page==='round' && session ? 'round' : '';
+  document.documentElement.dataset.page = page || 'home';
   document.querySelector('#streak').textContent = numDays(streak(progress).current);
   document.querySelectorAll('[data-nav]').forEach(link => {
     const active = link.dataset.nav === (page === 'help' ? 'settings' : ['progress','settings'].includes(page) ? page : 'home');
@@ -958,13 +1028,19 @@ function render() {
   });
   if (page === 'round' && session) round();
   else if (page === 'result' && result) summary();
-  else if (page === 'daily-review') dailyReview();
+  else if (/^daily-review-\d+$/.test(page)) dailyReview(Number(page.slice('daily-review-'.length)));
   else if (page === 'progress') showProgress();
   else if (page === 'setup') showSetup();
+  else if (page === 'experiment') showExperiment();
   else if (page === 'settings') showSettings();
   else if (page === 'help') showHelp();
   else home();
   window.scrollTo(0,0);
+  if (focusCalendar && page==='home') {
+    focusCalendar=false;
+    app.querySelector('[data-calendar-day][aria-pressed=true]')?.focus({preventScroll:true});
+    app.querySelector('#calendar')?.scrollIntoView({block:'nearest'});
+  }
   showPendingUpdate();
 }
 
@@ -1050,7 +1126,39 @@ app.addEventListener('click', async event => {
     else document.querySelector('#install-status').textContent = 'Для установки воспользуйтесь меню браузера.';
     return;
   }
-  if (button.dataset.action === 'daily-review') {go('daily-review'); return;}
+  if (button.dataset.calendarDay || button.dataset.calendarMonth) {
+    const today = dayNumber();
+    const requested = Number(button.dataset.calendarDay ?? button.dataset.calendarMonth);
+    if (button.dataset.calendarMonth) {
+      calendarDay = Math.min(today,Math.max(firstDailyDay,requested));
+      calendarMonth = monthOf(calendarDay);
+    } else calendarDay=requested;
+    app.querySelector('#calendar').innerHTML=calendar(today);
+    app.querySelector('[data-calendar-day][aria-pressed=true]')?.focus({preventScroll:true});
+    return;
+  }
+  if (button.dataset.playDay) {
+    const day = Number(button.dataset.playDay);
+    if (day>=firstDailyDay && day<=dayNumber()) start(challenge(day));
+    return;
+  }
+  if (button.dataset.action === 'return-calendar') {
+    calendarDay=result.dailyDay;
+    calendarMonth=monthOf(calendarDay);
+    focusCalendar=true;
+    go('home');
+    return;
+  }
+  if (button.dataset.action === 'experiment') {
+    chooseExperiment();
+    showExperiment(true);
+    app.querySelector('[data-action="experiment"]')?.focus({preventScroll:true});
+    return;
+  }
+  if (button.dataset.action === 'play-experiment' && experiment) {
+    start(null,experiment);
+    return;
+  }
   if (button.dataset.action === 'daily') {start(challenge()); return;}
   if (button.dataset.action === 'start') {start(); return;}
   if (!session) return;
@@ -1113,7 +1221,7 @@ function refreshDailyTheme() {
   const now = dayNumber();
   if (!document.hidden && now !== displayedDay) {
     displayedDay = now;
-    if (location.hash !== '#round') render();
+    if (['','#home','#setup','#experiment'].includes(location.hash)) render();
   }
 }
 window.setInterval(refreshDailyTheme,1000);

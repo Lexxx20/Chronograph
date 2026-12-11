@@ -6,7 +6,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const web = path.join(__dirname, '../web');
-const dataFiles = ['events', 'facts', 'extra-history', 'story-history', 'daily-facts',
+const dataFiles = ['events', 'facts', 'extra-history', 'story-history', 'daily-editions',
   'context-facts', 'balance-facts', 'reference-sources'];
 const context = vm.createContext({
   window: { addEventListener() {} },

@@ -8,7 +8,7 @@ const vm = require('node:vm');
 const web = path.join(__dirname, '../web');
 const runtime = vm.createContext({window:{addEventListener() {}}, document:{querySelector() {}}, navigator:{},
   testAllEpochs:process.argv.includes('--all')});
-for (const name of ['events', 'facts', 'extra-history', 'story-history', 'daily-facts', 'context-facts',
+for (const name of ['events', 'facts', 'extra-history', 'story-history', 'daily-editions', 'context-facts',
   'balance-facts', 'reference-sources', 'epoch-bank']) {
   vm.runInContext(fs.readFileSync(path.join(web, name + '.js'), 'utf8'), runtime);
 }
@@ -30,7 +30,7 @@ const results = vm.runInContext(`(() => {
       const random = dailyRandom(seed * 1237);
       let completed = 0;
       for (; completed < 7; completed++) {
-        const {picked, extra} = planRound({epoch, region, topic}, null, random);
+        const {picked, extra} = planRound({epoch, region, topic}, random);
         if (!picked) break;
         if (extra || picked.length !== 10 || picked.some((q,i) =>
           q.epoch !== epoch || region !== 'all' && !q.regions.includes(region) ||
