@@ -644,10 +644,10 @@ function showHelp() {
     <section class="panel">
       <h2>Режимы исторической справки</h2>
       <dl>
-        <dt>Хроника</dt><dd>Исторические справки доступны офлайн. Этот режим включён по умолчанию.</dd>
+        <dt>Хроника</dt><dd>Исторические справки ко всем вопросам доступны офлайн. Этот режим включён по умолчанию.</dd>
         <dt>Читальный зал</dt><dd>То же пояснение со ссылкой на источник или поиск в Википедии. Интернет нужен, чтобы открыть ссылку.</dd>
       </dl>
-      <p>Выберите режим на вкладке «Настройки». Настройка сохраняется и действует также в тесте дня. После ответа откройте «Историческую справку», если она доступна. Её просмотр не расходует подсказки раунда.</p>
+      <p>Выберите режим на вкладке «Настройки». Настройка сохраняется и действует также в тесте дня. После ответа откройте «Историческую справку». Её просмотр не расходует подсказки раунда.</p>
     </section>
     <section class="panel">
       <h2>Подсказки</h2>
@@ -684,11 +684,12 @@ function setReferenceMode(mode) {
 function answerReference(question) {
   const {event}=question;
   const note=window.referenceNotes.find(([pattern])=>pattern.test(event.title));
-  const text=note?.[1] || question.explanation;
+  const eventNote=window.eventReferences.get(event.title);
+  const text=note?.[1] || eventNote?.[0] || question.explanation;
   let link='';
   if (referenceMode==='reading-room') {
-    const source=note?.[2] ? [note[0],note[2],note[3]] : window.referenceSources.find(([pattern])=>pattern.test(event.title));
-    if (source) link='<a class="source" href="'+source[1]+'">Подробнее · '+source[2]+'</a>';
+    const source=note?.[2] ? note.slice(2) : eventNote?.slice(1) || window.referenceSources.find(([pattern])=>pattern.test(event.title))?.slice(1);
+    if (source) link='<a class="source" href="'+source[0]+'">Подробнее · '+source[1]+'</a>';
     else {
       const term=event.title.slice(0,110)+' '+event.year;
       link='<a class="source" href="https://ru.wikipedia.org/wiki/Special:Search?search='+encodeURIComponent(term)+'">Найти материалы в Википедии</a>';
