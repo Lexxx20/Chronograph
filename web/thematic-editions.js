@@ -21,7 +21,35 @@ window.thematicArchive = [
       "classic:cfw-hannibal-saguntum"
     ],
     "reserve": [
-      "classic:cfw-zama-region"
+      "classic:cfw-zama-region",
+      [
+        "edition:rome-carthage-expedition-regulus",
+        "medium",
+        "Куда высадился римский консул Регул после морской победы над Карфагеном у мыса Экном?",
+        [
+          "В Северную Африку",
+          "На остров Корсику",
+          "На юг Пиренейского полуострова",
+          "На восточное побережье Сицилии"
+        ],
+        "Рим попытался перенести войну ближе к столице противника.",
+        "После победы у берегов Сицилии римляне высадились в Северной Африке. Сначала поход шёл удачно, но затем карфагенское войско разгромило армию консула, а сам Регул попал в плен.",
+        "https://discovery.ucl.ac.uk/id/eprint/10142277/1/The%20First%20Punic%20War.pdf#page=111"
+      ],
+      [
+        "edition:rome-carthage-aegates-preparation",
+        "hard",
+        "За счёт какого изменения римский флот, по объяснению Полибия, получил преимущество у Эгатских островов?",
+        [
+          "Римляне облегчили суда и подготовили экипажи",
+          "Римляне взяли на суда больше продовольствия",
+          "Римляне полагались на случайно нанятых гребцов",
+          "Римляне заменили боевые корабли транспортами"
+        ],
+        "Полибий сравнивал этот флот с тем, который ранее потерпел поражение у Дрепаны.",
+        "Полибий считал, что римляне извлекли урок из предыдущих поражений. У Эгатских островов их суда не несли лишнего груза, а команды были хорошо обучены.",
+        "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/0CDB3FC1761CBF7D3DCFAB91AD7D4C58/S0009838817000131a.pdf/div-class-title-learning-from-experience-polybius-and-the-progress-of-rome-a-href-fns01-ref-type-fn-a-div.pdf#page=5"
+      ]
     ]
   },
   {
@@ -68,6 +96,37 @@ window.thematicArchive = [
         "https://www.parliament.uk/civilwar/"
       ],
       "modern:editorial:em-eu-petition-right-loan"
+    ],
+    "reserve": [
+      "modern:editorial:em-eu-cromwell-civil-side",
+      [
+        "edition:reserve-parliament-richard",
+        "medium",
+        "Кто занял должность лорда-протектора после смерти Оливера Кромвеля?",
+        [
+          "Его сын Ричард Кромвель",
+          "Генерал Джордж Монк",
+          "Парламентарий Джон Пим",
+          "Будущий король Карл II"
+        ],
+        "Власть ненадолго осталась в семье умершего правителя.",
+        "Ричард Кромвель получил должность отца, но не сумел заручиться поддержкой руководителей армии и парламента. Он ушёл в отставку ещё до восстановления монархии.",
+        "https://www.parliament.uk/about/living-heritage/evolutionofparliament/parliamentaryauthority/civilwar/overview/end-of-the-protectorate/"
+      ],
+      [
+        "edition:reserve-parliament-instrument",
+        "hard",
+        "Как «Орудие управления» распределило верховную власть в Англии после распуска парламента-«охвостья»?",
+        [
+          "Между лордом-протектором и парламентом",
+          "Между Палатой лордов и королём",
+          "Между судьями и городскими советами",
+          "Между выборными представителями графств и епископами"
+        ],
+        "Документ лёг в основу протектората при Оливере Кромвеле.",
+        "Проект Джона Ламберта отвёл верховную власть одному лицу вместе с парламентом. Этот конституционный документ оформил новый порядок после того, как Кромвель распустил остаток Долгого парламента.",
+        "https://www.parliament.uk/about/living-heritage/evolutionofparliament/parliamentaryauthority/civilwar/overview/rump-dissolved/"
+      ]
     ]
   },
   {
@@ -129,7 +188,35 @@ window.thematicArchive = [
       "modern:editorial:em-am-poor-richard-ethic"
     ],
     "reserve": [
-      "modern:editorial:em-am-franklin-rod-protect"
+      "modern:editorial:em-am-franklin-rod-protect",
+      [
+        "edition:reserve-franklin-stream",
+        "medium",
+        "Какое течение Бенджамин Франклин нанёс на карту вместе с мореплавателем Тимоти Фолджером?",
+        [
+          "Гольфстрим",
+          "Лабрадорское течение",
+          "Канарское течение",
+          "Бразильское течение"
+        ],
+        "Франклина заинтересовало, почему почта пересекает Атлантику на восток быстрее, чем на запад.",
+        "Фолджер знал маршрут течения по опыту китобоя. Франклин помог выпустить карту для капитанов, чтобы они могли учитывать течение при плавании через Северную Атлантику.",
+        "https://blogs.loc.gov/maps/2016/01/charting-the-gulf-stream/"
+      ],
+      [
+        "edition:reserve-franklin-hospital",
+        "hard",
+        "Как Франклин связал общественные взносы и бюджетное финансирование при создании больницы в Филадельфии?",
+        [
+          "Бюджет дополнял пожертвования, если жители собирали установленную сумму",
+          "Бюджет оплачивал больницу целиком, а пожертвования шли на библиотеки",
+          "Жители жертвовали только после продажи больницы частным врачам",
+          "Больница получала средства исключительно из сборов с иностранных судов"
+        ],
+        "Франклин описал условие как способ сделать каждый частный вклад весомее.",
+        "По воспоминаниям Франклина, законодательное собрание согласилось выделить деньги после сбора нужной суммы. Это убедило и депутатов, и жителей, а сама идея больницы принадлежала врачу Томасу Бонду.",
+        "https://dev.oll.libertyfund.org/titles/bigelow-the-works-of-benjamin-franklin-vol-i-autobiography-letters-and-misc-writings-1725-1734/read"
+      ]
     ]
   },
   {
@@ -204,7 +291,35 @@ window.thematicArchive = [
       "late:editorial:xix-am-ida-wells-fair-protest"
     ],
     "reserve": [
-      "late:editorial:xix-eu-exhibition-albert-purpose"
+      "late:editorial:xix-eu-exhibition-albert-purpose",
+      [
+        "edition:reserve-fair-telephone",
+        "easy",
+        "Какой прибор Александр Грейам Белл привёз на Всемирную выставку в Филадельфии?",
+        [
+          "Телефон",
+          "Фонограф",
+          "Механический арифмометр",
+          "Фотокамеру"
+        ],
+        "Он передавал на расстояние человеческую речь.",
+        "Филадельфийская выставка дала Беллу возможность показать телефон широкой публике. Тогда электрическая связь ассоциировалась прежде всего с телеграфом.",
+        "https://blogs.loc.gov/manuscripts/2026/08/how-the-1876-worlds-fair-launched-the-telephone-revolution/"
+      ],
+      [
+        "edition:reserve-fair-liberty-arm",
+        "hard",
+        "Какую часть будущей Статуи Свободы показали на Всемирной выставке в Филадельфии, задолго до её открытия в Нью-Йорке?",
+        [
+          "Поднятую руку с факелом",
+          "Голову в короне",
+          "Левую руку с табличкой",
+          "Подножие с разбитой цепью"
+        ],
+        "На фотографии с выставки видна часть статуи, которую в готовом виде держит её правая рука.",
+        "В Филадельфии выставили руку и факел отдельно от остальной фигуры. Фотография в Библиотеке Конгресса показывает, как колоссальный фрагмент выглядел среди выставочных павильонов.",
+        "https://www.loc.gov/resource/ppmsca.02957/"
+      ]
     ]
   },
   {
@@ -293,7 +408,35 @@ window.thematicArchive = [
       ]
     ],
     "reserve": [
-      "classic:colosseum-titus-opening"
+      "classic:colosseum-titus-opening",
+      [
+        "edition:roman-arena-numbered-entrance",
+        "easy",
+        "Что отмечали числами на наружных арках Колизея, чтобы зрителям было проще найти свой проход?",
+        [
+          "Входы",
+          "Имена гладиаторов",
+          "Зрительские ложи",
+          "Торговые лавки"
+        ],
+        "Эти числа должны были быть видны ещё с улицы.",
+        "Часть номеров до сих пор видна на северной стороне Колизея. Сеть проходов и лестниц помогала зрителям пройти от нужного входа к своему сектору.",
+        "https://colosseo-roma.it/en/explore/coliseum/architecture/"
+      ],
+      [
+        "edition:roman-arena-sailors-canopy",
+        "hard",
+        "Кого в Риме привлекали к управлению огромным навесом над зрителями Колизея?",
+        [
+          "Матросов военного флота",
+          "Учеников школы гладиаторов",
+          "Городских пожарных дозорных",
+          "Служителей императорского культа"
+        ],
+        "Работа с натяжением полотна и канатами была привычна этим людям.",
+        "Навесом управляли матросы флота из Мизена. Их казармы входили в комплекс служебных построек вокруг амфитеатра.",
+        "https://colosseo-roma.it/en/explore/coliseum/architecture/"
+      ]
     ]
   },
   {
@@ -381,7 +524,22 @@ window.thematicArchive = [
       ]
     ],
     "reserve": [
-      "late:editorial:xix-eu-piedmont-crimea-entry"
+      "late:editorial:xix-eu-piedmont-crimea-entry",
+      "late:editorial:xix-eu-solferino-empires",
+      [
+        "edition:reserve-italy-nice-savoy",
+        "medium",
+        "Какие земли Сардинское королевство уступило Франции в ходе объединения Италии?",
+        [
+          "Савойю и Ниццу",
+          "Ломбардию и Венецию",
+          "Тоскану и Модену",
+          "Сицилию и Сардинию"
+        ],
+        "Обе территории находились на западной границе королевства.",
+        "По Туринскому договору Франция получила Савойю и Ниццу. В то же время итальянское королевство расширялось за счёт областей в центре полуострова.",
+        "https://assets.cambridge.org/97805217/60393/frontmatter/9780521760393_frontmatter.pdf#page=19"
+      ]
     ]
   },
   {
@@ -496,69 +654,60 @@ window.thematicArchive = [
       ]
     ],
     "reserve": [
-      "postclassic:pc-venetian-statutes-tiepolo"
+      "postclassic:pc-venetian-statutes-tiepolo",
+      "postclassic:pc-fra-mauro-map-south-up",
+      [
+        "edition:venice-republic-galley-auction",
+        "medium",
+        "Как в средневековой Венеции купеческие компании получали право использовать государственные торговые галеры?",
+        [
+          "Выигрывали право на торгах",
+          "Получали галеры по наследству",
+          "Жребий определял владельца судна",
+          "Обменивали галеры на склады в порту"
+        ],
+        "Государство оставалось собственником кораблей, но торговые рейсы вели частные лица.",
+        "Венеция передавала государственные галеры частным операторам через торги. Суда ходили по установленным маршрутам, в том числе в Александрию и во Фландрию.",
+        "https://academic.oup.com/qje/article/129/2/753/1868053?login=false"
+      ]
     ]
   },
   {
-    "id": "indian-rebellion",
-    "title": "Восстание сипаев и конец власти Ост-Индской компании",
-    "epoch": "late",
-    "region": "Индия",
-    "fact": "Сипай Ситарам Панде понимал недовольство сослуживцев, но сам остался верен Ост-Индской компании. Мятежники взяли его в плен, а освободили его люди из британской кавалерии. Его мемуары показывают, какие непростые решения приходилось принимать индийским солдатам по обе стороны восстания.",
-    "source": "https://www.nam.ac.uk/explore/their-own-words-subedar-sitaram-pande",
-    "questions": [
-      "late:editorial:xix-as-india-sepoy",
-      "late:editorial:xix-as-cartridge-taboo",
-      "late:editorial:xix-as-delhi-emperor",
-      "late:editorial:xix-as-inheritance-jhansi",
-      "late:editorial:xix-as-crown-instead-company",
-      "late:editorial:xix-as-awadh-angry",
-      "late:editorial:xix-as-mughal-exile",
+    "id": "pompeii-city",
+    "title": "Один день в Помпеях",
+    "epoch": "classic",
+    "region": "Римская Италия",
+    "fact": "При раскопках Помпей археологи заметили пустоты в затвердевшем пепле, оставшиеся на месте тел. В XIX веке Джузеппе Фиорелли начал заливать их гипсом. Так сохранившаяся в пепле форма позволила увидеть позы людей и детали одежды спустя почти два тысячелетия.",
+    "source": "https://pompeiisites.org/en/pompeii-map/analysis/the-casts/",
+    "reserve": [
+      "classic:pompeii-impluvium-rain",
+      "classic:eumachia-venus-priestess",
       [
-        "edition:indian-rebellion-divided-goals",
-        "hard",
-        "Почему противники британцев в Ауде и сипаи, поддержавшие Бахадур-шаха, не выдвинули единого плана управления Индией?",
-        [
-          "Одни хотели вернуть своего местного правителя, другие — власть Великих Моголов",
-          "Обе стороны хотели сохранить власть компании, но спорили о налогах",
-          "Ауд настаивал на прямом управлении из Лондона, а сипаи поддерживали компанию",
-          "Стороны согласились восстановить Могольскую империю, но не смогли выбрать столицу"
-        ],
-        "У восставших областей были разные правители и разные причины недовольства.",
-        "В восстании сошлись разные интересы. Часть сипаев видела опору в Бахадур-шахе, сторонники правителя Ауда хотели восстановить его власть, а участники сопротивления в Джханси отстаивали своё княжество.",
-        "https://www.nam.ac.uk/explore/why-did-indian-mutiny-happen"
-      ],
-      [
-        "edition:indian-rebellion-meerut",
-        "easy",
-        "В каком гарнизоне рядом с Дели началось большое восстание сипаев?",
-        [
-          "В Мируте",
-          "В Карачи",
-          "В Бомбее",
-          "В Мадрасе"
-        ],
-        "Это гарнизон к северо-востоку от Дели, куда затем двинулись восставшие.",
-        "В мае 1857 года открытый мятеж начался в Мируте. Выступление быстро вышло за пределы гарнизона и охватило другие районы Северной и Центральной Индии.",
-        "https://www.nam.ac.uk/explore/why-did-indian-mutiny-happen"
-      ],
-      [
-        "edition:indian-rebellion-lucknow-residency",
+        "edition:pompeii-city-stabian-baths",
         "medium",
-        "Какое здание стало центром длительной осады в Лакхнау во время восстания?",
+        "Как в Стабиевых термах Помпей разделили посетителей?",
         [
-          "Британская резиденция",
-          "Вокзал",
-          "Главный городской храм",
-          "Купеческая биржа"
+          "Выделили отдельные отделения для мужчин и женщин",
+          "Выделили отдельные отделения для ремесленников и купцов",
+          "Отвели все горячие комнаты горожанам, а холодные приезжим",
+          "Разделили помещения по возрасту посетителей"
         ],
-        "В этом комплексе укрылись британские чиновники, солдаты и мирные жители.",
-        "После поражения у Чинхата британские силы отошли в резиденцию. Первая колонна помощи пробилась в комплекс, но не смогла сразу вывести оттуда защитников и мирных жителей.",
-        "https://www.nam.ac.uk/explore/decisive-events-indian-mutiny"
+        "Разделение было предусмотрено самой планировкой здания.",
+        "В Стабиевых термах были мужская и женская части. Они не были одинаковыми: по данным раскопок, горячая сухая баня была частью мужского отделения.",
+        "https://pompeiisites.org/e-journal-degli-scavi-di-pompei/public-saunas-in-the-stabian-baths-a-privilege-of-men/"
       ]
     ],
-    "reserve": [
-      "late:editorial:xix-as-rani-fought"
+    "questions": [
+      "classic:pompeii-vesuvius",
+      "classic:pompeii-lava-millstones",
+      "classic:pompeii-thermopolium",
+      "classic:pompeii-municipal-offices",
+      "classic:pompeii-garum-fish",
+      "classic:alexander-mosaic-floor",
+      "classic:pompeii-wall-campaigns",
+      "classic:pompeii-second-style-illusion",
+      "classic:pompeii-cave-canem-warning",
+      "classic:pliny-navy-rescue"
     ]
   }
 ];
@@ -767,7 +916,22 @@ window.thematicEditions = [
     "fact": "Рядом с Великой пирамидой нашли несколько ям для лодок. Под тяжёлыми известняковыми блоками в одной из них лежало разобранное деревянное судно. Реставраторы собрали его из более чем тысячи деталей: в сухом египетском грунте сохранилась даже древесина.",
     "source": "https://gem.eg/collection/khufus-boats-museum/",
     "reserve": [
-      "early:sneferu-smooth-pyramid"
+      "early:sneferu-smooth-pyramid",
+      "early:taharqo-nubian-burial",
+      [
+        "edition:egyptian-pyramids-corbel",
+        "hard",
+        "Как строители пирамиды в Мейдуме сузили каменное перекрытие над внутренней камерой?",
+        [
+          "Каждый верхний ряд камней немного выдвинули внутрь",
+          "Поставили в центре камеры колонну до потолка",
+          "Собрали полукруглую арку из клиновидных блоков",
+          "Уложили поверх стен решётку из деревянных балок"
+        ],
+        "Стенки камеры постепенно сходятся по мере подъёма.",
+        "На каждом новом уровне камни выступают внутрь чуть дальше. Такой приём испытали в Мейдуме, а затем применили в Большой галерее пирамиды Хуфу.",
+        "https://egymonuments.gov.eg/monuments/the-pyramid-of-meidum/"
+      ]
     ],
     "questions": [
       "early:giza-khufu",
@@ -825,7 +989,21 @@ window.thematicEditions = [
     "id": "byzantium-emperors",
     "reserve": [
       "postclassic:pc-yarmuk-byzantine-defeat",
-      "postclassic:pc-belisarius-lands-sicily"
+      "postclassic:pc-belisarius-lands-sicily",
+      [
+        "edition:byzantium-emperors-nika-theodora",
+        "hard",
+        "Какой совет, по словам Прокопия, дала Феодора Юстиниану во время восстания «Ника»?",
+        [
+          "Остаться в столице и удержать власть",
+          "Покинуть столицу и собрать войско в Италии",
+          "Передать престол племяннику",
+          "Признать императором ставленника восставших"
+        ],
+        "Прокопий приписывает Феодоре фразу о царской порфире как о лучшем саване.",
+        "По рассказу Прокопия, Юстиниан и его приближённые обсуждали бегство. Феодора убедила их остаться, заявив, что предпочитает погибнуть императрицей.",
+        "https://pressbooks.cuny.edu/thebirthofeurope/chapter/primary-source-procopius-on-justinian-and-theodora/"
+      ]
     ],
     "title": "Византия и её императоры",
     "epoch": "postclassic",
@@ -931,6 +1109,20 @@ window.thematicEditions = [
         "Кальвинизм признали в Священной Римской империи позднее, по Вестфальскому миру.",
         "Договор позволял правителям имперских земель выбирать между католицизмом и лютеранством. Кальвинизм остался за рамками соглашения, поэтому мир лишь на время снизил религиозное напряжение.",
         "https://germanhistorydocs.org/en/from-the-reformations-to-the-thirty-years-war-1500-1648/the-religious-peace-of-augsburg-september-25-1555"
+      ],
+      [
+        "edition:reserve-reformation-calvin",
+        "medium",
+        "Какой город стал главным центром деятельности реформатора Жана Кальвина?",
+        [
+          "Женева",
+          "Рим",
+          "Мадрид",
+          "Вена"
+        ],
+        "Город стоит у озера на границе нынешних Швейцарии и Франции.",
+        "В Женеве Кальвин участвовал в устройстве реформатской церкви и преподавал в новой академии. Туда приезжали учиться будущие проповедники из других стран.",
+        "https://museeprotestant.org/en/notice/jean-calvin-1509-1564/"
       ]
     ]
   },
@@ -943,7 +1135,21 @@ window.thematicEditions = [
     "source": "https://artsandculture.google.com/asset/papyrus-from-the-book-of-the-dead-of-ani/UgHfZBaRoZAhvg?hl=en",
     "reserve": [
       "early:thebes-tutankhamun-necropolis",
-      "early:abydos-royal-tombs"
+      "early:abydos-royal-tombs",
+      [
+        "edition:egyptian-afterlife-nauny-papyrus",
+        "hard",
+        "Куда в погребении египетской певицы Науни поместили папирус с заклинаниями для загробной жизни?",
+        [
+          "Внутрь полой фигурки Осириса",
+          "Под крышку сосуда с благовониями",
+          "В отдельный ящик для украшений",
+          "В наружный чехол деревянного подголовника"
+        ],
+        "Хранилище папируса изображало одного из богов, упомянутых в самом тексте.",
+        "Деревянная фигурка Осириса оказалась полой. Внутри лежал свиток со сценой суда над умершей. Сейчас и свиток, и фигурка хранятся в Метрополитен-музее.",
+        "https://www.metmuseum.org/art/collection/search/548344"
+      ]
     ],
     "questions": [
       "early:dead-book",
@@ -1001,7 +1207,21 @@ window.thematicEditions = [
     "id": "jerusalem-crusades",
     "reserve": [
       "postclassic:pc-arsuf-english-king",
-      "postclassic:post-africa-hattin-king-captive"
+      "postclassic:post-africa-hattin-king-captive",
+      [
+        "edition:jerusalem-crusades-templars-hill",
+        "hard",
+        "С каким местом в Иерусалиме связано название ордена тамплиеров?",
+        [
+          "С Храмовой горой",
+          "С Елеонской горой",
+          "С горой Сион",
+          "С храмом Гроба Господня"
+        ],
+        "Штаб-квартира ордена находилась возле мечети Аль-Акса.",
+        "Первые тамплиеры разместились у Аль-Аксы на Храмовой горе. Крестоносцы связывали это место с библейским храмом Соломона, отсюда и название ордена.",
+        "https://orca.cardiff.ac.uk/id/eprint/54303/3/U584117-%20DEC%20PAGE%20REMOVED.pdf#page=105"
+      ]
     ],
     "title": "Крестовые походы и борьба за Иерусалим",
     "epoch": "postclassic",
@@ -1068,7 +1288,8 @@ window.thematicEditions = [
     ],
     "reserve": [
       "modern:editorial:em-as-dejima-island-shape",
-      "Чью деятельность регулировал свод «Букэ сёхатто», введённый при ранних Токугава?|"
+      "Чью деятельность регулировал свод «Букэ сёхатто», введённый при ранних Токугава?|",
+      "Что стало доступнее в Японии после ослабления книжных ограничений при Ёсимунэ?|"
     ]
   },
   {
@@ -1112,7 +1333,22 @@ window.thematicEditions = [
   {
     "id": "hundred-years-war",
     "reserve": [
-      "postclassic:pc-sluys-opening-sea-battle"
+      "postclassic:pc-sluys-opening-sea-battle",
+      "postclassic:pc-mail-linked-rings",
+      [
+        "edition:hundred-years-war-troyes-heir",
+        "medium",
+        "Какое право получил английский король Генрих V по договору в Труа?",
+        [
+          "Унаследовать французский престол",
+          "Самому назначать герцога Бургундского",
+          "Потребовать от Франции передачи Бретани",
+          "Заключить брак от имени французского дофина"
+        ],
+        "Договор определял, кому достанется корона после Карла VI.",
+        "Карл VI оставался королём Франции, а Генриха V признали наследником. Он женился на дочери Карла Екатерине, но умер раньше тестя и сам французскую корону не получил.",
+        "https://www.royal.uk/henry-v?page=1"
+      ]
     ],
     "title": "Столетняя война. От Креси до Жанны д’Арк",
     "epoch": "postclassic",
@@ -1165,37 +1401,107 @@ window.thematicEditions = [
       "Какой претендент на инкский престол встретился с Писарро в Кахамарке?|"
     ],
     "reserve": [
-      "modern:editorial:em-am-tlaxcala-chooses"
+      "modern:editorial:em-am-tlaxcala-chooses",
+      "Какая сторона отразила испанское наступление у Ольянтайтамбо?|",
+      "modern:editorial:em-am-florentine-conquest-perspective"
     ]
   },
   {
-    "id": "pompeii-city",
-    "title": "Один день в Помпеях",
-    "epoch": "classic",
-    "region": "Римская Италия",
-    "fact": "При раскопках Помпей археологи заметили пустоты в затвердевшем пепле, оставшиеся на месте тел. В XIX веке Джузеппе Фиорелли начал заливать их гипсом. Так сохранившаяся в пепле форма позволила увидеть позы людей и детали одежды спустя почти два тысячелетия.",
-    "source": "https://pompeiisites.org/en/pompeii-map/analysis/the-casts/",
-    "reserve": [
-      "classic:pompeii-impluvium-rain",
-      "classic:eumachia-venus-priestess"
-    ],
+    "id": "indian-rebellion",
+    "title": "Восстание сипаев и конец власти Ост-Индской компании",
+    "epoch": "late",
+    "region": "Индия",
+    "fact": "Сипай Ситарам Панде понимал недовольство сослуживцев, но сам остался верен Ост-Индской компании. Мятежники взяли его в плен, а освободили его люди из британской кавалерии. Его мемуары показывают, какие непростые решения приходилось принимать индийским солдатам по обе стороны восстания.",
+    "source": "https://www.nam.ac.uk/explore/their-own-words-subedar-sitaram-pande",
     "questions": [
-      "classic:pompeii-vesuvius",
-      "classic:pompeii-lava-millstones",
-      "classic:pompeii-thermopolium",
-      "classic:pompeii-municipal-offices",
-      "classic:pompeii-garum-fish",
-      "classic:alexander-mosaic-floor",
-      "classic:pompeii-wall-campaigns",
-      "classic:pompeii-second-style-illusion",
-      "classic:pompeii-cave-canem-warning",
-      "classic:pliny-navy-rescue"
+      "late:editorial:xix-as-india-sepoy",
+      "late:editorial:xix-as-cartridge-taboo",
+      "late:editorial:xix-as-delhi-emperor",
+      "late:editorial:xix-as-inheritance-jhansi",
+      "late:editorial:xix-as-crown-instead-company",
+      "late:editorial:xix-as-awadh-angry",
+      "late:editorial:xix-as-mughal-exile",
+      [
+        "edition:indian-rebellion-divided-goals",
+        "hard",
+        "Почему противники британцев в Ауде и сипаи, поддержавшие Бахадур-шаха, не выдвинули единого плана управления Индией?",
+        [
+          "Одни хотели вернуть своего местного правителя, другие — власть Великих Моголов",
+          "Обе стороны хотели сохранить власть компании, но спорили о налогах",
+          "Ауд настаивал на прямом управлении из Лондона, а сипаи поддерживали компанию",
+          "Стороны согласились восстановить Могольскую империю, но не смогли выбрать столицу"
+        ],
+        "У восставших областей были разные правители и разные причины недовольства.",
+        "В восстании сошлись разные интересы. Часть сипаев видела опору в Бахадур-шахе, сторонники правителя Ауда хотели восстановить его власть, а участники сопротивления в Джханси отстаивали своё княжество.",
+        "https://www.nam.ac.uk/explore/why-did-indian-mutiny-happen"
+      ],
+      [
+        "edition:indian-rebellion-meerut",
+        "easy",
+        "В каком гарнизоне рядом с Дели началось большое восстание сипаев?",
+        [
+          "В Мируте",
+          "В Карачи",
+          "В Бомбее",
+          "В Мадрасе"
+        ],
+        "Это гарнизон к северо-востоку от Дели, куда затем двинулись восставшие.",
+        "В мае 1857 года открытый мятеж начался в Мируте. Выступление быстро вышло за пределы гарнизона и охватило другие районы Северной и Центральной Индии.",
+        "https://www.nam.ac.uk/explore/why-did-indian-mutiny-happen"
+      ],
+      [
+        "edition:indian-rebellion-lucknow-residency",
+        "medium",
+        "Какое здание стало центром длительной осады в Лакхнау во время восстания?",
+        [
+          "Британская резиденция",
+          "Вокзал",
+          "Главный городской храм",
+          "Купеческая биржа"
+        ],
+        "В этом комплексе укрылись британские чиновники, солдаты и мирные жители.",
+        "После поражения у Чинхата британские силы отошли в резиденцию. Первая колонна помощи пробилась в комплекс, но не смогла сразу вывести оттуда защитников и мирных жителей.",
+        "https://www.nam.ac.uk/explore/decisive-events-indian-mutiny"
+      ]
+    ],
+    "reserve": [
+      "late:editorial:xix-as-rani-fought",
+      [
+        "edition:reserve-india-kanpur",
+        "easy",
+        "Какой город стал центром восставших под руководством Наны Сахиба?",
+        [
+          "Канпур",
+          "Калькутта",
+          "Бомбей",
+          "Мадрас"
+        ],
+        "В британских документах того времени этот город назван Cawnpore.",
+        "Канпур был одним из главных очагов восстания. Власть над городом переходила из рук в руки, и после летних боёв за него снова сражались поздней осенью.",
+        "https://www.nam.ac.uk/explore/decisive-events-indian-mutiny"
+      ],
+      [
+        "edition:reserve-india-lucknow-evacuation",
+        "hard",
+        "Чем закончилась вторая попытка помочь осаждённой резиденции в Лакхнау, в отличие от первой?",
+        [
+          "Осада резиденции завершилась эвакуацией гарнизона и мирных жителей",
+          "Обе стороны оставили весь город без переговоров",
+          "Защитники получили подкрепление, но остались в осаде",
+          "Гарнизон капитулировал и перешёл на сторону восставших"
+        ],
+        "В первый раз силы Генри Хэвлока добрались до защитников, но не сумели их вывести.",
+        "Во время второй операции отряд Колина Кэмпбелла смог эвакуировать защитников и мирных жителей. Окончательно британские войска заняли Лакхнау позднее.",
+        "https://www.nam.ac.uk/explore/decisive-events-indian-mutiny"
+      ]
     ]
   },
   {
     "id": "early-printing",
     "reserve": [
-      "postclassic:pc-regiomontanus-calendar-device"
+      "postclassic:pc-regiomontanus-calendar-device",
+      "postclassic:pc-parchment-skin",
+      "postclassic:pc-kells-chi-rho-christ"
     ],
     "title": "Книга до типографии и первые печатники",
     "epoch": "postclassic",
@@ -1287,7 +1593,35 @@ window.thematicEditions = [
     "fact": "Афиняне оставляли имена кандидатов на изгнание на обломках посуды. Среди находок есть черепки с именем полководца Фемистокла, сыгравшего важную роль в победе над персами. Военные заслуги сами по себе не защищали политика от решения сограждан.",
     "source": "https://smarthistory.org/reframing-art-history/war-democracy-art-ancient-greece/",
     "reserve": [
-      "classic:thirty-tyrants-sparta-support"
+      "classic:thirty-tyrants-sparta-support",
+      [
+        "edition:athenian-democracy-assembly-agenda",
+        "medium",
+        "Какой орган предварительно разбирал дела, прежде чем их ставили на голосование в афинском народном собрании?",
+        [
+          "Совет пятисот",
+          "Коллегия стратегов",
+          "Суд присяжных",
+          "Совет жрецов"
+        ],
+        "В этот орган входили представители всех десяти афинских фил.",
+        "Совет пятисот готовил дела для народного собрания. По «Афинской политии», собрание не голосовало по вопросу, пока его не обсудили в Совете и не включили в повестку.",
+        "https://classics.mit.edu/Aristotle/athenian_const.3.3.html"
+      ],
+      [
+        "edition:athenian-democracy-archon-scrutiny",
+        "hard",
+        "Какое испытание ждало в классических Афинах уже отобранного кандидата на должность архонта?",
+        [
+          "Проверка пригодности сначала в Совете, затем в суде",
+          "Состязание в речах с действующим архонтом",
+          "Голосование на двух соседних городских площадях",
+          "Проверка только в своём местном собрании"
+        ],
+        "Даже успешного выбора было недостаточно, чтобы сразу вступить в должность.",
+        "Будущие архонты проходили докимасию, то есть проверку пригодности. Их спрашивали о происхождении, отношении к родителям, уплате налогов и военной службе.",
+        "https://classics.mit.edu/Aristotle/athenian_const.3.3.html"
+      ]
     ],
     "questions": [
       "classic:athenian-assembly",
@@ -1373,7 +1707,9 @@ window.thematicEditions = [
     "fact": "Свою власть Август объяснял и через искусство. На разных портретах его показывали в тоге гражданина, в панцире полководца или с покрытой головой как жреца. Статуя передавала зрителю, какую роль император подчёркивал в конкретном месте.",
     "source": "https://resources.metmuseum.org/resources/metpublications/pdf/Roman_Art_A_Resource_for_Educators.pdf#page=46",
     "reserve": [
-      "classic:actium-octavian"
+      "classic:actium-octavian",
+      "classic:cfw-augustus-legal-shift",
+      "classic:cfw-augustus-senators-access"
     ],
     "questions": [
       "classic:augustus-title",
@@ -1418,7 +1754,8 @@ window.thematicEditions = [
     "id": "empire-of-mali",
     "reserve": [
       "postclassic:sunjata-written-evidence",
-      "postclassic:mansa-uli-sundiata"
+      "postclassic:mansa-uli-sundiata",
+      "postclassic:post-africa-ibn-battuta-travel"
     ],
     "title": "Империя Мали. Караваны, золото и эпос",
     "epoch": "postclassic",
@@ -1625,7 +1962,8 @@ window.thematicEditions = [
     ],
     "reserve": [
       "modern:editorial:em-eu-newton-light-prism",
-      "modern:editorial:em-eu-galileo-milky-way-stars"
+      "modern:editorial:em-eu-galileo-milky-way-stars",
+      "modern:editorial:em-eu-cassini-gap-saturn"
     ]
   },
   {
@@ -1724,7 +2062,9 @@ window.thematicEditions = [
     "fact": "Поход Александра оставил след и в быту городов, где его армия останавливалась. Основанная у египетского берега Александрия выросла в большой порт. Через века царские кварталы оказались частично под водой, и археологи исследуют следы древних построек с морского дна.",
     "source": "https://whc.unesco.org/en/tentativelists/1822",
     "reserve": [
-      "classic:gaugamela-darius-three"
+      "classic:gaugamela-darius-three",
+      "classic:in-taxiles-alliance",
+      "classic:in-war-indian-army-source-perspective"
     ],
     "questions": [
       "classic:alexander-macedon",
@@ -1938,6 +2278,24 @@ window.thematicEditions = [
         "После падения Тюильри избрали новое собрание. Конвент отменил монархию и затем рассматривал дело Людовика XVI.",
         "https://www.assemblee-nationale.fr/dyn/histoire-et-patrimoine/revolution-francaise"
       ]
+    ],
+    "reserve": [
+      [
+        "edition:reserve-revolution-oath",
+        "easy",
+        "Где депутаты в начале Французской революции поклялись не расходиться до принятия конституции?",
+        [
+          "В зале для игры в мяч",
+          "В королевской часовне",
+          "В Бастилии",
+          "В здании Парижской оперы"
+        ],
+        "Им пришлось собраться вне привычного зала заседаний.",
+        "Депутаты нашли закрытым обычный зал собраний и перешли в зал для игры в мяч. Там они пообещали продолжать работу над конституцией Франции.",
+        "https://en.chateauversailles.fr/discover/history/key-dates/tennis-court-oath"
+      ],
+      "modern:editorial:em-eu-toulon-britain-royalists",
+      "Какой режим установился во Франции после переворота 18 брюмера?|"
     ]
   },
   {
@@ -2024,7 +2382,21 @@ window.thematicEditions = [
     ],
     "reserve": [
       "late:editorial:xix-as-tsuda-child-study",
-      "Из какой страны в Японию ввозили вагоны в первые годы эпохи Мэйдзи?|"
+      "Из какой страны в Японию ввозили вагоны в первые годы эпохи Мэйдзи?|",
+      [
+        "edition:reserve-meiji-land-tax",
+        "hard",
+        "Что брали за основу земельного налога после реформы первых лет Мэйдзи?",
+        [
+          "Оценочную стоимость земли",
+          "Объём собранного риса за текущий год",
+          "Число совершеннолетних жителей деревни",
+          "Расстояние от участка до столицы"
+        ],
+        "Власти хотели, чтобы налоговые поступления меньше зависели от урожая.",
+        "Платёж стал денежным и рассчитывался по стоимости участка. Доход государства стал предсказуемее, а землевладелец должен был заплатить и в неурожайный год.",
+        "https://www.mlit.go.jp/common/001289714.pdf#page=18"
+      ]
     ]
   },
   {
@@ -2137,7 +2509,8 @@ window.thematicEditions = [
     ],
     "reserve": [
       "late:editorial:xix-eu-vienna-restore",
-      "late:editorial:xix-eu-waterloo-return-france"
+      "late:editorial:xix-eu-waterloo-return-france",
+      "late:editorial:xix-ru-berezina-assess"
     ]
   },
   {
@@ -2169,7 +2542,21 @@ window.thematicEditions = [
     "id": "samurai-shoguns",
     "reserve": [
       "postclassic:as-pc-zeami-stage-patron",
-      "postclassic:as-pc-hojo-shikken"
+      "postclassic:as-pc-hojo-shikken",
+      [
+        "edition:samurai-shoguns-mongol-invasions",
+        "easy",
+        "С чьими высадками сражались самураи Камакурского сёгуната на острове Кюсю в XIII веке?",
+        [
+          "С высадками войск Монгольской империи",
+          "С высадками португальцев",
+          "С высадками войск династии Тан",
+          "С высадками воинов Чампы"
+        ],
+        "Обоими вторжениями руководила держава, которой правил Хубилай.",
+        "Войска Монгольской империи дважды пытались вторгнуться в Японию при Камакурском сёгунате. Сражения сохранились в изображениях на японских свитках.",
+        "https://www.kyuhaku.jp/en/exhibition/exhibition_pre192.html"
+      ]
     ],
     "title": "Самураи и первые сёгунаты Японии",
     "epoch": "postclassic",
@@ -2262,7 +2649,21 @@ window.thematicEditions = [
     ],
     "reserve": [
       "late:editorial:xix-ru-tsarskoe-line",
-      "late:editorial:xix-am-fleming-meridian"
+      "late:editorial:xix-am-fleming-meridian",
+      [
+        "edition:reserve-railways-westinghouse",
+        "hard",
+        "Что отличало автоматический воздушный тормоз Вестингауза от прежнего торможения с отдельных вагонов?",
+        [
+          "Машинист мог управлять тормозами всего оборудованного состава",
+          "Тормозить мог только последний вагон",
+          "Поезд мог остановиться лишь после схода с рельсового уклона",
+          "Каждый вагон требовал от машиниста отдельной команды"
+        ],
+        "Система связывала оборудование на разных вагонах.",
+        "Воздушный тормоз позволил управлять торможением поезда из локомотива. Общие стандарты помогли использовать систему на вагонах разных железных дорог.",
+        "https://www.lindahall.org/experience/digital-exhibitions/the-transcontinental-railroad/02-couplers-brakes/"
+      ]
     ]
   },
   {
@@ -2294,7 +2695,8 @@ window.thematicEditions = [
     "id": "song-city-life",
     "reserve": [
       "postclassic:as-pc-song-salt-monopoly",
-      "postclassic:as-pc-song-tomb-shoes"
+      "postclassic:as-pc-song-tomb-shoes",
+      "postclassic:as-pc-kaifeng-rainbow-bridge"
     ],
     "title": "Китай эпохи Сун. Город, рынок и изобретения",
     "epoch": "postclassic",
@@ -2348,7 +2750,8 @@ window.thematicEditions = [
     ],
     "reserve": [
       "late:editorial:xix-am-davis-role",
-      "late:editorial:xix-am-antietam-proclamation-opening"
+      "late:editorial:xix-am-antietam-proclamation-opening",
+      "late:editorial:xix-am-vicksburg-port-hudson"
     ]
   },
   {
@@ -2382,6 +2785,11 @@ window.thematicEditions = [
       ],
       "early:shang-chariots",
       "early:early-shi-qiang-family"
+    ],
+    "reserve": [
+      "early:western-zhou-period-name",
+      "early:zhou-nine-ding",
+      "early:early-erlitou-rammed-earth"
     ]
   },
   {
@@ -2463,7 +2871,21 @@ window.thematicEditions = [
     "id": "medieval-novgorod",
     "reserve": [
       "postclassic:novgorod-bone-craft",
-      "postclassic:psalter-writing-surface"
+      "postclassic:psalter-writing-surface",
+      [
+        "edition:medieval-novgorod-psalter-beneath-wax",
+        "hard",
+        "Как исследователи заметили стёртые записи на страницах Новгородской псалтыри?",
+        [
+          "Прочли следы острия на дереве под воском",
+          "Сопоставили страницы с берестяными копиями",
+          "Нашли фрагменты чернил на разных слоях бумаги",
+          "Узнали текст по надписям на переплёте"
+        ],
+        "При письме остриё иногда проходило через тонкий слой воска.",
+        "На деревянной основе сохранились царапины от прежних записей. Новые строки ложились поверх старых, поэтому их наложение сильно усложнило чтение.",
+        "https://magazines.gorky.media/novyi_mi/2007/8/o-russkom-yazyke-o-deshifrovke-drevnih-tekstov-o-slove.html"
+      ]
     ],
     "title": "Новгород в берестяных письмах и находках",
     "epoch": "postclassic",
@@ -2514,6 +2936,24 @@ window.thematicEditions = [
         "https://openstax.org/books/world-history-volume-2/pages/8-3-spanish-south-america"
       ],
       "late:editorial:xix-am-chacabuco-result"
+    ],
+    "reserve": [
+      "late:editorial:xix-am-quitopichincha-country",
+      [
+        "edition:reserve-independence-tucuman",
+        "medium",
+        "Что провозгласили делегаты конгресса в Тукумане?",
+        [
+          "Независимость Соединённых провинций от испанской монархии",
+          "Подчинение провинций португальской короне",
+          "Объединение Чили с Великим Колумбийским государством",
+          "Переход Перу под управление конгресса в Буэнос-Айресе"
+        ],
+        "Этот акт считают одним из основополагающих документов аргентинской государственности.",
+        "Представители Соединённых провинций Рио-де-ла-Платы порвали политические связи с испанской монархией. Конгресс заседал в городе, который сейчас называется Сан-Мигель-де-Тукуман.",
+        "https://www.argentina.gob.ar/noticias/9-de-julio-de-1816-declaracion-de-la-independencia-de-la-argentina"
+      ],
+      "late:editorial:xix-am-maipu-royalist-defeat"
     ]
   },
   {
@@ -2585,6 +3025,50 @@ window.thematicEditions = [
         "https://science.nasa.gov/earth/earth-observatory/angkor-wat-5112/"
       ],
       "postclassic:as-pc-angkor-ayutthaya-chronicles"
+    ],
+    "reserve": [
+      [
+        "edition:angkor-khmer-ta-prohm-roots",
+        "easy",
+        "Что на фотографиях храма Та-Пром в Ангкоре обвивает каменные стены?",
+        [
+          "Огромные корни деревьев",
+          "Каменные желоба",
+          "Верёвки с храмовыми флагами",
+          "Сплошной пояс из керамических труб"
+        ],
+        "При строительстве храма этой особенности ещё не было.",
+        "На руинах Та-Прома выросли деревья, чьи корни охватили каменную кладку. Они стали приметой храма, хотя их рост приходится контролировать ради сохранности памятника.",
+        "https://apsaraauthority.gov.kh/2025/11/18/ta-prohm-temple-is-renowned/"
+      ],
+      [
+        "edition:angkor-khmer-angkor-wat-patron",
+        "medium",
+        "Какой кхмерский правитель начал строительство Ангкор-Вата?",
+        [
+          "Сурьяварман II",
+          "Джайаварман II",
+          "Джайаварман VII",
+          "Индраварман I"
+        ],
+        "Его имя в переводе означает «защитник солнца».",
+        "Ангкор-Ват стал главным храмом Сурьявармана II. В южной галерее сохранился рельеф, на котором изображены сам правитель и его окружение.",
+        "https://apsaraauthority.gov.kh/2021/06/14/angkor-wat/"
+      ],
+      [
+        "edition:angkor-khmer-ocean-churning-elixir",
+        "hard",
+        "Что пытаются добыть боги и демоны на рельефе Ангкор-Вата, где они взбивают Молочный океан?",
+        [
+          "Напиток бессмертия",
+          "Камень, способный вызвать дождь",
+          "Золотое оружие царя богов",
+          "Ключ к воротам подземного царства"
+        ],
+        "В индийском сказании эту награду называют амритой.",
+        "На рельефе боги и демоны тянут змея Васуки с разных сторон и вращают гору Мандара, чтобы добыть из океана напиток бессмертия. Этот сюжет связан с Вишну.",
+        "https://cisark.mcfa.gov.kh/Documentation/Glaize_M.%2C%20Guide%20%28trad.%20anglaise%29.pdf#page=82"
+      ]
     ]
   },
   {
@@ -2634,7 +3118,21 @@ window.thematicEditions = [
     ],
     "reserve": [
       "late:editorial:xix-ru-serfdom-freedom",
-      "late:editorial:xix-ru-milyutin-reserve"
+      "late:editorial:xix-ru-milyutin-reserve",
+      [
+        "edition:reserve-alexander-local-judges",
+        "hard",
+        "Кому судебные уставы Александра II поручили выбирать мировых судей в большинстве уездов?",
+        [
+          "Уездным земским собраниям",
+          "Помещикам на дворянских сходах",
+          "Губернаторам без участия местных собраний",
+          "Присяжным окружных судов"
+        ],
+        "Судебная и земская реформы здесь встретились на местном уровне.",
+        "В уездах мировых судей избирали земские собрания, а в столицах это делали городские думы. Судей выбирали на три года из кандидатов, отвечавших условиям закона.",
+        "https://www.prlib.ru/history/619272"
+      ]
     ]
   },
   {
@@ -2822,6 +3320,50 @@ window.thematicEditions = [
         "После выставки японских гравюр Кассат попробовала передать бытовые сцены плоскими цветными формами и чёткими контурами. Композиции показывают, как парижские художники переосмысляли чужие приёмы.",
         "https://www.metmuseum.org/de/essays/mary-stevenson-cassatt-1844-1926"
       ]
+    ],
+    "reserve": [
+      [
+        "edition:reserve-impressionists-nadar",
+        "easy",
+        "В помещении какой мастерской прошла первая выставка импрессионистов?",
+        [
+          "В фотоателье",
+          "В гончарной мастерской",
+          "В типографии",
+          "В архитектурном бюро"
+        ],
+        "Этой мастерской прежде пользовался Надар, известный своими портретами.",
+        "Независимые художники выставили работы в бывшем парижском ателье фотографа Надара на бульваре Капуцинок. Здание находилось в оживлённой части города.",
+        "https://www.metmuseum.org/fr/essays/the-salon-and-the-royal-academy-in-the-nineteenth-century"
+      ],
+      [
+        "edition:reserve-impressionists-pissarro",
+        "medium",
+        "Кто один участвовал во всех восьми выставках импрессионистов?",
+        [
+          "Камиль Писсарро",
+          "Клод Моне",
+          "Эдгар Дега",
+          "Пьер-Огюст Ренуар"
+        ],
+        "Этот художник писал сельские пейзажи, а позднее и серии видов городских улиц.",
+        "Состав участников менялся, но Камиль Писсарро выставлялся все восемь раз. Берта Моризо приняла участие в семи выставках.",
+        "https://www.metmuseum.org/fr/essays/impressionism-art-and-modernity"
+      ],
+      [
+        "edition:reserve-impressionists-seurat",
+        "hard",
+        "Какой способ работы с цветом показал Жорж Сёра на последней независимой выставке импрессионистов?",
+        [
+          "Наносил отдельные точки цвета, которые смешиваются в восприятии зрителя",
+          "Писал почти монохромно, смешивая краски до нанесения",
+          "Заменял цветовые пятна крупными вклейками цветной бумаги",
+          "Раскрашивал отпечатанные фотографии прозрачной краской"
+        ],
+        "Вблизи картина распадается на множество отдельных цветовых отметок.",
+        "На выставке показали «Воскресный день на острове Гранд-Жатт». Точечная техника Сёра стала одной из самых узнаваемых особенностей неоимпрессионизма.",
+        "https://www.metmuseum.org/fr/essays/impressionism-art-and-modernity"
+      ]
     ]
   },
   {
@@ -2833,7 +3375,21 @@ window.thematicEditions = [
     "source": "https://www.liverpool.ac.uk/archaeology-classics-and-egyptology/blog/2025/oldest-complaint-in-the-world-british-museum/",
     "reserve": [
       "early:enheduanna-disk-identification",
-      "early:limmu"
+      "early:limmu",
+      [
+        "edition:mesopotamia-cuneiform-rations",
+        "easy",
+        "Для какого хозяйственного дела месопотамские писцы использовали одни из самых ранних табличек?",
+        [
+          "Для учёта пайков работников",
+          "Для расчёта стоимости океанских перевозок",
+          "Для расписания театральных представлений",
+          "Для переписи посетителей библиотек"
+        ],
+        "Городу нужно было помнить, кому и сколько выдали со склада.",
+        "На ранних табличках из южной Месопотамии записывали, в частности, выдачу пайков. Такие документы позволяют узнать о повседневной работе городов.",
+        "https://www.britishmuseum.org/sites/default/files/2019-11/Origins-of-writing-support-notes-for-teachers_final.pdf#page=1"
+      ]
     ],
     "questions": [
       "early:clay-tablets",
@@ -2878,7 +3434,8 @@ window.thematicEditions = [
     "id": "ottoman-rise",
     "reserve": [
       "postclassic:pc-topkapi-mehmed-government",
-      "postclassic:pc-hunyadi-kosovo-second-defeat"
+      "postclassic:pc-hunyadi-kosovo-second-defeat",
+      "postclassic:pc-murad-hexamilion-isthmus"
     ],
     "title": "Как возникла Османская империя",
     "epoch": "postclassic",
@@ -2932,7 +3489,8 @@ window.thematicEditions = [
     ],
     "reserve": [
       "late:editorial:xix-am-transcontinental-telegraph-pony",
-      "Какой ранее установленный запрет на рабство в части земель Луизианской покупки отменил закон Канзас — Небраска?|"
+      "Какой ранее установленный запрет на рабство в части земель Луизианской покупки отменил закон Канзас — Небраска?|",
+      "late:editorial:xix-am-homestead-land"
     ]
   },
   {
@@ -2943,7 +3501,35 @@ window.thematicEditions = [
     "fact": "Каменные рельефы на стенах ассирийских дворцов первоначально раскрашивали. На некоторых плитах видны остатки красок, а на других их обнаруживают лишь под увеличением или при анализе. Пустые светлые стены музея передают форму фигур, но не всё впечатление от царских залов.",
     "source": "https://www.metmuseum.org/it/essays/the-assyrian-sculpture-court",
     "reserve": [
-      "early:early-nineveh-fall"
+      "early:early-nineveh-fall",
+      [
+        "edition:assyrian-palaces-library",
+        "easy",
+        "Что составляло основную часть библиотеки ассирийского царя Ашшурбанипала в его дворце?",
+        [
+          "Глиняные таблички",
+          "Папирусные свитки",
+          "Каменные стелы",
+          "Пергаментные книги"
+        ],
+        "На этом материале писали клинописью.",
+        "Из царской библиотеки дошли тысячи глиняных табличек и их фрагментов. Там были письма, предания, словари, наблюдения за небом и медицинские записи.",
+        "https://www.britishmuseum.org/sites/default/files/2019-10/Babylon_Teachers_Resource.pdf#page=6"
+      ],
+      [
+        "edition:assyrian-palaces-gypsum-reliefs",
+        "hard",
+        "Какой камень обычно служил основой для резных панелей дворца Синаххериба в Ниневии?",
+        [
+          "Гипс",
+          "Гранит",
+          "Базальт",
+          "Мрамор"
+        ],
+        "Некоторые плиты из известняка выделяются на общем фоне как раз потому, что обычно использовали другой материал.",
+        "Обычным материалом был гипс. Известняковые плиты с позднейшими рельефами битвы при Тиль-Тубе стали исключением, которое отмечают исследователи Британского музея.",
+        "https://www.britishmuseum.org/sites/default/files/2021-03/esarhaddon_in_egypt_2019.pdf#page=33"
+      ]
     ],
     "questions": [
       "early:nineveh-library",
@@ -3001,7 +3587,21 @@ window.thematicEditions = [
     "id": "mamluk-cairo",
     "reserve": [
       "postclassic:mena-qalawun-health",
-      "postclassic:pc-lajin-mosque-vow"
+      "postclassic:pc-lajin-mosque-vow",
+      [
+        "edition:mamluk-cairo-treasury-pen-box",
+        "hard",
+        "Как, по словам мамлюкского автора аль-Калькашанди, можно было отличить футляры для письменных принадлежностей служащих казны?",
+        [
+          "По прямоугольным торцам",
+          "По кольцу для подвешивания",
+          "По изображению чаши на крышке",
+          "По деревянному корпусу без металлических деталей"
+        ],
+        "У писцов общей канцелярии торцы таких футляров были округлыми.",
+        "Аль-Калькашанди описывает длинные металлические футляры с разными торцами. Округлые он связывает с писцами канцелярии, а прямоугольные со служащими казны.",
+        "https://resources.metmuseum.org/resources/metpublications/pdf/Jerusalem_1000_1400_Every_People_Under_Heaven.pdf#page=116"
+      ]
     ],
     "title": "Каир при мамлюках. Фонтаны, книги и двор",
     "epoch": "postclassic",

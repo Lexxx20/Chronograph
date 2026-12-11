@@ -22,7 +22,25 @@ if (!allowIncomplete) {
   assert.equal(archive.length,10,'Archived issues');
   assert.equal(editions.length,60,'Scheduled issues');
 }
+// Exchange the 11 and 22 December issues while keeping both in the calendar.
+const pompeiiIndex = editions.findIndex(edition=>edition.id==='pompeii-city');
+const indiaIndex = archive.findIndex(edition=>edition.id==='indian-rebellion');
+if (!allowIncomplete) assert.ok(pompeiiIndex>=0 && indiaIndex>=0,'December schedule change');
+if (pompeiiIndex>=0 && indiaIndex>=0) {
+  const india = archive[indiaIndex];
+  archive[indiaIndex] = editions[pompeiiIndex];
+  editions[pompeiiIndex] = india;
+}
 const all = archive.concat(editions);
+const supplementalReserves = new Map();
+for (const name of ['reserve-ancient','reserve-postclassic','reserve-modern']) {
+  const file = path.join(__dirname,'thematic-'+name+'.json');
+  if (!fs.existsSync(file) && allowIncomplete) continue;
+  for (const [id,items] of Object.entries(JSON.parse(fs.readFileSync(file,'utf8')))) {
+    assert.ok(!supplementalReserves.has(id) && all.some(edition=>edition.id===id),`Unknown or duplicate reserve list: ${id}`);
+    supplementalReserves.set(id,items);
+  }
+}
 
 const {window: {epochRows}} = vm.runInNewContext(
   fs.readFileSync(path.join(web, 'epoch-bank.js'), 'utf8') + '\n({window})', {window:{}});
@@ -79,7 +97,14 @@ for (const edition of all) {
     assert.ok(index>=0,`${id}: quota for ${level}`);
     return items.splice(index,1)[0].value;
   });
-  if (reserve.length) edition.reserve = reserve.map(question=>checkedQuestion(question,edition,true).value);
+  const checkedReserves = reserve.concat(supplementalReserves.get(id) || [])
+    .map(question=>checkedQuestion(question,edition,true));
+  if (!allowIncomplete) {
+    for (const level of new Set(order)) {
+      assert.ok(checkedReserves.some(question=>question.difficulty===level),`${id}: missing ${level} replacement`);
+    }
+  }
+  edition.reserve = checkedReserves.map(question=>question.value);
 }
 
 fs.writeFileSync(path.join(web,'thematic-editions.js'),

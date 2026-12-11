@@ -20,6 +20,11 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - name: Проверить выпуски теста дня и запасные вопросы
+        run: |
+          node content/build-thematic-editions.cjs
+          git diff --exit-code -- web/thematic-editions.js
+          node content/check-classic-play.cjs --daily
       - uses: actions/setup-java@v6
         with:
           distribution: temurin

@@ -254,6 +254,10 @@ function pickEpochRound(candidates, random) {
 }
 
 function replacements(s,q) {
+  if (s.daily) {
+    // A published round has its own reserve. Recent plays may affect its order, never its availability.
+    return s.daily.reserve.filter(other=>other.difficulty===q.difficulty && !s.seen.has(other.event.id));
+  }
   const people=s.questions.filter(item=>item!==q && item.personQuestion).length;
   return freshQuestions(s.candidates).filter(other=>other.difficulty===q.difficulty && (!other.personQuestion || people<PERSON_LIMIT) &&
     (!s.priority || s.priority(other)<=s.priority(q)) && (!other.dateQuestion || !s.dateShown) &&
@@ -274,7 +278,8 @@ const themedEditions = thematicArchive.concat(window.thematicEditions || []).map
       event:{id:identity,title:prompt,region:edition.region},personQuestion:personPrompt.test(prompt)};
   };
   const fixed = edition.questions.map(load);
-  return {...edition,day:firstDailyDay+index,fixed,questions:fixed.concat((edition.reserve || []).map(load)),
+  const reserve = edition.reserve.map(load);
+  return {...edition,day:firstDailyDay+index,fixed,reserve,questions:fixed.concat(reserve),
     url:edition.source};
 });
 const lastDailyDay = firstDailyDay+themedEditions.length-1;
@@ -812,7 +817,7 @@ function showHelp() {
       <dl>
         <dt>50/50</dt><dd>Останутся два варианта, один из которых верный.</dd>
         <dt>Историческая справка</dt><dd>Вы получите небольшую подсказку о событии, человеке или эпохе.</dd>
-        <dt>Заменить вопрос</dt><dd>Если в подборке есть запасной вопрос той же темы и сложности, можно взять его.</dd>
+        <dt>Заменить вопрос</dt><dd>В тесте дня для любого номера есть запасной вопрос той же темы и сложности. В свободном режиме и «Эксперименте» замена доступна, когда в подборке есть подходящий вопрос.</dd>
       </dl>
     </section>
     <div class="actions"><a class="primary" href="#home">К выбору раунда</a></div>
