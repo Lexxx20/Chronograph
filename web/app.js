@@ -3,16 +3,32 @@ const app = document.querySelector('#app');
 const topics = {all:'Все темы',state:'Государство',war:'Войны',culture:'Культура и наука',trivia:'Интересные факты',discoveries:'Открытия и изобретения',people:'Исторические личности'};
 const regions = {all:'Все регионы',eu:'Европа',ru:'Россия и СССР',as:'Азия и Ближний Восток',am:'Америка'};
 const centuries = {16:'XVI век',17:'XVII век',18:'XVIII век',19:'XIX век',20:'XX век'};
+const epochNames = {all:'Все эпохи',early:'Ранние цивилизации',classic:'Классический период',
+  postclassic:'Постклассический период',modern:'Раннее Новое время',late:'Новейшее время'};
+const epochDates = {early:'До 500 г. до н. э.',classic:'500 до н. э. – 500 н. э.',
+  postclassic:'500–1500',modern:'1501–1800',late:'1801–1900'};
+const epochRegions = {
+  classic:{grecoroman:'Греция и Рим',egypt:'Египет и Нубия',persia:'Персия',india:'Индия',china:'Китай',mesoamerica:'Мезоамерика'},
+  postclassic:{europe:'Европа',rus:'Русь и Восточная Европа',mena:'Ближний Восток и Северная Африка',
+    asia:'Центральная, Восточная, Южная и Юго-Восточная Азия',africa:'Африка к югу от Сахары',america:'Америка'},
+  modern:{...regions,ru:'Русское царство и Российская империя'},late:{...regions,ru:'Российская империя'}
+};
+const epochTopics = {early:{all:'Все темы',state:'Общество и власть','writing+belief':'Письмо и верования',
+  build:'Строительство и технологии',life:'Быт и традиции'},
+  postclassic:{all:'Все темы',state:topics.state,war:topics.war,culture:topics.culture,
+    discoveries:topics.discoveries,people:topics.people,life:'Быт и традиции'}};
+const topicImages = {life:'trivia',build:'discoveries','writing+belief':'culture'};
 const spans = {all:[1,100],h1:[1,50],h2:[51,100],q1:[1,25],q2:[26,50],q3:[51,75],q4:[76,100]};
 const badges = [
   ['✦','Первый раунд','Завершить один раунд', p => p.length > 0],
   ['◆','Без ошибок','Ответить на 10 вопросов верно', p => p.some(r => r.score === 10)],
   ['♨','Три дня подряд','Сыграть 3 дня подряд', p => streak(p).best >= 3],
   ['◈','Без подсказок','Набрать хотя бы 8 из 10 без подсказок', p => p.some(r => r.score >= 8 && !r.hints)],
-  ['✧','Знаток регионов','Пройти раунд в каждом из четырёх регионов', p => Object.keys(regions).slice(1).every(key => p.some(r => r.region === key))],
+  ['✧','Знаток регионов','Пройти раунд в каждом из четырёх регионов', p => Object.keys(regions).slice(1).every(key => p.some(r => [].concat(r.region).includes(key)))],
   ['★','Историк','Завершить 10 раундов', p => p.length >= 10]
 ];
-const settings = {century:'16',slice:'all',region:'all',topic:'all'};
+const settings = {century:'16',slice:'all',region:'all',topic:'all',
+  ...(window.epochRows ? {epoch:'all'} : {})};
 const key = 'chronograph-rounds-v1';
 const referenceModeKey = 'chronograph-reference-mode';
 let referenceMode = 'chronicle';
@@ -133,6 +149,20 @@ const personPrompt = /^(?:Кто (?!из (?:стран|государств|се
 const bank = [...new Map([...authored.filter(q=>!asksForDate(q)),...contextual,...yearQuestions].map(q=>[questionKey(q),q]))]
   .map(([identity,q],id)=>({...q,identity,id,personQuestion:q.contextType==='person' || personPrompt.test(q.prompt)}));
 window.quizBank=bank;
+const epochBank = (window.epochRows || []).map(([epoch, region, tagText, difficulty, identity,
+  prompt, subject, options, clue, explanation, source]) => ({
+  event:{id:identity,region,topic:tagText.split(',')[0],title:prompt},
+  epoch, regions:region.split(','), tags:tagText.split(',').map(tag=>tag==='discovery' ? 'discoveries' : tag),
+  difficulty, identity, prompt, subject, options, clue, explanation, source,
+  personQuestion:personPrompt.test(prompt), dateQuestion:asksForDate({prompt})
+}));
+function epochCandidates(s) {
+  const selectedRegions = [].concat(s.region);
+  const selectedTopics = [].concat(s.topic).flatMap(key=>key.split('+'));
+  return epochBank.filter(q=>(s.epoch==='all' || q.epoch===s.epoch) &&
+    (s.region==='all' || q.regions.some(region=>selectedRegions.includes(region))) &&
+    (s.topic==='all' || q.tags.some(tag=>selectedTopics.includes(tag))));
+}
 const mix=[['easy',5],['medium',3],['hard',2]];
 const difficultyNames={easy:'Простой',medium:'Средний',hard:'Сложный'};
 const roundOrder=['easy','medium','easy','hard','easy','medium','easy','hard','easy','medium'];
@@ -186,11 +216,48 @@ function pickRound(candidates, random=Math.random, priority=()=>0) {
   return picked;
 }
 
+function pickEpochRound(candidates, random) {
+  const groups = mix.map(([difficulty])=>candidates.filter(q=>q.difficulty===difficulty));
+  const quotas = mix.map(([, count])=>count);
+  const dates = groups[2].filter(q=>q.dateQuestion);
+  const ordinary = groups.map(group=>group.filter(q=>!q.dateQuestion));
+  const people = ordinary.map(group=>group.filter(q=>q.personQuestion));
+  const others = ordinary.map(group=>group.filter(q=>!q.personQuestion));
+  const maxRounds = Math.min(7,...groups.map((group,i)=>Math.floor(group.length/quotas[i])));
+  for (let horizon=maxRounds; horizon>0; horizon--) {
+    const neededDates = Math.max(0,quotas[2]*horizon-ordinary[2].length);
+    if (neededDates>Math.min(horizon,dates.length)) continue;
+    const dateNow = Number(neededDates>0);
+    const counts = quotas.map((quota,i)=>quota-(i===2 ? dateNow : 0));
+    const remainingDates = neededDates-dateNow;
+    const allocations = [];
+    // Keep enough non-person questions for later rounds while obeying the per-round cap.
+    for (let easy=0; easy<=counts[0] && easy<=PERSON_LIMIT; easy++)
+    for (let medium=0; medium<=counts[1] && easy+medium<=PERSON_LIMIT; medium++)
+    for (let hard=0; hard<=counts[2] && easy+medium+hard<=PERSON_LIMIT; hard++) {
+      const named = [easy,medium,hard];
+      if (named.some((n,i)=>n>people[i].length || counts[i]-n>others[i].length)) continue;
+      const needed = quotas.map((quota,i)=>Math.max(0,quota*(horizon-1)-
+        (others[i].length-(counts[i]-named[i]))-(i===2 ? remainingDates : 0)));
+      if (needed.reduce((sum,count)=>sum+count,0) <= (horizon-1)*PERSON_LIMIT) allocations.push(named);
+    }
+    if (!allocations.length) continue;
+    const named = allocations[Math.floor(random()*allocations.length)];
+    const chosen = groups.map((_,i)=>shuffle([
+      ...shuffle(people[i],random).slice(0,named[i]),
+      ...shuffle(others[i],random).slice(0,counts[i]-named[i]),
+      ...(i===2 && dateNow ? shuffle(dates,random).slice(0,1) : [])
+    ],random));
+    return roundOrder.map(level=>chosen[mix.findIndex(([difficulty])=>difficulty===level)].pop());
+  }
+  return null;
+}
+
 function replacements(s,q) {
   const people=s.questions.filter(item=>item!==q && item.personQuestion).length;
   return freshQuestions(s.candidates).filter(other=>other.difficulty===q.difficulty && (!other.personQuestion || people<PERSON_LIMIT) &&
     (!s.priority || s.priority(other)<=s.priority(q)) && (!other.dateQuestion || !s.dateShown) &&
-    (s.settings.topic!=='all' && (!s.priority || s.priority(q)===0) ? [].concat(s.settings.topic).some(topic=>inTopic(q.event,topic) && inTopic(other.event,topic)) : other.event.topic===q.event.topic) &&
+    (q.epoch ? true : s.settings.topic!=='all' && (!s.priority || s.priority(q)===0) ? [].concat(s.settings.topic).some(topic=>inTopic(q.event,topic) && inTopic(other.event,topic)) : other.event.topic===q.event.topic) &&
     !s.seen.has(other.event.id) && !s.questions.some(item=>questionIdentity(item)===questionIdentity(other)));
 }
 
@@ -510,6 +577,11 @@ function pool(s) {
 }
 
 function planRound(config,daily=null,random=Math.random) {
+  if (!daily && config.epoch && epochBank.length) {
+    const candidates = freshQuestions(epochCandidates(config));
+    const picked = pickEpochRound(candidates, random);
+    return {candidates, picked, priority:()=>0, extra:0};
+  }
   const exact=new Set(daily ? daily.questions : pool(config));
   const [from,to]=daily ? [daily.from,daily.to] : periodBounds(config);
   const region=daily ? daily.region : config.region;
@@ -579,15 +651,19 @@ const scoreMessages = [
   ['Один шаг до идеала','Девять из десяти. Посмотрите, какой единственный вопрос отделил вас от максимума.'],
   ['Вы — доктор исторических наук!','Десять из десяти. Даже сложные вопросы вас не остановили.']
 ];
-const period = s => s.century === 'all' ? 'Все века' : centuries[s.century] + (s.slice && s.slice !== 'all' ? ' · '+periodBounds(s).join('–') : '');
-const topicLabel = selection => Array.isArray(selection) ? selection.map(key=>topics[key]).join(', ') : topics[selection];
-const description = s => [period(s),regionOptions(s)[s.region],topicLabel(s.topic)].join(' · ');
+const period = s => s.epoch ? epochNames[s.epoch] : s.century === 'all' ? 'Все века' : centuries[s.century] + (s.slice && s.slice !== 'all' ? ' · '+periodBounds(s).join('–') : '');
+const selectedLabels = (selection, names) => [].concat(selection).map(key=>names[key]).filter(Boolean).join(', ');
+const setupTopics = s => epochTopics[s.epoch] || topics;
+const setupRegions = s => s.epoch ? {all:regions.all,...epochRegions[s.epoch]} : regionOptions(s);
+const hasRegionFilter = s => !s.epoch || Object.hasOwn(epochRegions,s.epoch);
+const description = s => [period(s),hasRegionFilter(s) ? selectedLabels(s.region,setupRegions(s)) : '',
+  selectedLabels(s.topic,setupTopics(s))].filter(Boolean).join(' · ');
 const centuryOptions = {...centuries,all:'Все века'};
 const filterLabels = {century:'Век',region:'Регион'};
-const filterOptions = name => name === 'century' ? centuryOptions : regionOptions(settings);
+const filterOptions = name => name === 'century' ? centuryOptions : setupRegions(settings);
 const filterButton = name => `<div class="filter-field"><span id="label-${name}">${filterLabels[name]}</span>
   <button type="button" class="filter-button" data-filter="${name}" aria-haspopup="dialog" aria-labelledby="label-${name} value-${name}">
-  <span id="value-${name}">${filterOptions(name)[settings[name]]}</span><span aria-hidden="true">⌄</span></button></div>`;
+  <span id="value-${name}">${selectedLabels(settings[name],filterOptions(name))}</span><span aria-hidden="true">⌄</span></button></div>`;
 const topicSelected = key => Array.isArray(settings.topic) ? settings.topic.includes(key) : settings.topic===key;
 
 
@@ -685,13 +761,13 @@ function answerReference(question) {
   const {event}=question;
   const note=window.referenceNotes.find(([pattern])=>pattern.test(event.title));
   const eventNote=window.eventReferences.get(event.title);
-  const text=note?.[1] || eventNote?.[0] || question.explanation;
+  const text=question.epoch ? question.explanation : note?.[1] || eventNote?.[0] || question.explanation;
   let link='';
   if (referenceMode==='reading-room') {
-    const source=note?.[2] ? note.slice(2) : eventNote?.slice(1) || window.referenceSources.find(([pattern])=>pattern.test(event.title))?.slice(1);
+    const source=question.source ? [question.source,'Источник'] : note?.[2] ? note.slice(2) : eventNote?.slice(1) || window.referenceSources.find(([pattern])=>pattern.test(event.title))?.slice(1);
     if (source) link='<a class="source" href="'+source[0]+'">Подробнее · '+source[1]+'</a>';
     else {
-      const term=event.title.slice(0,110)+' '+event.year;
+      const term=event.title.slice(0,110)+(event.year ? ' '+event.year : '');
       link='<a class="source" href="https://ru.wikipedia.org/wiki/Special:Search?search='+encodeURIComponent(term)+'">Найти материалы в Википедии</a>';
     }
   }
@@ -708,10 +784,14 @@ function home() {
 }
 
 function showSetup() {
+  const cards = settings.epoch ? `<fieldset><legend>Эпоха</legend><div class="epoch-options">${Object.entries(epochNames).map(([key,label])=>
+    `<button type="button" class="epoch-option" data-epoch="${key}" aria-pressed="${settings.epoch===key}">
+    <span class="epoch-art" aria-hidden="true"></span><strong>${label}</strong>
+    ${epochDates[key] ? '<small>'+epochDates[key]+'</small>' : ''}</button>`).join('')}</div></fieldset>` : '';
   app.innerHTML = `
   <div class="layout"><section class="panel"><h2>Свободный выбор</h2>
-  <div class="form-grid">${filterButton('century')}${filterButton('region')}</div>
-  <fieldset><legend>Тематика</legend><p class="meta topic-instructions">Отметьте одну или несколько тем.</p><div class="topics">${Object.entries(topics).map(([k,t]) => `<button class="topic" data-topic="${k}" aria-pressed="${topicSelected(k)}"><img alt="" src="${k}.jpg"><span>${t}</span><span class="topic-check" aria-hidden="true">✓</span></button>`).join('')}</div></fieldset>
+  ${cards}<div class="form-grid">${settings.epoch ? '' : filterButton('century')}${hasRegionFilter(settings) ? filterButton('region') : ''}</div>
+  <fieldset><legend>Тематика</legend><p class="meta topic-instructions">Отметьте одну или несколько тем.</p><div class="topics">${Object.entries(setupTopics(settings)).map(([k,t]) => `<button class="topic" data-topic="${k}" aria-pressed="${topicSelected(k)}"><img alt="" src="${topicImages[k] || k}.jpg"><span>${t}</span><span class="topic-check" aria-hidden="true">✓</span></button>`).join('')}</div></fieldset>
   <div class="actions"><button class="primary" data-action="start" type="button">Начать раунд</button><p class="meta" id="availability" aria-live="polite"></p></div></section>
   </div>`;
   updateSetup();
@@ -719,10 +799,14 @@ function showSetup() {
 
 function updateSetup() {
   const plan=planRound(settings,null,()=>0.5);
-  for (const name of Object.keys(filterLabels)) app.querySelector('#value-'+name).textContent = filterOptions(name)[settings[name]];
+  for (const name of Object.keys(filterLabels)) {
+    const label = app.querySelector('#value-'+name);
+    if (label) label.textContent = selectedLabels(settings[name],filterOptions(name));
+  }
   app.querySelector('[data-action="start"]').disabled = !plan.picked;
   app.querySelector('#availability').textContent = plan.picked ?
-    (expansionNote(plan) || '5 простых · 3 средних · 2 сложных') : bankExhausted;
+    (expansionNote(plan) || '5 простых · 3 средних · 2 сложных') :
+    settings.epoch ? 'В этой подборке не хватает свежих вопросов нужной сложности.' : bankExhausted;
   app.querySelectorAll('[data-topic]').forEach(button => {
     button.setAttribute('aria-pressed',String(topicSelected(button.dataset.topic)));
   });
@@ -912,17 +996,30 @@ document.querySelector('#filter-close').addEventListener('click',()=>filterDialo
 filterChoices.addEventListener('click',event=>{
   const option = event.target.closest('button[data-value]');
   if (!option) return;
-  settings[filterName] = option.dataset.value;
+  const value = option.dataset.value;
+  if (settings.epoch && filterName==='region' && value!=='all') {
+    const selected = settings.region==='all' ? [] : [].concat(settings.region);
+    const next = selected.includes(value) ? selected.filter(key=>key!==value) : [...selected,value];
+    settings.region = next.length ? next : 'all';
+    renderFilterOptions();
+    filterChoices.querySelector('[data-value="'+value+'"]')?.focus();
+    updateSetup();
+    return;
+  }
+  settings[filterName] = value;
   filterDialog.close();
   updateSetup();
 });
+function renderFilterOptions() {
+  filterChoices.innerHTML=Object.entries(filterOptions(filterName)).map(([value,label])=>{
+    const checked=[].concat(settings[filterName]).includes(value);
+    return `<button type="button" class="filter-option" data-value="${value}" aria-pressed="${checked}"><span>${label}</span>${checked?'<span aria-hidden="true">✓</span>':''}</button>`;
+  }).join('');
+}
 function openFilter(name) {
   filterName=name;
   filterTitle.textContent=filterLabels[name];
-  filterChoices.innerHTML=Object.entries(filterOptions(name)).map(([value,label])=>{
-    const checked=settings[name]===value;
-    return `<button type="button" class="filter-option" data-value="${value}" aria-pressed="${checked}"><span>${label}</span>${checked?'<span aria-hidden="true">✓</span>':''}</button>`;
-  }).join('');
+  renderFilterOptions();
   filterDialog.showModal();
   filterChoices.querySelector('[aria-pressed="true"]')?.focus();
 }
@@ -937,6 +1034,14 @@ app.addEventListener('click', async event => {
   if (!button) return;
   if (button.dataset.referenceMode) {setReferenceMode(button.dataset.referenceMode); return;}
   if (button.dataset.topic) {toggleTopic(button.dataset.topic); return;}
+  if (button.dataset.epoch) {
+    if (settings.epoch!==button.dataset.epoch) {
+      Object.assign(settings,{epoch:button.dataset.epoch,region:'all',topic:'all'});
+      showSetup();
+      app.querySelector('[data-epoch][aria-pressed="true"]')?.focus();
+    }
+    return;
+  }
   if (button.dataset.filter) {openFilter(button.dataset.filter); return;}
   if (button.dataset.action === 'theme') {toggleTheme(); return;}
   if (button.dataset.action === 'update') {checkUpdate(); return;}
