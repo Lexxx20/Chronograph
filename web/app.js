@@ -24,8 +24,8 @@ const badgeMilestones = (icon, tiers, metric, describe) =>
 const badgeGroups = [
   ['Раунды', badgeMilestones('✦',[[1,'Первый раунд'],[5,'Пять страниц'],[10,'Историк'],[20,'Летописец'],[35,'Хранитель записей'],[50,'Собрание томов'],[75,'Большая летопись'],[100,'Век вопросов']],
     s=>s.total,n=>'Завершить раунды · '+n)],
-  ['Тесты дня', badgeMilestones('☀',[[1,'Сегодня в истории'],[3,'Утренняя привычка'],[7,'Семь выпусков'],[14,'Две недели открытий'],[30,'Месяц с историей'],[50,'Постоянный читатель']],
-    s=>s.daily,n=>'Пройти тесты в день выпуска · '+n)],
+  ['Квизы дня', badgeMilestones('☀',[[1,'Сегодня в истории'],[3,'Утренняя привычка'],[7,'Семь выпусков'],[14,'Две недели открытий'],[30,'Месяц с историей'],[50,'Постоянный читатель']],
+    s=>s.daily,n=>'Пройти квизы в день выпуска · '+n)],
   ['Архив', badgeMilestones('▤',[[1,'Из архива'],[3,'Три находки'],[5,'Перелистать календарь'],[10,'Десять прошлых выпусков'],[20,'Архивариус']],
     s=>s.archive,n=>'Пройти выпуски из архива · '+n)],
   ['Результаты', [
@@ -170,13 +170,14 @@ const personPrompt = /^(?:Кто (?!из (?:стран|государств|се
 const bank = [...new Map([...authored.filter(q=>!asksForDate(q)),...contextual,...yearQuestions].map(q=>[questionKey(q),q]))]
   .map(([identity,q],id)=>({...q,identity,id,personQuestion:q.contextType==='person' || personPrompt.test(q.prompt)}));
 window.quizBank=bank;
-const epochBank = (window.epochRows || []).map(([epoch, region, tagText, difficulty, identity,
+const makeBank = rows=>rows.map(([epoch, region, tagText, difficulty, identity,
   prompt, subject, options, clue, explanation, source]) => ({
   event:{id:identity,region,topic:tagText.split(',')[0],title:prompt},
   epoch, regions:region.split(','), tags:tagText.split(',').map(tag=>tag==='discovery' ? 'discoveries' : tag),
   difficulty, identity, prompt, subject, options, clue, explanation, source,
   personQuestion:personPrompt.test(prompt), dateQuestion:asksForDate({prompt})
 }));
+let epochBank = makeBank(window.epochRows || []);
 function epochCandidates(s) {
   const selectedRegions = [].concat(s.region);
   const selectedTopics = [].concat(s.topic).flatMap(key=>key.split('+'));
@@ -290,8 +291,7 @@ const dayMs = 86400000;
 const firstThematicDay = Date.UTC(2026,11,12)/dayMs;
 const thematicArchive = window.thematicArchive || [];
 const firstDailyDay = firstThematicDay-thematicArchive.length;
-const editionBank = new Map(epochBank.map(question=>[question.identity,question]));
-const themedEditions = thematicArchive.concat(window.thematicEditions || []).map((edition,index)=>{
+const makeEditions = (items,editionBank)=>items.map((edition,index)=>{
   const load = item=>{
     if (typeof item==='string') return editionBank.get(item);
     const [identity,difficulty,prompt,options,clue,explanation,source] = item;
@@ -303,7 +303,9 @@ const themedEditions = thematicArchive.concat(window.thematicEditions || []).map
   return {...edition,day:firstDailyDay+index,fixed,reserve,questions:fixed.concat(reserve),
     url:edition.source};
 });
-const lastDailyDay = firstDailyDay+themedEditions.length-1;
+let editionBank = new Map(epochBank.map(question=>[question.identity,question]));
+let themedEditions = makeEditions(thematicArchive.concat(window.thematicEditions || []),editionBank);
+let lastDailyDay = firstDailyDay+themedEditions.length-1;
 
 function challenge(day = dayNumber()) {
   return themedEditions[day-firstDailyDay] ?? null;
@@ -374,11 +376,19 @@ const feedbackDialog = document.querySelector('#feedback-dialog');
 const feedbackForm = document.querySelector('#feedback-form');
 const feedbackLaunch = document.querySelector('#feedback-launch');
 
-feedbackLaunch.addEventListener('click', () => {
+function openFeedback() {
   if (feedbackDialog.hasAttribute('open')) return;
   if (typeof feedbackDialog.showModal === 'function') feedbackDialog.showModal();
   else feedbackDialog.setAttribute('open', '');
   feedbackForm.querySelector('input[name="kind"]:checked').focus();
+}
+feedbackLaunch.addEventListener('click',()=>{
+  if (feedbackForm.dataset.question) {
+    feedbackForm.reset();
+    feedbackStatus.textContent='';
+    delete feedbackForm.dataset.question;
+  }
+  openFeedback();
 });
 
 document.querySelector('#feedback-close').addEventListener('click', () => {
@@ -410,7 +420,7 @@ feedbackForm.addEventListener('submit', async event => {
         kind:kind.value,
         subject:subject.value.trim(),
         details:details.value.trim(),
-        version:appVersion
+        version:appVersion.startsWith('__')?'веб':appVersion
       })
     });
     if (response.status === 429) {
@@ -612,8 +622,20 @@ const dailyDate = (day,options)=>new Date(day*dayMs).toLocaleDateString('ru-RU',
 const shortDailyDate = day=>dailyDate(day,{day:'numeric',month:'long'});
 const dailyScope = daily=>[epochNames[daily.epoch],daily.region].join(' · ');
 const monthOf = day=>new Date(day*dayMs).toISOString().slice(0,7);
-const editionArt = daily=>daily.art==='hero' ? 'hero.jpg' :
-  ({early:'discoveries.jpg',classic:'state.jpg',postclassic:'culture.jpg',modern:'all.jpg',late:'war.jpg'})[daily.epoch];
+const artViewer=document.querySelector('#art-viewer');
+const enlarged=artViewer.querySelector('img');
+artViewer.querySelector('button').addEventListener('click',()=>artViewer.close());
+artViewer.addEventListener('click',event=>{if (event.target===artViewer) artViewer.close();});
+artViewer.addEventListener('close',()=>{enlarged.removeAttribute('src'); enlarged.classList.remove('detail');});
+enlarged.addEventListener('click',()=>enlarged.classList.toggle('detail'));
+
+function illustration(visual,reveal) {
+  const author=visual.rights==='CC0'?'Метрополитен-музей · CC0':'Карта «Хронографа» · Natural Earth · Public Domain';
+  return `<figure class="historical-art">
+    <button type="button" class="view-art" aria-label="Увеличить иллюстрацию"><img alt="" src="data:image/webp;base64,${visual.data}"></button>
+    ${reveal ? `<figcaption>${visual.caption}<br><a class="source" href="${visual.source}">${author} ↗</a></figcaption>` : ''}
+  </figure>`;
+}
 const lastAvailableDay = ()=>Math.min(dayNumber(),lastDailyDay);
 let featuredDay;
 let calendarDay;
@@ -623,7 +645,7 @@ let focusCalendar = false;
 
 function dailyCard(daily) {
   if (!daily) return `<section class="panel issue-empty"><h2 id="daily-title">Сегодня без выпуска</h2>
-    <p>Сегодня выпуск ещё не опубликован. В архиве можно выбрать любой вышедший тест.</p>
+    <p>Сегодня выпуск ещё не опубликован. В архиве можно выбрать любой вышедший квиз.</p>
     <a class="secondary" href="#archive">Открыть архив</a></section>`;
   const completed = dailyResult(daily.day);
   return `<section class="panel issue-card" aria-labelledby="daily-title">
@@ -632,7 +654,6 @@ function dailyCard(daily) {
       <h2 id="daily-title">${daily.title}</h2>
       ${daily.subtitle ? `<p class="issue-subtitle">${daily.subtitle}</p>` : ''}
       <p class="meta">${dailyScope(daily)}</p>
-      <img class="issue-illustration" src="${editionArt(daily)}" alt="">
       <button class="primary issue-action" data-play-day="${daily.day}">${completed?'Пройти ещё раз':'Играть'}<span aria-hidden="true">→</span></button>
       ${completed ? `<a class="source" href="#daily-review-${daily.day}">Открыть результат</a>` : ''}
     </div>
@@ -649,15 +670,15 @@ function dateNavigation(day,today) {
 }
 
 function modeTabs(active) {
-  const modes = [['home','Тест Дня'],['setup','Свободный режим'],['experiment','Случайная тема']];
-  return `<nav class="mode-tabs" aria-label="Режимы игры">${modes.map(([page,label])=>
+  const modes = [['home','Квиз Дня'],['setup','Свободный режим'],['experiment','Случайная тема']];
+  return `<nav class="mode-tabs" aria-label="Режимы квиза">${modes.map(([page,label])=>
     `<a href="#${page}" ${page===active ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav>`;
 }
 
 function calendar(today) {
   const lower = firstDailyDay;
   today = Math.min(today-1,lastDailyDay);
-  if (today<lower) return '<p>Здесь появятся выпуски после первого теста дня.</p>';
+  if (today<lower) return '<p>Здесь появятся выпуски после первого квиза дня.</p>';
   if (calendarDay === undefined || calendarDay < lower || calendarDay > today) {
     calendarDay = today;
     calendarMonth = monthOf(calendarDay);
@@ -844,13 +865,13 @@ function showHelp() {
     <h1>Справка</h1>
     <section class="panel">
       <h2>Как выбрать раунд</h2>
-      <p>Новый выпуск «Теста Дня» выходит в полночь по Москве. Чтобы начать тест, нажмите «Играть». Если пропустили день, откройте нужную дату в архиве.</p>
+      <p>Новый выпуск «Квиза Дня» выходит в полночь по Москве. Чтобы начать квиз, нажмите «Играть». Если пропустили день, откройте нужную дату в архиве.</p>
       <p>После раунда откроется исторический факт по теме дня. Первый результат сохранится на вашем устройстве.</p>
       <p>В «Свободном режиме» вы сами выбираете эпоху, темы и регионы, где доступен этот фильтр. В режиме «Случайная тема» эпоха, регион и тема выпадут случайно.</p>
     </section>
     <section class="panel help-periods" aria-labelledby="help-periods-title">
       <h2 id="help-periods-title">Почему мы так назвали эпохи</h2>
-      <p>Слово «Средневековье» пришло из истории Европы. В наших тестах за те же столетия можно побывать в городах Шёлкового пути и в империи Мали. Поэтому мы назвали этот период постклассическим. Даты помогают ориентироваться, хотя перемены в разных частях света происходили в своё время.</p>
+      <p>Слово «Средневековье» пришло из истории Европы. В наших квизах за те же столетия можно побывать в городах Шёлкового пути и в империи Мали. Поэтому мы назвали этот период постклассическим. Даты помогают ориентироваться, хотя перемены в разных частях света происходили в своё время.</p>
       <dl>
         <dt>${epochNames.early} <span>${epochDates.early}</span></dt>
         <dd>В этом периоде можно узнать, как появлялись первые города, зачем людям понадобилась письменность и как складывались государства.</dd>
@@ -861,7 +882,7 @@ function showHelp() {
         <dt>${epochNames.modern} <span>${epochDates.modern}</span></dt>
         <dd>В этом периоде мы рассказываем, как испанцы и их союзники завоевали Теночтитлан и как британские колонии в Северной Америке добились независимости. Морские пути меняли торговлю, а печатные книги ускоряли обмен идеями.</dd>
         <dt>${epochNames.late} <span>${epochDates.late}</span></dt>
-        <dd>В наших тестах эта эпоха охватывает XIX век, время технических открытий. Железные дороги изменили повседневные поездки, телеграф ускорил распространение новостей, а новые научные теории меняли представления людей о мире.</dd>
+        <dd>В наших квизах эта эпоха охватывает XIX век, время технических открытий. Железные дороги изменили повседневные поездки, телеграф ускорил распространение новостей, а новые научные теории меняли представления людей о мире.</dd>
       </dl>
       <p>Американский историк Джерри Бентли предложил делить всемирную историю на эпохи по тому, как менялись связи между обществами. Мы взяли из его статьи границы Классического периода, а два следующих отрезка, с 500 по 1500 год, объединили в один.</p>
       <p><a class="source" href="https://doi.org/10.1086/ahr/101.3.749">Читать статью Джерри Бентли</a></p>
@@ -879,15 +900,15 @@ function showHelp() {
         <dt>Хроника</dt><dd>Пояснения можно читать без интернета, и этот режим включён по умолчанию.</dd>
         <dt>Читальный зал</dt><dd>К пояснению добавляется ссылка на источник или поиск в Википедии. Чтобы открыть ссылку, понадобится интернет.</dd>
       </dl>
-      <p>После ответа откройте «Узнать больше». Подсказка при этом не расходуется. Режим, выбранный в настройках, действует и в «Тесте Дня».</p>
+      <p>После ответа откройте «Узнать больше». Подсказка при этом не расходуется. Режим, выбранный в настройках, действует и в «Квизе Дня».</p>
     </section>
     <section class="panel">
       <h2>Подсказки</h2>
       <p>Пока вы не ответили на вопрос, можно использовать одну подсказку. Каждый тип подсказки доступен один раз за раунд. Замена тоже считается подсказкой, поэтому следующую можно взять после перехода к другому вопросу.</p>
       <dl>
-        <dt>50/50</dt><dd>Останутся два варианта, один из которых верный.</dd>
+        <dt><span class="secondary help-hint">50/50</span></dt><dd>Останутся два варианта, один из которых верный.</dd>
         <dt><span class="secondary help-hint">Историческая справка</span></dt><dd>Вы получите небольшую подсказку о событии, человеке или эпохе.</dd>
-        <dt>Заменить вопрос</dt><dd>В «Тесте Дня» для каждого вопроса есть замена той же темы и сложности. В «Свободном режиме» и «Случайной теме» замена доступна, когда в подборке есть подходящий вопрос.</dd>
+        <dt><span class="secondary help-hint">Заменить вопрос</span></dt><dd>В «Квизе Дня» для каждого вопроса есть замена той же темы и сложности. В «Свободном режиме» и «Случайной теме» замена доступна, когда в подборке есть подходящий вопрос.</dd>
       </dl>
     </section>
     <div class="actions"><a class="primary" href="#home">К выбору раунда</a></div>
@@ -931,6 +952,89 @@ function answerReference(question) {
   return `<details class="answer-reference"><summary>${text ? 'Узнать больше' : 'Источники по теме'}</summary>${text ? '<p>'+text+'</p>' : ''}${link}</details>`;
 }
 
+// Store references, so corrections to an answer also reach saved questions.
+const shelfKey = 'chronograph-study-v1';
+// A daily override may ask an entirely different question under the same bank ID.
+const studyKey=(q,edition)=>JSON.stringify([edition?.id || null,q.identity]);
+function readShelf() {
+  const favorites = new Set(), mistakes = new Set();
+  try {
+    const saved = JSON.parse(localStorage.getItem(shelfKey));
+    if (saved) return {favorites:new Set(saved.favorites), mistakes:new Set(saved.mistakes)};
+  } catch {}
+  for (const r of progress) {
+    if (!r.dailyEdition || !Array.isArray(r.review)) continue;
+    for (const a of r.review) {
+      if (a?.identity && a.selected!==a.correct) mistakes.add(studyKey(a,{id:r.editionId}));
+    }
+  }
+  return {favorites,mistakes};
+}
+const study = readShelf();
+function saveShelf() {
+  try {
+    localStorage.setItem(shelfKey,JSON.stringify({favorites:[...study.favorites],mistakes:[...study.mistakes]}));
+    return true;
+  } catch {return false;}
+}
+function studyItems(collection) {
+  const items=[];
+  for (const item of collection) {
+    let editionId,id;
+    try {[editionId,id]=JSON.parse(item);} catch {continue;}
+    const edition=editionId && themedEditions.find(d=>d.id===editionId);
+    const question=editionId ? edition?.questions.find(q=>q.identity===id) : editionBank.get(id);
+    if (question) items.push({question,edition});
+  }
+  return items;
+}
+function studyLinks() {
+  const count=studyItems(study.mistakes).length;
+  return `<div class="study-links"><a class="secondary" href="#mistakes">Работа над ошибками · ${count}</a>
+    <a class="secondary" href="#favorites">Избранное · ${studyItems(study.favorites).length}</a></div>`;
+}
+let questionActions = [];
+function studyActions(q,edition,mode,choices=q.choices || q.options) {
+  const i=questionActions.push({q,edition,mode,choices})-1;
+  const saved=study.favorites.has(studyKey(q,edition));
+  return `<div class="study-actions"><button type="button" class="secondary" data-save="${i}" aria-pressed="${saved}">${saved?'★ В избранном':'☆ В избранное'}</button>
+    <button type="button" class="secondary" data-report="${i}">Сообщить об ошибке</button></div>`;
+}
+function showStudy(favorites) {
+  const items=studyItems(favorites?study.favorites:study.mistakes);
+  const title=favorites?'Избранное':'Работа над ошибками';
+  app.innerHTML=`<div class="quiz study"><h1>${title}</h1>
+    ${!items.length ? '<p>'+(favorites?'После ответа здесь можно сохранить вопрос вместе со справкой.':'Пока нет вопросов для повторения.')+'</p>' :
+    favorites ? items.reverse().map(({question:q,edition})=>`<section class="panel">
+      <p class="meta">${edition?.title || epochNames[q.epoch]}</p><h2>${q.prompt}</h2>
+      ${q.subject?'<p>'+q.subject+'</p>':''}<p><strong>${q.options[0]}</strong></p>
+      ${answerReference(q)}${studyActions(q,edition,'Избранное')}</section>`).join('') :
+    `<section class="panel"><p>Осталось вопросов: ${items.length}. После верного ответа вопрос исчезнет из списка.</p>
+      <button class="primary" data-action="practice">Повторить · ${Math.min(10,items.length)}</button></section>`}
+    <a class="secondary" href="#home">К квизам</a></div>`;
+}
+function practice() {
+  const picked=studyItems(study.mistakes).slice(0,10).map(({question,edition})=>({...question,studyEdition:edition}));
+  if (!picked.length) return showStudy(false);
+  start(null,{practice:true},picked);
+}
+function reportQuestion({q,edition,mode,choices}) {
+  if (feedbackSend.disabled || feedbackDialog.open) return;
+  const fields=feedbackForm.elements;
+  const origin=edition ? shortDailyDate(edition.day)+' · '+edition.title : mode;
+  fields.kind.value='bug';
+  fields.subject.value=('Ошибка в вопросе. '+q.prompt).slice(0,80);
+  const context=[origin,'Код: '+q.identity,q.prompt,q.subject,'Верный по ключу: '+q.options[0],
+    ...choices.map((v,i)=>'АБВГ'[i]+'. '+v)].filter(Boolean).join('\n');
+  fields.details.value='Мой комментарий: \n\n'+context.slice(0,515);
+  feedbackStatus.textContent='';
+  feedbackForm.dataset.question="true";
+  openFeedback();
+  fields.details.focus();
+  const caret=fields.details.value.indexOf('\n');
+  fields.details.setSelectionRange(caret,caret);
+}
+
 function home() {
   const now = new Date();
   const today = dayNumber(now);
@@ -938,19 +1042,20 @@ function home() {
   app.innerHTML = `<div class="edition-home">
     <section class="issue-intro" aria-labelledby="intro-title">
       <div class="intro-heading"><h1 id="intro-title">История каждый день</h1><a class="secondary intro-help" href="#help" aria-label="Справка: как играть">?</a></div>
-      <p>Один выпуск «Теста Дня» расскажет, как викинги пересекали океан, а другой приведёт в мастерскую Бенджамина Франклина. В каждом выпуске теста десять вопросов на одну историческую тему. После игры откроется исторический факт по теме дня, который вам захочется пересказать.</p>
+      <p>Один выпуск «Квиза Дня» расскажет, как викинги пересекали океан, а другой приведёт в мастерскую Бенджамина Франклина. В каждом выпуске десять вопросов на одну историческую тему. После последнего ответа откроется факт по теме дня.</p>
     </section>
     ${dateNavigation(day,today)}
-    <div class="featured-issue"><p class="issue-kicker">${day===today?'Тест Дня':'Из архива'}</p>
+    <div class="featured-issue"><p class="issue-kicker">${day===today?'Квиз Дня':'Из архива'}</p>
       ${dailyCard(challenge(day))}
     </div>
     ${challenge(today+1) ? `<section class="panel issue-countdown" aria-labelledby="countdown-title">
-      <h2 class="issue-kicker" id="countdown-title">До нового выпуска «Теста Дня»</h2>
+      <h2 class="issue-kicker" id="countdown-title">До нового выпуска «Квиза Дня»</h2>
       <p class="issue-countdown-clock" id="issue-countdown" role="timer" aria-labelledby="countdown-title"></p>
       <p class="meta">00:00 по Москве</p>
     </section>` : ''}
-    <div class="issue-links"><a class="secondary" href="#archive">Архив тестов</a>
+    <div class="issue-links"><a class="secondary" href="#archive">Архив квизов</a>
       ${day!==today ? '<button class="secondary" data-action="today">К сегодняшнему</button>' : ''}</div>
+    ${studyLinks()}
     ${modeTabs('home')}
   </div>`;
   updateIssueCountdown(now);
@@ -961,7 +1066,7 @@ let renderedPage;
 
 function showArchive() {
   app.innerHTML = `<div class="edition-archive">
-    <div class="section-title"><h1>Архив тестов</h1><p class="meta">Выберите дату выпуска</p></div>
+    <div class="section-title"><h1>Архив квизов</h1><p class="meta">Выберите дату выпуска</p></div>
     <div id="calendar">${calendar(dayNumber())}</div>
     <a class="secondary archive-home" href="#${archiveReturnPage}">Назад</a>
   </div>`;
@@ -1018,9 +1123,9 @@ function showExperiment(withDraw = false) {
     </section>`;
 }
 
-function start(daily = null, config = settings) {
+function start(daily = null, config = settings, retry = null) {
   const random=daily ? dailyRandom(daily.day) : Math.random;
-  const {candidates,picked,priority}=daily ?
+  const {candidates,picked,priority}=retry ? {candidates:retry,picked:retry,priority:()=>0} : daily ?
     {candidates:daily.questions,picked:daily.fixed,priority:()=>0} : planRound(config,random);
   if (!picked) return;
   session={settings:{...config},daily,candidates,priority,startedDay:dayNumber(),
@@ -1037,11 +1142,12 @@ function canUseHint(session,action) {
 function round() {
   const s = session;
   const q = s.questions[s.index];
-  rememberQuestion(q);
+  questionActions=[];
+  if (!s.settings.practice) rememberQuestion(q);
   const answered = s.selected !== null;
   const correct = answered && s.selected === q.options[0];
-  const hintsLeft=hintActions.length-s.usedHints.size;
-  const replaceAvailable=canUseHint(s,'replace');
+  const hintsLeft=hintActions.length-s.usedHints.size-Number(!!s.settings.practice);
+  const replaceAvailable=!s.settings.practice && canUseHint(s,'replace');
   const canReplace=replaceAvailable && replacements(s,q).length>0;
   app.innerHTML = `<div class="quiz round-screen">
   <div class="round-top">
@@ -1049,35 +1155,44 @@ function round() {
     <button class="secondary round-exit" data-action="exit">Выйти</button>
   </div>
   <div class="round-progress">
-    <p class="meta">${s.priority?.(q) > 0 ? questionScope(q) : s.daily ? s.daily.title : description(s.settings)}</p>
-    <div class="actions round-status"><strong>Вопрос ${s.index+1} из 10 · ${difficultyNames[q.difficulty]}</strong><span>Верно: ${s.score}</span></div>
-    <div class="round-segments" role="progressbar" aria-label="Прогресс раунда" aria-valuemin="0" aria-valuenow="${s.index+Number(answered)}" aria-valuemax="10">
+    <p class="meta">${s.settings.practice ? 'Работа над ошибками' : s.priority?.(q) > 0 ? questionScope(q) : s.daily ? s.daily.title : description(s.settings)}</p>
+    <div class="actions round-status"><strong>Вопрос ${s.index+1} из ${s.questions.length} · ${difficultyNames[q.difficulty]}</strong><span>Верно: ${s.score}</span></div>
+    <div class="round-segments" role="progressbar" aria-label="Прогресс раунда" aria-valuemin="0" aria-valuenow="${s.index+Number(answered)}" aria-valuemax="${s.questions.length}" style="grid-template-columns:repeat(${s.questions.length},minmax(0,1fr))">
       ${s.questions.map((_,i)=>'<span'+(i<s.index+Number(answered)?' class="complete"':'')+'></span>').join('')}
     </div>
   </div>
   <section class="round-body" aria-labelledby="question">
     <h1 class="question" id="question">${q.prompt}</h1>
     ${q.subject ? '<p class="round-subject"><strong>'+q.subject+'</strong></p>' : ''}
+    ${s.daily?.visual?.question===q.identity ? illustration(s.daily.visual,answered) : ''}
     <div class="answers">${q.choices.map((choice,i) => {
       const cls = answered && choice === q.options[0] ? 'good' : answered && s.selected === choice ? 'bad' : s.hidden.includes(choice) ? 'eliminated' : '';
       return `<button class="answer ${cls}" data-answer="${i}" ${answered || s.hidden.includes(choice) ? 'disabled' : ''}><b>${'АБВГ'[i]}</b><span>${choice}</span>${cls==='good' ? '<span class="answer-mark" aria-hidden="true">✓</span>' : cls==='bad' ? '<span class="answer-mark" aria-hidden="true">×</span>' : ''}</button>`;
     }).join('')}</div>
     <p class="feedback ${answered ? (correct ? 'feedback-correct' : 'feedback-wrong') : ''}" role="status">${answered ? (correct ? '<strong>Верно!</strong>' : '<strong>Неверно. Правильный ответ — '+'АБВГ'[q.choices.indexOf(q.options[0])]+'.</strong>') : ''}</p>
     ${answered ? answerReference(q) : ""}
-    <div class="actions round-controls">${answered ? `<button class="primary" data-action="next">${s.index===9?'Показать результат':'Следующий вопрос'}</button>` : `<div class="hint-tools">
-      <p class="meta">Подсказки на раунд · Осталось ${hintsLeft} из ${hintActions.length}</p>
+    <div class="actions round-controls">${answered ? `<button class="primary" data-action="next">${s.index===s.questions.length-1?'Показать результат':'Следующий вопрос'}</button>` : `<div class="hint-tools">
+      <p class="meta">Подсказки на раунд · Осталось ${hintsLeft} из ${hintActions.length-Number(!!s.settings.practice)}</p>
       <div class="hint-buttons">
         <button class="secondary" data-action="hint" ${canUseHint(s,'hint')?'':'disabled'}>50/50</button>
         <button class="secondary" data-action="clue" ${canUseHint(s,'clue')?'':'disabled'}>Историческая справка</button>
-        <button class="secondary" data-action="replace" ${!canReplace?'disabled':''}>Заменить вопрос</button>
+        <button ${s.settings.practice?"hidden":""} class="secondary" data-action="replace" ${!canReplace?'disabled':''}>Заменить вопрос</button>
       </div>
       ${s.questionHint==='clue' ? '<p class="hint-note">'+q.clue+'</p>' : ''}
       </div>`}</div>
+    ${answered?studyActions(q,s.daily || q.studyEdition,s.settings.practice?'Работа над ошибками':s.settings.experiment?'Случайная тема':'Свободный режим'):''}
+    ${s.storageFailed?'<p role="status">Изменения доступны только до закрытия приложения.</p>':''}
   </section></div>`;
 }
 
 function finish() {
   const s = session;
+  if (s.settings.practice) {
+    result={practice:true,score:s.score,review:s.review,unsaved:s.storageFailed};
+    session=null;
+    go('result');
+    return;
+  }
   const before = earned();
   const previousLevel = playerLevel(progress);
   result = {score:s.score,hints:s.usedHints.size,day:dayNumber(),date:new Date().toLocaleDateString('ru-RU',{timeZone:'Europe/Moscow'}),...s.settings, review:s.review};
@@ -1115,10 +1230,11 @@ function mistakeList(review,edition = null) {
   const mistakes = review.filter(item => item.selected !== item.correct);
   if (!mistakes.length) return '<p>Все ответы верны.</p>';
   return `<ol class="history">${mistakes.map(m => {
-    const editionQuestion = edition?.questions.find(q=>q.identity===m.identity && q.options[0]===m.correct);
+    const original=edition || (m.editionId && themedEditions.find(d=>d.id===m.editionId));
+    const editionQuestion = original?.questions.find(q=>q.identity===m.identity && q.options[0]===m.correct);
     const question = editionQuestion ?? (!edition ? editionBank.get(m.identity) ??
       bank.find(q=>q.identity===m.identity) : undefined);
-    return `<li><strong>${editionQuestion?.prompt ?? m.prompt}</strong>${m.subject ? '<br>'+m.subject : ''}<br>Ваш ответ — ${m.selected}. Верный — ${m.correct}.${question ? answerReference(question) : ''}</li>`;
+    return `<li><strong>${editionQuestion?.prompt ?? m.prompt}</strong>${m.subject ? '<br>'+m.subject : ''}<br>Ваш ответ — ${m.selected}. Верный — ${m.correct}.${question ? answerReference(question) : ''}${question ? studyActions({...question,prompt:editionQuestion?.prompt || m.prompt || question.prompt,subject:m.subject,options:[m.correct]},original,m.mode || 'Разбор',m.choices || question.options) : ''}</li>`;
   }).join('')}</ol>`;
 }
 
@@ -1142,7 +1258,6 @@ function dailySummary(r) {
   app.innerHTML = `<div class="quiz daily-summary edition-summary">
     <a class="daily-back" href="#archive" data-archive-day="${daily.day}">‹ К архиву</a>
     <section class="panel score-card">
-      <img class="issue-illustration" src="${editionArt(daily)}" alt="">
       <div class="issue-body">
         <p class="issue-kicker">Результат · ${shortDailyDate(daily.day)}</p>
         <h1>${daily.title}</h1>
@@ -1152,6 +1267,7 @@ function dailySummary(r) {
     </section>
     <section class="panel issue-fact" aria-labelledby="fact-title">
       <h2 id="fact-title">Факт на тему дня</h2><p>${daily.fact}</p>
+      ${daily.visual?.question===null ? illustration(daily.visual,true) : ''}
       ${referenceMode==='reading-room' ? `<a class="source" href="${daily.url}">Источник ↗</a>` : ''}
     </section>
     ${r.unsaved ? '<p role="status">Браузер заблокировал сохранение прогресса.</p>':''}
@@ -1164,6 +1280,15 @@ function dailySummary(r) {
 
 function summary() {
   const r = result;
+  if (r.practice) {
+    displayedResultCard=null;
+    app.innerHTML=`<div class="quiz"><h1>Работа над ошибками</h1><section class="panel"><h2>Верно ${r.score} из ${r.review.length}</h2>
+      ${r.unsaved?'<p>Не удалось сохранить изменения.</p>':''}
+      ${studyItems(study.mistakes).length?'<button class="primary" data-action="practice">Продолжить</button>':'<p>Все ошибки исправлены.</p>'}
+      <a class="secondary" href="#home">К квизам</a></section>
+      ${r.score<r.review.length?'<section class="panel">'+mistakeList(r.review)+'</section>':''}</div>`;
+    return;
+  }
   if (r.dailyEdition) {dailySummary(r); return;}
   displayedResultCard = {title:description(r),date:r.date,score:r.score,hints:r.hints};
   const [headline,praise]=scoreMessages[r.score];
@@ -1184,7 +1309,7 @@ function showProgress() {
   const awards = badgeStats(progress);
   app.innerHTML = `<div class="progress journal-progress"><div class="section-title"><h1>Мой прогресс</h1></div><section class="panel"><h2>Уровень ${playerLevel(progress)} / 150</h2>${levelMeter(playerLevel(progress))}${displayTitle(playerLevel(progress))}
   <div class="stats"><div><strong>${progress.length}</strong>Завершено раундов</div><div><strong>${average}</strong>В среднем из 10</div><div><strong>${best}/10</strong>Лучший результат</div><div><strong>${numDays(stats.current)}</strong>Текущая серия · рекорд ${numDays(stats.best)}</div></div>
-  </section><section class="panel"><h2>Достижения</h2><p class="meta">Получено ${earned(awards)} из ${badges.length}</p>
+  </section>${studyLinks()}<section class="panel"><h2>Достижения</h2><p class="meta">Получено ${earned(awards)} из ${badges.length}</p>
   ${badgeGroups.map(([group,items])=>`<h3 class="award-group-title">${group}</h3><div class="awards">${items.map(([icon,name,rule,check])=>{
     const unlocked = check(awards);
     return `<article class="award ${unlocked ? '' : 'locked'}"><span class="symbol" aria-hidden="true">${icon}</span><strong>${name}</strong><p class="meta">${rule}</p><small>${unlocked ? 'Получена' : 'Не получена'}</small></article>`;
@@ -1193,9 +1318,42 @@ function showProgress() {
   </div>`;
 }
 
+let pendingFeed=null, feedStatus='Вопросы доступны без интернета.';
+function prepareFeed({rows,archive,editions}) {
+  const bank=makeBank(rows);
+  const index=new Map(bank.map(q=>[q.identity,q]));
+  const days=makeEditions(archive.concat(editions),index);
+  if (archive.length!==thematicArchive.length || epochBank.some(q=>!index.has(q.identity)) ||
+      themedEditions.some((old,i)=>{
+        const next=days[i];
+        if (!next || next.id!==old.id || next.title!==old.title) return true;
+        const ids=new Set(next.questions.map(questionIdentity));
+        return old.questions.some(q=>!ids.has(q.identity));
+      })) throw Error('Incompatible content');
+  return ()=>{
+    pendingFeed=()=>{
+      epochBank=bank;
+      editionBank=index;
+      themedEditions=days;
+      lastDailyDay=firstDailyDay+days.length-1;
+      pendingFeed=null;
+    };
+    if (!session && ['home','archive','progress','mistakes','favorites'].includes(renderedPage)) render();
+    else if (!session && renderedPage==='settings') pendingFeed();
+  };
+}
+const feedRepository=repositoryUrl.includes('__')?'Lexxx20/Chronograph':repositoryUrl.slice('https://github.com/'.length);
+const checkFeed=window.createQuizFeed('https://raw.githubusercontent.com/'+feedRepository+'/quiz-content/v1/',prepareFeed,message=>{
+  feedStatus=message;
+  const line=document.querySelector('#feed-status');
+  if (line) line.textContent=message;
+});
 function showSettings() {
   app.innerHTML = `<div class="quiz settings"><h1>Настройки</h1>
   <section class="panel"><h2>Оформление</h2><button class="secondary" data-action="theme" type="button"></button></section>
+  <section class="panel"><h2>База вопросов</h2>
+  <button class="secondary" data-action="feed">Обновить вопросы</button>
+  <p class="meta" role="status" id="feed-status">${feedStatus}</p></section>
   <section class="panel">${referenceSettings()}</section>
   ${isAndroidApp ? `<section class="panel"><h2>Версия ${appVersion}</h2><p class="sub">Обновление можно установить поверх текущей версии.</p><button class="primary" data-action="update" type="button">Проверить обновления</button></section>` : `<section class="panel"><h2>Установка на телефон</h2><p class="sub">На iPhone откройте приложение в Safari, нажмите «Поделиться» и выберите «На экран Домой». На Android в меню Chrome выберите «Установить приложение» или «Добавить на главный экран».</p><button class="secondary" data-action="install">Установить приложение</button><p class="meta" id="install-status" aria-live="polite"></p> <a class="secondary" href="${updateUrl}">Скачать APK</a></section>`}
   <section class="panel"><a class="source" href="#help">Справка</a></section></div>`;
@@ -1207,7 +1365,10 @@ function go(page) {
   else location.hash = '#'+page;
 }
 function render() {
+  if (artViewer.open) artViewer.close();
+  questionActions=[];
   const page = location.hash.slice(1) || 'home';
+  if (!session && page!=='result') pendingFeed?.();
   if (page === 'archive' && renderedPage && !['archive','round','result'].includes(renderedPage) && !renderedPage.startsWith('daily-review-')) {
     archiveReturnPage = renderedPage;
   }
@@ -1216,7 +1377,7 @@ function render() {
   document.documentElement.dataset.page = page || 'home';
   document.querySelector('#streak').textContent = numDays(streak(progress).current);
   document.querySelectorAll('#main-menu [data-nav]').forEach(link => {
-    const active = link.dataset.nav === (page === 'help' ? 'settings' : ['archive','progress','settings'].includes(page) ? page : 'home');
+    const active = link.dataset.nav === (page === 'help' ? 'settings' : ['archive','progress','mistakes','favorites','settings'].includes(page) ? page : 'home');
     link.classList.toggle('active',active);
     if(active) link.setAttribute('aria-current','page'); else link.removeAttribute('aria-current');
   });
@@ -1224,6 +1385,7 @@ function render() {
   else if (page === 'result' && result) summary();
   else if (/^daily-review-\d+$/.test(page)) dailyReview(Number(page.slice('daily-review-'.length)));
   else if (page === 'archive') showArchive();
+  else if (page === 'favorites' || page === 'mistakes') showStudy(page==='favorites');
   else if (page === 'progress') showProgress();
   else if (page === 'setup') showSetup();
   else if (page === 'experiment') showExperiment();
@@ -1329,6 +1491,30 @@ function toggleTopic(key) {
 app.addEventListener('click', async event => {
   const button = event.target.closest('button');
   if (!button) return;
+  if (button.classList.contains('view-art')) {
+    enlarged.src=button.querySelector('img').src;
+    artViewer.showModal();
+    return;
+  }
+  if (button.dataset.action==='feed') {await checkFeed(true);return;}
+  if (button.dataset.action==='practice') {practice();return;}
+  if (button.dataset.report!==undefined) {reportQuestion(questionActions[button.dataset.report]);return;}
+  if (button.dataset.save!==undefined) {
+    const {q,edition}=questionActions[button.dataset.save];
+    const remove=study.favorites.has(studyKey(q,edition));
+    if (remove) study.favorites.delete(studyKey(q,edition));
+    else study.favorites.add(studyKey(q,edition));
+    const ok=saveShelf();
+    if (remove && renderedPage==='favorites') {
+      button.closest('section').remove();
+      if (!studyItems(study.favorites).length) render();
+    } else {
+      button.setAttribute('aria-pressed',String(!remove));
+      button.textContent=remove?'☆ В избранное':'★ В избранном';
+    }
+    if (!ok) app.insertAdjacentHTML('afterbegin','<p role="status">Изменения доступны только до закрытия приложения.</p>');
+    return;
+  }
   if (button.dataset.referenceMode) {setReferenceMode(button.dataset.referenceMode); return;}
   if (button.dataset.topic) {toggleTopic(button.dataset.topic); return;}
   if (button.dataset.epoch) {
@@ -1402,7 +1588,13 @@ app.addEventListener('click', async event => {
     s.selected = q.choices[Number(button.dataset.answer)];
     if (s.hidden.includes(s.selected)) {s.selected = null; return;}
     s.score += Number(s.selected === q.options[0]);
-    s.review.push({prompt:q.prompt,subject:q.subject,correct:q.options[0],selected:s.selected,identity:q.identity});
+    const origin=s.daily || q.studyEdition;
+    const item=studyKey(q,origin);
+    study.mistakes.delete(item);
+    if (s.selected!==q.options[0]) study.mistakes.add(item);
+    s.storageFailed=!saveShelf();
+    s.review.push({prompt:q.prompt,subject:q.subject,correct:q.options[0],selected:s.selected,identity:q.identity,
+      choices:q.choices,editionId:origin?.id,mode:s.settings.practice?'Работа над ошибками':s.settings.experiment?'Случайная тема':'Свободный режим'});
     round();
     const next = app.querySelector('[data-action="next"]');
     next.focus({preventScroll:true});
@@ -1412,6 +1604,7 @@ app.addEventListener('click', async event => {
   if (hintActions.includes(action) && canUseHint(s,action)) {
     if (action==='hint') s.hidden=shuffle(q.options.slice(1)).slice(0,2);
     if (action==='replace') {
+      if (s.settings.practice) return;
       const choices=replacements(s,q);
       if (!choices.length) return;
       const replacement=preferFresh(choices)[0];
@@ -1425,7 +1618,7 @@ app.addEventListener('click', async event => {
     app.querySelector('.answer:not(:disabled)').focus({preventScroll:true});
   }
   if (button.dataset.action === 'next' && s.selected !== null) {
-    if (s.index === 9) {finish(); return;}
+    if (s.index === s.questions.length-1) {finish(); return;}
     s.index++; s.selected = null; s.hidden = []; s.questionHint = null; round();
     const question = app.querySelector('#question');
     question.tabIndex = -1;
@@ -1456,7 +1649,10 @@ function refreshDailyTheme() {
 window.setInterval(refreshDailyTheme,1000);
 document.addEventListener('visibilitychange', () => {
   refreshDailyTheme();
-  if (!document.hidden) checkUpdateOnEntry();
+  if (!document.hidden) {checkUpdateOnEntry(); if (autoFeed) checkFeed();}
 });
 render();
 checkUpdateOnEntry();
+
+const autoFeed=isAndroidApp || location.hostname.endsWith('.github.io');
+if (autoFeed) checkFeed();

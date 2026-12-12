@@ -1,0 +1,51 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
+const catalog=require('./illustrations.json');
+const web=path.resolve(__dirname,'../web');
+const checksum=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
+function inspectSource(a) {
+  assert.match(a.checked,/^\d{4}-\d{2}-\d{2}$/);
+  if (a.coords) {
+    assert.equal(a.rights,'Public Domain');
+    assert.equal(a.source,'https://www.naturalearthdata.com/about/terms-of-use/');
+    assert.ok(a.coords.length===2 && a.coords.every(Number.isFinite));
+    return;
+  }
+  assert.equal(a.rights,'CC0');
+  assert.match(a.id,/^\d+$/);
+  assert.equal(a.source,'https://www.metmuseum.org/art/collection/search/'+a.id);
+  assert.ok(a.image.startsWith('https://collectionapi.metmuseum.org/api/collection/v1/iiif/'+a.id+'/'));
+  assert.match(a.originalSha256,/^[a-f0-9]{64}$/);
+}
+function artwork(days,verifyOnly=false){
+  const files=fs.readdirSync(web).filter(name=>/\.(jpe?g|png|gif|webp|svg|avif)$/i.test(name));
+  for (const name of files) {
+    if (['icon-192.png','icon-512.png'].includes(name)) continue;
+    const record=catalog.interface[name];
+    assert.ok(record,'Unverified image '+name);
+    (record.tiles || [record]).forEach(inspectSource);
+    assert.equal(checksum(fs.readFileSync(path.join(web,name))),record.sha256,name);
+  }
+  for(const [i,day] of days.entries()){
+    const item=catalog.days[day.id];
+    assert.ok(item,'Missing image rights for '+day.id);
+    inspectSource(item);
+    const {source,rights,question,caption}=item;
+    assert.ok(caption.trim() && !caption.includes('<'));
+    assert.ok(i%2 ? question && day.questions.some(q=>(typeof q==='string'?q:q[0])===question) : question===null,day.id);
+    const bytes=fs.readFileSync(path.join(__dirname,'illustrations',day.id+'.webp'));
+    assert.equal(checksum(bytes),item.sha256,'Unverified replacement '+day.id);
+    assert.equal(bytes.toString('ascii',8,12),'WEBP');
+    const visual={source,rights,question,caption,data:bytes.toString('base64')};
+    if (verifyOnly) assert.deepEqual(day.visual,visual,day.id);
+    else day.visual=visual;
+  }
+}
+module.exports=artwork;
+if (require.main===module){
+  global.window={};
+  require('../web/thematic-editions.js');
+  const days=window.thematicArchive.concat(window.thematicEditions);
+  artwork(days,true);
+  console.log('Verified illustrations:',days.length);
+}

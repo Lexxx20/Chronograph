@@ -1,12 +1,15 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>Хронограф — исторический тест</title><meta name="description" content="Исторические тесты по эпохам, регионам и темам."><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="style.css"><script defer src="events.js"></script><script defer src="facts.js"></script><script defer src="extra-history.js"></script><script defer src="story-history.js"></script><script defer src="context-facts.js"></script><script defer src="balance-facts.js"></script><script defer src="reference-sources.js"></script><script defer src="epoch-bank.js"></script><script defer src="thematic-editions.js"></script><script defer src="result-card.js"></script><script defer src="app.js"></script></head>
-<body><header><div class="bar journal-bar"><a class="brand" href="#home" data-nav="home" aria-label="Хронограф"><span class="seal" aria-hidden="true">◈</span><span class="brand-copy">Хронограф<small>Ежедневный исторический тест</small></span></a><a class="streak" href="#progress" aria-label="Мой прогресс">♨ <span id="streak">0 дней</span></a>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>Хронограф — исторический квиз</title><meta name="description" content="Исторические квизы по эпохам, регионам и темам."><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="style.css"><script defer src="events.js"></script><script defer src="facts.js"></script><script defer src="extra-history.js"></script><script defer src="story-history.js"></script><script defer src="context-facts.js"></script><script defer src="balance-facts.js"></script><script defer src="reference-sources.js"></script><script defer src="epoch-bank.js"></script><script defer src="thematic-editions.js"></script><script defer src="result-card.js"></script><script defer src="content-feed.js"></script><script defer src="app.js"></script></head>
+<body><header><div class="bar journal-bar"><a class="brand" href="#home" data-nav="home" aria-label="Хронограф"><span class="seal" aria-hidden="true">◈</span><span class="brand-copy">Хронограф<small>Ежедневный исторический квиз</small></span></a><a class="streak" href="#progress" aria-label="Мой прогресс">♨ <span id="streak">0 дней</span></a>
   <details id="main-menu" class="journal-menu">
     <summary aria-label="Меню"><span aria-hidden="true">☰</span></summary>
-    <nav aria-label="Разделы"><a href="#home" data-nav="home">Сегодня</a><a href="#archive" data-nav="archive">Архив тестов</a><a href="#progress" data-nav="progress">Мой прогресс</a><a href="#settings" data-nav="settings">Настройки</a></nav>
+    <nav aria-label="Разделы"><a href="#home" data-nav="home">Сегодня</a><a href="#archive" data-nav="archive">Архив квизов</a><a href="#progress" data-nav="progress">Мой прогресс</a><a href="#mistakes" data-nav="mistakes">Работа над ошибками</a><a href="#favorites" data-nav="favorites">Избранное</a><a href="#settings" data-nav="settings">Настройки</a></nav>
   </details>
 </div></header>
 <main id="app"></main><footer><a href="#home" data-nav="home">◈ &nbsp; Хронограф</a><button class="feedback-launch" id="feedback-launch" type="button">Сообщить о баге</button></footer>
+<dialog id="art-viewer" aria-label="Увеличенная иллюстрация">
+  <button type="button" aria-label="Закрыть">×</button><div><img alt="Иллюстрация к выпуску"></div>
+</dialog>
 <dialog class="feedback-dialog" id="update-dialog" aria-labelledby="update-title">
   <h2 id="update-title">Обновление</h2>
   <p id="update-notes" hidden></p>
@@ -23,7 +26,7 @@
       <label><input type="radio" name="kind" value="idea"> Предложение</label>
     </fieldset>
     <label for="feedback-subject">Краткий заголовок</label>
-    <input required maxlength="80" id="feedback-subject" name="subject" placeholder="Например, не открывается тест дня">
+    <input required maxlength="80" id="feedback-subject" name="subject" placeholder="Например, не открывается квиз дня">
     <label for="feedback-details">Что произошло?</label>
     <textarea required maxlength="600" rows="4" id="feedback-details" name="details" placeholder="Что вы сделали и что увидели?"></textarea>
     <p class="meta">Отзыв получит автор приложения. Личные данные указывать не нужно.</p>

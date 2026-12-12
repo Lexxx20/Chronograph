@@ -1,0 +1,17 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const validate=require('../web/content-feed.js');
+const dir=process.argv[2],version=Number(process.argv[3]);
+if (!dir || !Number.isSafeInteger(version) || version<=0) throw Error('Usage: node content/build-feed.cjs DIRECTORY VERSION');
+global.window={};
+require('../web/epoch-bank.js');
+require('../web/thematic-editions.js');
+const {epochRows:rows,thematicArchive:archive,thematicEditions:editions}=window;
+require("./check-art.cjs")(archive.concat(editions),true);
+const bytes=Buffer.from(JSON.stringify(validate({format:1,rows,archive,editions})));
+if (bytes.length>16*1024*1024) throw Error('Package exceeds 16 MiB');
+const sha256=crypto.createHash('sha256').update(bytes).digest('hex');
+fs.mkdirSync(dir,{recursive:true});
+fs.writeFileSync(path.join(dir,sha256+'.json'),bytes);
+fs.writeFileSync(path.join(dir,'latest.json'),JSON.stringify({format:1,version,sha256}));
+console.log({version,questions:rows.length,days:archive.length+editions.length,bytes:bytes.length,sha256});

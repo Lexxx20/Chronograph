@@ -21,6 +21,8 @@ if ($Repository -cnotmatch '^[A-Za-z0-9-]+/[A-Za-z0-9_.-]+$') {
 if (!$env:CHRONOGRAPH_APK_SIGNING) { throw 'Отсутствует секрет CHRONOGRAPH_APK_SIGNING.' }
 
 $root = (Resolve-Path "$PSScriptRoot/..").Path
+node "$root/content/check-art.cjs"
+if ($LASTEXITCODE -ne 0) { throw 'Проверка прав на иллюстрации не пройдена.' }
 $android = "$root/android"
 $build = New-Item -ItemType Directory -Force "$root/build"
 $dist = New-Item -ItemType Directory -Force "$root/dist"

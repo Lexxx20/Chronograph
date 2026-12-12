@@ -32,6 +32,8 @@ public final class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private static final String FEEDBACK = "https://chronograph-feedback.cloudflare-chronograph.workers.dev/feedback";
     private static final String START = "https://" + HOST + "/index.html";
+    private static final String CONTENT_ROOT =
+            "https://raw.githubusercontent.com/__RELEASE_REPOSITORY__/quiz-content/v1/";
     private static final String RELEASE_API =
             "https://api.github.com/repos/__RELEASE_REPOSITORY__/releases/latest";
     private static final String RELEASE_DOWNLOADS =
@@ -84,6 +86,10 @@ public final class MainActivity extends Activity {
                 Uri uri = request.getUrl();
                 String method = request.getMethod();
                 if (RELEASE_API.equals(uri.toString()) && ("GET".equals(method) || "OPTIONS".equals(method))) {
+                    return null;
+                }
+                if ("GET".equals(method) && uri.toString().startsWith(CONTENT_ROOT)
+                        && uri.toString().substring(CONTENT_ROOT.length()).matches("latest[.]json|[a-f0-9]{64}[.]json")) {
                     return null;
                 }
                 if (FEEDBACK.equals(uri.toString()) && ("POST".equals(method) || "OPTIONS".equals(method))) {
@@ -205,10 +211,13 @@ public final class MainActivity extends Activity {
         String host = uri.getHost();
         String path = uri.getPath();
         boolean wiki = "ru.wikipedia.org".equals(host) && path != null && path.startsWith("/wiki/");
+        boolean illustrationSource = ("www.metmuseum.org".equals(host) && path != null
+                && path.matches("/art/collection/search/[0-9]+"))
+                || ("www.naturalearthdata.com".equals(host) && "/about/terms-of-use/".equals(path));
         boolean githubPage = "github.com".equals(host) && path != null
                 && ("/__RELEASE_REPOSITORY__/releases/latest".equals(path)
                     || path.matches("/__RELEASE_REPOSITORY__/releases/tag/v[0-9]+\\.[0-9]+\\.[0-9]+"));
-        if ("https".equals(uri.getScheme()) && (wiki || githubPage)) {
+        if ("https".equals(uri.getScheme()) && (wiki || githubPage || illustrationSource)) {
             try {
                 startActivity(new Intent(Intent.ACTION_VIEW, uri));
             } catch (ActivityNotFoundException ignored) {

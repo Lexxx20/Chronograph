@@ -1,0 +1,42 @@
+name: Обновить вопросы без APK
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: quiz-content
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Проверить банк и календарь
+        run: |
+          set -euo pipefail
+          node content/build-epoch-bank.cjs
+          node content/build-thematic-editions.cjs
+          node content/check-classic-play.cjs --daily
+          node content/check-classic-play.cjs --all
+          node content/build-feed.cjs "$RUNNER_TEMP/feed/v1" "$GITHUB_RUN_ID"
+      - name: Опубликовать только JSON
+        run: |
+          set -euo pipefail
+          ref=refs/heads/quiz-content
+          previous=$(git ls-remote --heads origin "$ref")
+          parents=()
+          if [[ -n "$previous" ]]; then
+            git fetch --depth=1 origin "$ref"
+            parents=(-p "$(git rev-parse FETCH_HEAD)")
+            last=$(git show FETCH_HEAD:v1/latest.json | jq -er .version)
+            (( GITHUB_RUN_ID > last ))
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          export GIT_INDEX_FILE="$RUNNER_TEMP/content-index"
+          export GIT_DIR="$GITHUB_WORKSPACE/.git"
+          export GIT_WORK_TREE="$RUNNER_TEMP/feed"
+          cd "$GIT_WORK_TREE"
+          git read-tree --empty
+          git add -f -- v1
+          commit=$(git commit-tree "$(git write-tree)" "${parents[@]}" -m "Вопросы из $GITHUB_SHA")
+          git push origin "$commit:$ref"
