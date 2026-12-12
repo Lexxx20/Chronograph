@@ -283,6 +283,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 #share-status textarea{width:100%}
 .help-periods dt span{display:inline-block;color:var(--muted);font-size:.82rem;font-weight:500;white-space:nowrap}
 .help-periods h3{margin-top:18px}
+.help-hint{display:inline-block;margin:4px 0;padding:9px 13px}
 @media(max-width:560px){
   .journal-bar{gap:7px}
   .journal-bar .brand{gap:6px}
