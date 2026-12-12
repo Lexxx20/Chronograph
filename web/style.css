@@ -232,6 +232,9 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .edition-home{grid-template-rows:auto auto 1fr}
 .edition-home .mode-tabs,.edition-home .issue-date,.edition-home .issue-card{width:100%;margin:0}
 .issue-intro{padding:4px 0 2px}
+.intro-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.intro-help{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border-radius:50%;font-size:1.35rem;line-height:1}
+.round-body .feedback:empty{display:none}
 .issue-intro h1{max-width:22ch;font-size:clamp(2rem,8vw,3.35rem);letter-spacing:-.03em}
 .issue-intro p{max-width:43ch;margin:6px 0;color:var(--muted)}
 .featured-issue{display:grid;gap:7px;border-top:1px solid var(--line);padding-top:10px}
@@ -299,7 +302,8 @@ body{padding-bottom:env(safe-area-inset-bottom)}
   .answer.good .answer-mark{animation:answer-check 220ms ease-out}
 }
 @keyframes answer-check{from{transform:scale(.55);opacity:.35}to{transform:scale(1);opacity:1}}
-.result-share{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.result-share{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:12px}
+.result-share .secondary{min-width:0;padding-inline:8px}
 #share-status:not(:empty){margin-top:8px}
 .award-group-title{margin-top:22px}
 .journal-progress .award{display:grid;align-content:start;gap:6px;min-width:0}

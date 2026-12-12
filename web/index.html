@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>Хронограф — исторический тест</title><meta name="description" content="Исторические тесты по эпохам, регионам и темам."><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="style.css"><script defer src="events.js"></script><script defer src="facts.js"></script><script defer src="extra-history.js"></script><script defer src="story-history.js"></script><script defer src="context-facts.js"></script><script defer src="balance-facts.js"></script><script defer src="reference-sources.js"></script><script defer src="epoch-bank.js"></script><script defer src="thematic-editions.js"></script><script defer src="result-card.js"></script><script defer src="app.js"></script></head>
-<body><header><div class="bar journal-bar"><div class="brand"><span class="seal" aria-hidden="true">◈</span><div class="brand-copy">Хронограф<small>Ежедневный исторический тест</small></div></div><a class="streak" href="#progress" aria-label="Мой прогресс">♨ <span id="streak">0 дней</span></a>
+<body><header><div class="bar journal-bar"><a class="brand" href="#home" data-nav="home" aria-label="Хронограф"><span class="seal" aria-hidden="true">◈</span><span class="brand-copy">Хронограф<small>Ежедневный исторический тест</small></span></a><a class="streak" href="#progress" aria-label="Мой прогресс">♨ <span id="streak">0 дней</span></a>
   <details id="main-menu" class="journal-menu">
     <summary aria-label="Меню"><span aria-hidden="true">☰</span></summary>
     <nav aria-label="Разделы"><a href="#home" data-nav="home">Сегодня</a><a href="#archive" data-nav="archive">Архив тестов</a><a href="#progress" data-nav="progress">Мой прогресс</a><a href="#settings" data-nav="settings">Настройки</a></nav>
   </details>
 </div></header>
-<main id="app"></main><footer><span>◈ &nbsp; Хронограф</span><button class="feedback-launch" id="feedback-launch" type="button">Сообщить о баге</button></footer>
+<main id="app"></main><footer><a href="#home" data-nav="home">◈ &nbsp; Хронограф</a><button class="feedback-launch" id="feedback-launch" type="button">Сообщить о баге</button></footer>
 <dialog class="feedback-dialog" id="update-dialog" aria-labelledby="update-title">
   <h2 id="update-title">Обновление</h2>
   <p id="update-notes" hidden></p>

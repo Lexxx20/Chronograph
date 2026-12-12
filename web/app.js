@@ -937,8 +937,8 @@ function home() {
   const day = featuredDay ?? today;
   app.innerHTML = `<div class="edition-home">
     <section class="issue-intro" aria-labelledby="intro-title">
-      <h1 id="intro-title">История каждый день</h1>
-      <p>Один выпуск «Теста Дня» расскажет, как викинги пересекали океан, а другой приведёт в мастерскую Бенджамина Франклина. В каждом выпуске теста десять вопросов об одной истории. После игры откроется исторический факт по теме дня, который вам захочется пересказать.</p>
+      <div class="intro-heading"><h1 id="intro-title">История каждый день</h1><a class="secondary intro-help" href="#help" aria-label="Справка: как играть">?</a></div>
+      <p>Один выпуск «Теста Дня» расскажет, как викинги пересекали океан, а другой приведёт в мастерскую Бенджамина Франклина. В каждом выпуске теста десять вопросов на одну историческую тему. После игры откроется исторический факт по теме дня, который вам захочется пересказать.</p>
     </section>
     ${dateNavigation(day,today)}
     <div class="featured-issue"><p class="issue-kicker">${day===today?'Тест Дня':'Из архива'}</p>
@@ -956,11 +956,14 @@ function home() {
   updateIssueCountdown(now);
 }
 
+let archiveReturnPage = 'home';
+let renderedPage;
+
 function showArchive() {
   app.innerHTML = `<div class="edition-archive">
     <div class="section-title"><h1>Архив тестов</h1><p class="meta">Выберите дату выпуска</p></div>
     <div id="calendar">${calendar(dayNumber())}</div>
-    <a class="secondary archive-home" href="#home" data-nav="home">К тесту дня</a>
+    <a class="secondary archive-home" href="#${archiveReturnPage}">Назад</a>
   </div>`;
 }
 
@@ -1038,12 +1041,11 @@ function round() {
   const answered = s.selected !== null;
   const correct = answered && s.selected === q.options[0];
   const hintsLeft=hintActions.length-s.usedHints.size;
-  const hint=s.hidden.length>0;
   const replaceAvailable=canUseHint(s,'replace');
   const canReplace=replaceAvailable && replacements(s,q).length>0;
   app.innerHTML = `<div class="quiz round-screen">
   <div class="round-top">
-    <div class="brand"><span class="seal" aria-hidden="true">◈</span> Хронограф</div>
+    <a class="brand" href="#home" data-nav="home" aria-label="Хронограф"><span class="seal" aria-hidden="true">◈</span> Хронограф</a>
     <button class="secondary round-exit" data-action="exit">Выйти</button>
   </div>
   <div class="round-progress">
@@ -1060,7 +1062,7 @@ function round() {
       const cls = answered && choice === q.options[0] ? 'good' : answered && s.selected === choice ? 'bad' : s.hidden.includes(choice) ? 'eliminated' : '';
       return `<button class="answer ${cls}" data-answer="${i}" ${answered || s.hidden.includes(choice) ? 'disabled' : ''}><b>${'АБВГ'[i]}</b><span>${choice}</span>${cls==='good' ? '<span class="answer-mark" aria-hidden="true">✓</span>' : cls==='bad' ? '<span class="answer-mark" aria-hidden="true">×</span>' : ''}</button>`;
     }).join('')}</div>
-    <p class="feedback ${answered ? (correct ? 'feedback-correct' : 'feedback-wrong') : ''}" role="status">${answered ? (correct ? '<strong>Верно!</strong>' : '<strong>Неверно. Правильный ответ — '+'АБВГ'[q.choices.indexOf(q.options[0])]+'.</strong>') : hint ? 'Два неверных варианта исключены.' : ''}</p>
+    <p class="feedback ${answered ? (correct ? 'feedback-correct' : 'feedback-wrong') : ''}" role="status">${answered ? (correct ? '<strong>Верно!</strong>' : '<strong>Неверно. Правильный ответ — '+'АБВГ'[q.choices.indexOf(q.options[0])]+'.</strong>') : ''}</p>
     ${answered ? answerReference(q) : ""}
     <div class="actions round-controls">${answered ? `<button class="primary" data-action="next">${s.index===9?'Показать результат':'Следующий вопрос'}</button>` : `<div class="hint-tools">
       <p class="meta">Подсказки на раунд · Осталось ${hintsLeft} из ${hintActions.length}</p>
@@ -1070,9 +1072,7 @@ function round() {
         <button class="secondary" data-action="replace" ${!canReplace?'disabled':''}>Заменить вопрос</button>
       </div>
       ${s.questionHint==='clue' ? '<p class="hint-note">'+q.clue+'</p>' : ''}
-      ${s.questionHint && hintsLeft ? '<p class="meta">Остальные подсказки доступны со следующего вопроса.</p>' : ''}
-      ${replaceAvailable && !canReplace ? '<p class="meta">В этой подборке нет замены той же темы и сложности.</p>' : ''}
-    </div>`}</div>
+      </div>`}</div>
   </section></div>`;
 }
 
@@ -1207,7 +1207,11 @@ function go(page) {
   else location.hash = '#'+page;
 }
 function render() {
-  const page = location.hash.slice(1);
+  const page = location.hash.slice(1) || 'home';
+  if (page === 'archive' && renderedPage && !['archive','round','result'].includes(renderedPage) && !renderedPage.startsWith('daily-review-')) {
+    archiveReturnPage = renderedPage;
+  }
+  renderedPage = page;
   document.documentElement.dataset.screen = page==='round' && session ? 'round' : '';
   document.documentElement.dataset.page = page || 'home';
   document.querySelector('#streak').textContent = numDays(streak(progress).current);
@@ -1237,7 +1241,9 @@ function render() {
 
 const exitDialog = document.querySelector('#exit-dialog');
 let exitDestination = 'home';
-function confirmExit(destination) {
+let exitToToday = false;
+function confirmExit(destination, toToday = false) {
+  exitToToday = toToday;
   exitDestination = destination;
   if (!exitDialog.open) exitDialog.showModal();
 }
@@ -1245,20 +1251,26 @@ document.querySelector('#exit-cancel').addEventListener('click',()=>exitDialog.c
 document.querySelector('#exit-confirm').addEventListener('click',()=>{
   exitDialog.close();
   session = null;
+  if (exitToToday) featuredDay=undefined;
   go(exitDestination);
 });
 document.addEventListener('click',event=>{
   const menu = document.querySelector('#main-menu');
   if (menu?.open && (!menu.contains(event.target) || event.target.closest('a'))) menu.open=false;
   const link = event.target.closest('a[href^="#"]');
-  if (link?.dataset.nav==='home') {
-    featuredDay=undefined;
-    if (location.hash==='#home') home();
-  }
   if (link?.dataset.archiveDay) {
     calendarDay=Number(link.dataset.archiveDay);
     calendarMonth=monthOf(calendarDay);
     focusCalendar=true;
+  }
+  if (link?.dataset.nav==='home') {
+    if (location.hash==='#round' && session) {
+      event.preventDefault();
+      confirmExit('home', true);
+      return;
+    }
+    featuredDay=undefined;
+    if (!location.hash || location.hash==='#home') render();
   }
   if (location.hash !== '#round' || !session || !link || link.hash === '#round') return;
   event.preventDefault();
