@@ -90,6 +90,7 @@ for (const edition of all) {
   assert.ok(slug.test(id) && !seenEditions.has(id) && title?.trim() && !seenTitles.has(normalize(title)),id);
   assert.ok(['early','classic','postclassic','modern','late'].includes(epoch) && region?.trim(),id);
   assert.ok(fact?.trim() && [...fact].length<=450 && hasSource(source),`${id}: fact or source`);
+  assert.ok(!/\b[A-Z]{1,5}&[A-Z]{1,5}\b/.test(fact), id + ': spell out the abbreviation in the fact');
   assert.equal(questions.length,order.length,id);
   seenEditions.add(id);
   seenTitles.add(normalize(title));
