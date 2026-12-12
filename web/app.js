@@ -462,24 +462,44 @@ const versionCode = version => {
 const updateTitle=document.querySelector('#update-title');
 const updateNotes=document.querySelector('#update-notes');
 const updateClose=document.querySelector('#update-close');
+const updateReleasePage=document.querySelector('#update-release-page');
+updateReleasePage.href=updateUrl;
 const updateDayKey='chronograph-update-check-day';
 let lastUpdateDay;
 try {lastUpdateDay=Number(localStorage.getItem(updateDayKey));} catch {}
 let releaseRequest;
 let pendingUpdate;
 let manualUpdateCheck=0;
+let nativeReleaseId=0;
+let completeNativeRelease;
+window.reportLatestRelease=(id,payload)=>{
+  if (id===nativeReleaseId) completeNativeRelease?.(payload);
+};
 
 function latestRelease() {
   if (!releaseRequest) {
     const controller=new AbortController();
-    const timeout=setTimeout(()=>controller.abort(),8000);
-    releaseRequest=fetch('https://api.github.com/repos/__RELEASE_REPOSITORY__/releases/latest',{
-      headers:{Accept:'application/vnd.github+json'},signal:controller.signal
-    }).then(response=>{
-      if (!response.ok) throw new Error('Release check failed');
-      return response.json();
-    }).finally(()=>{
+    let timeout;
+    const deadline=new Promise((_,reject)=>{
+      timeout=setTimeout(()=>{
+        controller.abort();
+        reject(new Error('Release check timed out'));
+      },8000);
+    });
+    const check = typeof window.ChronographAndroid?.checkLatestRelease==='function'
+      ? new Promise((resolve,reject)=>{
+        completeNativeRelease=payload=>payload===null ? reject(new Error('Release check failed')) : resolve(payload);
+        window.ChronographAndroid.checkLatestRelease(++nativeReleaseId);
+      }).then(JSON.parse)
+      : fetch('https://api.github.com/repos/__RELEASE_REPOSITORY__/releases/latest',{
+        cache:'no-store',headers:{Accept:'application/vnd.github+json'},signal:controller.signal
+      }).then(response=>{
+        if (!response.ok) throw new Error('Release check failed');
+        return response.json();
+      });
+    releaseRequest=Promise.race([check,deadline]).finally(()=>{
       clearTimeout(timeout);
+      completeNativeRelease=undefined;
       releaseRequest=null;
     });
   }
@@ -510,6 +530,7 @@ function showRelease(release) {
   updateNotes.hidden=!updateNotes.textContent;
   updateStatus.textContent='';
   updateClose.textContent='Позже';
+  updateReleasePage.hidden=false;
   updateInstall.hidden=false;
   updateInstall.disabled=false;
   openUpdateDialog();
@@ -521,6 +542,7 @@ async function checkUpdate() {
   updateTitle.textContent='Обновление';
   updateNotes.hidden=true;
   updateClose.textContent='Закрыть';
+  updateReleasePage.hidden=false;
   updateStatus.textContent='Проверяем обновления…';
   updateInstall.hidden=true;
   openUpdateDialog();
@@ -528,10 +550,13 @@ async function checkUpdate() {
     const release=await latestRelease();
     if (requestId!==manualUpdateCheck || !updateDialog.hasAttribute('open')) return;
     if (isNewRelease(release)) showRelease(release);
-    else updateStatus.textContent='У вас последняя версия.';
+    else {
+      updateStatus.textContent='У вас последняя версия.';
+      updateReleasePage.hidden=true;
+    }
   } catch {
     if (requestId===manualUpdateCheck && updateDialog.hasAttribute('open')) {
-      updateStatus.textContent='Не удалось проверить обновления. Проверьте подключение к интернету.';
+      updateStatus.textContent='Не удалось проверить обновления. Можно скачать APK со страницы выпуска.';
     }
   }
 }

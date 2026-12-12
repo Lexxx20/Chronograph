@@ -20,8 +20,12 @@ import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 import android.widget.Toast;
 import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.net.URL;
 import java.util.Collections;
+import javax.net.ssl.HttpsURLConnection;
 import org.json.JSONObject;
 
 public final class MainActivity extends Activity {
@@ -107,6 +111,24 @@ public final class MainActivity extends Activity {
 
     public final class AndroidControls {
         @JavascriptInterface
+        public void checkLatestRelease(int requestId) {
+            new Thread(() -> {
+                String release = null;
+                try {
+                    release = readLatestRelease();
+                } catch (IOException ignored) {
+                    // The dialog also offers the release page when the API is unavailable.
+                }
+                String payload = release == null ? "null" : JSONObject.quote(release);
+                runOnUiThread(() -> {
+                    if (!isDestroyed()) {
+                        web.evaluateJavascript("window.reportLatestRelease(" + requestId + "," + payload + ")", null);
+                    }
+                });
+            }, "chronograph-release-check").start();
+        }
+
+        @JavascriptInterface
         public boolean exportResultImage(String png, boolean copy) {
             try {
                 Uri image = ResultImageProvider.save(MainActivity.this, png);
@@ -146,6 +168,29 @@ public final class MainActivity extends Activity {
                     }
                 }
             });
+        }
+    }
+
+    private static String readLatestRelease() throws IOException {
+        HttpsURLConnection connection = (HttpsURLConnection) new URL(RELEASE_API).openConnection();
+        connection.setInstanceFollowRedirects(false);
+        connection.setConnectTimeout(5000);
+        connection.setReadTimeout(5000);
+        connection.setUseCaches(false);
+        connection.setRequestProperty("Accept", "application/vnd.github+json");
+        connection.setRequestProperty("User-Agent", "Chronograph-Android");
+        try {
+            if (connection.getResponseCode() != 200) throw new IOException("Release check failed");
+            try (InputStream input = connection.getInputStream(); ByteArrayOutputStream output = new ByteArrayOutputStream()) {
+                byte[] buffer = new byte[4096];
+                for (int count; (count = input.read(buffer)) != -1;) {
+                    if (output.size() + count > 128 * 1024) throw new IOException("Release metadata is too large");
+                    output.write(buffer, 0, count);
+                }
+                return output.toString("UTF-8");
+            }
+        } finally {
+            connection.disconnect();
         }
     }
 
