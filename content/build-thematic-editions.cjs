@@ -67,6 +67,9 @@ function checkedQuestion(question, edition, reserve = false) {
   assert.ok(epoch===edition.epoch && Object.hasOwn(totals,difficulty),`${edition.id}: ${id} epoch or difficulty`);
   assert.ok(fromBank || slug.test(question.id),`${edition.id}: ${id} invalid id`);
   assert.ok(prompt?.endsWith('?') && !exactDate.test(prompt),`${edition.id}: ${id} prompt`);
+  if (edition.id==='industry-world-fairs' || /всемирн[а-яё]+ выставк/iu.test(prompt)) {
+    assert.ok(/\b\d{4}\b/.test(prompt),`${edition.id}: ${id} exhibition year missing`);
+  }
   assert.ok(Array.isArray(options) && options.length===4 && new Set(options.map(normalize)).size===4 &&
     options.every(option=>normalize(option)),`${edition.id}: ${id} options`);
   assert.ok(clue?.trim() && explanation?.trim() && [...explanation].length<=280 && hasSource(source),

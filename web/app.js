@@ -1045,9 +1045,10 @@ function mistakeList(review,edition = null) {
   const mistakes = review.filter(item => item.selected !== item.correct);
   if (!mistakes.length) return '<p>Все ответы верны.</p>';
   return `<ol class="history">${mistakes.map(m => {
-    const question = edition?.questions.find(q=>q.identity===m.identity) ?? editionBank.get(m.identity) ??
+    const editionQuestion = edition?.questions.find(q=>q.identity===m.identity);
+    const question = editionQuestion ?? editionBank.get(m.identity) ??
       bank.find(q=>q.identity===m.identity);
-    return `<li><strong>${m.prompt}</strong>${m.subject ? '<br>'+m.subject : ''}<br>Ваш ответ — ${m.selected}. Верный — ${m.correct}.${question ? answerReference(question) : ''}</li>`;
+    return `<li><strong>${editionQuestion?.prompt ?? m.prompt}</strong>${m.subject ? '<br>'+m.subject : ''}<br>Ваш ответ — ${m.selected}. Верный — ${m.correct}.${question ? answerReference(question) : ''}</li>`;
   }).join('')}</ol>`;
 }
 
