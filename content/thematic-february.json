@@ -1,0 +1,2546 @@
+[
+  {
+    "id": "republic-power",
+    "title": "Кто правил Римской республикой",
+    "epoch": "classic",
+    "region": "Рим",
+    "fact": "Консулы занимали высшую обычную должность и командовали войском. Разделение полномочий между двумя ежегодно избираемыми людьми затрудняло превращение должности в личную власть.",
+    "source": "https://www.cambridge.org/core/books/cambridge-companion-to-the-roman-republic/power-and-process-under-the-republican-constitution/72F9A38F210BBF2B5FD9D7EF6AC59DBB",
+    "questions": [
+      "classic:roman-censor-census",
+      "classic:cicero-catilinarian-speeches",
+      "classic:suetonius-twelve-caesars",
+      "classic:julian-solar-reform",
+      "classic:alesia-vercingetorix",
+      "classic:roman-quaestor-finance",
+      "classic:cfw-roman-alesia-double",
+      "classic:cfw-ptolemy-xiii-end",
+      "classic:cfw-caes-pharsalus-after",
+      "classic:roman-dice-tower-use"
+    ],
+    "reserve": [
+      "classic:tiberius-gracchus-land-purpose",
+      "classic:roman-mile-markers",
+      "classic:cfw-roman-teutoburg-upper"
+    ]
+  },
+  {
+    "id": "photography-cinema",
+    "title": "От фотографии к движущимся кадрам",
+    "epoch": "late",
+    "region": "Европа и Северная Америка",
+    "fact": "Первые цветные на вид фотографии нередко начинались с чёрно-белого отпечатка. В мастерских художники добавляли прозрачные краски вручную, сохраняя свет и тень снимка. Раскрашенные виды Японии пользовались спросом у путешественников и коллекционеров.",
+    "source": "https://www.metmuseum.org/essays/photography-in-japan-1853-1912",
+    "questions": [
+      {
+        "id": "photography-cinema-extension-44",
+        "difficulty": "easy",
+        "prompt": "Изображения какого животного Эдвард Мейбридж разложил на серию кадров, чтобы изучить его галоп?",
+        "options": [
+          "Лошади",
+          "Гончей собаки",
+          "Антилопы",
+          "Верблюда"
+        ],
+        "clue": "Снимали на ипподроме, а движение до этого обсуждали художники.",
+        "explanation": "Последовательная съёмка позволила увидеть фазы галопа, которые трудно различить на глаз. Отдельные кадры показали момент, когда все копыта отрываются от земли.",
+        "source": "https://americanhistory.si.edu/collections/object/nmah_834968"
+      },
+      {
+        "id": "photography-cinema-extension-45",
+        "difficulty": "easy",
+        "prompt": "Где зритель смотрел фильм в кинетоскопе, разработанном для лаборатории Томаса Эдисона?",
+        "options": [
+          "Через окошко в корпусе",
+          "На общем экране перед залом",
+          "На стенке вращающегося цилиндра",
+          "В двустворчатом стереоскопе со сменными стеклянными пластинами"
+        ],
+        "clue": "Прибор рассчитывался на одного зрителя за раз.",
+        "explanation": "Внутри устройства двигалась плёнка. В отличие от массовых проекций в зале, этот способ просмотра был индивидуальным.",
+        "source": "https://www.britannica.com/technology/Kinetoscope"
+      },
+      "late:editorial:xix-am-morse-photo-process",
+      "late:editorial:xix-as-bombay-cinema-lumiere",
+      "Кто провёл знаменитый платный кинопоказ в парижском Гран-кафе?|",
+      "late:editorial:xix-eu-talbot-paper-negative",
+      "late:editorial:xix-as-beato-hand-color",
+      "late:editorial:xix-as-iran-first-daguerre",
+      "late:editorial:xix-eu-photo-detail-contrast",
+      "late:editorial:xix-am-eakins-photo-study"
+    ],
+    "reserve": [
+      {
+        "bankId": "late:editorial:xix-as-qajar-camera-rulers",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "late:editorial:xix-am-wet-plate-field",
+        "difficulty": "medium"
+      },
+      "late:editorial:xix-am-daguerreotype-plate"
+    ]
+  },
+  {
+    "id": "egypt-pharaohs",
+    "title": "Фараоны Нового царства",
+    "epoch": "early",
+    "region": "Египет",
+    "fact": "Рамсес II и хеттский царь Хаттусили III закрепили мир договором. Позднее Рамсес женился на дочери хеттского царя. На египетских памятниках этот брак представили как публичный знак примирения двух дворов.",
+    "source": "https://www.britannica.com/biography/Ramses-II",
+    "questions": [
+      {
+        "id": "egypt-pharaohs-extension-1",
+        "difficulty": "easy",
+        "prompt": "В какой долине находится гробница Тутанхамона?",
+        "options": [
+          "В Долине царей",
+          "В Долине цариц",
+          "В Долине знати",
+          "В Вади-Хаммамате"
+        ],
+        "clue": "Место находится на западном берегу Нила напротив древних Фив.",
+        "explanation": "В 1922 году команда Говарда Картера обнаружила вход в гробницу. Большая часть погребального убранства сохранилась, хотя в древности в гробницу проникали.",
+        "source": "https://www.britannica.com/topic/Valley-of-the-Kings"
+      },
+      "early:abu-simbel-rock-cut-method",
+      "early:hatshepsut-regent-pharaoh",
+      "early:ramses-iii-sea-peoples",
+      "early:thutmose-iii-megiddo-expansion",
+      {
+        "id": "egypt-pharaohs-extension-2",
+        "difficulty": "medium",
+        "prompt": "Кого статуи возле ног больших фигур Рамсеса II в Абу-Симбеле показывают в меньшем масштабе?",
+        "options": [
+          "Членов семьи фараона",
+          "Полководцев хеттов",
+          "Мастеров каменоломни",
+          "Послов Пунта"
+        ],
+        "clue": "Ищите тех, кто принадлежал к царскому дому.",
+        "explanation": "На фасаде Большого храма рядом с колоссами есть меньшие фигуры родственников Рамсеса. Размер показывал статус, поэтому взрослых членов семьи тоже изображали небольшими.",
+        "source": "https://www.britannica.com/topic/Abu-Simbel"
+      },
+      "early:early-amarna-village-water",
+      "early:hatshepsut-temple",
+      {
+        "id": "egypt-pharaohs-extension-3",
+        "difficulty": "hard",
+        "prompt": "Что отличает письма правителей Вавилонии и Митанни к фараону от писем его подданных из городов Леванта?",
+        "options": [
+          "Независимые цари обращались к фараону как к равному",
+          "Независимые цари подписывались египетскими тронными именами",
+          "Города Леванта писали исключительно от имени храмов",
+          "Цари Вавилонии просили фараона утвердить каждого нового наследника"
+        ],
+        "clue": "По обращениям в начале письма видна разница в положении отправителей.",
+        "explanation": "В дипломатии Амарны великие цари обращались друг к другу как к братьям. Подчинённые города Леванта называли фараона господином и называли себя его слугами.",
+        "source": "https://www.metmuseum.org/essays/the-amarna-letters"
+      },
+      "early:amarna-akkadian"
+    ],
+    "reserve": [
+      "early:amarna-aten",
+      "early:tut-restoration",
+      "early:punt-cargo"
+    ]
+  },
+  {
+    "id": "rus-start",
+    "title": "Русь от Киева до первых княжеств",
+    "epoch": "postclassic",
+    "region": "Русь и Восточная Европа",
+    "fact": "Листы были толще бумаги, а книга из многих листов становилась тяжёлой. Поэтому изготовление и переплёт рукописи требовали много материала и труда.",
+    "source": "https://nav.shm.ru/halls/138/",
+    "questions": [
+      "postclassic:yaroslav-liubech",
+      "postclassic:rus-bracelet-glass",
+      "postclassic:volodymyr-baptism",
+      "postclassic:rus-druzhina",
+      "postclassic:monomakh-credit",
+      "postclassic:kyiv-kolts-sirens",
+      "postclassic:kyiv-silver-gryphon",
+      "postclassic:sit-yuri-army",
+      "postclassic:galician-refuge-barbarossa",
+      "postclassic:serensk-mould-similarity"
+    ],
+    "reserve": [
+      "postclassic:kyiv-encolpion-content",
+      "postclassic:izbornik-origin",
+      "postclassic:rus-fish-tooth"
+    ]
+  },
+  {
+    "id": "mogul-rulers",
+    "title": "Великие Моголы и их подданные",
+    "epoch": "modern",
+    "region": "Индийский субконтинент",
+    "fact": "В Фатехпур-Сикри сохранились мечеть, дворцы и открытые дворы. В постройках времён Акбара формы, связанные с придворной культурой Центральной Азии, соседствуют с приёмами индийских каменщиков. Даже сборка колонн и перекрытий помогает проследить, как мастера работали вместе.",
+    "source": "https://www.metmuseum.org/essays/the-art-of-the-mughals-before-1600",
+    "questions": [
+      {
+        "id": "mogul-rulers-extension-32",
+        "difficulty": "easy",
+        "prompt": "В каком городе Акбар устроил новую резиденцию, дворцы которой сохранились вместе с Большой мечетью?",
+        "options": [
+          "В Фатехпур-Сикри",
+          "В Джайпуре",
+          "В Амритсаре",
+          "В Хайдарабаде"
+        ],
+        "clue": "Дворцовый комплекс находится недалеко от Агры.",
+        "explanation": "Многие придворные здания построили из красного песчаника. В их облике сосуществуют формы, знакомые мастерам из разных традиций.",
+        "source": "https://whc.unesco.org/en/list/255/"
+      },
+      {
+        "id": "mogul-rulers-extension-33",
+        "difficulty": "easy",
+        "prompt": "Большую мечеть в Дели, известную как Джама-Масджид, построили по приказу какого императора?",
+        "options": [
+          "Шах-Джахана",
+          "Хумаюна",
+          "Бабура",
+          "Акбара"
+        ],
+        "clue": "Он же заказал знаменитый мавзолей в Агре.",
+        "explanation": "Шах-Джахан сделал новый город Шахджаханабад своей столицей. Соборная мечеть стала одной из его важнейших общественных построек.",
+        "source": "https://www.britannica.com/topic/Jama-Masjid-of-Delhi"
+      },
+      {
+        "id": "mogul-rulers-extension-34",
+        "difficulty": "easy",
+        "prompt": "Как звали сына Бабура, которому пришлось вернуть утраченный престол в Индии?",
+        "options": [
+          "Хумаюн",
+          "Джахангир",
+          "Аурангзеб",
+          "Бахадур-шах II"
+        ],
+        "clue": "Его сыном был Акбар.",
+        "explanation": "Хумаюн потерял власть и жил в изгнании, в том числе при персидском дворе. Он ненадолго восстановил власть в Дели незадолго до смерти.",
+        "source": "https://www.britannica.com/biography/Humayun"
+      },
+      "Какой мавзолей начали строить по приказу Шах-Джахана?|",
+      "Какой трон Надир-шах вывез из Дели после победы над Великими Моголами?|",
+      "modern:editorial:em-as-akbar-gujarat-sea",
+      "modern:editorial:em-as-akbar-mahabharata",
+      "modern:editorial:em-as-shahjahan-botanical-art",
+      {
+        "id": "mogul-rulers-extension-35",
+        "difficulty": "hard",
+        "prompt": "Почему персидские художники смогли оказать заметное влияние на раннюю могольскую миниатюру?",
+        "options": [
+          "Хумаюн привлёк мастеров из Ирана после своего изгнания",
+          "Моголы запретили местным художникам работать при дворе при Бабуре",
+          "Большинство картин начали изготавливать типографским способом",
+          "Акбар поручил мастерским работать по эскизам венецианских художников"
+        ],
+        "clue": "Ищите перемену, связанную с вынужденным отъездом императора.",
+        "explanation": "Хумаюн познакомился с мастерами при дворе Сефевидов. Художники, которых он пригласил, участвовали в становлении мастерской, развившейся при Акбаре.",
+        "source": "https://www.metmuseum.org/essays/the-art-of-the-mughals-before-1600"
+      },
+      {
+        "id": "mogul-rulers-extension-36",
+        "difficulty": "hard",
+        "prompt": "Что в системе мансабов указывал ранг савар, отдельный от личного ранга чиновника?",
+        "options": [
+          "Сколько конницы полагалось содержать держателю ранга",
+          "Сколько языков должен был знать чиновник",
+          "Какую долю его владений получали наследники",
+          "Сколько придворных ремесленников могло работать в его доме"
+        ],
+        "clue": "Название связано с военной службой всадников.",
+        "explanation": "Два показателя позволяли различать личное положение человека при дворе и его военные обязательства. Число всадников не всегда совпадало с личным рангом.",
+        "source": "https://www.britannica.com/place/India/The-Mughal-Empire"
+      }
+    ],
+    "reserve": [
+      "modern:editorial:em-as-akbar-book-art",
+      "modern:editorial:em-as-panipat-lodi-end",
+      {
+        "bankId": "Чьё правление укрепила победа могольских войск над Хему при Панипате?|",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "id": "viking-north-atlantic",
+    "title": "Скандинавы в Северной Атлантике",
+    "epoch": "postclassic",
+    "region": "Скандинавия и Атлантика",
+    "fact": "Скандинавы добрались до Ньюфаундленда. В деревянных обломках с поселения нашли годовые кольца, сохранившие след необычного всплеска космического излучения. От этой метки исследователи отсчитали кольца до края древесины и установили, что деревья срубили в 1021 году.",
+    "source": "https://www.nature.com/articles/s41586-021-03972-8",
+    "questions": [
+      "postclassic:pc-viking-raid-paris-seine",
+      "postclassic:pc-viking-homes-hearth",
+      "postclassic:pc-farm-viking-wooden-dishes",
+      "postclassic:pc-viking-wool-sailcloth",
+      "postclassic:pc-rollo-receives-normandy",
+      "postclassic:pc-danegeld-paid-for-peace",
+      "postclassic:pc-lindisfarne-aldred-language",
+      "postclassic:pc-viking-longhouse-roof-posts",
+      "postclassic:pc-viking-stew-fork-tool",
+      "postclassic:pc-viking-bog-ore"
+    ],
+    "reserve": [
+      "postclassic:pc-lindisfarne-viking-raid-target",
+      "postclassic:pc-viking-split-wood-strength",
+      "postclassic:post-america-norse-1021-dating"
+    ]
+  },
+  {
+    "id": "rome-frontier",
+    "title": "Как Рим управлял провинциями",
+    "epoch": "classic",
+    "region": "Средиземноморье",
+    "fact": "В римских портах Красного моря археологи нашли надписи тамильским письмом. По ним видно, что в обмене участвовали люди, знакомые с языками Южной Индии. Торговля с Египтом перемещала через океан не только товары, но и их владельцев.",
+    "source": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/07C260E3C025C0203EA0E25A25242E69/S1740022823000153a.pdf/indian-merchants-abroad-integrating-the-indian-ocean-world-during-the-early-first-millennium-ce.pdf#page=12",
+    "questions": [
+      "classic:red-sea-seasonal-monsoon",
+      "classic:fayum-encaustic-beeswax",
+      "classic:artemidora-gold-gods",
+      "classic:karanis-bes-child-amulet",
+      "classic:alexandria-long-letter-mother",
+      "classic:fayum-wood",
+      "classic:antinous-nile",
+      "classic:hadrian-red-sea-road",
+      "classic:cfw-equestrian-prefect",
+      "classic:eutyches-inscribed-portrait"
+    ],
+    "reserve": [
+      "classic:roman-mummy-identification-tags",
+      "classic:periplus-erythraean-sea-guide",
+      "classic:mortuary-priests-disputed-management"
+    ]
+  },
+  {
+    "id": "medieval-towns",
+    "title": "Города и ремёсла Европы",
+    "epoch": "postclassic",
+    "region": "Европа",
+    "fact": "Висбю вырос из сезонного торгового пункта в укреплённый город. Вдоль пути от гавани купцы строили каменные склады и дома, многие из которых сохранились.",
+    "source": "https://whc.unesco.org/en/list/731",
+    "questions": [
+      "postclassic:novgorod-sopel-category",
+      "postclassic:novgorod-dugout-base",
+      "postclassic:novgorod-goods-neighbours",
+      "postclassic:bardejov-square",
+      "postclassic:chojnice-victor",
+      "postclassic:pc-sweden-guild-widow",
+      "postclassic:pc-sweden-holy-spirit-houses",
+      "postclassic:pc-visby-merchant-warehouses",
+      "postclassic:chojnice-four-guilds",
+      "postclassic:pc-stralsund-peace-denmark-hansa"
+    ],
+    "reserve": [
+      "postclassic:novgorod-mace-head",
+      "postclassic:novgorod-theophanes",
+      "postclassic:pc-sweden-town-market-tax"
+    ]
+  },
+  {
+    "id": "hellenistic-heirs",
+    "title": "Наследники Александра",
+    "epoch": "classic",
+    "region": "Восточное Средиземноморье",
+    "fact": "Посланник Попиллий Ленат потребовал, чтобы Антиох покинул Египет. Отступление показало, насколько выросло влияние Рима в делах эллинистических царств.",
+    "source": "https://assets.cambridge.org/97811084/79257/excerpt/9781108479257_excerpt.pdf#page=5",
+    "questions": [
+      "classic:theocritus-pastoral-shepherds",
+      "classic:cp-final-selucid-antiocheia",
+      "classic:hathor-column-sistrum-form",
+      "classic:ptolemaic-anubis-purification-figure",
+      "classic:saqqara-apis-burial-animals",
+      "classic:alexandria-aquifer-galleries",
+      "classic:tell-atrib-faience-bowls",
+      "classic:mummy-footcase-enemy-images",
+      "classic:third-syrian-war-babylonian-record",
+      "classic:in-war-seleucus-sources-genre"
+    ],
+    "reserve": [
+      "classic:ptolemy-first-coin-portrait",
+      "classic:ptolemy-iii-third-syrian-war-nephew",
+      "classic:hellenistic-pergamon"
+    ]
+  },
+  {
+    "id": "iberian-kingdoms",
+    "title": "Королевства Пиренейского полуострова",
+    "epoch": "postclassic",
+    "region": "Европа",
+    "fact": "После капитуляции Гранады её мусульманским жителям сначала обещали сохранить веру и обычаи. Этот порядок просуществовал недолго. Давление с требованием обращения в христианство вызвало сопротивление и в итоге привело к упразднению религиозных гарантий.",
+    "source": "https://www.britannica.com/place/Granada-Spain",
+    "questions": [
+      "postclassic:pc-alhambra-fortified-city",
+      "postclassic:pc-aljubarrota-portugal-independence",
+      "postclassic:post-america-columbus-first-voyage-sponsors",
+      "postclassic:post-america-izabela-name-queen",
+      "postclassic:pc-columbus-royal-patrons",
+      {
+        "id": "iberian-kingdoms-extension-15",
+        "difficulty": "medium",
+        "prompt": "Почему брак Изабеллы Кастильской и Фердинанда Арагонского в 1469 году не сделал два королевства единым государством сразу?",
+        "options": [
+          "У каждого сохранились свои законы и учреждения",
+          "Оба королевства временно перешли под управление Португалии",
+          "Изабелла передала Арагону все кастильские города",
+          "Фердинанд отказался от наследования арагонской короны"
+        ],
+        "clue": "Династический союз не всегда означает объединение местного права.",
+        "explanation": "Фердинанд и Изабелла усилили сотрудничество корон, сохраняя различия между ними. Кастильские и арагонские учреждения продолжали работать по своим правилам.",
+        "source": "https://www.britannica.com/biography/Ferdinand-II-king-of-Spain"
+      },
+      {
+        "id": "iberian-kingdoms-extension-16",
+        "difficulty": "medium",
+        "prompt": "Что было одним из важнейших последствий победы при Лас-Навас-де-Толоса в 1212 году?",
+        "options": [
+          "Ослабление власти Альмохадов на полуострове",
+          "Ликвидация независимости Португалии",
+          "Восстановление Кордовского халифата",
+          "Присоединение Гранады к Кастилии в том же году"
+        ],
+        "clue": "Победа изменила соотношение сил задолго до падения Гранады.",
+        "explanation": "Победа союза христианских королевств ослабила позиции Альмохадов. Их утрата силы облегчила дальнейшее продвижение христианских правителей на юге.",
+        "source": "https://www.britannica.com/event/Battle-of-Las-Navas-de-Tolosa"
+      },
+      "postclassic:pc-granada-boabdil-surrenders",
+      {
+        "id": "iberian-kingdoms-extension-17",
+        "difficulty": "hard",
+        "prompt": "Почему между завоеванием Кордовы в 1236 году и падением Гранады в 1492 году прошли века?",
+        "options": [
+          "Насриды удерживали своё государство военной силой и переговорами",
+          "Альмохады перенесли столицу из Кордовы в Гранаду",
+          "Гранада подчинялась Португалии и не граничила с Кастилией",
+          "Кастилия отказалась от своих владений на юге полуострова"
+        ],
+        "clue": "Пограничное государство иногда соглашалось платить дань.",
+        "explanation": "Насридский эмират чередовал союзы, выплаты и сопротивление. Его история показывает, что расширение христианских королевств не шло с одинаковой скоростью на всём полуострове.",
+        "source": "https://www.britannica.com/place/Granada-Spain"
+      },
+      "postclassic:me-pc-kutubiyya-cordoba-workshop"
+    ],
+    "reserve": [
+      "postclassic:pc-catholic-monarchs-two-crowns",
+      "postclassic:pc-cordoba-castile-ferdinand",
+      {
+        "bankId": "postclassic:pc-tordesillas-parties",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "id": "russia-time-troubles",
+    "title": "Смутное время и возвращение порядка",
+    "epoch": "modern",
+    "region": "Россия",
+    "fact": "Даже после избрания Михаила Романова война с Речью Посполитой продолжалась. Деулинское перемирие 1618 года остановило боевые действия, но Смоленск остался у Речи Посполитой. Выход из династического кризиса и восстановление границ заняли разное время.",
+    "source": "https://www.britannica.com/event/Time-of-Troubles",
+    "questions": [
+      {
+        "id": "russia-time-troubles-extension-20",
+        "difficulty": "easy",
+        "prompt": "Какой русский царь правил до появления Лжедмитрия I в Москве?",
+        "options": [
+          "Борис Годунов",
+          "Василий Шуйский",
+          "Михаил Романов",
+          "Алексей Михайлович"
+        ],
+        "clue": "Его избрали на царство в 1598 году.",
+        "explanation": "После смерти Бориса власть ненадолго перешла к его сыну Фёдору. Успех самозванца в 1605 году показал, насколько непрочным стало положение династии.",
+        "source": "https://www.britannica.com/event/Time-of-Troubles"
+      },
+      {
+        "id": "russia-time-troubles-extension-21",
+        "difficulty": "easy",
+        "prompt": "Какого царя свергли в 1610 году, перед правлением Семибоярщины?",
+        "options": [
+          "Василия Шуйского",
+          "Фёдора Иоанновича",
+          "Михаила Романова",
+          "Фёдора Алексеевича"
+        ],
+        "clue": "Он пришёл к власти после гибели Лжедмитрия I.",
+        "explanation": "После свержения Шуйского власть в Москве взяла группа бояр. Ей пришлось решать вопрос о престоле на фоне польско-литовского военного вмешательства.",
+        "source": "https://www.britannica.com/event/Time-of-Troubles"
+      },
+      {
+        "id": "russia-time-troubles-extension-22",
+        "difficulty": "easy",
+        "prompt": "Какого польского королевича часть московских бояр согласилась признать царём в 1610 году?",
+        "options": [
+          "Владислава",
+          "Яна Казимира",
+          "Михаила Вишневецкого",
+          "Станислава Лещинского"
+        ],
+        "clue": "Его отцом был Сигизмунд III.",
+        "explanation": "Соглашение предусматривало условия, в том числе по вере королевича. В Москве он так и не был коронован.",
+        "source": "https://www.britannica.com/event/Time-of-Troubles"
+      },
+      {
+        "id": "russia-time-troubles-extension-23",
+        "difficulty": "easy",
+        "prompt": "Какого царя избрали в 1613 году после изгнания гарнизона из Кремля?",
+        "options": [
+          "Михаила Фёдоровича",
+          "Фёдора Борисовича",
+          "Алексея Михайловича",
+          "Ивана V"
+        ],
+        "clue": "С него началось царствование новой династии.",
+        "explanation": "Новому царю было шестнадцать лет. Избрание Михаила Романова помогло восстановить центральную власть после череды претендентов на престол.",
+        "source": "https://www.britannica.com/event/Time-of-Troubles"
+      },
+      "Кто командовал ополчением, на которое собирал деньги Кузьма Минин?|",
+      "Какой договор завершил попытку России вернуть Смоленск при Михаиле Романове?|",
+      "В каком городе ополчение устроило временный центр управления перед походом на Москву?|",
+      "Какой укреплённый район Москвы заняло ополчение до капитуляции гарнизона Кремля?|",
+      {
+        "id": "russia-time-troubles-extension-64",
+        "difficulty": "hard",
+        "prompt": "Почему при избрании царя в 1613 году было важно созвать Земский собор с участием представителей городов?",
+        "options": [
+          "После борьбы за престол новому царю нужна была поддержка за пределами московской верхушки",
+          "Городские представители по закону утверждали решения только о внешней торговле",
+          "Собор собирали ежегодно, чтобы поставить нового царя на один год",
+          "Во время войны право назначать царя перешло от бояр к иностранным послам"
+        ],
+        "clue": "Власть приходилось восстанавливать после нескольких смен правителя.",
+        "explanation": "Избрание на соборе связывало власть нового царя с решением представителей разных мест и сословий. Это помогло выйти из кризиса, хотя боевые действия ещё продолжались.",
+        "source": "https://www.britannica.com/event/Time-of-Troubles"
+      },
+      "modern:editorial:em-ru-vladislav-terms"
+    ],
+    "reserve": [
+      "В каком городе Кузьма Минин начал собирать средства на Второе земское ополчение?|",
+      "modern:editorial:em-ru-first-dmitri-claim",
+      {
+        "bankId": "modern:editorial:em-ru-troubles-assembly",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "id": "byzantine-neighbours",
+    "title": "Византия среди соседей",
+    "epoch": "postclassic",
+    "region": "Восточное Средиземноморье",
+    "fact": "Феофан Грек работал в нескольких землях Руси. В Новгороде сохранились его фрески в церкви Спаса Преображения на Ильине улице. Такие работы показывают, как через мастеров византийская живопись становилась частью живой культуры соседних земель.",
+    "source": "https://whc.unesco.org/en/list/604/",
+    "questions": [
+      "postclassic:dusan-code",
+      "postclassic:krum-pliska",
+      "postclassic:samuil-bulgarian-tsar",
+      "postclassic:pc-bagratids-independent-kingdom",
+      "postclassic:pc-amr-conquers-egypt",
+      "postclassic:acheloos-simeon",
+      "postclassic:kyiv-workers",
+      "postclassic:adrianople-latins",
+      "postclassic:oleshia-merchants",
+      "postclassic:pc-fork-byzantine-venetian-dining"
+    ],
+    "reserve": [
+      "postclassic:preslav-capital",
+      "postclassic:bulgar-volga-location",
+      "postclassic:kaloyan-papal-crown"
+    ]
+  },
+  {
+    "id": "russia-caucasus",
+    "title": "Кавказ и соперничество империй",
+    "epoch": "late",
+    "region": "Кавказ",
+    "fact": "Шамиль сдался в Гунибе в 1859 году. Эта дата относится к завершению его сопротивления в Дагестане, а боевые действия в западной части Кавказа продолжались. Вместе с завоеванием шли массовые перемещения местных жителей, в том числе в Османскую империю.",
+    "source": "https://www.britannica.com/event/Caucasian-War",
+    "questions": [
+      {
+        "id": "russia-caucasus-extension-39",
+        "difficulty": "easy",
+        "prompt": "В каком селении в 1859 году завершилось сопротивление войск имама Шамиля перед его пленением?",
+        "options": [
+          "В Гунибе",
+          "В Ахульго",
+          "В Акуше",
+          "В Ведено"
+        ],
+        "clue": "Это горное селение в Дагестане.",
+        "explanation": "После сдачи Шамиля отправили во внутренние губернии России. Сопротивление на Северо-Западном Кавказе продолжалось и после его пленения.",
+        "source": "https://www.britannica.com/biography/Shamil"
+      },
+      "late:editorial:xix-ru-shamil-mountains",
+      "late:editorial:xix-ru-adrianople-opponent",
+      "late:editorial:xix-as-golestan-rival",
+      "late:editorial:xix-ru-shamil-gunib-outcome",
+      "late:editorial:xix-ru-turkmenchay-khanates",
+      "late:editorial:xix-as-turkmenchay-yerevan",
+      {
+        "bankId": "late:editorial:xix-ru-turkmenchay-border",
+        "difficulty": "medium"
+      },
+      "late:editorial:xix-ru-caucasus-upper-limit",
+      "late:editorial:xix-ru-adr-strait-merchants"
+    ],
+    "reserve": [
+      "late:editorial:xix-ru-gulistan-parties",
+      {
+        "bankId": "late:editorial:xix-eu-greek-peace-adrianople",
+        "difficulty": "medium"
+      },
+      "late:editorial:xix-ru-gulistan-caspian"
+    ]
+  },
+  {
+    "id": "mamluk-sultans",
+    "title": "Мамлюкские султаны, подданные и соседи",
+    "epoch": "postclassic",
+    "region": "Ближний Восток и Северная Африка",
+    "fact": "При Хомсе в 1281 году войско Калауна остановило крупное вторжение из державы ильханов. После этой битвы монголы несколько лет не предпринимали сопоставимого наступления в Сирии.",
+    "source": "https://www.iranicaonline.org/articles/il-khanids-i-dynastic-history/",
+    "questions": [
+      "postclassic:af-pc-makuria-dongola-mamluk-south",
+      "postclassic:me-pc-textile-mamluk-mirror-title",
+      "postclassic:pc-1291-acre-fall",
+      "postclassic:pc-timur-damascus-1401",
+      "postclassic:pc-mamluk-overthrow-ayyubids",
+      "postclassic:al-umari-mali-account",
+      "postclassic:af-pc-makuria-shekanda-rival",
+      "postclassic:post-africa-baybars-caliphate",
+      "postclassic:pc-baybars-fortress-safed",
+      "postclassic:pc-ghazan-wadi-khaznadar-victory"
+    ],
+    "reserve": [
+      {
+        "bankId": "postclassic:pc-qalawun-takes-tripoli",
+        "difficulty": "easy"
+      },
+      "postclassic:mena-cup-fine-textile-emblem",
+      "postclassic:pc-abaqa-planned-two-front-alliance"
+    ]
+  },
+  {
+    "id": "sasanian-court",
+    "title": "Шахи Сасанидской Персии",
+    "epoch": "classic",
+    "region": "Иран",
+    "fact": "Новая власть возникла в области Парс, родине Ахеменидов. Сасаниды стали следующим крупным соперником Рима на востоке.",
+    "source": "https://www.metmuseum.org/it/essays/the-sasanian-empire-224-651-a-d",
+    "questions": [
+      "classic:cp-final-roman-sasanian-borderlands",
+      "classic:cp-final-sasanian-capital",
+      "classic:sasanian-royal-gifts",
+      "classic:sasanian-elephants",
+      "classic:bishapur-fire-temple",
+      "classic:shapur-valerian",
+      "classic:philip-reparations",
+      "classic:sasanian-hammering",
+      "classic:cp-final-julian-fleet-burn",
+      "classic:narseh-armenia"
+    ],
+    "reserve": [
+      "classic:gorgan-wall-bricks",
+      "classic:sasanian-crown-recognition",
+      "classic:narses-frontier"
+    ]
+  },
+  {
+    "id": "geniza-merchants",
+    "title": "Купцы по письмам Каирской генизы",
+    "epoch": "postclassic",
+    "region": "Средиземноморье и Индийский океан",
+    "fact": "Одно из писем Каирской генизы помогает увидеть последствия морской торговли для семьи. После гибели человека в море переписка шла о содержании его близких и будущих семейных расходах. Документ, сохранённый в синагоге, рассказывает об уязвимости людей, чья жизнь зависела от рейсов.",
+    "source": "https://geniza.princeton.edu/en/documents/5429/scholarship/",
+    "questions": [
+      "postclassic:me-pc-fustat-geniza-synagogue",
+      "postclassic:mena-geniza-synagogue",
+      "postclassic:mena-geniza-trade-proof",
+      "postclassic:mena-cairo-dowry-document",
+      "postclassic:mena-geniza-health-appeal",
+      "postclassic:as-pc-gujarat-cloth-export",
+      "postclassic:mena-medieval-pharmacy-accounts",
+      "postclassic:mena-alexandria-flax-trade",
+      "postclassic:mena-geniza-judeoarabic-name",
+      "postclassic:mena-geniza-yemen-inheritance"
+    ],
+    "reserve": [
+      "postclassic:pc-fustat-egypt-origin",
+      "postclassic:mena-egypt-weaver-accounts-coral",
+      "postclassic:mena-geniza-dowry-name"
+    ]
+  },
+  {
+    "id": "russia-frontiers",
+    "title": "Землепроходцы и дальние договоры",
+    "epoch": "modern",
+    "region": "Россия и Северная Азия",
+    "fact": "Пограничная торговля превращала местечко в остановку длинной цепочки перевозок. Чай оттуда расходился через Сибирь по всей стране.",
+    "source": "https://www.prlib.ru/history/619680",
+    "questions": [
+      {
+        "id": "russia-frontiers-extension-24",
+        "difficulty": "easy",
+        "prompt": "Через какой океан пролегала большая часть морского пути Второй Камчатской экспедиции к берегам Америки?",
+        "options": [
+          "Через Тихий",
+          "Через Атлантический",
+          "Через Индийский",
+          "Через Южный"
+        ],
+        "clue": "Корабли вышли от берегов Камчатки.",
+        "explanation": "В 1741 году два корабля вышли на восток и потеряли друг друга из виду. Наблюдения их команд помогли уточнить карту северной части океана.",
+        "source": "https://www.britannica.com/biography/Vitus-Bering"
+      },
+      "modern:editorial:em-ru-nerchinsk-party",
+      "modern:editorial:em-ru-bering-pacific-side",
+      "Какой русский землепроходец прошёл морем между Азией и Америкой в 1648 году?|",
+      "modern:editorial:em-ru-krashen-book",
+      "modern:editorial:em-ru-kyakhta-trade",
+      "Какой пограничный город дал название договору России с империей Цин о торговле?|",
+      "modern:editorial:em-ru-laptev-survey-sector",
+      "modern:editorial:em-ru-nerchinsk-latin",
+      "modern:editorial:em-ru-gmelin-flora"
+    ],
+    "reserve": [
+      {
+        "bankId": "modern:editorial:em-ru-north-cabinet",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-ru-siberia-map-direction",
+        "difficulty": "medium"
+      },
+      "modern:editorial:em-ru-remezov-atlas-compare"
+    ]
+  },
+  {
+    "id": "iran-caravan-cities",
+    "title": "Города Хорасана и Персии",
+    "epoch": "postclassic",
+    "region": "Иран и Центральная Азия",
+    "fact": "В самаркандской обсерватории Улугбека большой встроенный инструмент помогал измерять угловую высоту небесных тел. По наблюдениям уточняли координаты звёзд. Результаты вошли в таблицы, которыми пользовались и после смерти правителя.",
+    "source": "https://whc.unesco.org/uploads/activities/documents/activity-631-1.pdf#page=178",
+    "questions": [
+      "postclassic:pc-kose-dagh-mongol-victory",
+      "postclassic:as-pc-rudaki-court-literature",
+      "postclassic:as-pc-avicenna-canon-purpose",
+      "postclassic:as-pc-ghaznavid-raid-somnath-temple",
+      "postclassic:me-pc-seljuk-filigree-thin-metal",
+      "postclassic:as-pc-dandanqan-seljuk-victory",
+      "postclassic:me-pc-seljuk-stonepaste-quartz",
+      "postclassic:me-pc-isfahan-friday-function",
+      "postclassic:me-pc-ayyubid-silk-design",
+      "postclassic:as-pc-al-kashi-circumference"
+    ],
+    "reserve": [
+      "postclassic:me-pc-nishapur-interior-carving",
+      "postclassic:mena-nishapur-bowl-hospitality",
+      "postclassic:me-pc-isfahan-nezam-domed-shell"
+    ]
+  },
+  {
+    "id": "russian-art",
+    "title": "Русская сцена и живопись XIX века",
+    "epoch": "late",
+    "region": "Россия",
+    "fact": "Отправка выставок в другие города меняла отношения художников со зрителями. Публика могла знакомиться с новой живописью за пределами столиц.",
+    "source": "https://www.prlib.ru/history/619801",
+    "questions": [
+      {
+        "id": "russian-art-extension-40",
+        "difficulty": "easy",
+        "prompt": "В каком городе Павел Третьяков начал собирать коллекцию, из которой выросла его галерея?",
+        "options": [
+          "В Москве",
+          "В Петербурге",
+          "В Нижнем Новгороде",
+          "В Киеве"
+        ],
+        "clue": "Сегодня галерея по-прежнему работает в этом городе.",
+        "explanation": "Третьяков собирал произведения российских художников. В 1892 году он передал галерею Москве, чтобы собрание стало доступно горожанам.",
+        "source": "https://www.tretyakovgallery.ru/about/history/"
+      },
+      {
+        "id": "russian-art-extension-41",
+        "difficulty": "easy",
+        "prompt": "Из какой пьесы Александра Островского выросла одноимённая опера Римского-Корсакова о дочери Мороза и Весны?",
+        "options": [
+          "Из «Снегурочки»",
+          "Из «Василисы Мелентьевой»",
+          "Из «Грозы»",
+          "Из «Бесприданницы»"
+        ],
+        "clue": "Героиня дала название и пьесе, и опере.",
+        "explanation": "Островский соединил сказочный сюжет с народными обрядами. Римский-Корсаков сам приспособил текст пьесы для оперной сцены.",
+        "source": "https://www.britannica.com/biography/Nikolay-Rimsky-Korsakov"
+      },
+      "late:editorial:xix-ru-mussorgsky-boris-stage",
+      "late:editorial:xix-ru-tchaik-onegin-source",
+      "late:editorial:xix-ru-nutcracker-type",
+      "late:editorial:xix-ru-mussorgsky-pictures-form",
+      "late:editorial:xix-ru-nutcracker-celesta",
+      "late:editorial:xix-eu-realism-subjects-ordinary",
+      {
+        "id": "russian-art-extension-42",
+        "difficulty": "hard",
+        "prompt": "Почему передвижники могли показать один и тот же набор картин широкой публике в разных губерниях?",
+        "options": [
+          "Товарищество само организовывало маршрут выставки",
+          "Каждую картину переносили в новый город по приказу Академии художеств",
+          "В губерниях по очереди показывали только копии полотен",
+          "Все картины передавали местным музеям без права дальнейшего показа"
+        ],
+        "clue": "Выставка была общим проектом товарищества.",
+        "explanation": "Передвижная выставка могла менять город, сохраняя значительную часть экспозиции. Это помогало художникам встречаться с публикой за пределами столиц.",
+        "source": "https://www.britannica.com/topic/Peredvizhniki"
+      },
+      {
+        "id": "russian-art-extension-43",
+        "difficulty": "hard",
+        "prompt": "Чем отличался замысел оперы Глинки «Руслан и Людмила» от сюжета его же оперы «Жизнь за царя»?",
+        "options": [
+          "В ней действие разворачивается в сказочном мире, созданном по поэме Пушкина",
+          "Она основана на современной жизни московских купцов",
+          "Она переносит историю Сусанина в другой век",
+          "Она посвящена боярскому двору Бориса Годунова"
+        ],
+        "clue": "Один из сюжетов восходит к поэме с волшебными персонажами.",
+        "explanation": "Глинка поставил рядом два разных типа оперы: исторический сюжет о Сусанине и сказочное путешествие по мотивам поэмы Пушкина.",
+        "source": "https://www.britannica.com/biography/Mikhail-Glinka"
+      }
+    ],
+    "reserve": [
+      "late:editorial:xix-am-hudson-landscape",
+      "late:editorial:xix-as-diana-propulsion",
+      "late:editorial:xix-eu-courbet-scale-genre"
+    ]
+  },
+  {
+    "id": "delphi-olympia",
+    "title": "Святилища и праздники греков",
+    "epoch": "classic",
+    "region": "Древняя Греция",
+    "fact": "На праздники в Олимпии съезжались атлеты и зрители из разных полисов. Объявление священного перемирия защищало путь к святилищу. Оно помогало устроить общегреческие игры даже тогда, когда отношения между отдельными городами оставались враждебными.",
+    "source": "https://www.britannica.com/sports/Olympic-Games",
+    "questions": [
+      "classic:olympia-olive-crown",
+      "classic:parthenon-athena-dedication",
+      "classic:olympia-zeus",
+      "classic:delphi-pythia",
+      "classic:epidaurus-god-healing",
+      {
+        "id": "delphi-olympia-extension-14",
+        "difficulty": "medium",
+        "prompt": "Какой праздник в Афинах включал состязание трагических драматургов перед зрителями?",
+        "options": [
+          "Великие Дионисии",
+          "Великие Панафинеи",
+          "Элевсинские мистерии",
+          "Праздник Фесмофорий"
+        ],
+        "clue": "Покровитель праздника связан с театром и вином.",
+        "explanation": "На афинских Великих Дионисиях театр был частью общегородского праздника. Поэты соревновались, а богатые граждане помогали оплачивать подготовку хора.",
+        "source": "https://www.britannica.com/topic/Great-Dionysia"
+      },
+      "classic:epidaurus-healing-sleep",
+      "classic:cynisca-olympic-race",
+      "classic:delphi-omphalos",
+      "classic:delphi-charioteer-pythian"
+    ],
+    "reserve": [
+      "classic:panathenaic-athletic-prize",
+      "classic:parthenon-frieze-panathenaia",
+      {
+        "bankId": "classic:dionysia-god",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "id": "nubian-kingdoms",
+    "title": "Нубийские царства на Ниле",
+    "epoch": "postclassic",
+    "region": "Северо-Восточная Африка",
+    "fact": "В Банганарти связаны две стороны истории Нубии: строительство укреплений и жизнь крупного святилища. Горизонты раскопок показывают, что назначение сооружений со временем менялось.",
+    "source": "https://www.sag-online.de/wp-content/uploads/2019/06/Zurawski2016_ExcavationsAtBanganarti2001-2013_MittSAG27_small.pdf",
+    "questions": [
+      "postclassic:nubia-kisra-grain",
+      "postclassic:af-pc-diffar-hilltop-defense",
+      "postclassic:faras-saint-anne",
+      "postclassic:faras-wallpaintings-costume",
+      "postclassic:faras-egypt-pottery",
+      "postclassic:qasr-ibrim-private-docs",
+      "postclassic:nubia-christian-bishop-authority",
+      "postclassic:gebel-adda-old-nubian",
+      "postclassic:qalidurut-baqt-king",
+      "postclassic:ghazali-isotopes-diet"
+    ],
+    "reserve": [
+      "postclassic:nubia-pulses-diet",
+      "postclassic:old-dongola-seed-storage",
+      "postclassic:af-pc-dongola-daw-court-relocation"
+    ]
+  },
+  {
+    "id": "han-confucian",
+    "title": "Чиновники и учёные Хань",
+    "epoch": "classic",
+    "region": "Китай",
+    "fact": "В империи Хань полномочия чиновника могли подтверждать две совпадающие половины металлического знака. Их сверяли, прежде чем доверить предъявителю служебное дело. Такая проверка была полезна там, где одной записки или личного знакомства не хватало.",
+    "source": "https://www.metmuseum.org/art/collection/search/61524",
+    "questions": [
+      "classic:cn-confucius-analects",
+      "classic:cn-eastern-han-capital",
+      "classic:cn-wang-jing-river",
+      "classic:cn-xu-shen-dictionary",
+      "classic:cn-sima-tan-role",
+      "classic:cn-han-taixue-classics",
+      "classic:cn-zhang-heavens-device",
+      "classic:cn-confucius-rites-canon",
+      "classic:cn-white-tiger-hall",
+      "classic:cn-xunzi-ritual"
+    ],
+    "reserve": [
+      "classic:cn-book-odes-genre",
+      {
+        "bankId": "classic:cn-du-shi-water-bellows",
+        "difficulty": "medium"
+      },
+      "classic:cn-salt-iron-finance"
+    ]
+  },
+  {
+    "id": "dutch-baltic",
+    "title": "Нидерланды и их торговая республика",
+    "epoch": "modern",
+    "region": "Нидерланды",
+    "fact": "Нидерландская Ост-Индская компания получила право вести переговоры и создавать укреплённые базы. За одной и той же вывеской действовали купцы, корабельные команды и военные отряды. Монополия поэтому опиралась как на капитал инвесторов, так и на давление на местных правителей.",
+    "source": "https://www.britannica.com/topic/Dutch-East-India-Company",
+    "questions": [
+      {
+        "id": "dutch-baltic-extension-25",
+        "difficulty": "easy",
+        "prompt": "Какого руководителя восстания против испанской власти называли Вильгельмом Молчаливым?",
+        "options": [
+          "Вильгельма Оранского",
+          "Морица Нассауского",
+          "Иоганна де Витта",
+          "Фредерика Хендрика"
+        ],
+        "clue": "Он принадлежал к Оранскому дому.",
+        "explanation": "Вильгельм прежде служил Габсбургам. Он стал одним из руководителей восстания, из которого выросла республика северных провинций.",
+        "source": "https://www.britannica.com/biography/William-I-count-of-Nassau"
+      },
+      {
+        "id": "dutch-baltic-extension-26",
+        "difficulty": "easy",
+        "prompt": "Кто признал независимость Республики Соединённых провинций по миру в Мюнстере в 1648 году?",
+        "options": [
+          "Испанская корона",
+          "Португальская корона",
+          "Османский султан",
+          "Датский король"
+        ],
+        "clue": "С этой державой шла многолетняя война за отделение.",
+        "explanation": "Мир в Мюнстере завершил войну Республики с Испанией. Северные и южные Нидерланды после этого продолжили развиваться раздельно.",
+        "source": "https://www.britannica.com/event/Peace-of-Westphalia"
+      },
+      {
+        "id": "dutch-baltic-extension-65",
+        "difficulty": "easy",
+        "prompt": "В каком городе в 1609 году открыли обменный банк, известный расчётами между купцами из разных стран?",
+        "options": [
+          "В Амстердаме",
+          "В Роттердаме",
+          "В Гронингене",
+          "В Лейдене"
+        ],
+        "clue": "Город был крупнейшим торговым центром молодого государства.",
+        "explanation": "Город принимал монеты разных стран. Банк облегчал крупные сделки, позволяя купцам рассчитываться переводом между счетами.",
+        "source": "https://www.britannica.com/money/bank/Bank-money"
+      },
+      "Какой город вырос из Нового Амстердама?|",
+      "Что изучали японские врачи по переведённому с нидерландского издания атласу с рисунками скелета и мышц?|",
+      {
+        "id": "dutch-baltic-extension-27",
+        "difficulty": "medium",
+        "prompt": "Что давало торговцам создание Амстердамского обменного банка в 1609 году?",
+        "options": [
+          "Счета с расчётами в более устойчивой банковской единице",
+          "Постоянную скидку на пошлины в портах Испании",
+          "Исключительное право покупать акции всех торговых компаний",
+          "Бесплатную перевозку грузов под защитой городского флота"
+        ],
+        "clue": "В порт стекались монеты разного веса и качества.",
+        "explanation": "Обменный банк позволял вести крупные безналичные расчёты на счетах. Это упрощало сделки в городе, где обращались монеты разных стран.",
+        "source": "https://www.britannica.com/money/bank/Bank-money"
+      },
+      {
+        "id": "dutch-baltic-extension-66",
+        "difficulty": "medium",
+        "prompt": "Как Голландская Ост-Индская компания финансировала дальние экспедиции?",
+        "options": [
+          "Собирала капитал у множества пайщиков",
+          "Ежегодно получала весь бюджет из португальской казны",
+          "Заказывала экспедиции только после поступления товара в Амстердам",
+          "Полностью оплачивала рейсы доходами от одного корабля"
+        ],
+        "clue": "Тяжёлые расходы распределялись между инвесторами.",
+        "explanation": "Участие пайщиков позволяло компании содержать несколько экспедиций и постоянные опорные пункты. Риск одного неудачного рейса распределялся шире.",
+        "source": "https://www.britannica.com/topic/Dutch-East-India-Company"
+      },
+      {
+        "id": "dutch-baltic-extension-67",
+        "difficulty": "medium",
+        "prompt": "Какая зарубежная торговля сделала Батавию важной для нидерландской компании в XVII веке?",
+        "options": [
+          "Обмен между портами Азии и отправка грузов в Европу",
+          "Продажа товаров только между нидерландскими провинциями",
+          "Перевозка зерна исключительно между Англией и Балтикой",
+          "Закупка серебра только на рынках Южной Америки"
+        ],
+        "clue": "Батавия находилась на морских путях у Явы.",
+        "explanation": "Компания использовала Батавию как штаб и перевалочную базу. Многие её корабли годами ходили по азиатским маршрутам и не возвращались после каждого рейса в Европу.",
+        "source": "https://www.britannica.com/topic/Dutch-East-India-Company"
+      },
+      "modern:editorial:em-as-johor-dutch-agreement",
+      "modern:editorial:em-as-banda-dutch-monopoly-cost"
+    ],
+    "reserve": [
+      "modern:editorial:em-as-janszoon-voc-colonial",
+      {
+        "bankId": "modern:editorial:em-eu-armada-elizabeth-dutch-reasons",
+        "difficulty": "medium"
+      },
+      "modern:editorial:em-eu-armada-parma-plan"
+    ]
+  },
+  {
+    "id": "great-zimbabwe-trade",
+    "title": "Каменные города юга Африки",
+    "epoch": "postclassic",
+    "region": "Южная Африка",
+    "fact": "Местный гранит раскалывали и использовали в обширной сухой кладке. Работа с доступными породами помогла строителям возвести большие ограды без доставки камня на дальние расстояния.",
+    "source": "https://www.metmuseum.org/es/essays/great-zimbabwe-11th-15th-century",
+    "questions": [
+      "postclassic:post-africa-zimbabwe-soapstone-bird-material",
+      "postclassic:mapungubwe-commoners-housing",
+      "postclassic:af-pc-mutapa-zambezi-expansion",
+      "postclassic:af-pc-zimbabwe-after-decline-torwa",
+      "postclassic:post-africa-zimbabwe-mortar",
+      "postclassic:post-africa-great-zimbabwe-alloying-metal",
+      "postclassic:zimbabwe-metal-production",
+      {
+        "bankId": "postclassic:post-africa-zimbabwe-import-porcelain",
+        "difficulty": "medium"
+      },
+      "postclassic:post-africa-mapungubwe-elite-hill",
+      "postclassic:post-africa-mapungubwe-glass-composition"
+    ],
+    "reserve": [
+      "postclassic:post-africa-mapungubwe-rhino-metal",
+      {
+        "bankId": "postclassic:post-africa-mapungubwe-rhino-original-core",
+        "difficulty": "medium"
+      },
+      "postclassic:post-africa-mapela-earlier-state-evidence"
+    ]
+  },
+  {
+    "id": "russian-explorers",
+    "title": "Российские путешественники XIX века",
+    "epoch": "late",
+    "region": "Россия и мир",
+    "fact": "Миклухо-Маклай подолгу жил на Новой Гвинее и записывал увиденное в полевых дневниках. Он наблюдал за привычными делами людей и учился понимать местную речь. Для этнографа это был способ узнать то, что трудно заметить во время короткой остановки корабля.",
+    "source": "https://www.britannica.com/biography/Nikolay-Nikolayevich-Miklukho-Maklay",
+    "questions": [
+      "late:editorial:xix-ru-miklukho-papua",
+      "late:editorial:xix-ru-krusenstern-itinerary",
+      "late:editorial:xix-ru-bellings-continent",
+      "late:editorial:xix-ru-southern-ice-risk",
+      "late:editorial:xix-ru-nevel-island",
+      "late:editorial:xix-ru-bellings-two-ships",
+      "late:editorial:xix-ru-nevel-amur-navigation",
+      "late:editorial:xix-ru-prz-lobnor",
+      "late:editorial:xix-ru-ant-limits-visual",
+      "late:editorial:xix-ru-krusenstern-diplomacy"
+    ],
+    "reserve": [
+      "late:editorial:xix-ru-prz-horse",
+      "late:editorial:xix-ru-miklukho-ethnography",
+      {
+        "bankId": "late:editorial:xix-ru-krusenstern-two-ships",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "id": "han-tombs",
+    "title": "Гробницы Хань и повседневность за их пределами",
+    "epoch": "classic",
+    "region": "Китай",
+    "fact": "Глиняную собаку в ханьской гробнице можно узнать по ошейнику, поднятым ушам и настороженной позе. Рядом с умершим оставляли вещи и фигурки, знакомые по жизни. Такой предмет даёт увидеть, как тысячи лет назад выглядел домашний сторож.",
+    "source": "https://kimbellart.org/collection/ap-199501",
+    "questions": [
+      "classic:final-china-han-dai-food-bamboo",
+      "classic:cn-han-well-model",
+      "classic:cn-mawangdui-gauze-gown",
+      "classic:cn-xiwangmu-hope",
+      "classic:cn-han-money-tree-branch",
+      "classic:cn-mawangdui-banner",
+      "classic:cn-mawangdui-comet-tails",
+      "classic:cn-mahao-buddhist-relief",
+      {
+        "bankId": "classic:final-china-ear-cup-volume",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "classic:final-china-han-farm-afterlife",
+        "difficulty": "hard"
+      }
+    ],
+    "reserve": [
+      "classic:cn-daoyin-chart",
+      "classic:final-china-han-textile-found",
+      {
+        "bankId": "classic:cn-fifty-two-ailments",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "id": "sahel-empires",
+    "title": "Империи Сахеля и караванные города",
+    "epoch": "postclassic",
+    "region": "Западная Африка",
+    "fact": "На гробнице Аскии в Гао из сырцовых стен выступают деревянные балки. Они помогают ремонтникам подниматься вдоль стен. Для сооружения из земли такая возможность важна, потому что после дождей наружное покрытие приходится обновлять.",
+    "source": "https://whc.unesco.org/document/127744#page=64",
+    "questions": [
+      "postclassic:jenne-seated-figure",
+      "postclassic:sundiata-griots",
+      "postclassic:sundiata-mother",
+      "postclassic:sundiata-exile-return",
+      "postclassic:askia-tomb-builder",
+      "postclassic:jenne-context-archaeology",
+      "postclassic:sundiata-nana-secret",
+      "postclassic:mansa-single-title",
+      "postclassic:as-pc-myazedi-four-languages",
+      "postclassic:aqit-scholarly-family"
+    ],
+    "reserve": [
+      "postclassic:jenne-rice-fish",
+      "postclassic:gao-saney-kufic",
+      "postclassic:sakura-mali-return"
+    ]
+  },
+  {
+    "id": "india-maurya",
+    "title": "Как Маурьи собрали империю",
+    "epoch": "classic",
+    "region": "Индийский субконтинент",
+    "fact": "«Артхашастра» описывает, как правителю получать сведения и проверять чиновников. Дошедший текст составной, и его нельзя целиком читать как отчёт о дворе Маурьев.",
+    "source": "https://egyankosh.ac.in/bitstream/123456789/84762/1/Unit-2.pdf#page=11",
+    "questions": [
+      "classic:in-punch-marked-coins",
+      "classic:in-pataliputra-palisade",
+      "classic:in-war-maurya-main-enemy",
+      "classic:in-war-maurya-magadha-base",
+      "classic:in-war-kalinga-language-aim",
+      "classic:in-bindusara",
+      "classic:in-nanda",
+      "classic:in-seleucus-elephants",
+      "classic:in-kalinga-edict",
+      "classic:in-war-kalinga-edict-absence"
+    ],
+    "reserve": [
+      "classic:in-final-dasaratha-grandfather",
+      "classic:in-pushyamitra-founder",
+      "classic:in-kharavela-inscription"
+    ]
+  },
+  {
+    "id": "thirty-years",
+    "title": "Как менялся ход Тридцатилетней войны",
+    "epoch": "modern",
+    "region": "Европа",
+    "fact": "Вестфальский мир оформляли параллельно в Мюнстере и Оснабрюке. Послам приходилось работать с несколькими сторонами и согласовывать разные интересы. Это объясняет, почему под общим названием мира 1648 года стоят отдельные договоры.",
+    "source": "https://www.britannica.com/event/Peace-of-Westphalia",
+    "questions": [
+      "modern:editorial:em-eu-white-mountain-outcome",
+      "modern:editorial:em-eu-christian-iv-thirty",
+      "modern:editorial:em-eu-sweden-gustavus-entry",
+      "modern:editorial:em-eu-france-habsburgs-opposing",
+      "modern:editorial:em-eu-westphalia-swiss",
+      "modern:editorial:em-eu-lutzen-casualty",
+      "modern:editorial:em-eu-breitenfeld-turn",
+      "modern:editorial:em-eu-lubeck-denmark-exit",
+      "Что стало непосредственным последствием Пражской дефенестрации?|",
+      "modern:editorial:em-eu-westphalia-alliance-limits"
+    ],
+    "reserve": [
+      {
+        "bankId": "modern:editorial:em-eu-restitution-edict",
+        "difficulty": "easy"
+      },
+      "modern:editorial:em-eu-prague-saxony-peace",
+      "modern:editorial:em-eu-westphalia-calvinists"
+    ]
+  },
+  {
+    "id": "korea-dynasties",
+    "title": "Корея от Корё до раннего Чосона",
+    "epoch": "postclassic",
+    "region": "Корея",
+    "fact": "На корейской керамике пунчхон мастера ставили штамп, а затем заполняли углубления светлым покрытием. После глазурования рисунок оставался видимым. Повторяя небольшой штамп, гончар мог сравнительно быстро покрыть простым узором большую поверхность.",
+    "source": "https://www.metmuseum.org/art/collection/search/57354",
+    "questions": [
+      "postclassic:as-pc-sejong-script",
+      "postclassic:as-pc-goryeo-celadon-colour",
+      "postclassic:as-pc-joseon-rain-gauge",
+      "postclassic:as-pc-changdeokgung-terrain",
+      "postclassic:as-pc-goryeo-maebyeong-use",
+      "postclassic:as-pc-jikji-metal-type",
+      "postclassic:as-pc-joseon-stone-chart",
+      "postclassic:as-pc-kangnido-africa",
+      "postclassic:as-pc-goryeo-sanggam",
+      "postclassic:as-pc-kim-busik-official-history"
+    ],
+    "reserve": [
+      "postclassic:as-pc-tsushima-joseon-anti-piracy",
+      "postclassic:as-pc-goryeo-buddhist-gold-robes",
+      "postclassic:as-pc-joseon-annals-access"
+    ]
+  },
+  {
+    "id": "germany-unification",
+    "title": "Германское объединение и его соседи",
+    "epoch": "late",
+    "region": "Европа",
+    "fact": "В январе 1871 года провозглашение Германской империи состоялось в Зеркальной галерее Версаля, пока шла война с Францией. Выбор места был политическим жестом. Позднее в том же зале подписали мирный договор после Первой мировой войны.",
+    "source": "https://en.chateauversailles.fr/discover/history/key-dates/1871-proclamation-german-empire",
+    "questions": [
+      "late:editorial:xix-eu-sedan-captive",
+      "late:editorial:xix-eu-paris-siege",
+      "late:editorial:xix-eu-prussia-rival-austria",
+      "late:editorial:xix-eu-danish-opponents",
+      "late:editorial:xix-eu-franco-war-declaration",
+      "Где в Восточной Пруссии армия Наполеона и русско-прусские войска понесли тяжёлые потери, не добившись решающего успеха?|",
+      "late:editorial:xix-eu-diet-frankfurt-austrian",
+      "late:editorial:xix-eu-blood-iron-context",
+      "late:editorial:xix-eu-danish-condominium",
+      "late:editorial:xix-eu-ems-candidacy-spain"
+    ],
+    "reserve": [
+      "late:editorial:xix-eu-koniggratz-turning-point",
+      "late:editorial:xix-eu-frankfurt-king-refused",
+      "Какого возбудителя японский бактериолог Китасато выделил в чистой культуре, работая в Германии?|"
+    ]
+  },
+  {
+    "id": "india-west",
+    "title": "Индия на торговых путях",
+    "epoch": "classic",
+    "region": "Индийский океан",
+    "fact": "По глине и форме сосудов можно судить о местах их изготовления. Даже небольшой фрагмент помогает определить, откуда прибыла тара.",
+    "source": "https://link.springer.com/article/10.1007/s10814-014-9075-7",
+    "questions": [
+      "classic:in-war-kushans-migration",
+      "classic:in-final-kushana-west-taxila",
+      "classic:in-berenike-pepper",
+      "classic:in-satavahana-ship-coins",
+      "classic:in-mathura-mermen-activity",
+      "classic:in-periplus-source",
+      "classic:in-kushan-yuezhi",
+      "classic:in-etched-carnelian",
+      "classic:in-gautamiputra-nahapana",
+      "classic:in-naganika-naneghat"
+    ],
+    "reserve": [
+      "classic:in-final-sat-deccan-core",
+      "classic:in-barygaza-harbor-pilots",
+      "classic:in-final-indopacific-research-glass"
+    ]
+  },
+  {
+    "id": "tang-world",
+    "title": "Китай династии Тан",
+    "epoch": "postclassic",
+    "region": "Китай",
+    "fact": "Сюаньцзан учился в Наланде. Вернувшись, он участвовал в переводах сочинений и оставил описание стран по пути.",
+    "source": "https://idp.bl.uk/discover/learning/buddhism-on-the-silk-roads/articles/transmission-of-buddhism/buddhist-travellers-and-pilgrims/",
+    "questions": [
+      "postclassic:as-pc-lu-yu-drink",
+      "postclassic:as-pc-an-lushan-dynasty",
+      "postclassic:as-pc-wu-zetian-office",
+      "postclassic:as-pc-tang-polo",
+      "postclassic:as-pc-belitung-changsha-cargo",
+      {
+        "id": "tang-world-extension-63",
+        "difficulty": "medium",
+        "prompt": "Какую роль играл Чанъань для буддийских монахов и купцов при Тан?",
+        "options": [
+          "Был столицей, куда по торговым путям приезжали люди из разных стран",
+          "Закрывал доступ в империю всем, кроме японцев",
+          "Служил временным портом для кораблей из Индии",
+          "Был центром исключительно сельскохозяйственной области"
+        ],
+        "clue": "В городе встречались посольства и религиозные общины.",
+        "explanation": "Танская столица принимала купцов и путешественников из разных регионов Азии. Паломники могли ехать оттуда за буддийскими рукописями или работать с уже привезёнными текстами.",
+        "source": "https://www.britannica.com/place/Changan-ancient-city-China"
+      },
+      "postclassic:as-pc-nanzhao-chengdu-raid",
+      "postclassic:as-pc-tibet-tang-peace-pillar",
+      "postclassic:as-pc-tang-jiedushi",
+      "postclassic:as-pc-tang-twice-tax"
+    ],
+    "reserve": [
+      "postclassic:as-pc-tibet-tang-capital-raid",
+      {
+        "bankId": "postclassic:as-pc-silla-tang-former-allies",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "postclassic:as-pc-wencheng-tang-diplomacy",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "id": "habsburg-ottoman",
+    "title": "На границе Османов и Габсбургов",
+    "epoch": "modern",
+    "region": "Европа и Средиземноморье",
+    "fact": "После битвы при Лепанто османы сравнительно быстро восстановили флот. Победа Священной лиги была крупным ударом, но не лишила османов возможности действовать в Средиземном море. Военный успех и долговременное изменение сил оказались разными вещами.",
+    "source": "https://www.britannica.com/event/Battle-of-Lepanto",
+    "questions": [
+      "Кто в 1740 году унаследовал владения Габсбургов?|",
+      "Какой город заняли османы после битвы при Райдании?|",
+      "modern:editorial:em-as-bursa-silk",
+      "В какой битве Священная лига победила османский флот?|",
+      "Каким видом войск Священная лига победила османов при Лепанто?|",
+      "Где заключили мир России с Османской империей и Крымским ханством по итогам Чигиринских походов?|",
+      "Какое преимущество османов сыграло ключевую роль в Чалдыранской битве?|",
+      "Чьи войска османы разбили при Мардж-Дабике перед завоеванием Сирии?|",
+      "modern:editorial:em-ru-ushakov-kaliakria-initiative",
+      "modern:editorial:em-eu-campo-formio-venice-republic"
+    ],
+    "reserve": [
+      "Какой османский султан победил мамлюков в ходе похода на Сирию и Египет?|",
+      "modern:editorial:em-ru-pruth-azov",
+      "modern:editorial:em-eu-vienna-war-pledge"
+    ]
+  },
+  {
+    "id": "balkan-states",
+    "title": "Балканские государства в XIX веке",
+    "epoch": "late",
+    "region": "Балканы",
+    "fact": "Бои за Шипку шли на пути через горы. Удержание прохода помогло русским войскам сохранить сообщение между разными участками фронта.",
+    "source": "https://www.prlib.ru/history/619488",
+    "questions": [
+      {
+        "id": "balkan-states-extension-68",
+        "difficulty": "easy",
+        "prompt": "Какую европейскую державу поддержали черногорцы в войне 1877–1878 годов против Османской империи?",
+        "options": [
+          "Российскую империю",
+          "Британскую империю",
+          "Австро-Венгрию",
+          "Германскую империю"
+        ],
+        "clue": "Обе стороны воевали против османских войск.",
+        "explanation": "Черногория добивалась международного признания. На Берлинском конгрессе 1878 года её признали независимой, хотя условия и размеры её владений были предметом споров.",
+        "source": "https://www.britannica.com/place/Montenegro/History"
+      },
+      "late:editorial:xix-ru-navarino-coalition",
+      "late:editorial:xix-eu-navarino-fleets",
+      "late:editorial:xix-as-navarino-cause",
+      "late:editorial:xix-ru-shipka-defenders",
+      "late:editorial:xix-ru-san-stefano-revision",
+      "late:editorial:xix-eu-bosnia-occupation",
+      "late:editorial:xix-eu-berlin-serbia-recognition",
+      {
+        "id": "balkan-states-extension-69",
+        "difficulty": "hard",
+        "prompt": "Почему решения Берлинского конгресса 1878 года о Боснии различали управление и формальную принадлежность?",
+        "options": [
+          "Австро-Венгрии дали управление, а формальный суверенитет оставили османам",
+          "Османам дали управление при формальном суверенитете Сербии",
+          "Австро-Венгрия разделила управление с независимой Грецией",
+          "Управление передали Болгарии до окончательного размежевания"
+        ],
+        "clue": "Аннексия и право занять территорию не совпадали.",
+        "explanation": "Австро-Венгрия оккупировала и управляла Боснией и Герцеговиной с 1878 года. Формально она присоединила их уже в XX веке.",
+        "source": "https://www.britannica.com/event/Congress-of-Berlin"
+      },
+      "late:editorial:xix-ru-berlin-bulgaria"
+    ],
+    "reserve": [
+      "late:editorial:xix-ru-pleven-place",
+      "late:editorial:xix-as-navarino-egypt",
+      {
+        "bankId": "late:editorial:xix-ru-pleven-allies",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "id": "southeast-ports",
+    "title": "Морская Юго-Восточная Азия",
+    "epoch": "postclassic",
+    "region": "Юго-Восточная Азия",
+    "fact": "Моряки Юго-Восточной Азии изображены на рельефах буддийского Боробудура на Яве. Художники вырезали из камня паруса, снасти и боковые поплавки. Эта часть храма позволяет разглядеть суда, от которых почти не осталось дерева.",
+    "source": "https://whc.unesco.org/en/list/592/",
+    "questions": [
+      {
+        "id": "southeast-ports-extension-18",
+        "difficulty": "easy",
+        "prompt": "На каком острове находились важнейшие центры империи Маджапахит?",
+        "options": [
+          "На Яве",
+          "На Лусоне",
+          "На Хайнане",
+          "На Цейлоне"
+        ],
+        "clue": "Остров лежит к югу от Борнео.",
+        "explanation": "Двор Маджапахита находился в восточной части Явы. Его связи с другими островами опирались на торговлю, морские маршруты и отношения с местными правителями.",
+        "source": "https://www.britannica.com/place/Majapahit-empire"
+      },
+      {
+        "id": "southeast-ports-extension-19",
+        "difficulty": "easy",
+        "prompt": "У какого пролива купцам было удобно останавливаться в султанате Малакка по пути между Индией и Китаем?",
+        "options": [
+          "У Малаккского",
+          "У Зондского",
+          "У Торресова",
+          "У Тайваньского"
+        ],
+        "clue": "Он ведёт из Индийского океана к Южно-Китайскому морю.",
+        "explanation": "Купцы ждали попутного муссона, обменивались грузами и встречали партнёров из других портов. Это делало Малакку удобным посредником между несколькими торговыми зонами.",
+        "source": "https://www.britannica.com/place/Malacca-Malaysia"
+      },
+      "postclassic:as-pc-borobudur-religion",
+      "postclassic:as-pc-majapahit-bali-expedition",
+      "postclassic:as-pc-malacca-port",
+      "postclassic:as-pc-java-yuan-opponent",
+      "postclassic:as-pc-trowulan-terracotta-pipes",
+      "postclassic:as-pc-wayang-epic-repertoire",
+      "postclassic:as-pc-borobudur-outriggers",
+      "postclassic:as-pc-prapanca-court-poem"
+    ],
+    "reserve": [
+      "postclassic:as-pc-majapahit-piggy-bank",
+      "postclassic:as-pc-bubat-royal-wedding-tradition",
+      {
+        "bankId": "postclassic:as-pc-rajendra-srivijaya",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "id": "babylon-sumer",
+    "title": "Города Шумера и Вавилонии",
+    "epoch": "early",
+    "region": "Месопотамия",
+    "fact": "На воротах Иштар чередовались изображения быков и драконов. Цветная глазурь делала ряды обожжённых кирпичей похожими на огромную мозаику. Такой фасад возводили на пути, по которому вавилоняне проходили во время церемоний.",
+    "source": "https://www.metmuseum.org/art/collection/search/322586",
+    "questions": [
+      "early:ur-nammu-title",
+      "early:cyrus-babylon",
+      "early:early-sargon-akkad",
+      "early:sumerian-drinking-tubes",
+      "early:naram-sin-horned-helmet",
+      "early:chogha-zanbil-inscribed-bricks",
+      "early:shulgi-verdicts-languages",
+      "early:third-ur-elamite-sack",
+      "early:akitu-ritual",
+      "early:early-babylon-bitumen-mortar"
+    ],
+    "reserve": [
+      "early:sumer-before-akkad-cities",
+      {
+        "bankId": "early:early-ur-house-courtyard",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "early:ziggurat",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "id": "india-learning",
+    "title": "Астрономы и писатели древней Индии",
+    "epoch": "classic",
+    "region": "Индийский субконтинент",
+    "fact": "Маршрут облака даёт поэту повод описать земли, города и горы Индии. Пейзажи сменяют друг друга по пути героя к мысленной встрече с женой.",
+    "source": "https://www.gutenberg.org/cache/epub/16659/pg16659-images.html",
+    "questions": [
+      "classic:in-final-kalidasa-cloud-message",
+      "classic:in-panini-grammar",
+      "classic:in-ashvaghosha-work",
+      "classic:in-kumara-shiva-parvati",
+      "classic:in-natyashastra-art",
+      "classic:india-kalidasa-language",
+      "classic:in-aryabhata-circle",
+      "classic:in-clay-cart-play",
+      "classic:india-aryabhata-earth",
+      "classic:in-aryabhata-sines"
+    ],
+    "reserve": [
+      "classic:in-final-arya-solar-shadow",
+      "classic:in-final-arya-vowels-function",
+      "classic:in-final-faxian-other-copy"
+    ]
+  },
+  {
+    "id": "mississippian-mounds",
+    "title": "Курганы и города долины Миссисипи",
+    "epoch": "postclassic",
+    "region": "Северная Америка",
+    "fact": "В Кахокии крупнейший земляной курган возвели рядом с большой площадью. Его видимая форма складывалась из последовательных насыпей. Чтобы получить террасы, строителям пришлось переносить землю многими порциями и организовать работу большого числа людей.",
+    "source": "https://whc.unesco.org/en/list/198/",
+    "questions": [
+      "postclassic:post-america-mississippi-shell-beads",
+      "postclassic:post-america-cahokia-maize-crop",
+      "postclassic:post-america-mississippi-chunkey-disc",
+      "postclassic:post-america-cahokia-birdman-hybrid",
+      "postclassic:post-america-cahokia-center-stockade",
+      "postclassic:post-america-cahokia-material",
+      "postclassic:post-america-cahokia-woodhenge-calendar",
+      "postclassic:post-america-cahokia-black-drink-analysis",
+      "postclassic:post-america-cahokia-copper-working",
+      "postclassic:post-america-cahokia-black-drink-plant"
+    ],
+    "reserve": [
+      "postclassic:post-america-cahokia-center-satellites",
+      "postclassic:post-america-cahokia-birdman-reverse",
+      "postclassic:post-america-cahokia-diet-bone-isotope"
+    ]
+  },
+  {
+    "id": "britain-stuart",
+    "title": "От Стюартов к парламентской монархии",
+    "epoch": "modern",
+    "region": "Британские острова",
+    "fact": "Английские и шотландские учреждения сохраняли самостоятельность, пока в 1707 году акты об унии не создали Королевство Великобритания с общим парламентом. Уния при этом сохранила шотландское право и отдельную церковную организацию.",
+    "source": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/legislativescrutiny/act-of-union-1707/",
+    "questions": [
+      {
+        "id": "britain-stuart-extension-28",
+        "difficulty": "easy",
+        "prompt": "Какой король правил до высадки Вильгельма Оранского в 1688 году?",
+        "options": [
+          "Яков II",
+          "Карл I",
+          "Георг I",
+          "Карл II"
+        ],
+        "clue": "После потери власти он бежал во Францию.",
+        "explanation": "У Якова II родился сын, который мог унаследовать трон. Это усилило тревогу противников католического короля и ускорило приглашение Вильгельма.",
+        "source": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/parliamentaryauthority/revolution/"
+      },
+      "Кто высадился в Англии во время Славной революции 1688 года?|",
+      "modern:editorial:em-eu-glorious-army-control",
+      "Кто стал английским королём при реставрации монархии в 1660 году?|",
+      "modern:editorial:em-am-saugus-production",
+      {
+        "id": "britain-stuart-extension-29",
+        "difficulty": "medium",
+        "prompt": "Кто принял корону вместе с Вильгельмом после перемен 1688–1689 годов?",
+        "options": [
+          "Мария II",
+          "Анна",
+          "София Ганноверская",
+          "Екатерина Брагансская"
+        ],
+        "clue": "Она была дочерью свергнутого короля.",
+        "explanation": "Парламент предложил корону Вильгельму и Марии совместно. Это стало частью нового порядка отношений между короной и парламентом.",
+        "source": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/parliamentaryauthority/revolution/"
+      },
+      {
+        "id": "britain-stuart-extension-30",
+        "difficulty": "medium",
+        "prompt": "К какой династии в 1714 году перешёл британский престол по линии, закреплённой Актом о престолонаследии?",
+        "options": [
+          "К Ганноверской",
+          "К Гессенской",
+          "К Оранской",
+          "К Брауншвейг-Вольфенбюттельской"
+        ],
+        "clue": "Первого короля этой линии звали Георг.",
+        "explanation": "Акт закреплял протестантскую линию наследования. После смерти Анны корону получил Георг I, сын Софии Ганноверской.",
+        "source": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/parliamentaryauthority/revolution/overview/actofsettlement/"
+      },
+      "modern:editorial:em-eu-toleration-scope",
+      {
+        "id": "britain-stuart-extension-31",
+        "difficulty": "hard",
+        "prompt": "Что изменил закон 1694 года, который называют Трёхгодичным актом?",
+        "options": [
+          "Установил предельный срок полномочий парламента в три года",
+          "Отменил обязанность короны созывать парламент",
+          "Дал Палате лордов право формировать кабинет без выборов",
+          "Зафиксировал пожизненные полномочия депутатов Палаты общин"
+        ],
+        "clue": "Положение влияло на частоту выборов.",
+        "explanation": "Срок работы парламента ограничили тремя годами. В XVIII веке это правило изменили, позволив парламенту работать до семи лет.",
+        "source": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/parliamentaryauthority/revolution/"
+      },
+      "Какой принцип закрепил английский Билль о правах в вопросе сбора налогов?|"
+    ],
+    "reserve": [
+      "Какой документ 1689 года закрепил ряд прав английского парламента?|",
+      "modern:editorial:em-eu-glorious-william-strategy",
+      "К какому типу английских колоний относился Мэриленд по своей учредительной хартии?|"
+    ]
+  },
+  {
+    "id": "electric-city",
+    "title": "Как электричество вошло в быт",
+    "epoch": "late",
+    "region": "Европа и Северная Америка",
+    "fact": "В 1882 году электростанция на Перл-стрит начала снабжать часть Нью-Йорка. Одной лампы было мало. Чтобы свет появился у клиентов, понадобились провода, генераторы и счётчики. Район, который могла обслужить одна станция, ограничивала длина проводов.",
+    "source": "https://americanhistory.si.edu/lighting/scripts/s19c.htm",
+    "questions": [
+      "Какую задачу мог выполнять фонограф Эдисона?|",
+      "late:editorial:xix-ru-yablochkov-street",
+      "late:editorial:xix-ru-schilling-signals",
+      "late:editorial:xix-ru-jacobi-boat",
+      "late:editorial:xix-ru-extra-lodygin-lamp-type",
+      "Какое изобретение для электрического освещения запатентовал Александр Лодыгин?|",
+      "late:editorial:xix-ru-yablochkov-arc",
+      "late:editorial:xix-ru-extra-lodygin-early-filament",
+      "late:editorial:xix-ru-yablochkov-parallel",
+      "late:editorial:xix-am-black-maria-sun"
+    ],
+    "reserve": [
+      "late:editorial:xix-eu-faraday-rotation-electric",
+      "late:editorial:xix-eu-maxwell-light",
+      "late:editorial:xix-am-hall-alumina-electrolyte"
+    ]
+  },
+  {
+    "id": "maya-copan",
+    "title": "История Копана в камне",
+    "epoch": "classic",
+    "region": "Мезоамерика",
+    "fact": "Гробницу Маргарита в Копане позднее включили в разраставшийся царский комплекс. Новые сооружения поднимались поверх старых, поэтому память о ранней династии буквально оставалась внутри акрополя. Археологи читают историю двора по последовательности этих слоёв.",
+    "source": "https://www.famsi.org/reports/99102/index.html",
+    "questions": [
+      "classic:meso-copan-margarita-feast",
+      "classic:meso-copan-first-succession",
+      "classic:meso-copan-founder-foreign-childhood",
+      "classic:final-mesoamerica-copan-modern-where",
+      "classic:final-mesoamerica-copan-pop-successor",
+      "classic:meso-copan-motmot-marine-offerings",
+      "classic:final-mesoamerica-copan-two-places",
+      "classic:final-mesoamerica-copan-father-son-image",
+      "classic:meso-copan-xukpi-evidence",
+      "classic:final-mesoamerica-copan-motmot-style"
+    ],
+    "reserve": [
+      "classic:final-mesoamerica-copan-acropolis-role",
+      "classic:final-mesoamerica-copan-stela63",
+      "classic:final-mesoamerica-copan-hunal-margarita"
+    ]
+  },
+  {
+    "id": "bronze-east",
+    "title": "Царства бронзового века",
+    "epoch": "early",
+    "region": "Восточное Средиземноморье",
+    "fact": "В трюме корабля, затонувшего у Улубуруна, лежали не только металл и дорогие вещи. Там нашли смолу в сосудах и сырьё для стекольщиков. Корабль показывает, как мастерские одного побережья зависели от грузов, пришедших из других районов Средиземноморья.",
+    "source": "https://nauticalarch.org/projects/uluburun-late-bronze-age-shipwreck-excavation/",
+    "questions": [
+      {
+        "id": "bronze-east-extension-4",
+        "difficulty": "easy",
+        "prompt": "У берегов какой современной страны нашли корабль бронзового века, затонувший у Улубуруна?",
+        "options": [
+          "Турции",
+          "Италии",
+          "Ливана",
+          "Греции"
+        ],
+        "clue": "Находка относится к южному берегу Малой Азии.",
+        "explanation": "Судно затонуло недалеко от нынешнего Каша. Груз позволяет изучать обмен в Восточном Средиземноморье задолго до греческой колонизации.",
+        "source": "https://nauticalarch.org/projects/uluburun-late-bronze-age-shipwreck-excavation/"
+      },
+      "early:cyprus-copper",
+      "early:hattusa-capital",
+      "early:hattusha-gate-sphinx",
+      "early:knossos",
+      {
+        "id": "bronze-east-extension-5",
+        "difficulty": "medium",
+        "prompt": "Какие два металла везло судно, затонувшее у Улубуруна, в количестве, достаточном для большой партии бронзы?",
+        "options": [
+          "Медь и олово",
+          "Медь и свинец",
+          "Цинк и серебро",
+          "Золото и железо"
+        ],
+        "clue": "Один металл составлял основную массу груза, а второй добавляли при плавке.",
+        "explanation": "Партия меди была гораздо тяжелее партии олова. Археологи нашли слитки обоих металлов, из которых изготовляли орудия, сосуды и оружие.",
+        "source": "https://nauticalarch.org/projects/uluburun-late-bronze-age-shipwreck-excavation/"
+      },
+      {
+        "id": "bronze-east-extension-6",
+        "difficulty": "medium",
+        "prompt": "Почему древние медные слитки из морского груза часто называют слитками в форме бычьей шкуры?",
+        "options": [
+          "Из-за четырёх выступов на углах",
+          "Из-за напечатанного клейма с изображением животного",
+          "Из-за кожаного чехла, в котором их перевозили",
+          "Из-за круглых отверстий посередине"
+        ],
+        "clue": "Название описывает очертания слитка.",
+        "explanation": "Четыре выступа напоминают вытянутые края шкуры. Такие слитки известны по находкам и по изображениям людей, переносивших их на плечах.",
+        "source": "https://nauticalarch.org/projects/uluburun-late-bronze-age-shipwreck-excavation/"
+      },
+      "early:early-linear-a-inventories",
+      {
+        "id": "bronze-east-extension-7",
+        "difficulty": "hard",
+        "prompt": "Почему груз корабля у Улубуруна нельзя считать точным списком портов, которые посетил экипаж?",
+        "options": [
+          "Часть товаров могла попасть на борт через посредников",
+          "Каждый вид груза загружали только после проверки писцом",
+          "Археологи нашли судно пустым и сравнивали его с надписями",
+          "Груз уцелел лишь в виде слитков одного металла"
+        ],
+        "clue": "Место производства вещи и место её погрузки могли различаться.",
+        "explanation": "На одном судне были товары из нескольких областей. Это свидетельство широкой сети обмена, но по самому грузу нельзя восстановить все остановки корабля.",
+        "source": "https://academic.oup.com/edited-volume/43506/chapter/364130315"
+      },
+      "early:early-mycenae-relieving-triangle"
+    ],
+    "reserve": [
+      "early:old-babylon-hittite-sack",
+      "early:minoan-votive",
+      "early:linear-b"
+    ]
+  },
+  {
+    "id": "pueblo-homes",
+    "title": "Дома древних пуэбло",
+    "epoch": "postclassic",
+    "region": "Северная Америка",
+    "fact": "Одно хорошо сохранившееся одеяло показывает, насколько трудоёмкими могли быть привычные домашние вещи. Перья наматывали на растительные нити и использовали как утепляющий слой.",
+    "source": "https://news.wsu.edu/press-release/2020/11/25/ancient-blanket-made-11500-turkey-feathers/",
+    "questions": [
+      "postclassic:post-america-mesa-verde-homes",
+      "postclassic:post-america-hohokam-canals-purpose",
+      "postclassic:post-america-chaco-pueblo-bonito",
+      "postclassic:post-america-mesa-verde-sandals-material",
+      "postclassic:post-america-mesa-verde-metate-use",
+      "postclassic:post-america-castle-rock-evidence",
+      "postclassic:post-america-mesa-verde-fields-where",
+      "postclassic:post-america-chaco-cacao-traces",
+      "postclassic:post-america-chaco-scarlet-macaws",
+      "postclassic:post-america-hohokam-shell-etch"
+    ],
+    "reserve": [
+      "postclassic:post-america-mesa-verde-three-crops",
+      "postclassic:post-america-hohokam-shell-trade",
+      "postclassic:post-america-chaco-timber-ring-correlate"
+    ]
+  },
+  {
+    "id": "science-societies",
+    "title": "Как учёные проверяли открытия",
+    "epoch": "modern",
+    "region": "Европа",
+    "fact": "На некоторых машинах Паскаля соседние колёса имели 10, 12 и 20 зубцов. Они соответствовали разным правилам денежного счёта. Механизм должен был сам учитывать переход от денье к су и от су к ливрам.",
+    "source": "https://www.arts-et-metiers.net/musee/machine-arithmetique-de-pascal-chiffres-plus-sous-et-deniers-0",
+    "questions": [
+      "Что Роберт Гук рассматривал под микроскопом, когда описал ячейки, названные клетками?|",
+      "Какой прибор вырос из опыта Торричелли с ртутью в стеклянной трубке?|",
+      "Зачем Блез Паскаль сконструировал «Паскалину»?|",
+      "modern:editorial:em-ru-academy-learning",
+      "modern:editorial:em-ru-pallas-purpose",
+      "modern:editorial:em-ru-academy-after-peter",
+      "modern:editorial:em-eu-leeuwenhoek-microorganisms",
+      "modern:editorial:em-eu-leeuwenhoek-letter-delft",
+      "Что Роберт Гук назвал клетками при наблюдении среза пробки?|",
+      "modern:editorial:em-eu-boyle-hooke-cooperation"
+    ],
+    "reserve": [
+      "Кто опубликовал «Математические начала натуральной философии»?|",
+      {
+        "bankId": "modern:editorial:em-eu-boyle-pump-purpose",
+        "difficulty": "medium"
+      },
+      "modern:editorial:em-eu-pascal-mountain-mercury"
+    ]
+  },
+  {
+    "id": "earth-life-science",
+    "title": "От геологических пластов до эволюции",
+    "epoch": "late",
+    "region": "Европа и мир",
+    "fact": "До датировки горных пород по радиоактивному распаду Уильям Смит сравнивал пласты по наборам окаменелостей. Так он мог сопоставить разрезы в местах, между которыми самих пород на поверхности уже не было видно. Этот приём лёг в основу его геологической карты 1815 года.",
+    "source": "https://www.britannica.com/biography/William-Smith-British-geologist",
+    "questions": [
+      {
+        "id": "earth-life-science-extension-46",
+        "difficulty": "easy",
+        "prompt": "Каких птиц с Галапагосских островов обычно связывают с наблюдениями Дарвина о разнообразии клювов?",
+        "options": [
+          "Вьюрков",
+          "Колибри",
+          "Бакланов",
+          "Альбатросов"
+        ],
+        "clue": "Название этой группы птиц часто сопровождается фамилией Дарвина.",
+        "explanation": "После путешествия систематик Джон Гульд помог определить родство собранных птиц. Различия их клювов позднее стали удобным примером приспособления к разной пище.",
+        "source": "https://www.britannica.com/animal/Darwins-finch"
+      },
+      {
+        "id": "earth-life-science-extension-47",
+        "difficulty": "easy",
+        "prompt": "Кто во второй половине XIX века описал закономерности наследования по своим опытам с горохом?",
+        "options": [
+          "Грегор Мендель",
+          "Чарльз Лайель",
+          "Эрнст Геккель",
+          "Альфред Уоллес"
+        ],
+        "clue": "Учёный проводил опыты в монастырском саду в Брно.",
+        "explanation": "Исследователь сравнивал множество растений и считал, как часто встречаются разные признаки в каждом поколении. Его статьи получили широкое признание уже после его смерти.",
+        "source": "https://www.britannica.com/biography/Gregor-Mendel"
+      },
+      {
+        "id": "earth-life-science-extension-48",
+        "difficulty": "easy",
+        "prompt": "Как назывался труд Чарльза Дарвина 1859 года, в котором он изложил теорию естественного отбора?",
+        "options": [
+          "«Происхождение видов»",
+          "«Происхождение человека»",
+          "«Принципы геологии»",
+          "«Малайский архипелаг»"
+        ],
+        "clue": "В названии речь идёт об изменении групп живых организмов.",
+        "explanation": "Первое издание быстро разошлось. Дарвин продолжал уточнять текст в следующих изданиях, отвечая на замечания и добавляя доказательства.",
+        "source": "https://www.britannica.com/topic/On-the-Origin-of-Species"
+      },
+      {
+        "id": "earth-life-science-extension-49",
+        "difficulty": "easy",
+        "prompt": "У какого организма Луи Пастер наблюдал процесс спиртового брожения, объясняя его действием живых клеток?",
+        "options": [
+          "У дрожжей",
+          "У водорослей",
+          "У амёб",
+          "У инфузорий"
+        ],
+        "clue": "Их применяют в пекарнях и виноделии.",
+        "explanation": "В XIX веке о природе брожения спорили. Пастер связал спиртовое брожение с жизнедеятельностью клеток, а другие виды брожения исследовал отдельно.",
+        "source": "https://www.britannica.com/biography/Louis-Pasteur/Pasteurs-contributions-to-science"
+      },
+      "late:editorial:xix-eu-darwin-natural-selection",
+      {
+        "id": "earth-life-science-extension-50",
+        "difficulty": "medium",
+        "prompt": "Зачем Эрнст Геккель изображал родство организмов в виде разветвлённого дерева?",
+        "options": [
+          "Чтобы показать происхождение разных групп от общих предков",
+          "Чтобы наглядно перечислить организмы по среднему размеру",
+          "Чтобы изобразить их распространение от полюсов к экватору",
+          "Чтобы показать сезонные перемещения каждого вида"
+        ],
+        "clue": "Ветви сходятся, если двигаться от их концов к основанию.",
+        "explanation": "Древовидные схемы помогали сделать гипотезу о родстве зримой. Конкретные деревья XIX века впоследствии пересматривались по новым данным.",
+        "source": "https://www.britannica.com/biography/Ernst-Haeckel"
+      },
+      {
+        "id": "earth-life-science-extension-51",
+        "difficulty": "medium",
+        "prompt": "Почему Альфреда Уоллеса заинтересовала резкая смена животных между Бали и Ломбоком?",
+        "options": [
+          "Соседние острова оказались по разные стороны заметной границы фауны",
+          "На самих островах жили одинаковые животные, но они менялись по сезонам",
+          "Стало ясно, что обе группы зверей недавно завезли люди",
+          "Один остров из-за вулканизма оставался совсем без наземных животных"
+        ],
+        "clue": "Расстояние между островами мало по сравнению с различиями их животных.",
+        "explanation": "Сопоставление животных островов помогло Уоллесу очертить границу между азиатской фауной и фауной восточных островов. Эта линия носит его имя.",
+        "source": "https://www.britannica.com/science/Wallace-Line"
+      },
+      "late:editorial:xix-eu-lyell-geology-change",
+      {
+        "id": "earth-life-science-extension-52",
+        "difficulty": "hard",
+        "prompt": "Что именно опровергал пример с колбами Пастера, у которых оставалось открытое изогнутое горло?",
+        "options": [
+          "Предположение, что микробы сами возникают в чистом отваре при контакте с воздухом",
+          "Предположение, что живые клетки гибнут от высокой температуры",
+          "Предположение, что воздух в помещении содержит водяные пары",
+          "Предположение, что брожение требует присутствия сахаров"
+        ],
+        "clue": "Воздух поступал в колбу, но пыль задерживалась в изгибе.",
+        "explanation": "В прокипячённом отваре не появлялся рост микроорганизмов, пока пыль не достигала отвара. Изогнутое горло позволило отделить действие воздуха от попадания микробов.",
+        "source": "https://www.britannica.com/science/spontaneous-generation"
+      },
+      "late:editorial:xix-eu-darwin-wallace-joint"
+    ],
+    "reserve": [
+      "late:editorial:xix-eu-mendel-pea-purpose",
+      "late:editorial:xix-eu-darwin-beagle-ship",
+      "late:editorial:xix-eu-smith-fossils-identify"
+    ]
+  },
+  {
+    "id": "teotihuacan-contact",
+    "title": "Теотиуакан и города по соседству",
+    "epoch": "classic",
+    "region": "Мезоамерика",
+    "fact": "В Каминальхую, на территории современной столицы Гватемалы, часть зданий строили в манере, известной по Теотиуакану. Архитектурная общность помогает проследить связи между удалёнными центрами.",
+    "source": "https://www.cambridge.org/core/journals/latin-american-antiquity/article/dogs-for-the-gods-fish-for-the-feast-the-ceremonial-role-of-animals-at-kaminaljuyu-guatemala/76CBE7B4B98FBE1AE4CFB9B5CEE4AFDB",
+    "questions": [
+      "classic:meso-teo-tezontle-wall-core",
+      "classic:meso-teo-market-location",
+      "classic:meso-sufricaya-murals",
+      "classic:meso-teo-spider-monkey",
+      "classic:meso-teo-rabbit-husbandry",
+      "classic:meso-teo-warrior-storm-emblem",
+      "classic:final-mesoamerica-moon-animals-royal",
+      "classic:meso-teo-sun-cave-rain",
+      "classic:final-mesoamerica-sufri-political-caveat",
+      "classic:final-mesoamerica-car-early-relations"
+    ],
+    "reserve": [
+      "classic:meso-teo-shell-trumpet",
+      "classic:final-mesoamerica-tikal-new-line",
+      "classic:meso-tikal-cylinder-tripods"
+    ]
+  },
+  {
+    "id": "taino-caribbean",
+    "title": "Карибские острова и первые контакты",
+    "epoch": "postclassic",
+    "region": "Карибский регион",
+    "fact": "Испанцы познакомились с подвесными ложами в Карибском море. Название «гамак» вошло в европейские языки из языка таино.",
+    "source": "https://tainomuseum.org/taino/daily-life/",
+    "questions": [
+      "postclassic:post-america-taino-cassava",
+      "postclassic:post-america-taino-canoe-wood",
+      "postclassic:post-america-taino-zemi-stone-medium",
+      "postclassic:post-america-taino-zemi-spirit",
+      "postclassic:post-america-guacanagari-shipwreck-help",
+      "postclassic:post-america-taino-cacique-ranking",
+      "postclassic:post-america-taino-maternal-kin",
+      "postclassic:am-taino-cacique-exchange",
+      "postclassic:am-hispaniola-en-bas-saline",
+      {
+        "bankId": "postclassic:post-america-anacaona-people-identification",
+        "difficulty": "hard"
+      }
+    ],
+    "reserve": [
+      "postclassic:post-america-caonabo-hispaniola-place",
+      {
+        "bankId": "postclassic:post-america-taino-duho-seat",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "postclassic:post-america-taino-hispaniola-polities",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "id": "phoenician-sea",
+    "title": "Финикийские мореходы и соседи",
+    "epoch": "early",
+    "region": "Восточное Средиземноморье",
+    "fact": "Финикийские города жили торговлей и соперничали между собой. Тир прославился тканями, окрашенными пурпуром. Для красителя собирали столько моллюсков, что у древних мастерских остались скопления раковин. По таким отходам археологи находят следы ремесла, даже если ткань давно истлела.",
+    "source": "https://www.britannica.com/technology/Tyrian-purple",
+    "questions": [
+      {
+        "id": "phoenician-sea-extension-8",
+        "difficulty": "easy",
+        "prompt": "Где находится большая часть старых портов Финикии, включая Тир, Сидон и Библ?",
+        "options": [
+          "На берегу нынешнего Ливана",
+          "На западном берегу Кипра",
+          "В дельте Нила",
+          "На южном берегу Сицилии"
+        ],
+        "clue": "Это восточная сторона Средиземного моря.",
+        "explanation": "Финикия была сетью прибрежных городов. Тир, Сидон и Библ были самостоятельными центрами и в разные века играли разную роль.",
+        "source": "https://www.britannica.com/place/Phoenicia"
+      },
+      {
+        "id": "phoenician-sea-extension-9",
+        "difficulty": "easy",
+        "prompt": "Из какого сырья красильщики побережья получали знаменитый тирский пурпур?",
+        "options": [
+          "Из морских моллюсков",
+          "Из красных водорослей",
+          "Из вулканической охры",
+          "Из кожи морских рыб"
+        ],
+        "clue": "В красильнях оставалось множество раковин.",
+        "explanation": "Для насыщенной окраски нужно было переработать много моллюсков. Это одна из причин, по которым пурпурная ткань стала дорогим товаром.",
+        "source": "https://www.britannica.com/technology/Tyrian-purple"
+      },
+      {
+        "id": "phoenician-sea-extension-10",
+        "difficulty": "easy",
+        "prompt": "Какую морскую колонию на юге Пиренейского полуострова основали финикийцы?",
+        "options": [
+          "Гадир, нынешний Кадис",
+          "Эмпорион, нынешний Ампурьяс",
+          "Олисипо, нынешний Лиссабон",
+          "Тарракон, нынешняя Таррагона"
+        ],
+        "clue": "Её гавань выходит в Атлантику неподалёку от Гибралтара.",
+        "explanation": "Гадир оказался удобным пунктом для торговли вдоль атлантического побережья полуострова. Античные авторы связывали его основание с Тиром.",
+        "source": "https://www.britannica.com/place/Cadiz-Spain"
+      },
+      "early:byblos-lebanon-coast",
+      "early:carthage-tyrian-foundation",
+      {
+        "id": "phoenician-sea-extension-11",
+        "difficulty": "medium",
+        "prompt": "Что греческие писцы изменили в знаках финикийского алфавита при его заимствовании?",
+        "options": [
+          "Часть знаков стали обозначать гласные",
+          "Все согласные заменили слоговыми знаками",
+          "Знаки переставили в цифровом порядке",
+          "Часть знаков стали обозначать только имена богов"
+        ],
+        "clue": "Два языка по-разному записывали звуки внутри слова.",
+        "explanation": "Греки использовали некоторые ненужные им согласные знаки как буквы для гласных. Это сделало запись греческой речи точнее и повлияло на последующие европейские алфавиты.",
+        "source": "https://www.britannica.com/topic/Greek-alphabet"
+      },
+      "early:phoenician-alphabet",
+      "early:early-phoenician-ivory",
+      {
+        "id": "phoenician-sea-extension-12",
+        "difficulty": "hard",
+        "prompt": "Как по характеру своих знаков финикийский алфавит отличается от аккадской клинописи?",
+        "options": [
+          "Он в основном передаёт отдельные согласные",
+          "Он в основном передаёт слоги с обязательной гласной",
+          "В нём один знак обычно означает целое слово",
+          "Он объединяет цифры с отдельными знаками для каждой профессии"
+        ],
+        "clue": "Число основных знаков намного меньше, чем в клинописной системе.",
+        "explanation": "Финикийский набор состоял из 22 букв. Писцы обычно фиксировали согласные звуки, а значение слова и его гласные читатель восстанавливал по контексту.",
+        "source": "https://www.britannica.com/topic/Phoenician-alphabet"
+      },
+      {
+        "id": "phoenician-sea-extension-13",
+        "difficulty": "hard",
+        "prompt": "Что традиционный рассказ об основании Карфагена царицей Дидоной позволяет утверждать увереннее всего?",
+        "options": [
+          "Он передаёт античное предание о связи города с Тиром",
+          "Он точно подтверждает имя первого правителя археологической надписью",
+          "Он доказывает переселение всех жителей Тира в один год",
+          "Он описывает письменный договор между Карфагеном и Римом"
+        ],
+        "clue": "Разделите то, о чём говорит рассказ, и то, что можно подтвердить по находкам.",
+        "explanation": "История Дидоны дошла через литературную традицию. Связи Карфагена с финикийскими городами изучают и по археологии, но судьба героини остаётся преданием.",
+        "source": "https://www.britannica.com/topic/Dido-queen-of-Carthage"
+      }
+    ],
+    "reserve": [
+      "early:tyrian-purple",
+      "early:early-ugarit-alphabet-form",
+      "early:karatepe-bilingual-fortress"
+    ]
+  },
+  {
+    "id": "new-france",
+    "title": "Французы в Северной Америке",
+    "epoch": "modern",
+    "region": "Северная Америка",
+    "fact": "В 1759 году солдаты генерала Вулфа поднялись по склону западнее Квебека и вышли на равнину Авраама. Оба командующих, Вулф и Монкальм, погибли, а вскоре гарнизон сдал город. Сражение помогло решить судьбу французской Канады ещё до мирного договора.",
+    "source": "https://www.britannica.com/event/Battle-of-Quebec-1759",
+    "questions": [
+      "В каком городе умер французский исследователь Самюэль де Шамплен?|",
+      "modern:editorial:em-am-cartier-river-route",
+      "modern:editorial:em-am-young-washington-war",
+      "modern:editorial:em-am-canada-cession",
+      "modern:editorial:em-am-new-france-botany",
+      "modern:editorial:em-am-cartier-scurvy-tree",
+      "modern:editorial:em-am-champlain-alliances-rivals",
+      "modern:editorial:em-am-plains-both-commanders",
+      "modern:editorial:em-am-cartier-ochalaga",
+      {
+        "bankId": "modern:editorial:em-am-acadians-expulsion",
+        "difficulty": "hard"
+      }
+    ],
+    "reserve": [
+      "modern:editorial:em-am-saint-domingue-opposition",
+      "Как назывался французский колониальный проект на месте будущего Рио-де-Жанейро?|",
+      {
+        "bankId": "modern:editorial:em-am-louisbourg-sea-role",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "id": "indian-rail-and-rule",
+    "title": "Британская Индия в XIX веке",
+    "epoch": "late",
+    "region": "Индийский субконтинент",
+    "fact": "Британская Индия включала области прямого управления и множество княжеств. Даже там, где у правителя оставались двор и собственные чиновники, отношения с другими державами зависели от британской администрации. На карте это была одна имперская система с разными способами власти.",
+    "source": "https://www.britannica.com/place/British-raj",
+    "questions": [
+      "Как называли индийских солдат, восставших против Ост-Индской компании в 1857 году?|",
+      "late:editorial:xix-as-punjab-sikh",
+      "late:editorial:xix-as-burma-first-foe",
+      "late:editorial:xix-as-ganges-canal-irrigation",
+      "late:editorial:xix-as-sugauli-which-country",
+      {
+        "id": "indian-rail-and-rule-extension-53",
+        "difficulty": "medium",
+        "prompt": "Какие города связала первая пассажирская железная дорога Индии в 1853 году?",
+        "options": [
+          "Бомбей и Тхане",
+          "Дели и Агру",
+          "Калькутту и Патну",
+          "Мадрас и Пондичерри"
+        ],
+        "clue": "Линия начиналась в порту на западном берегу Индии.",
+        "explanation": "Первый рейс был коротким. По мере расширения сети железные дороги меняли передвижение людей, перевозку грузов и управление колонией.",
+        "source": "https://indianrailways.gov.in/railwayboard/view_section.jsp?id=0,1,261"
+      },
+      {
+        "id": "indian-rail-and-rule-extension-54",
+        "difficulty": "medium",
+        "prompt": "Какую форму управления британская корона ввела в Индии после ликвидации власти Ост-Индской компании в 1858 году?",
+        "options": [
+          "Управление через министра по делам Индии и генерал-губернатора",
+          "Управление через восточные провинции Австралии",
+          "Управление через выборный парламент всех индийских княжеств",
+          "Управление через правление новой частной торговой компании"
+        ],
+        "clue": "Контроль из Лондона перешёл к правительству.",
+        "explanation": "В Лондоне делами Индии стал ведать специальный министр. Генерал-губернатора в отношениях с княжествами стали называть вице-королём.",
+        "source": "https://www.britannica.com/place/British-raj"
+      },
+      "late:editorial:xix-ru-itinerants-academy-first",
+      {
+        "id": "indian-rail-and-rule-extension-55",
+        "difficulty": "hard",
+        "prompt": "Как британская колониальная власть обращалась с княжествами, которые не включила в территории прямого управления?",
+        "options": [
+          "Влияла через резидентов и соглашения, сохраняя местных правителей",
+          "Признала их полностью независимыми в международных отношениях",
+          "Управляла ими через выборных мэров британских портов",
+          "Передавала их под власть торговых палат Ост-Индской компании после 1858 года"
+        ],
+        "clue": "Косвенное управление допускало сохранение собственного двора князя.",
+        "explanation": "Князья могли вести часть внутренних дел. Великобритания сохраняла верховенство и сильно ограничивала их самостоятельность во внешней политике.",
+        "source": "https://www.britannica.com/place/British-raj"
+      },
+      "late:editorial:xix-as-meerut-march"
+    ],
+    "reserve": [
+      "late:editorial:xix-as-bose-radio-demo",
+      "late:editorial:xix-as-oshaughnessy-ganges",
+      "late:editorial:xix-as-congress-bon-early-mode"
+    ]
+  },
+  {
+    "id": "oaxaca-war",
+    "title": "От долины Оахаки к соседним землям",
+    "epoch": "classic",
+    "region": "Мезоамерика",
+    "fact": "Долина Сола связывала высокогорную Оахаку с путями к тихоокеанскому побережью. Археологам важно, где после расширения Монте-Альбана появлялись или пустели поселения. Товары и люди двигались по одним проходам, а контроль над ними давал выгоду и в мирное время.",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2867764/",
+    "questions": [
+      "classic:meso-quiotepec-frontier",
+      "classic:meso-monte-alban-cream-pottery-source",
+      "classic:meso-palenque-oaxaca-royal-seat",
+      "classic:meso-el-palenque-resistance-opponent",
+      "classic:meso-oaxaca-change-conquest",
+      "classic:meso-el-palenque-temples",
+      "classic:meso-cuotla-rival-avoidance",
+      "classic:final-mesoamerica-oax-pottery-frontier",
+      "classic:final-mesoamerica-oax-supply-distance",
+      "classic:final-mesoamerica-oax-defense-labor"
+    ],
+    "reserve": [
+      "classic:final-mesoamerica-tilcajete-after-second",
+      "classic:final-mesoamerica-till-defense-luxuries",
+      "classic:meso-cuicatlan-tribute-crops"
+    ]
+  },
+  {
+    "id": "andin-coasts",
+    "title": "Города Анд до инков",
+    "epoch": "postclassic",
+    "region": "Анды",
+    "fact": "Раскопки большой пивоварни раскрыли хозяйственную сторону праздников Уари. Напиток мог быть важен и для гостеприимства, и для поддержания связей между местными элитами.",
+    "source": "https://www.fieldmuseum.org/about/press/secret-stable-society-steady-supply-beer-doesnt-hurt",
+    "questions": [
+      "postclassic:am-chimu-chan-capital-geography",
+      "postclassic:am-chimu-provincial-crafts",
+      "postclassic:post-america-inca-chan-chan-conquest",
+      "postclassic:post-america-chanchan-adobe",
+      "postclassic:post-america-tiwanaku-country",
+      "postclassic:am-chimu-storehouses-royal-comp",
+      "postclassic:am-chimu-cusco-silver",
+      "postclassic:post-america-tiwanaku-gateway-stone",
+      "postclassic:am-chimu-farfan-role",
+      "postclassic:post-america-wari-molle-ingredient"
+    ],
+    "reserve": [
+      "postclassic:post-america-chan-chan-coastal-relief",
+      "postclassic:post-america-chan-chan-palace-courtyards",
+      "postclassic:post-america-wari-keros-fashion"
+    ]
+  },
+  {
+    "id": "spain-america",
+    "title": "Города и хозяйство Испанской Америки",
+    "epoch": "modern",
+    "region": "Америка",
+    "fact": "Распространение амальгамации изменило рудное дело испанской Америки. Она позволяла перерабатывать часть бедных руд, но требовала больших поставок токсичной ртути.",
+    "source": "https://www.cec.org/files/documents/publications/11208-assessment-primary-and-secondary-mercury-supplies-in-mexico-en.pdf#page=43",
+    "questions": [
+      "Кто представлял испанскую корону во главе Новой Испании после учреждения вице-королевства?|",
+      "modern:editorial:em-am-potosi-metal",
+      "Какой регион поручили первому вице-королю Бласко Нуньесу Веле?|",
+      "modern:editorial:em-am-manila-galleon-port",
+      "modern:editorial:em-am-florentine-subject",
+      "modern:editorial:em-am-mexico-print-languages",
+      "modern:editorial:em-am-galleon-asia-cargo",
+      "Как называлась система, дававшая испанским поселенцам право получать дань и труд от общин коренных жителей?|",
+      "modern:editorial:em-am-potosi-power",
+      "modern:editorial:em-am-galleon-return-silver"
+    ],
+    "reserve": [
+      "modern:editorial:em-am-casta-families",
+      {
+        "bankId": "Как назывались испанские владения, губернатором которых после завоевания стал Кортес?|",
+        "difficulty": "medium"
+      },
+      "modern:editorial:em-am-silver-mercury"
+    ]
+  },
+  {
+    "id": "egypt-building",
+    "title": "Храмы, мастера и святыни Египта",
+    "epoch": "early",
+    "region": "Египет",
+    "fact": "Фивы оставались важным городом с эпохи Среднего царства. На восточном берегу развивались храмовые комплексы, а на западном были заупокойные храмы и некрополи.",
+    "source": "https://egymonuments.gov.eg/world-heritage/ancient-thebes-and-its-necropolis/",
+    "questions": [
+      "early:aswan-granite",
+      "early:theban-papyrus-sandals",
+      "early:early-abu-simbel-sun",
+      "early:meketre-granary-model",
+      "early:abu-simbel-nefertari-temple",
+      "early:early-deir-worklog",
+      "early:medinet-habu-boat-access",
+      "early:ostracon-cheap-writing",
+      "early:thutmose-shipping",
+      "early:rekhmire-bow-drill-bead-holes"
+    ],
+    "reserve": [
+      "early:medinet-habu-ramses-iii",
+      {
+        "bankId": "early:unfinished-obelisk-cracks",
+        "difficulty": "medium"
+      },
+      "early:meketre-carpenters-forge"
+    ]
+  },
+  {
+    "id": "brazil-empire",
+    "title": "Бразилия и её соседи в XIX веке",
+    "epoch": "late",
+    "region": "Южная Америка",
+    "fact": "После переезда королевского двора в Рио-де-Жанейро в 1808 году там учредили официальную типографию. Сначала она печатала распоряжения правительства. Через несколько лет печать помогала распространять и спорящие между собой взгляды на будущее Бразилии.",
+    "source": "https://blogs.loc.gov/international-collections/2022/09/print-culture-and-brazilian-independence-200-years-of-cultural-diplomacy-loclr-blogint/",
+    "questions": [
+      {
+        "id": "brazil-empire-extension-70",
+        "difficulty": "easy",
+        "prompt": "Кто правил Бразильской империей большую часть XIX века после окончания регентства?",
+        "options": [
+          "Педру II",
+          "Педру I",
+          "Жуан VI",
+          "Мигел I"
+        ],
+        "clue": "Он был сыном первого бразильского императора.",
+        "explanation": "Педру II вступил в самостоятельное правление подростком. Его власть закончилась после военного переворота и провозглашения республики в 1889 году.",
+        "source": "https://www.britannica.com/biography/Pedro-II"
+      },
+      "От какой страны Бразилия провозгласила независимость в 1822 году?|",
+      "late:editorial:xix-am-triple-alliance-target",
+      "late:editorial:xix-am-brazil-regency",
+      "late:editorial:xix-am-brazil-golden-law",
+      {
+        "id": "brazil-empire-extension-56",
+        "difficulty": "medium",
+        "prompt": "Кто подписал бразильский «Золотой закон» об отмене рабства в 1888 году?",
+        "options": [
+          "Принцесса Изабелла",
+          "Императрица Тереза Кристина",
+          "Педру I",
+          "Мануэл Деодору да Фонсека"
+        ],
+        "clue": "Подписавшая действовала в качестве регента.",
+        "explanation": "Изабелла подписала короткий закон в отсутствие Педру II. Отмена рабства подытожила многолетнюю борьбу аболиционистов и самих порабощённых людей.",
+        "source": "https://www.britannica.com/place/Brazil/Independence"
+      },
+      {
+        "id": "brazil-empire-extension-57",
+        "difficulty": "medium",
+        "prompt": "Какие государства были союзниками Бразилии против Парагвая в войне Тройственного союза?",
+        "options": [
+          "Аргентина и Уругвай",
+          "Чили и Перу",
+          "Боливия и Колумбия",
+          "Перу и Эквадор"
+        ],
+        "clue": "Обе страны лежат в бассейне Ла-Платы.",
+        "explanation": "Война опустошила Парагвай и дорого обошлась его соседям. Для Бразилии конфликт усилил роль армии, что вскоре стало заметно и во внутренней политике.",
+        "source": "https://www.britannica.com/event/War-of-the-Triple-Alliance"
+      },
+      {
+        "id": "brazil-empire-extension-71",
+        "difficulty": "medium",
+        "prompt": "Почему португальский двор во время наполеоновских войн перебрался в Рио-де-Жанейро?",
+        "options": [
+          "Чтобы уйти из-под угрозы наступления французской армии",
+          "Чтобы передать власть объединённому гарнизону Испании и Португалии",
+          "Чтобы перенести столицу ближе к театру войны в Парагвае",
+          "Чтобы избежать нового конгресса европейских держав в Вене"
+        ],
+        "clue": "Французские войска вошли в Португалию в 1807 году.",
+        "explanation": "Переезд двора повысил значение Рио и изменил баланс между Бразилией и метрополией. После возвращения короля в Европу спор о статусе страны обострился.",
+        "source": "https://www.britannica.com/place/Brazil/Independence"
+      },
+      "late:editorial:xix-am-brazil-free-womb",
+      "late:editorial:xix-am-humaita-river-control"
+    ],
+    "reserve": [
+      "late:editorial:xix-am-brazil-republic",
+      {
+        "id": "brazil-empire-extension-72",
+        "difficulty": "medium",
+        "prompt": "Какую роль сыграл маршал Деодору да Фонсека в событиях 1889 года?",
+        "options": [
+          "Возглавил переворот, после которого Бразилия стала республикой",
+          "Подписал закон об освобождении порабощённых людей от имени императора",
+          "Начал войну Тройственного союза как глава Парагвая",
+          "Вернул наследника Педру II на освободившийся трон"
+        ],
+        "clue": "В конце 1889 года император покинул страну.",
+        "explanation": "После смены строя Деодору возглавил временное правительство, а затем стал первым президентом республики.",
+        "source": "https://www.britannica.com/biography/Manuel-Deodoro-da-Fonseca"
+      },
+      "late:editorial:xix-am-brazil-slave-trade-law"
+    ]
+  },
+  {
+    "id": "roman-arabia",
+    "title": "Дороги между Римом и Востоком",
+    "epoch": "classic",
+    "region": "Средиземноморье и Передняя Азия",
+    "fact": "Караваны связывали через Пальмиру Средиземноморье с рынками Месопотамии. В городе пересекались разные языки, обряды и художественные традиции.",
+    "source": "https://www.metmuseum.org/toah/ht/05/wae.html",
+    "questions": [
+      "classic:petra-water-cisterns",
+      "classic:petra-caravan-incense",
+      "classic:palmyra-tax-stele",
+      "classic:zenobia-palmyra",
+      "classic:nabataea-trajan-annexation",
+      "classic:india-monsoon-trade",
+      "classic:red-sea-water-stations",
+      "classic:parthian-frontality",
+      "classic:nabat-ptolemaic-eagle",
+      "classic:cp-final-antony-siege-train"
+    ],
+    "reserve": [
+      "classic:in-final-periplus-ocean-crossing",
+      "classic:vologases-hyrcania",
+      "classic:cfw-aelius-expedition-objective"
+    ]
+  },
+  {
+    "id": "aztec-neighbours",
+    "title": "Союз и противники ацтеков",
+    "epoch": "postclassic",
+    "region": "Мезоамерика",
+    "fact": "Несауалькойотля связывают с поэзией, придворной культурой и управлением озёрной долиной. Его роль показывает, что власть союза не сводилась к одному Теночтитлану.",
+    "source": "https://www.biodiversidad.gob.mx/biodiversidad/curiosos/acolmiztli-nezahualcoyotl",
+    "questions": [
+      "postclassic:post-america-axayacatl-three-brothers-reign",
+      "postclassic:post-america-tlatelolco-war-defeat",
+      "postclassic:post-america-nahua-chalco-subjugation",
+      "postclassic:post-america-ahuizotl-soconusco-conquest",
+      "postclassic:post-america-acamapichtli-first-tlatoani",
+      "postclassic:post-america-aztec-alliance-other-partners",
+      "postclassic:post-america-tlatelolco-moquihuix-ruler",
+      "postclassic:post-america-triple-alliance-azcapotzalco-war",
+      "postclassic:post-america-purepecha-border-oztuma",
+      "postclassic:post-america-tlaxcala-trade-blockade-material"
+    ],
+    "reserve": [
+      "postclassic:post-america-huitzilihuitl-rank",
+      "postclassic:post-america-nahua-triple-alliance-continued-tlaxcala",
+      "postclassic:post-america-tarascans-border-dual-centers"
+    ]
+  },
+  {
+    "id": "qing-foundation",
+    "title": "От падения Мин до укрепления Цин",
+    "epoch": "modern",
+    "region": "Китай",
+    "fact": "Одна из карт Хуанхэ эпохи Канси хранится как свиток длиной почти тринадцать метров. На ней поток нарисован сверху, а горы показаны сбоку, как на пейзаже. Картографу было важно одновременно передать ход реки и облик мест, которые затопляло при разливах.",
+    "source": "https://www.metmuseum.org/art/collection/search/73299",
+    "questions": [
+      {
+        "id": "qing-foundation-extension-37",
+        "difficulty": "easy",
+        "prompt": "Как называлась военно-административная система, на которую опирались первые маньчжурские правители?",
+        "options": [
+          "Восемь знамён",
+          "Девять ведомств",
+          "Двенадцать гарнизонов",
+          "Три дворцовые палаты"
+        ],
+        "clue": "Подразделения были связаны с цветными знамёнами.",
+        "explanation": "Знамёна служили одновременно военной и административной структурой. В них состояли не только маньчжуры, но и другие группы, включённые в систему.",
+        "source": "https://www.britannica.com/topic/Banner-system"
+      },
+      "Какой стране Цяньлун отказал в постоянном дипломатическом представительстве по просьбе посольства Макартни?|",
+      "Какой китайский порт дал название системе контроля европейской торговли при Цяньлуне?|",
+      "modern:editorial:em-as-qing-wu-alliance",
+      "Какой император Цин правил Китаем почти всю вторую половину XVIII века?|",
+      {
+        "id": "qing-foundation-extension-38",
+        "difficulty": "medium",
+        "prompt": "Какой китайский военачальник в 1644 году пропустил маньчжурское войско через укрепления у Шаньхайгуаня?",
+        "options": [
+          "У Саньгуй",
+          "Ли Цзычэн",
+          "Чжэн Чэнгун",
+          "Юань Чунхуань"
+        ],
+        "clue": "Он искал помощи после захвата Пекина повстанцами.",
+        "explanation": "Поддержка У Саньгуя помогла цинским войскам разгромить повстанцев Ли Цзычэна. Поход открыл им дорогу к столице и к созданию власти над Северным Китаем.",
+        "source": "https://www.britannica.com/biography/Wu-Sangui"
+      },
+      "modern:editorial:em-as-kangxi-atlas-surveys",
+      "modern:editorial:em-as-qianlong-illusion-wall",
+      "Что поручил собрать император Цяньлун, когда велел разыскать важные сочинения прежних эпох?|",
+      "modern:editorial:em-as-qing-three-feudatories-cause"
+    ],
+    "reserve": [
+      "В честь кого выступали прибывшие из Аньхоя труппы, с которыми связывают становление пекинской оперы?|",
+      {
+        "bankId": "modern:editorial:em-as-qianlong-enamel-mix",
+        "difficulty": "medium"
+      },
+      "modern:editorial:em-as-kangxi-jesuit-cartographers"
+    ]
+  },
+  {
+    "id": "mexico-republic",
+    "title": "Мексика и её соседи в XIX веке",
+    "epoch": "late",
+    "region": "Северная Америка",
+    "fact": "Франция сначала выступила против мексиканского правительства вместе с Великобританией и Испанией из-за приостановки долговых платежей. Союзники вскоре свернули участие, а Франция продолжила войну и поддержала создание монархии Максимилиана.",
+    "source": "https://history.state.gov/milestones/1861-1865/french-intervention",
+    "questions": [
+      {
+        "id": "mexico-republic-extension-58",
+        "difficulty": "easy",
+        "prompt": "Какого вождя начала войны за независимость Мексики связывают с возгласом в Долорес в сентябре 1810 года?",
+        "options": [
+          "Мигеля Идальго",
+          "Висенте Герреро",
+          "Агустина де Итурбиде",
+          "Бенито Хуареса"
+        ],
+        "clue": "Он был священником.",
+        "explanation": "Обращение Идальго стало символическим началом борьбы против испанского правления. Точные слова возгласа в разных пересказах отличаются.",
+        "source": "https://www.britannica.com/event/Grito-de-Dolores"
+      },
+      {
+        "id": "mexico-republic-extension-59",
+        "difficulty": "easy",
+        "prompt": "Какого мексиканского президента и юриста связывают с «Законами реформы» и сопротивлением французской интервенции?",
+        "options": [
+          "Бенито Хуареса",
+          "Порфирио Диаса",
+          "Антонио Лопеса де Санта-Анну",
+          "Анастасио Бустаманте"
+        ],
+        "clue": "Он возглавлял республиканское правительство, когда столицу заняли противники.",
+        "explanation": "Хуарес отстаивал республиканскую конституцию. В годы интервенции правительство передвигалось по стране и продолжало претендовать на законную власть.",
+        "source": "https://history.state.gov/milestones/1861-1865/french-intervention"
+      },
+      {
+        "id": "mexico-republic-extension-60",
+        "difficulty": "easy",
+        "prompt": "Какой праздник в Мексике напоминает о победе над французскими войсками при Пуэбле в 1862 году?",
+        "options": [
+          "Синко-де-Майо",
+          "День независимости 16 сентября",
+          "День Конституции",
+          "День Реформы"
+        ],
+        "clue": "Название праздника указывает на день и месяц битвы.",
+        "explanation": "Мексиканские защитники отбили французский штурм 5 мая. Победа подняла дух республики, хотя сама интервенция после неё продолжилась.",
+        "source": "https://www.britannica.com/topic/Cinco-de-Mayo"
+      },
+      {
+        "id": "mexico-republic-extension-61",
+        "difficulty": "easy",
+        "prompt": "Из какой европейской династии происходил Максимилиан, приглашённый на мексиканский престол?",
+        "options": [
+          "Из Габсбургов",
+          "Из Бурбонов",
+          "Из Бонапартов",
+          "Из Гогенцоллернов"
+        ],
+        "clue": "Его братом был император Франц Иосиф.",
+        "explanation": "Максимилиан был австрийским эрцгерцогом. Мексиканские монархисты предложили ему корону при поддержке французского императора Наполеона III.",
+        "source": "https://history.state.gov/milestones/1861-1865/french-intervention"
+      },
+      {
+        "id": "mexico-republic-extension-62",
+        "difficulty": "easy",
+        "prompt": "В каком городе пал последний оплот Максимилиана в 1867 году?",
+        "options": [
+          "В Керетаро",
+          "В Пуэбле",
+          "В Веракрусе",
+          "В Гвадалахаре"
+        ],
+        "clue": "Этот город лежит к северо-западу от Мехико.",
+        "explanation": "После осады Керетаро Максимилиан попал в плен к республиканцам. Его поражение завершило историю Второй Мексиканской империи.",
+        "source": "https://www.napoleon.org/en/history-of-the-two-empires/timelines/the-mexican-campaign-1862-1867"
+      },
+      "Какой договор завершил войну США с Мексикой и закрепил передачу обширных территорий США?|",
+      "late:editorial:xix-am-zaragoza-role",
+      "late:editorial:xix-am-juarez-republic-prevailed",
+      "late:editorial:xix-am-maximilian-french-withdrawal",
+      "late:editorial:xix-am-mex-border-dispute"
+    ],
+    "reserve": [
+      "late:editorial:xix-am-puebla-opponent",
+      "late:editorial:xix-am-texas-between-revolt-annexation",
+      {
+        "bankId": "late:editorial:xix-am-texas-san-jacinto-capture",
+        "difficulty": "hard"
+      }
+    ]
+  }
+]

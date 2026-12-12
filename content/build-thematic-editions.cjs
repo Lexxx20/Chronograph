@@ -17,13 +17,16 @@ function interleave(shelves) {
     shelves.flatMap(shelf=>shelf[index] ? [shelf[index]] : [])).flat();
 }
 const archive = interleave(['archive-ancient','archive-modern'].map(readShelf));
-const editions = readShelf('vikings').concat(interleave(['ancient','postclassic','modern'].map(readShelf)));
+const firstSeason = readShelf('vikings').concat(interleave(['ancient','postclassic','modern'].map(readShelf)));
+const nextSeason = readShelf('february');
+const editions = firstSeason.concat(nextSeason);
 if (!allowIncomplete) {
   assert.equal(archive.length,10,'Archived issues');
-  assert.equal(editions.length,60,'Scheduled issues');
+  assert.equal(firstSeason.length,60,'Original scheduled issues');
+  assert.equal(nextSeason.length,60,'Issues starting February 10');
 }
 // Exchange the 11 and 22 December issues while keeping both in the calendar.
-const pompeiiIndex = editions.findIndex(edition=>edition.id==='pompeii-city');
+const pompeiiIndex = firstSeason.findIndex(edition=>edition.id==='pompeii-city');
 const indiaIndex = archive.findIndex(edition=>edition.id==='indian-rebellion');
 if (!allowIncomplete) assert.ok(pompeiiIndex>=0 && indiaIndex>=0,'December schedule change');
 if (pompeiiIndex>=0 && indiaIndex>=0) {
@@ -60,18 +63,19 @@ let reused = 0;
 const totals = {easy:0,medium:0,hard:0};
 
 function checkedQuestion(question, edition, reserve = false) {
-  const fromBank = typeof question === 'string';
-  const row = fromBank ? bank.get(question) : [
+  const bankId = typeof question === 'string' ? question : question.bankId;
+  const row = bankId ? bank.get(bankId) : [
     edition.epoch, '', '', question.difficulty, 'edition:' + question.id, question.prompt,
     '', question.options, question.clue, question.explanation, question.source];
   assert.ok(row,`${edition.id}: unknown bank item ${question}`);
-  const [epoch,,,difficulty,id,originalPrompt,subject,originalOptions,originalClue,originalExplanation,originalSource] = row;
+  const [epoch,,,originalDifficulty,id,originalPrompt,subject,originalOptions,originalClue,originalExplanation,originalSource] = row;
+  const difficulty = bankId && question.difficulty ? question.difficulty : originalDifficulty;
   const edit = editorialEdits.get(id);
   editorialEdits.delete(id);
   const {prompt=originalPrompt,options=originalOptions,clue=originalClue,
     explanation=originalExplanation,source=originalSource} = edit || {};
   assert.ok(epoch===edition.epoch && Object.hasOwn(totals,difficulty),`${edition.id}: ${id} epoch or difficulty`);
-  assert.ok(fromBank || slug.test(question.id),`${edition.id}: ${id} invalid id`);
+  assert.ok(bankId || slug.test(question.id),`${edition.id}: ${id} invalid id`);
   assert.ok(prompt?.endsWith('?') && !exactDate.test(prompt),`${edition.id}: ${id} prompt`);
   if (edition.id==='industry-world-fairs' || /всемирн[а-яё]+ выставк/iu.test(prompt)) {
     assert.ok(/\b\d{4}\b/.test(prompt),`${edition.id}: ${id} exhibition year missing`);
@@ -86,10 +90,11 @@ function checkedQuestion(question, edition, reserve = false) {
   seenPrompts.add(signature);
   if (!reserve) {
     totals[difficulty]++;
-    if (fromBank) reused++;
+    if (bankId) reused++;
   }
-  assert.ok(!edit || !subject, `${edition.id}: an edited question must be self-contained`);
-  return {difficulty,answer:normalize(options[0]),value:fromBank && !edit ? id : [id,difficulty,prompt,options,clue,explanation,source]};
+  const unchanged = bankId && !edit && difficulty===originalDifficulty;
+  assert.ok(unchanged || !subject, `${edition.id}: an edited question must be self-contained`);
+  return {difficulty,answer:normalize(options[0]),value:unchanged ? id : [id,difficulty,prompt,options,clue,explanation,source]};
 }
 
 for (const edition of all) {

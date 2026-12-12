@@ -33,7 +33,7 @@ if (process.argv.includes('--daily')) {
     }
     return checked;
   })()`, runtime);
-  assert.equal(checked,700);
+  assert.equal(checked,1300);
   console.log({dailyQuestionsWithReplacements:checked});
   process.exit(0);
 }
