@@ -34,8 +34,8 @@ public final class MainActivity extends Activity {
     private static final String START = "https://" + HOST + "/index.html";
     private static final String RELEASE_API =
             "https://api.github.com/repos/__RELEASE_REPOSITORY__/releases/latest";
-    private static final String LATEST_APK =
-            "https://github.com/__RELEASE_REPOSITORY__/releases/latest/download/chronograph.apk";
+    private static final String RELEASE_DOWNLOADS =
+            "https://github.com/__RELEASE_REPOSITORY__/releases/download/";
     private WebView web;
     private FrameLayout root;
     private UpdateInstaller updater;
@@ -63,7 +63,7 @@ public final class MainActivity extends Activity {
         settings.setDomStorageEnabled(true);
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
-        updater = new UpdateInstaller(this, LATEST_APK, (message, retry) ->
+        updater = new UpdateInstaller(this, RELEASE_DOWNLOADS, (message, retry) ->
                 web.evaluateJavascript("window.reportInstallStatus(" + JSONObject.quote(message) + "," + retry + ")", null));
         web.addJavascriptInterface(new AndroidControls(), "ChronographAndroid");
         web.setWebChromeClient(new WebChromeClient());
@@ -149,8 +149,8 @@ public final class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public void installLatest() {
-            runOnUiThread(() -> updater.download());
+        public void installRelease(String tag) {
+            runOnUiThread(() -> updater.download(tag));
         }
 
         @JavascriptInterface
@@ -205,8 +205,9 @@ public final class MainActivity extends Activity {
         String host = uri.getHost();
         String path = uri.getPath();
         boolean wiki = "ru.wikipedia.org".equals(host) && path != null && path.startsWith("/wiki/");
-        boolean githubPage = "github.com".equals(host)
-                && "/__RELEASE_REPOSITORY__/releases/latest".equals(path);
+        boolean githubPage = "github.com".equals(host) && path != null
+                && ("/__RELEASE_REPOSITORY__/releases/latest".equals(path)
+                    || path.matches("/__RELEASE_REPOSITORY__/releases/tag/v[0-9]+\\.[0-9]+\\.[0-9]+"));
         if ("https".equals(uri.getScheme()) && (wiki || githubPage)) {
             try {
                 startActivity(new Intent(Intent.ACTION_VIEW, uri));

@@ -530,7 +530,9 @@ function showRelease(release) {
   updateNotes.hidden=!updateNotes.textContent;
   updateStatus.textContent='';
   updateClose.textContent='Позже';
+  updateReleasePage.href=repositoryUrl+'/releases/tag/'+release.tag_name;
   updateReleasePage.hidden=false;
+  updateInstall.dataset.tag=release.tag_name;
   updateInstall.hidden=false;
   updateInstall.disabled=false;
   openUpdateDialog();
@@ -542,6 +544,7 @@ async function checkUpdate() {
   updateTitle.textContent='Обновление';
   updateNotes.hidden=true;
   updateClose.textContent='Закрыть';
+  updateReleasePage.href=updateUrl;
   updateReleasePage.hidden=false;
   updateStatus.textContent='Проверяем обновления…';
   updateInstall.hidden=true;
@@ -590,10 +593,13 @@ updateClose.addEventListener('click',()=>{
   app.querySelector('[data-action=update]')?.focus();
 });
 updateInstall.addEventListener('click',()=>{
-  if (!window.ChronographAndroid) return;
+  if (typeof window.ChronographAndroid?.installRelease!=='function') {
+    updateReleasePage.click();
+    return;
+  }
   updateInstall.disabled=true;
   updateStatus.textContent='Скачиваем и проверяем APK…';
-  window.ChronographAndroid.installLatest();
+  window.ChronographAndroid.installRelease(updateInstall.dataset.tag);
 });
 window.reportInstallStatus=(message,retry)=>{
   updateStatus.textContent=message;

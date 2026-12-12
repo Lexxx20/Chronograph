@@ -35,7 +35,7 @@ public final class UpdateInstaller {
             "github.com", "release-assets.githubusercontent.com", "objects.githubusercontent.com"));
     private static final long MAX_BYTES = 16L * 1024 * 1024;
     private final Activity activity;
-    private final String url;
+    private final String releaseDownloads;
     private final Status status;
     private boolean downloading;
 
@@ -43,21 +43,25 @@ public final class UpdateInstaller {
         void show(String text, boolean retry);
     }
 
-    UpdateInstaller(Activity activity, String url, Status status) {
+    UpdateInstaller(Activity activity, String releaseDownloads, Status status) {
         this.activity = activity;
-        this.url = url;
+        this.releaseDownloads = releaseDownloads;
         this.status = status;
     }
 
-    void download() {
+    void download(String tag) {
         if (downloading) return;
+        if (tag == null || !tag.matches("v[0-9]+\\.[0-9]+\\.[0-9]+")) {
+            status.show("Не удалось определить версию обновления. Откройте страницу выпуска.", false);
+            return;
+        }
         downloading = true;
         new Thread(() -> {
             File partial = new File(activity.getCacheDir(), "chronograph-update-pending.apk");
             File apk = new File(activity.getCacheDir(), APK_NAME);
             try {
-                fetchApk(partial);
-                verifyApk(partial);
+                fetchApk(partial, releaseDownloads + tag + "/chronograph.apk");
+                verifyApk(partial, tag.substring(1));
                 if (apk.exists() && !apk.delete()) throw new IOException("Cannot replace update");
                 if (!partial.renameTo(apk)) throw new IOException("Cannot save update");
                 activity.runOnUiThread(() -> {
@@ -74,7 +78,7 @@ public final class UpdateInstaller {
         }, "chronograph-update").start();
     }
 
-    private void fetchApk(File target) throws IOException {
+    private void fetchApk(File target, String url) throws IOException {
         URL next = new URL(url);
         for (int attempt = 0; attempt < 5; attempt++) {
             if (!"https".equals(next.getProtocol()) || !DOWNLOAD_HOSTS.contains(next.getHost())
@@ -113,11 +117,11 @@ public final class UpdateInstaller {
     }
 
     @SuppressWarnings("deprecation")
-    private void verifyApk(File file) throws IOException, PackageManager.NameNotFoundException {
+    private void verifyApk(File file, String expectedVersion) throws IOException, PackageManager.NameNotFoundException {
         PackageManager manager = activity.getPackageManager();
         PackageInfo running = manager.getPackageInfo(activity.getPackageName(), PackageManager.GET_SIGNATURES);
         PackageInfo update = manager.getPackageArchiveInfo(file.getAbsolutePath(), PackageManager.GET_SIGNATURES);
-        if (update == null || !running.packageName.equals(update.packageName)
+        if (update == null || !expectedVersion.equals(update.versionName) || !running.packageName.equals(update.packageName)
                 || update.versionCode <= running.versionCode || running.signatures == null || update.signatures == null
                 || !new HashSet<Signature>(Arrays.asList(running.signatures))
                   .equals(new HashSet<Signature>(Arrays.asList(update.signatures)))) {
