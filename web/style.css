@@ -298,3 +298,9 @@ body{padding-bottom:env(safe-area-inset-bottom)}
   .answer.good .answer-mark{animation:answer-check 220ms ease-out}
 }
 @keyframes answer-check{from{transform:scale(.55);opacity:.35}to{transform:scale(1);opacity:1}}
+.result-share{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#share-status:not(:empty){margin-top:8px}
+.award-group-title{margin-top:22px}
+.journal-progress .award{display:grid;align-content:start;gap:6px;min-width:0}
+.journal-progress .award small{color:var(--muted)}
+.journal-progress .award.locked .symbol{filter:grayscale(1);opacity:.65}

@@ -8,6 +8,8 @@
         android:allowBackup="true" android:usesCleartextTraffic="false">
         <provider android:name=".UpdateInstaller$ApkProvider" android:authorities="ru.chronograph.quiz.update"
             android:exported="false" android:grantUriPermissions="true" />
+        <provider android:name=".ResultImageProvider" android:authorities="ru.chronograph.quiz.result"
+            android:exported="false" android:grantUriPermissions="true" />
         <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>

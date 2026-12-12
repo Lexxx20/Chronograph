@@ -107,6 +107,26 @@ public final class MainActivity extends Activity {
 
     public final class AndroidControls {
         @JavascriptInterface
+        public boolean exportResultImage(String png, boolean copy) {
+            try {
+                Uri image = ResultImageProvider.save(MainActivity.this, png);
+                runOnUiThread(() -> {
+                    try {
+                        ResultImageProvider.send(MainActivity.this, image, copy);
+                        if (copy && Build.VERSION.SDK_INT < 33) {
+                            Toast.makeText(MainActivity.this, "Карточка скопирована", Toast.LENGTH_SHORT).show();
+                        }
+                    } catch (RuntimeException error) {
+                        Toast.makeText(MainActivity.this, "Не удалось передать карточку", Toast.LENGTH_SHORT).show();
+                    }
+                });
+                return true;
+            } catch (IOException | IllegalArgumentException error) {
+                return false;
+            }
+        }
+
+        @JavascriptInterface
         public void installLatest() {
             runOnUiThread(() -> updater.download());
         }

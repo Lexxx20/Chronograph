@@ -55,7 +55,8 @@ $js -replace "(?m)^if \('serviceWorker'[^\r\n]*[\r\n]+","" | Set-Content -Encodi
     Set-Content -Encoding utf8NoBOM "$build/AndroidManifest.xml"
 Invoke-BuildTool $aapt2 @('compile','--dir',"$android/res",'-o',"$build/resources.zip")
 Invoke-BuildTool $aapt2 @('link','-o',"$build/unsigned.apk",'-I',$PlatformJar,'--manifest',"$build/AndroidManifest.xml",'-A',$assets.FullName,"$build/resources.zip")
-Invoke-BuildTool $javac @('-encoding','UTF-8','--release','8','-classpath',$PlatformJar,'-d',$classes.FullName,"$build/MainActivity.java","$android/src/ru/chronograph/quiz/UpdateInstaller.java")
+$androidSources = Get-ChildItem "$android/src/ru/chronograph/quiz/*.java" | Where-Object Name -ne 'MainActivity.java'
+Invoke-BuildTool $javac (@('-encoding','UTF-8','--release','8','-classpath',$PlatformJar,'-d',$classes.FullName,"$build/MainActivity.java") + $androidSources.FullName)
 Invoke-BuildTool $jar @('--create','--file',"$build/classes.jar",'-C',$classes.FullName,'.')
 Invoke-BuildTool $java @('-cp',"$BuildTools/lib/d8.jar",'com.android.tools.r8.D8','--min-api','23','--lib',$PlatformJar,'--output',$dex.FullName,"$build/classes.jar")
 Invoke-BuildTool $jar @('--update','--file',"$build/unsigned.apk",'-C',$dex.FullName,'classes.dex')

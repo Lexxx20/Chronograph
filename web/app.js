@@ -19,13 +19,34 @@ const epochTopics = {early:{all:'Все темы',state:'Общество и в�
     discoveries:topics.discoveries,people:topics.people,life:'Быт и традиции'}};
 const topicImages = {life:'trivia',build:'discoveries','writing+belief':'culture'};
 const spans = {all:[1,100],h1:[1,50],h2:[51,100],q1:[1,25],q2:[26,50],q3:[51,75],q4:[76,100]};
-const badges = [
-  ['✦','Первый раунд','Завершить один раунд', p => p.length > 0],
-  ['◆','Без ошибок','Ответить на 10 вопросов верно', p => p.some(r => r.score === 10)],
-  ['♨','Три дня подряд','Сыграть 3 дня подряд', p => streak(p).best >= 3],
-  ['◈','Без подсказок','Набрать хотя бы 8 из 10 без подсказок', p => p.some(r => r.score >= 8 && !r.hints)],
-  ['✧','Знаток регионов','Пройти раунд в каждом из четырёх регионов', p => Object.keys(regions).slice(1).every(key => p.some(r => [].concat(r.region).includes(key)))],
-  ['★','Историк','Завершить 10 раундов', p => p.length >= 10]
+const badgeMilestones = (icon, tiers, metric, describe) =>
+  tiers.map(([value,name])=>[icon,name,describe(value), stats=>metric(stats)>=value]);
+const badgeGroups = [
+  ['Раунды', badgeMilestones('✦',[[1,'Первый раунд'],[5,'Пять страниц'],[10,'Историк'],[20,'Летописец'],[35,'Хранитель записей'],[50,'Собрание томов'],[75,'Большая летопись'],[100,'Век вопросов']],
+    s=>s.total,n=>'Завершить раунды · '+n)],
+  ['Тесты дня', badgeMilestones('☀',[[1,'Сегодня в истории'],[3,'Утренняя привычка'],[7,'Семь выпусков'],[14,'Две недели открытий'],[30,'Месяц с историей'],[50,'Постоянный читатель']],
+    s=>s.daily,n=>'Пройти тесты в день выпуска · '+n)],
+  ['Архив', badgeMilestones('▤',[[1,'Из архива'],[3,'Три находки'],[5,'Перелистать календарь'],[10,'Десять прошлых выпусков'],[20,'Архивариус']],
+    s=>s.archive,n=>'Пройти выпуски из архива · '+n)],
+  ['Результаты', [
+    ...badgeMilestones('◈',[[5,'Половина пути'],[7,'Уверенный ответ'],[8,'Точное попадание'],[9,'Почти идеально'],[10,'Без ошибок']],s=>s.best,n=>'Набрать за раунд · '+n+'/10'),
+    ...badgeMilestones('◆',[[3,'Три безупречных раунда'],[5,'Пять десяток'],[10,'Коллекция десяток']],s=>s.perfect,n=>'Завершить раунды с 10/10 · '+n),
+    ['◇','Своими силами','Завершить раунд без подсказок',s=>s.unassisted>=0],
+    ['◇','Без подсказок','Набрать хотя бы 8 из 10 без подсказок',s=>s.unassisted>=8],
+    ['◇','Чистая десятка','Набрать 10 из 10 без подсказок',s=>s.unassisted===10],
+    ['◐','Помощь кстати','Набрать хотя бы 8 из 10, использовав подсказку',s=>s.highWithHelp],
+    ['☀','Выпуск без ошибок','Пройти тематический выпуск с результатом 10 из 10',s=>s.perfectEdition],
+    ['▤','Архив без ошибок','Пройти выпуск из архива с результатом 10 из 10',s=>s.perfectArchive]
+  ]],
+  ['Серии', badgeMilestones('♨',[[2,'И завтра тоже'],[3,'Три дня подряд'],[5,'Пять дней подряд'],[7,'Неделя подряд'],[14,'Две недели подряд'],[30,'Месяц подряд']],
+    s=>s.streak,n=>'Сыграть дней подряд · '+n)],
+  ['Свободный режим', [
+    ...badgeMilestones('✧',[[1,'Свой маршрут'],[5,'По своим правилам'],[15,'Свободное исследование']],s=>s.free,n=>'Завершить свободные раунды · '+n),
+    ['⊙','От древности до XIX века','Завершить свободный раунд в каждой из пяти эпох',s=>s.epochs===5],
+    ['⌖','Знаток регионов','Пройти раунд в каждом из четырёх регионов',s=>s.regions]
+  ]],
+  ['Эксперимент', badgeMilestones('✷',[[1,'Неожиданный маршрут'],[5,'Любопытство']],
+    s=>s.experiments,n=>'Завершить случайно подобранные раунды · '+n)]
 ];
 const settings = {century:'16',slice:'all',region:'all',topic:'all',
   ...(window.epochRows ? {epoch:'all'} : {})};
@@ -741,7 +762,23 @@ function streak(rounds) {
 }
 
 const numDays = n => n+' '+(n%100>=11 && n%100<=14 ? 'дней' : n%10===1 ? 'день' : [2,3,4].includes(n%10) ? 'дня' : 'дней');
-const earned = () => badges.filter(b => b[3](progress)).length;
+function badgeStats(rounds) {
+  const thematic = rounds.filter(r=>r.dailyEdition && r.editionId);
+  const free = rounds.filter(r=>!r.dailyEdition && !r.experiment);
+  return {
+    total:rounds.length, daily:new Set(thematic.filter(r=>!r.archivedDaily).map(r=>r.editionId)).size,
+    archive:new Set(thematic.filter(r=>r.archivedDaily).map(r=>r.editionId)).size,
+    best:Math.max(-1,...rounds.map(r=>r.score)), perfect:rounds.filter(r=>r.score===10).length,
+    unassisted:Math.max(-1,...rounds.filter(r=>!r.hints).map(r=>r.score)),
+    highWithHelp:rounds.some(r=>r.hints>0 && r.score>=8), perfectEdition:thematic.some(r=>r.score===10),
+    perfectArchive:thematic.some(r=>r.archivedDaily && r.score===10),
+    streak:streak(rounds).best, free:free.length, experiments:rounds.filter(r=>r.experiment).length,
+    epochs:new Set(free.map(r=>r.epoch).filter(epoch=>epoch && epoch!=='all')).size,
+    regions:Object.keys(regions).slice(1).every(key=>rounds.some(r=>[].concat(r.region).includes(key)))
+  };
+}
+const badges = badgeGroups.flatMap(([,items])=>items);
+const earned = (stats = badgeStats(progress)) => badges.filter(b=>b[3](stats)).length;
 const scoreMessages = [
   ['У каждого историка был первый раунд','Начните с разбора одного вопроса. В следующем раунде он уже не застанет вас врасплох.'],
   ['Ну ничего, ещё наверстаете','Первый верный ответ уже есть. От него и оттолкнёмся.'],
@@ -1045,9 +1082,9 @@ function mistakeList(review,edition = null) {
   const mistakes = review.filter(item => item.selected !== item.correct);
   if (!mistakes.length) return '<p>Все ответы верны.</p>';
   return `<ol class="history">${mistakes.map(m => {
-    const editionQuestion = edition?.questions.find(q=>q.identity===m.identity);
-    const question = editionQuestion ?? editionBank.get(m.identity) ??
-      bank.find(q=>q.identity===m.identity);
+    const editionQuestion = edition?.questions.find(q=>q.identity===m.identity && q.options[0]===m.correct);
+    const question = editionQuestion ?? (!edition ? editionBank.get(m.identity) ??
+      bank.find(q=>q.identity===m.identity) : undefined);
     return `<li><strong>${editionQuestion?.prompt ?? m.prompt}</strong>${m.subject ? '<br>'+m.subject : ''}<br>Ваш ответ — ${m.selected}. Верный — ${m.correct}.${question ? answerReference(question) : ''}</li>`;
   }).join('')}</ol>`;
 }
@@ -1058,8 +1095,17 @@ function dailyReview(day) {
   dailySummary({...completed,score:completed.reviewScore ?? completed.score,hints:completed.reviewHints ?? completed.hints});
 }
 
+let displayedResultCard;
+const canCopyResultCard = () => typeof window.ChronographAndroid?.exportResultImage==='function' ||
+  (typeof ClipboardItem!=='undefined' && !!navigator.clipboard?.write);
+const resultShareControls = () => `<div class="result-share">
+  <button class="secondary" data-export-result="share">Поделиться PNG</button>
+  ${canCopyResultCard() ? '<button class="secondary" data-export-result="copy">Скопировать PNG</button>' : ''}
+</div><p class="meta" id="share-status" role="status"></p>`;
+
 function dailySummary(r) {
   const daily = challenge(r.dailyDay);
+  displayedResultCard = {title:daily.title,date:dailyDate(daily.day,{day:'numeric',month:'long',year:'numeric'}),score:r.score,hints:r.hints ?? 0};
   app.innerHTML = `<div class="quiz daily-summary edition-summary">
     <a class="daily-back" href="#archive" data-archive-day="${daily.day}">‹ К архиву</a>
     <section class="panel score-card">
@@ -1078,8 +1124,7 @@ function dailySummary(r) {
     ${r.unsaved ? '<p role="status">Браузер заблокировал сохранение прогресса.</p>':''}
     <div class="issue-links">
       <button class="secondary" data-play-day="${daily.day}">Повторить</button>
-      <button class="secondary" data-share-day="${daily.day}" data-score="${r.score}">Поделиться</button>
-    </div><p class="meta" id="share-status" role="status"></p>
+    </div>${resultShareControls()}
     ${r.score<10 ? `<details class="panel"><summary>Разбор ошибок</summary>${mistakeList(r.review,daily)}</details>` : ''}
   </div>`;
 }
@@ -1087,12 +1132,13 @@ function dailySummary(r) {
 function summary() {
   const r = result;
   if (r.dailyEdition) {dailySummary(r); return;}
+  displayedResultCard = {title:description(r),date:r.date,score:r.score,hints:r.hints};
   const [headline,praise]=scoreMessages[r.score];
   app.innerHTML = `<div class="quiz"><p class="meta">${r.dailyTitle || description(r)}</p><h1>${headline}</h1><p class="sub">${praise}</p>
   <section class="panel"><h2>${r.score} из 10</h2><p><strong>Уровень ${r.level} / 150</strong> ${r.gain ? `· +${r.gain} за раунд` : ''}</p>${levelMeter(r.level)}${displayTitle(r.level, r.promoted)}
   <div class="stats"><div><strong>${r.hints}</strong>Подсказок</div><div><strong>${streak(progress).current}</strong>Дней подряд</div><div><strong>${r.badges}</strong>Новых наград</div></div>
   ${r.unsaved ? '<p role="status">Браузер заблокировал сохранение прогресса.</p>':''}
-  <div class="actions">${planRound(settings,()=>0.5).picked ? '<button class="primary" data-action="start">Сыграть ещё</button>' : ''}<a class="secondary" href="#setup">Настроить раунд</a></div></section>
+  <div class="actions">${planRound(settings,()=>0.5).picked ? '<button class="primary" data-action="start">Сыграть ещё</button>' : ''}<a class="secondary" href="#setup">Настроить раунд</a></div>${resultShareControls()}</section>
   ${r.score < 10 ? `<section class="panel"><h2>Разбор ошибок</h2>${mistakeList(r.review)}</section>` : ''}</div>`;
 }
 
@@ -1102,9 +1148,14 @@ function showProgress() {
   const average = progress.length ? (progress.reduce((sum,r)=>sum+r.score,0)/progress.length)
     .toLocaleString('ru-RU',{maximumFractionDigits:1}) : '—';
   const history = progress.slice(-10).reverse();
+  const awards = badgeStats(progress);
   app.innerHTML = `<div class="progress journal-progress"><div class="section-title"><h1>Мой прогресс</h1></div><section class="panel"><h2>Уровень ${playerLevel(progress)} / 150</h2>${levelMeter(playerLevel(progress))}${displayTitle(playerLevel(progress))}
   <div class="stats"><div><strong>${progress.length}</strong>Завершено раундов</div><div><strong>${average}</strong>В среднем из 10</div><div><strong>${best}/10</strong>Лучший результат</div><div><strong>${numDays(stats.current)}</strong>Текущая серия · рекорд ${numDays(stats.best)}</div></div>
-  </section><section class="panel"><h2>Достижения</h2><div class="awards">${badges.map(([icon,name,rule,check])=> `<article class="award ${check(progress)?'':'locked'}"><span class="symbol" aria-hidden="true">${icon}</span><strong>${name}</strong><p class="meta">${rule}</p><small>${check(progress)?'Получена':'Не получена'}</small></article>`).join('')}</div></section>
+  </section><section class="panel"><h2>Достижения</h2><p class="meta">Получено ${earned(awards)} из ${badges.length}</p>
+  ${badgeGroups.map(([group,items])=>`<h3 class="award-group-title">${group}</h3><div class="awards">${items.map(([icon,name,rule,check])=>{
+    const unlocked = check(awards);
+    return `<article class="award ${unlocked ? '' : 'locked'}"><span class="symbol" aria-hidden="true">${icon}</span><strong>${name}</strong><p class="meta">${rule}</p><small>${unlocked ? 'Получена' : 'Не получена'}</small></article>`;
+  }).join('')}</div>`).join('')}</section>
   <section class="panel"><h2>Последние раунды</h2>${history.length ? '<ul class="history">'+history.map(r=>'<li><strong>'+r.score+'/10</strong> · '+(r.dailyTitle || description(r))+' · '+r.date+'</li>').join('')+'</ul>' : '<p>Здесь появятся результаты после первого раунда.</p>'}</section>
   </div>`;
 }
@@ -1251,26 +1302,15 @@ app.addEventListener('click', async event => {
     else document.querySelector('#install-status').textContent = 'Для установки воспользуйтесь меню браузера.';
     return;
   }
-  if (button.dataset.shareDay) {
-    const edition = challenge(Number(button.dataset.shareDay));
-    const shareText = `Хронограф · ${edition.title}\n${shortDailyDate(edition.day)} · ${button.dataset.score}/10`;
+  if (button.dataset.exportResult && displayedResultCard) {
     const status = app.querySelector('#share-status');
+    const action = button.dataset.exportResult;
+    button.disabled = true;
     try {
-      if (navigator.share) await navigator.share({text:shareText});
-      else {
-        await navigator.clipboard.writeText(shareText);
-        status.textContent='Результат скопирован.';
-      }
-    } catch (error) {
-      if (error.name==='AbortError') return;
-      const field = document.createElement('textarea');
-      field.value=shareText;
-      field.setAttribute('readonly','');
-      field.setAttribute('aria-label','Текст результата');
-      status.replaceChildren(field);
-      field.select();
-      if (document.execCommand('copy')) status.textContent='Результат скопирован.';
-    }
+      status.textContent = await exportResultCard(displayedResultCard,action);
+    } catch {
+      status.textContent = action==='copy' ? 'Не удалось скопировать. Попробуйте «Поделиться PNG».' : 'Не удалось передать карточку.';
+    } finally { button.disabled = false; }
     return;
   }
   if (button.dataset.issueDay || button.dataset.action==='today') {
@@ -1306,7 +1346,7 @@ app.addEventListener('click', async event => {
     return;
   }
   if (button.dataset.action === 'play-experiment' && experiment) {
-    start(null,experiment);
+    start(null,{...experiment,experiment:true});
     return;
   }
   if (button.dataset.action === 'start') {start(); return;}
