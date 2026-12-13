@@ -296,7 +296,7 @@
       "originalSha256": "e28e114a8161c1c69be5d628d43e27d0c8ab355694fac5c0fcc87648b99c0006",
       "rights": "CC0",
       "checked": "2026-12-13",
-      "caption": "Рукоять опахала с Таити, родины Тупаиа. XVIII век",
+      "caption": "Рукоять опахала с Таити, XVIII век",
       "question": null,
       "sha256": "2adb8cb214722c43c3955e93ec67f4c8de273118101ba177ffac181a1aad4e9a"
     },
@@ -1748,7 +1748,7 @@
       "originalSha256": "8b1c22d1ae773a0222a5797dc5304cea4c6772b31f53337e1892140732a814af",
       "rights": "CC0",
       "checked": "2026-12-13",
-      "caption": "Нефритовый буйвол эпохи Шан",
+      "caption": "Фигурка буйвола эпохи Шан",
       "question": "early:shang-bones",
       "sha256": "e3ad232ac0c61d07b9488039ebd0799c728148497835c67f75aae49cb9c27abb"
     },
@@ -1822,6 +1822,114 @@
         45.77
       ],
       "sha256": "873d9a598ec9292017c454e41d0454bf6fa0868800da6272a09a011e9f268df0",
+      "checked": "2026-12-13"
+    },
+    "pugachev-uprising": {
+      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "rights": "Public Domain",
+      "question": null,
+      "caption": "Уральск и Оренбург на реке Урал, которая прежде называлась Яиком",
+      "coords": [
+        51.37,
+        51.23
+      ],
+      "sha256": "8a4df7a1dcbc6722f7fb113b4c9bc5d8654d62bea294755c0bb2b9427a311d1b",
+      "checked": "2026-12-13"
+    },
+    "britain-rome": {
+      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "rights": "Public Domain",
+      "question": "edition:brit-channel",
+      "caption": "Переправа через пролив из Галлии в Британию. Направление условное.",
+      "coords": [
+        0,
+        50.5
+      ],
+      "sha256": "65c65069e601e679f9ee95849433c447b00e1b85236b6f965087cfc10e84088a",
+      "checked": "2026-12-13"
+    },
+    "old-prussians": {
+      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "rights": "Public Domain",
+      "question": null,
+      "caption": "Земли древних пруссов на юго-востоке Балтики. Отмечен район Трусо.",
+      "coords": [
+        20.5,
+        54.8
+      ],
+      "sha256": "33dd0570f49b817eaf0fbf409c6e3af0a96c27eb27fef97c760e3b37b75dfacc",
+      "checked": "2026-12-13"
+    },
+    "lublin-union": {
+      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "rights": "Public Domain",
+      "question": "edition:lublin-shared",
+      "caption": "Люблин между Краковом и Вильной. Государственные границы не показаны.",
+      "coords": [
+        21.8,
+        52.6
+      ],
+      "sha256": "57192d25662db3f4000d3aec8d49241b486bc61a2e7d68533bca357b8f73d778",
+      "checked": "2026-12-13"
+    },
+    "meiji-life": {
+      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "rights": "Public Domain",
+      "question": null,
+      "caption": "Иокогама на берегу Токийского залива. Здесь работал фотограф Феличе Беато.",
+      "coords": [
+        139.5,
+        35.6
+      ],
+      "sha256": "926397848ddeea8e44a725fb6dc960ef858d35b44fc424612caf44dfd3d9b2de",
+      "checked": "2026-12-13"
+    },
+    "crimean-shores": {
+      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "rights": "Public Domain",
+      "question": "edition:cw-calendar",
+      "caption": "Петропавловск на тихоокеанском побережье Камчатки.",
+      "coords": [
+        158,
+        54
+      ],
+      "sha256": "0232f8473a1bfe760477d84ed0dce801e88863de35587d510e6bc5ae04aa85a7",
+      "checked": "2026-12-13"
+    },
+    "westphalia-lives": {
+      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "rights": "Public Domain",
+      "question": null,
+      "caption": "Четыре города, где мир закрепил равенство католиков и лютеран в управлении.",
+      "coords": [
+        10,
+        48.2
+      ],
+      "sha256": "b844f3658583d5f075a4144b0f3c9a4ad92b2355c9490914aea98f452e331a0b",
+      "checked": "2026-12-13"
+    },
+    "catherine-diplomacy": {
+      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "rights": "Public Domain",
+      "question": "edition:catherine-diplomacy-2",
+      "caption": "Путь из Чёрного моря через Босфор, Мраморное море и Дарданеллы.",
+      "coords": [
+        28.5,
+        40.5
+      ],
+      "sha256": "a1d31ec883700adcfa14df6d35a032374634c24858a4913e264bc6d8b3fb0e35",
+      "checked": "2026-12-13"
+    },
+    "huns-steppe": {
+      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "rights": "Public Domain",
+      "question": null,
+      "caption": "Дунай связывал Венгерскую равнину с римскими провинциями и Чёрным морем.",
+      "coords": [
+        19,
+        47.5
+      ],
+      "sha256": "ec99024527f32601e5ab3d54f8713983ea6181fa7323a4272a3db21b3a6826f8",
       "checked": "2026-12-13"
     }
   },
