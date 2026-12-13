@@ -238,6 +238,35 @@ function pickRound(candidates, random=Math.random, priority=()=>0) {
   return picked;
 }
 
+// A shared explanation can give away a later answer. Keep the requested
+// difficulty and person quotas when choosing among questions on the same event.
+function distinctNotes(groups, horizon, random) {
+  const counts=new Map();
+  let prioritize=false;
+  for (const {pool} of groups) for (const q of pool) {
+    const count=(counts.get(q.explanation)||0)+1;
+    counts.set(q.explanation,count);
+    if (count>=horizon && horizon>1) prioritize=true;
+  }
+  const picked=[[],[],[]],seen=new Set();
+  for (const {pool,count,index} of groups.filter(g=>g.count).sort((a,b)=>
+    (a.pool.length-a.count)-(b.pool.length-b.count))) {
+    const choices=shuffle(pool,random);
+    // Spread multiple questions on the same event across the remaining rounds.
+    if (prioritize) choices.sort((a,b)=>Number(counts.get(b.explanation)>=horizon)-
+      Number(counts.get(a.explanation)>=horizon));
+    let left=count;
+    for (const q of choices) {
+      if (seen.has(q.explanation)) continue;
+      seen.add(q.explanation);
+      picked[index].push(q);
+      if (!--left) break;
+    }
+    if (left) return null;
+  }
+  return picked.map(group=>shuffle(group,random));
+}
+
 function pickEpochRound(candidates, random) {
   const groups = mix.map(([difficulty])=>candidates.filter(q=>q.difficulty===difficulty));
   const quotas = mix.map(([, count])=>count);
@@ -264,13 +293,15 @@ function pickEpochRound(candidates, random) {
       if (needed.reduce((sum,count)=>sum+count,0) <= (horizon-1)*PERSON_LIMIT) allocations.push(named);
     }
     if (!allocations.length) continue;
-    const named = allocations[Math.floor(random()*allocations.length)];
-    const chosen = groups.map((_,i)=>shuffle([
-      ...shuffle(people[i],random).slice(0,named[i]),
-      ...shuffle(others[i],random).slice(0,counts[i]-named[i]),
-      ...(i===2 && dateNow ? shuffle(dates,random).slice(0,1) : [])
-    ],random));
-    return roundOrder.map(level=>chosen[mix.findIndex(([difficulty])=>difficulty===level)].pop());
+    for (const named of shuffle(allocations,random)) {
+      const pools=groups.flatMap((_,index)=>[
+        {index,pool:people[index],count:named[index]},
+        {index,pool:others[index],count:counts[index]-named[index]}
+      ]);
+      if (dateNow) pools.push({index:2,pool:dates,count:1});
+      const chosen=distinctNotes(pools,horizon,random);
+      if (chosen) return roundOrder.map(level=>chosen[mix.findIndex(([difficulty])=>difficulty===level)].pop());
+    }
   }
   return null;
 }
@@ -284,7 +315,8 @@ function replacements(s,q) {
   return freshQuestions(s.candidates).filter(other=>other.difficulty===q.difficulty && (!other.personQuestion || people<PERSON_LIMIT) &&
     (!s.priority || s.priority(other)<=s.priority(q)) && (!other.dateQuestion || !s.dateShown) &&
     (q.epoch ? true : s.settings.topic!=='all' && (!s.priority || s.priority(q)===0) ? [].concat(s.settings.topic).some(topic=>inTopic(q.event,topic) && inTopic(other.event,topic)) : other.event.topic===q.event.topic) &&
-    !s.seen.has(other.event.id) && !s.questions.some(item=>questionIdentity(item)===questionIdentity(other)));
+    !s.seen.has(other.event.id) && !s.questions.some(item=>questionIdentity(item)===questionIdentity(other) ||
+      (q.epoch && item.explanation===other.explanation)));
 }
 
 const dayMs = 86400000;
@@ -1342,7 +1374,8 @@ function prepareFeed({rows,archive,editions}) {
       lastDailyDay=firstDailyDay+days.length-1;
       pendingFeed=null;
     };
-    if (!session && ['home','archive','progress','mistakes','favorites'].includes(renderedPage)) render();
+    if (!session && (['home','archive','progress','mistakes','favorites'].includes(renderedPage) ||
+        /^daily-review-\d+$/.test(renderedPage))) render();
     else if (!session && renderedPage==='settings') pendingFeed();
   };
 }
@@ -1371,7 +1404,13 @@ function go(page) {
 function render() {
   if (artViewer.open) artViewer.close();
   questionActions=[];
-  const page = location.hash.slice(1) || 'home';
+  let page = location.hash.slice(1) || 'home';
+  // A reload loses the transient round or result. The home screen must
+  // still receive the restored calendar and the Moscow midnight refresh.
+  if ((page==='result' && !result) || (page==='round' && !session)) {
+    page='home';
+    history.replaceState(history.state,'','#home');
+  }
   if (!session && page!=='result') pendingFeed?.();
   if (page === 'archive' && renderedPage && !['archive','round','result'].includes(renderedPage) && !renderedPage.startsWith('daily-review-')) {
     archiveReturnPage = renderedPage;

@@ -17,9 +17,11 @@ vm.runInContext(app.slice(0, app.indexOf('const MAX_LEVEL')) +
   app.slice(app.indexOf('function periodBounds'), app.indexOf('function streak')), runtime);
 assert.equal(vm.runInContext('settings.epoch', runtime), 'all');
 if (process.argv.includes('--daily')) {
-  const checked = vm.runInContext(`(() => {
-    let checked = 0;
+  const {checked,sharedNotes} = vm.runInContext(`(() => {
+    let checked = 0, sharedNotes=0;
     for (const daily of themedEditions) {
+      if (new Set(daily.questions.map(q=>q.explanation)).size!==daily.questions.length)
+        sharedNotes++;
       const seen = new Set(daily.fixed.map(q=>q.event.id));
       for (const q of daily.questions) questionHistory.set(q.identity,dayNumber());
       for (const [index,question] of daily.fixed.entries()) {
@@ -31,14 +33,15 @@ if (process.argv.includes('--daily')) {
         checked++;
       }
     }
-    return checked;
+    return {checked,sharedNotes};
   })()`, runtime);
   assert.equal(checked,vm.runInContext('themedEditions.length',runtime)*10);
-  console.log({dailyQuestionsWithReplacements:checked});
+  console.log({dailyQuestionsWithReplacements:checked,daysWithSharedNotes:sharedNotes});
   process.exit(0);
 }
-const results = vm.runInContext(`(() => {
+const {results,repeatedNotes} = vm.runInContext(`(() => {
   const results = [];
+  let repeatedNotes=0;
   for (const [epoch, region, topic] of [
     ...(testAllEpochs ? ['classic','postclassic','modern','late'] : ['classic']).flatMap(epoch =>
       Object.keys(epochRegions[epoch]).filter(region => region !== 'all').flatMap(region =>
@@ -57,15 +60,16 @@ const results = vm.runInContext(`(() => {
           q.epoch !== epoch || region !== 'all' && !q.regions.includes(region) ||
           !topic.split('+').some(tag=>q.tags.includes(tag)) || q.difficulty !== roundOrder[i] ||
           questionHistory.has(q.identity))) throw Error('Invalid round ' + [epoch, region, topic]);
+        if (new Set(picked.map(q=>q.explanation)).size!==picked.length) repeatedNotes++;
         for (const q of picked) questionHistory.set(q.identity, dayNumber());
       }
       if (completed === 7) passed++;
     }
     results.push({epoch, region, topic, passed});
   }
-  return results;
+  return {results,repeatedNotes};
 })()`, runtime);
 const failures = results.filter(row => row.passed !== 100);
 if (failures.length) console.table(failures);
-console.log({passing: results.length - failures.length, pools: results.length, trialsPerPool: 100});
-if (failures.length) process.exitCode = 1;
+console.log({repeatedNotes,passing: results.length - failures.length, pools: results.length, trialsPerPool: 100});
+if (failures.length || repeatedNotes) process.exitCode = 1;

@@ -10,7 +10,7 @@
       text(hint) && text(note) && link(url));
     return {id,level};
   }
-  function validate(pack) {
+  function validate(pack,split=false) {
     const {format,rows,archive,editions}=pack;
     requireValid(format===1 && [rows,archive,editions].every(Array.isArray) && rows.length && editions.length);
     const bank=new Map();
@@ -26,8 +26,8 @@
       requireValid(v && text(v.caption) && typeof v.source==='string' &&
         ((v.rights==='CC0' && /^https:\/\/www\.metmuseum\.org\/art\/collection\/search\/[0-9]+$/.test(v.source)) ||
          (v.rights==='Public Domain' && v.source==='https://www.naturalearthdata.com/about/terms-of-use/')));
-      requireValid(typeof v.data==='string' && v.data.length<700000 && /^UklGR[A-Za-z0-9+/]+={0,2}$/.test(v.data) &&
-        v.data.slice(11,16)==='XRUJQ' && (i%2 ? text(v.question) &&
+      requireValid((split ? validHash(v.data) : typeof v.data==='string' && v.data.length<700000 && /^UklGR[A-Za-z0-9+/]+={0,2}$/.test(v.data) &&
+        v.data.slice(11,16)==='XRUJQ') && (i%2 ? text(v.question) &&
           e.questions.some(q=>(typeof q==='string'?q:q[0])===v.question) : v.question===null));
       requireValid([e.id,e.title,e.epoch,e.region,e.fact].every(text) && link(e.source) &&
         !ids.has(e.id) && (!e.art || e.art==='hero') && (!e.subtitle || text(e.subtitle)) &&
@@ -49,8 +49,34 @@
     }
     return pack;
   }
-  if (typeof module!=='undefined') {module.exports=validate;return;}
-  async function storage(value) {
+  const maxBytes=16*1024*1024;
+  const validHash=s=>typeof s==='string' && /^[a-f0-9]{64}$/.test(s);
+  function applyPatch(bytes,patch) {
+    // Work on an isolated copy. No change reaches the app or the saved pack
+    // before hash, schema and calendar compatibility checks have all passed.
+    const pack=parse(bytes);
+    requireValid(patch.format===1 && Array.isArray(patch.changes));
+    for (const [path,value] of patch.changes) {
+      requireValid(Array.isArray(path) && path.length>=1 && path.length<=8 && (path.length>1 || Array.isArray(value)) &&
+        ['rows','archive','editions'].includes(path[0]));
+      let node=pack;
+      for (const [i,key] of path.entries()) {
+        const last=i===path.length-1;
+        if (Array.isArray(node)) {
+          requireValid(Number.isInteger(key) && key>=0 && key<node.length+(last?1:0));
+        } else {
+          requireValid(node && typeof node==='object' && typeof key==='string' &&
+            key!=='__proto__' && key!=='constructor' && key!=='prototype' && Object.hasOwn(node,key));
+        }
+        if (last) node[key]=value;
+        else node=node[key];
+      }
+    }
+    const result=new TextEncoder().encode(JSON.stringify(pack));
+    requireValid(result.byteLength<=maxBytes);
+    return result.buffer;
+  }
+  async function storage(value,images) {
     const db=await new Promise((resolve,reject)=>{
       const req=indexedDB.open('chronograph-content',1);
       req.onupgradeneeded=()=>req.result.createObjectStore('packs');
@@ -62,6 +88,25 @@
         const tx=db.transaction('packs',value?'readwrite':'readonly');
         const store=tx.objectStore('packs');
         const read=store.get('current');
+        // Commit the new text and the matching image set in one transaction.
+        // Leave unchanged image records alone and discard retired versions.
+        if (value) {
+          const keys=store.getAllKeys();
+          keys.onsuccess=()=>{
+            for (const id of keys.result)
+              if (id!=='current' && !images.has(id)) store.delete(id);
+            for (const [id,asset] of images)
+              if (!asset.stored) store.put(asset.bytes,id);
+          };
+        } else if (images) {
+          const cursor=store.openCursor();
+          cursor.onsuccess=()=>{
+            const entry=cursor.result;
+            if (!entry) return;
+            if (validHash(entry.key)) images.set(entry.key,{bytes:entry.value,stored:true});
+            entry.continue();
+          };
+        }
         read.onsuccess=()=>{
           if (value) {
             if (read.result?.version>value.version) tx.abort();
@@ -74,6 +119,7 @@
     } finally {db.close();}
   }
   const parse=bytes=>JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+  if (typeof module!=='undefined') {module.exports=validate;module.exports.applyPatch=applyPatch;return;}
   async function download(url,limit) {
     const controller=new AbortController();
     const timer=setTimeout(()=>controller.abort(),30000);
@@ -94,23 +140,108 @@
   }
   function manifest(m) {
     requireValid(m.format===1 && Number.isSafeInteger(m.version) && m.version>0 &&
-      typeof m.sha256==='string' && /^[a-f0-9]{64}$/.test(m.sha256));
+      validHash(m.sha256));
   }
-  async function decode(m) {
+  async function hash(bytes) {
+    const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+    return Array.from(digest,x=>x.toString(16).padStart(2,'0')).join('');
+  }
+  const imageLimit=525000;
+  function encodeImage(buffer) {
+    const bytes=new Uint8Array(buffer);
+    let s='';
+    for (let i=0;i<bytes.length;i+=16384)
+      s+=String.fromCharCode(...bytes.subarray(i,i+16384));
+    return btoa(s);
+  }
+  function bundled() {
+    const {epochRows:rows,thematicArchive:archive,thematicEditions:editions}=window;
+    return {format:1,rows,archive,editions};
+  }
+  // Normalize both the APK and a 1.2.44 cache to the same patch base without
+  // modifying the arrays used by the current round.
+  async function separate(pack,images) {
+    const convert=async day=>{
+      const bytes=Uint8Array.from(atob(day.visual.data),c=>c.charCodeAt(0)).buffer;
+      const id=await hash(bytes);
+      if (!images.has(id)) images.set(id,{bytes});
+      return {...day,visual:{...day.visual,data:id}};
+    };
+    const archive=await Promise.all(pack.archive.map(convert));
+    const editions=await Promise.all(pack.editions.map(convert));
+    return new TextEncoder().encode(JSON.stringify({...pack,archive,editions})).buffer;
+  }
+  async function verified(m) {
     manifest(m);
-    const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',m.bytes));
-    requireValid(Array.from(digest,x=>x.toString(16).padStart(2,'0')).join('')===m.sha256);
-    return validate(parse(m.bytes));
+    requireValid(m.bytes.byteLength<=maxBytes && await hash(m.bytes)===m.sha256);
+    return validate(parse(m.bytes),m.split===true);
+  }
+  async function hydrate(pack,images,root) {
+    const days=pack.archive.concat(pack.editions);
+    const used=new Set(days.map(day=>day.visual.data));
+    for (const id of images.keys()) if (!used.has(id)) images.delete(id);
+    const queue=[...used];
+    let size=0;
+    async function worker(){
+      while (queue.length) {
+        const id=queue.pop();
+        let asset=images.get(id);
+        if (!asset || asset.bytes.byteLength>imageLimit || await hash(asset.bytes)!==id) {
+          requireValid(root);
+          const bytes=await download(root+id+'.webp',imageLimit);
+          requireValid(await hash(bytes)===id);
+          asset={bytes};
+          images.set(id,asset);
+        }
+        size+=asset.bytes.byteLength;
+        requireValid(size<=64*1024*1024);
+      }
+    }
+    await Promise.all([worker(),worker(),worker()]);
+    for (const day of days) day.visual.data=encodeImage(images.get(day.visual.data).bytes);
+    return validate(pack);
   }
   window.createQuizFeed=(root,prepare,status)=>{
     let version=0,busy=false,lastCheck=0;
-    const restore=storage().then(async cached=>{
+    async function update(m,split) {
+      const images=new Map();
+      const saved=version ? await storage(undefined,images) : null;
+      let base=saved;
+      if (!saved || split!==!!saved.split) {
+        const source=saved && !saved.split ? await verified(saved) : bundled();
+        const bytes=split ? await separate(source,images) :
+          new TextEncoder().encode(JSON.stringify(source)).buffer;
+        base={bytes,sha256:await hash(bytes)};
+      }
+      const cached={format:1,version:m.version,sha256:m.sha256,split};
+      let data;
+      if (base.sha256===m.sha256 && await hash(base.bytes)===m.sha256) cached.bytes=base.bytes;
+      const patch=Array.isArray(m.patches) && m.patches.find(p=>p?.from===base.sha256);
+      if (!cached.bytes && patch && validHash(patch.sha256) &&
+          Number.isSafeInteger(patch.size) && patch.size>0 && patch.size<maxBytes) {
+        try {
+          const delta=await download(root+patch.sha256+'.json',patch.size);
+          requireValid(delta.byteLength===patch.size && await hash(delta)===patch.sha256);
+          cached.bytes=applyPatch(base.bytes,parse(delta));
+          data=await verified(cached);
+        } catch { delete cached.bytes; }
+      }
+      if (!cached.bytes) cached.bytes=await download(root+m.sha256+'.json',maxBytes);
+      data=data || await verified(cached);
+      if (split) await hydrate(data,images,root);
+      else images.clear();
+      return {cached,images,install:prepare(data)};
+    }
+    const restore=(async()=>{
+      const images=new Map();
+      const cached=await storage(undefined,images);
       if (!cached) return;
-      const install=prepare(await decode(cached));
-      install();
+      const data=await verified(cached);
+      if (cached.split) await hydrate(data,images);
+      prepare(data)();
       version=cached.version;
       status('Загружены сохранённые вопросы.');
-    }).catch(()=>status('Используются вопросы из приложения.'));
+    })().catch(()=>status('Используются вопросы из приложения.'));
     return async function check(manual=false) {
       if (busy || (!manual && Date.now()-lastCheck<3600000)) return;
       busy=true;
@@ -118,12 +249,12 @@
       try {
         await restore;
         status('Проверяем обновления…');
-        const m=parse(await download(root+'latest.json',2048));
+        const latest=parse(await download(root+'latest.json',2048));
+        const m=latest.split || latest;
         manifest(m);
         if (m.version<=version) return status('У вас последняя версия вопросов.');
-        const cached={...m,bytes:await download(root+m.sha256+'.json',16*1024*1024)};
-        const install=prepare(await decode(cached));
-        await storage(cached);
+        const {cached,images,install}=await update(m,!!latest.split);
+        await storage(cached,images);
         install();
         version=m.version;
         status('Вопросы обновлены.');

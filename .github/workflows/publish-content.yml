@@ -17,19 +17,36 @@ jobs:
           node content/build-thematic-editions.cjs
           node content/check-classic-play.cjs --daily
           node content/check-classic-play.cjs --all
-          node content/build-feed.cjs "$RUNNER_TEMP/feed/v1" "$GITHUB_RUN_ID"
-      - name: Опубликовать только JSON
+          node content/check-feed.cjs
+          node content/check-feed-build.cjs
+          node content/check-random-play.cjs
+          node content/audit-bank.cjs
+      - name: Опубликовать вопросы и иллюстрации
         run: |
           set -euo pipefail
           ref=refs/heads/quiz-content
           previous=$(git ls-remote --heads origin "$ref")
           parents=()
+          bases=()
+          legacy=()
           if [[ -n "$previous" ]]; then
-            git fetch --depth=1 origin "$ref"
+            git fetch --depth=5 origin "$ref"
             parents=(-p "$(git rev-parse FETCH_HEAD)")
-            last=$(git show FETCH_HEAD:v1/latest.json | jq -er .version)
+            dir="$RUNNER_TEMP/legacy"
+            mkdir -p "$dir"
+            git show FETCH_HEAD:v1/latest.json > "$dir/latest.json"
+            last=$(jq -er '.split.version // .version' "$dir/latest.json")
+            full=$(jq -er '.sha256 | select(test("^[a-f0-9]{64}$"))' "$dir/latest.json")
+            git show "FETCH_HEAD:v1/$full.json" > "$dir/$full.json"
+            legacy=(--legacy-dir "$dir")
             (( GITHUB_RUN_ID > last ))
+            for rev in $(git rev-list --max-count=5 FETCH_HEAD); do
+              sha=$(git show "$rev:v1/latest.json" | jq -er '(.split.sha256 // .sha256) | select(test("^[a-f0-9]{64}$"))')
+              git show "$rev:v1/$sha.json" > "$RUNNER_TEMP/$sha.json"
+              bases+=("$RUNNER_TEMP/$sha.json")
+            done
           fi
+          node content/build-feed.cjs "$RUNNER_TEMP/feed/v1" "$GITHUB_RUN_ID" "${legacy[@]}" "${bases[@]}"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           export GIT_INDEX_FILE="$RUNNER_TEMP/content-index"

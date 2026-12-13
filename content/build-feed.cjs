@@ -1,17 +1,87 @@
 'use strict';
-const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const fs=require('node:fs'),path=require('node:path');
+const {hash,makePatch}=require('./feed-patch.cjs');
 const validate=require('../web/content-feed.js');
-const dir=process.argv[2],version=Number(process.argv[3]);
-if (!dir || !Number.isSafeInteger(version) || version<=0) throw Error('Usage: node content/build-feed.cjs DIRECTORY VERSION');
-global.window={};
-require('../web/epoch-bank.js');
-require('../web/thematic-editions.js');
-const {epochRows:rows,thematicArchive:archive,thematicEditions:editions}=window;
-require("./check-art.cjs")(archive.concat(editions),true);
-const bytes=Buffer.from(JSON.stringify(validate({format:1,rows,archive,editions})));
-if (bytes.length>16*1024*1024) throw Error('Package exceeds 16 MiB');
-const sha256=crypto.createHash('sha256').update(bytes).digest('hex');
-fs.mkdirSync(dir,{recursive:true});
-fs.writeFileSync(path.join(dir,sha256+'.json'),bytes);
-fs.writeFileSync(path.join(dir,'latest.json'),JSON.stringify({format:1,version,sha256}));
-console.log({version,questions:rows.length,days:archive.length+editions.length,bytes:bytes.length,sha256});
+const limit=16*1024*1024;
+const encode=value=>Buffer.from(JSON.stringify(value));
+const isHash=s=>typeof s==='string' && /^[a-f0-9]{64}$/.test(s);
+
+// Normalize a previous monolithic snapshot or write the current image files.
+// Substituting just data preserves field order for reproducible patch hashes.
+function splitPack(pack,write) {
+  function convert(day) {
+    const data=day.visual.data;
+    if (isHash(data)) return day;
+    const bytes=Buffer.from(data,'base64'),id=hash(bytes);
+    if (write) write(id+'.webp',bytes);
+    return {...day,visual:{...day.visual,data:id}};
+  }
+  return {...pack,archive:pack.archive.map(convert),editions:pack.editions.map(convert)};
+}
+function build(pack,dir,version,bases=[],legacyDir) {
+  if (!dir || !Number.isSafeInteger(version) || version<=0) throw Error('Invalid output or version');
+  fs.mkdirSync(dir,{recursive:true});
+  const write=(name,bytes)=>fs.writeFileSync(path.join(dir,name),bytes);
+  const bytes=encode(validate(pack));
+  let legacy;
+  if (bytes.length<=limit) {
+    legacy={format:1,version,sha256:hash(bytes)};
+    write(legacy.sha256+'.json',bytes);
+  } else {
+    // Older clients cannot read the split format. Keep their last compatible
+    // file and version reachable, including for a freshly installed APK.
+    if (!legacyDir) throw Error('Provide --legacy-dir with the previous v1 release');
+    const old=JSON.parse(fs.readFileSync(path.join(legacyDir,'latest.json')));
+    if (old.format!==1 || !isHash(old.sha256) || !Number.isSafeInteger(old.version) ||
+        old.version<=0 || old.version>=version) throw Error('Invalid previous version');
+    const previous=fs.readFileSync(path.join(legacyDir,old.sha256+'.json'));
+    if (previous.length>limit || hash(previous)!==old.sha256) throw Error('Invalid legacy snapshot');
+    validate(JSON.parse(previous));
+    legacy={format:1,version:old.version,sha256:old.sha256};
+    write(old.sha256+'.json',previous);
+    console.warn('1.2.44 retains content version',old.version);
+  }
+  const images=new Set();
+  let total=0;
+  const split=validate(splitPack(pack,(name,data)=>{
+    if (images.has(name)) return;
+    images.add(name);
+    total+=data.length;
+    if (total>64*1024*1024) throw Error('Image cache exceeds 64 MiB');
+    write(name,data);
+  }),true);
+  const text=encode(split),sha256=hash(text);
+  if (text.length>limit) throw Error('Text alone exceeds 16 MiB');
+  write(sha256+'.json',text);
+  const patches=[];
+  for (const filename of bases.slice(0,5)) {
+    const old=validate(splitPack(JSON.parse(fs.readFileSync(filename))),true);
+    const previous=encode(old),from=hash(previous);
+    if (from===sha256 || patches.some(p=>p.from===from)) continue;
+    const delta=makePatch(old,split);
+    if (delta.length>=text.length) continue;
+    const rebuilt=validate.applyPatch(previous,JSON.parse(delta));
+    if (hash(Buffer.from(rebuilt))!==sha256) throw Error('Patch verification failed');
+    const patch={from,sha256:hash(delta),size:delta.length};
+    write(patch.sha256+'.json',delta);
+    patches.push(patch);
+  }
+  const manifest={...legacy,split:{format:1,version,sha256,patches}};
+  const json=encode(manifest);
+  if (json.length>2048) throw Error('Manifest exceeds 2 KiB');
+  write('latest.json',json);
+  console.log({version,questions:pack.rows.length,days:pack.archive.length+pack.editions.length,
+    fullBytes:bytes.length,textBytes:text.length,sha256,patches});
+  return manifest;
+}
+module.exports={build,splitPack};
+if (require.main===module) {
+  const [dir,v,...args]=process.argv.slice(2);
+  const previous=args[0]==='--legacy-dir' ? args.splice(0,2)[1] : undefined;
+  global.window={};
+  require('../web/epoch-bank.js');
+  require('../web/thematic-editions.js');
+  const {epochRows:rows,thematicArchive:archive,thematicEditions:editions}=window;
+  require('./check-art.cjs')(archive.concat(editions),true);
+  build({format:1,rows,archive,editions},dir,Number(v),args,previous);
+}
