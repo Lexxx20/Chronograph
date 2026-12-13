@@ -1815,143 +1815,58 @@
   },
   "interface": {
     "all.jpg": {
-      "id": "437853",
-      "source": "https://www.metmuseum.org/art/collection/search/437853",
-      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/437853/799790/main-image",
-      "title": "Joseph Mallord William Turner - Venice, from the Porch of Madonna della Salute",
-      "originalSha256": "fdf3ef0ed2645b238a79cd268b801d9c8da1460c670f8f5a8f35ba977785b311",
-      "rights": "CC0",
+      "rights": "Project original",
+      "source": "v1.2.41:web/all.jpg",
       "checked": "2026-12-13",
-      "sha256": "1a6c7760cae778bd55d6e979bbf036c365cacd4c5966c9a49703e857ecd6a688"
+      "sha256": "1b2539f1336fefb795a2b05d27b78bdfec2cd7fa74c8eb16b761d778d043862c"
     },
     "state.jpg": {
-      "id": "468233",
-      "source": "https://www.metmuseum.org/art/collection/search/468233",
-      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/468233/2465675/main-image",
-      "title": "Julius Caesar (from the Heroes Tapestries) - South Netherlandish",
-      "originalSha256": "e2b5109891f3c94630010baac8a29b21ca55293f6b1ba67f2ea61f3f9189edf8",
-      "rights": "CC0",
+      "rights": "Project original",
+      "source": "v1.2.41:web/state.jpg",
       "checked": "2026-12-13",
-      "sha256": "f60452fb0bf54a458611c7b5df17f6cb5503c1d49c6ccf2b22194cf8516342ab"
+      "sha256": "32ad4f85d7d64e1674afc289a39476ccaedf81dc4592eaca172213fa20d5a5ab"
     },
     "war.jpg": {
-      "id": "187476",
-      "source": "https://www.metmuseum.org/art/collection/search/187476",
-      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/187476/478714/main-image",
-      "title": "Designed by Domenico Paradisi - The Crusaders Reach Jerusalem (from a set of Scenes from Gerusalemme Liberata) - Italian, Rome",
-      "originalSha256": "1f6026df81ae5cc2411dfa9096048a370a77b2568805995efbc707bb78918872",
-      "rights": "CC0",
+      "rights": "Project original",
+      "source": "v1.2.41:web/war.jpg",
       "checked": "2026-12-13",
-      "sha256": "69327f117c89a00dd3818e332b40ae43da434c3df78617f196a1ac9935f75209"
+      "sha256": "553b8461531d5c1c9c4fb897ffdcd2d221044cd7049328dee526a926cc4476ea"
     },
     "culture.jpg": {
-      "id": "435844",
-      "source": "https://www.metmuseum.org/art/collection/search/435844",
-      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/435844/1581937/main-image",
-      "title": "Caravaggio (Michelangelo Merisi) - The Musicians",
-      "originalSha256": "8c6ba6bcb4d1be0c4f662eb8ac9886751cebaa00850b46d147b806535422de11",
-      "rights": "CC0",
+      "rights": "Project original",
+      "source": "v1.2.41:web/culture.jpg",
       "checked": "2026-12-13",
-      "sha256": "aa177f7e2cc42d78b46ff8e5d849dd21210f431b11a50761d1a98ac22272b341"
+      "sha256": "ab41ecf4c5107bf7b0852612548fb446c522df4b6a343ab73ed58aef3f0f905a"
     },
     "trivia.jpg": {
-      "id": "435882",
-      "source": "https://www.metmuseum.org/art/collection/search/435882",
-      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/435882/796423/main-image",
-      "title": "Paul Cézanne - Still Life with Apples and a Pot of Primroses",
-      "originalSha256": "951557ec2f31254f80b837cc967cf5d1328b663fc437d20d20711744f70c07cd",
-      "rights": "CC0",
+      "rights": "Project original",
+      "source": "v1.2.41:web/trivia.jpg",
       "checked": "2026-12-13",
-      "sha256": "9fed91edb184aa893dbc55e8a143ffcfc32d86cf07625c3691cb6308c9fa7ae0"
+      "sha256": "3c93c805df2d2cc22a0d153d0b8356e4783c27b664dcec9735f625b5839142d8"
     },
     "discoveries.jpg": {
-      "id": "437854",
-      "source": "https://www.metmuseum.org/art/collection/search/437854",
-      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/437854/1685823/main-image",
-      "title": "Joseph Mallord William Turner - Whalers",
-      "originalSha256": "06d82b0f588aaf686f5319372fd7f9664846ed04f6987c1879e2739f641445c1",
-      "rights": "CC0",
+      "rights": "Project original",
+      "source": "v1.2.41:web/discoveries.jpg",
       "checked": "2026-12-13",
-      "sha256": "f85253685d77aff249bdf22885df39bc16d5b2954b00738b9231f23795301674"
+      "sha256": "053a02fadfed9e022e22a887ca8ed85d9267c874c5ce5ff6adafcc57d211b7d5"
     },
     "people.jpg": {
-      "id": "437869",
-      "source": "https://www.metmuseum.org/art/collection/search/437869",
-      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/437869/1763004/main-image",
-      "title": "Velázquez (Diego Rodríguez de Silva y Velázquez) - Juan de Pareja (ca. 1608–1670)",
-      "originalSha256": "7f9f0ea667da92f6563d415148df907c4cf030faa66067208fa6c21e05bff30d",
-      "rights": "CC0",
+      "rights": "Project original",
+      "source": "v1.2.41:web/people.jpg",
       "checked": "2026-12-13",
-      "sha256": "fc7135865eca1d2907554c9cf819f87b05ccc877805b5094f930500638f73e86"
+      "sha256": "6cdb1c5f4ef2fe30240f37b328f5b753d56311bb8ea925d9a35e177524991bac"
     },
     "hero.jpg": {
-      "id": "348233",
-      "source": "https://www.metmuseum.org/art/collection/search/348233",
-      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/348233/739751/main-image",
-      "title": "Willem van de Velde I - Dutch Ships on a Harbour",
-      "originalSha256": "2a612bdd8211bf724b4ff253123904cb9f7d665eac4bf44f7c001cad3e0821e2",
-      "rights": "CC0",
+      "rights": "Project original",
+      "source": "v1.2.41:web/hero.jpg",
       "checked": "2026-12-13",
-      "sha256": "4be261cb1f140bce627d7f66dc97922dc59efb431c7d8b260481671630b58869"
+      "sha256": "1b2539f1336fefb795a2b05d27b78bdfec2cd7fa74c8eb16b761d778d043862c"
     },
     "epoch-art.png": {
-      "tiles": [
-        {
-          "id": "336229",
-          "source": "https://www.metmuseum.org/art/collection/search/336229",
-          "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/336229/770808/main-image",
-          "title": "Albrecht Dürer - Saint Jerome in His Study",
-          "originalSha256": "2b9938901192682246f11b8260f12ebcdf6e9eb0120aee081f11978ba5f8d350",
-          "rights": "CC0",
-          "checked": "2026-12-13"
-        },
-        {
-          "id": "441357",
-          "source": "https://www.metmuseum.org/art/collection/search/441357",
-          "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/441357/1480063/main-image",
-          "title": "Adrien Dauzats - The Great Pyramid, Giza",
-          "originalSha256": "b4a2c48ef2048b533eb060f2b5f3ecc3a8ed6344bd8bfb668c732802f935ff68",
-          "rights": "CC0",
-          "checked": "2026-12-13"
-        },
-        {
-          "id": "358362",
-          "source": "https://www.metmuseum.org/art/collection/search/358362",
-          "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/358362/1639898/main-image",
-          "title": "Anonymous - The Colosseum, from &quot;Speculum Romanae Magnificentiae&quot;",
-          "originalSha256": "5a0fb46b36093e586a96e4e0015b310822686904008c0ebd03d626fde105fd35",
-          "rights": "CC0",
-          "checked": "2026-12-13"
-        },
-        {
-          "id": "45428",
-          "source": "https://www.metmuseum.org/art/collection/search/45428",
-          "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/45428/191371/main-image",
-          "title": "Illustrated Legends of the Kitano Tenjin Shrine (Kitano Tenjin engi emaki) - Japan - Kamakura period (1185–1333)",
-          "originalSha256": "bea7c546981a007fec69dc380a41a8ffec5455b712fee147945ffbc147e4f0b9",
-          "rights": "CC0",
-          "checked": "2026-12-13"
-        },
-        {
-          "id": "437853",
-          "source": "https://www.metmuseum.org/art/collection/search/437853",
-          "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/437853/799790/main-image",
-          "title": "Joseph Mallord William Turner - Venice, from the Porch of Madonna della Salute",
-          "originalSha256": "fdf3ef0ed2645b238a79cd268b801d9c8da1460c670f8f5a8f35ba977785b311",
-          "rights": "CC0",
-          "checked": "2026-12-13"
-        },
-        {
-          "id": "55340",
-          "source": "https://www.metmuseum.org/art/collection/search/55340",
-          "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/55340/147391/main-image",
-          "title": "Utagawa Kuniteru - Illustration of a Steam Locomotive Running on the Takanawa Railroad in Tokyo (Tōkyō takanawa tetsudō jōkisha sōkō no zu) - Japan - Meiji period (1868–1912)",
-          "originalSha256": "3489767227b3342a1a349c738f5197a64b11f5d01812ee0b962193100365eb1e",
-          "rights": "CC0",
-          "checked": "2026-12-13"
-        }
-      ],
-      "sha256": "f4885e148943c477386612f8e342b7925d97cbaa5279eda64c7dc189cb533166"
+      "rights": "Project original",
+      "source": "v1.2.41:web/epoch-art.png",
+      "checked": "2026-12-13",
+      "sha256": "1b529231d6fae9efca30bd69cf36d81f3f07996bb9d125de385f5a68a699087a"
     }
   }
 }

@@ -4,7 +4,9 @@
 
 ## Происхождение
 
-- [The Metropolitan Museum of Art, Open Access](https://www.metmuseum.org/about-the-met/policies-and-documents/open-access). Для музейных изображений проверены отметки Public Domain и Open Access на странице предмета и поле Is Public Domain в [официальном каталоге](https://github.com/metmuseum/openaccess). Изображения доступны на условиях [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Файл image указывает на предоставленное музеем изображение. В originalSha256 записана контрольная сумма исходного файла. Для приложения подготовлены компактные копии, для оформления также использованы фрагменты.
+- Восемь JPG и epoch-art.png для интерфейса созданы совместно с владельцем проекта. Он подтвердил происхождение 13 декабря 2026 года. В реестре записаны пути в версии 1.2.41 и контрольные суммы этих оригиналов. Декоративные обложки не заменяют иллюстрацию к вопросу или факту.
+
+- [The Metropolitan Museum of Art, Open Access](https://www.metmuseum.org/about-the-met/policies-and-documents/open-access). Для музейных изображений проверены отметки Public Domain и Open Access на странице предмета и поле Is Public Domain в [официальном каталоге](https://github.com/metmuseum/openaccess). Изображения доступны на условиях [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Файл image указывает на предоставленное музеем изображение. В originalSha256 записана контрольная сумма исходного файла. Для приложения подготовлены компактные копии.
 - [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/). Географические схемы созданы для проекта. Использованы контуры суши, озёр и рек из открытых данных Natural Earth 1:50m Physical, наборы land, lakes и rivers_lake_centerlines в общественном достоянии. Метка отмечает ориентировочное местоположение, современные очертания берегов даны без политических границ. Координаты указаны в порядке долгота, широта.
 
 ## Перед выпуском

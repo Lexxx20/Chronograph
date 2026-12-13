@@ -622,6 +622,8 @@ const dailyDate = (day,options)=>new Date(day*dayMs).toLocaleDateString('ru-RU',
 const shortDailyDate = day=>dailyDate(day,{day:'numeric',month:'long'});
 const dailyScope = daily=>[epochNames[daily.epoch],daily.region].join(' · ');
 const monthOf = day=>new Date(day*dayMs).toISOString().slice(0,7);
+const editionArt = daily=>daily.art==='hero' ? 'hero.jpg' :
+  ({early:'discoveries.jpg',classic:'state.jpg',postclassic:'culture.jpg',modern:'all.jpg',late:'war.jpg'})[daily.epoch];
 const artViewer=document.querySelector('#art-viewer');
 const enlarged=artViewer.querySelector('img');
 artViewer.querySelector('button').addEventListener('click',()=>artViewer.close());
@@ -654,6 +656,7 @@ function dailyCard(daily) {
       <h2 id="daily-title">${daily.title}</h2>
       ${daily.subtitle ? `<p class="issue-subtitle">${daily.subtitle}</p>` : ''}
       <p class="meta">${dailyScope(daily)}</p>
+      <img class="issue-illustration" src="${editionArt(daily)}" alt="">
       <button class="primary issue-action" data-play-day="${daily.day}">${completed?'Пройти ещё раз':'Играть'}<span aria-hidden="true">→</span></button>
       ${completed ? `<a class="source" href="#daily-review-${daily.day}">Открыть результат</a>` : ''}
     </div>
@@ -1042,7 +1045,7 @@ function home() {
   app.innerHTML = `<div class="edition-home">
     <section class="issue-intro" aria-labelledby="intro-title">
       <div class="intro-heading"><h1 id="intro-title">История каждый день</h1><a class="secondary intro-help" href="#help" aria-label="Справка: как играть">?</a></div>
-      <p>Один выпуск «Квиза Дня» расскажет, как викинги пересекали океан, а другой приведёт в мастерскую Бенджамина Франклина. В каждом выпуске десять вопросов на одну историческую тему. После последнего ответа откроется факт по теме дня.</p>
+      <p>Один выпуск «Квиза Дня» расскажет, как викинги пересекали океан, а другой приведёт в мастерскую Бенджамина Франклина. В каждом выпуске десять вопросов на одну историческую тему. После квиза откроется исторический факт по теме дня, который вам захочется пересказать.</p>
     </section>
     ${dateNavigation(day,today)}
     <div class="featured-issue"><p class="issue-kicker">${day===today?'Квиз Дня':'Из архива'}</p>
@@ -1258,6 +1261,7 @@ function dailySummary(r) {
   app.innerHTML = `<div class="quiz daily-summary edition-summary">
     <a class="daily-back" href="#archive" data-archive-day="${daily.day}">‹ К архиву</a>
     <section class="panel score-card">
+      <img class="issue-illustration" src="${editionArt(daily)}" alt="">
       <div class="issue-body">
         <p class="issue-kicker">Результат · ${shortDailyDate(daily.day)}</p>
         <h1>${daily.title}</h1>

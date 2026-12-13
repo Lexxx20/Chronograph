@@ -23,7 +23,9 @@ function artwork(days,verifyOnly=false){
     if (['icon-192.png','icon-512.png'].includes(name)) continue;
     const record=catalog.interface[name];
     assert.ok(record,'Unverified image '+name);
-    (record.tiles || [record]).forEach(inspectSource);
+    if (record.rights==='Project original') {
+      assert.equal(record.source,'v1.2.41:web/'+name);
+    } else (record.tiles || [record]).forEach(inspectSource);
     assert.equal(checksum(fs.readFileSync(path.join(web,name))),record.sha256,name);
   }
   for(const [i,day] of days.entries()){
