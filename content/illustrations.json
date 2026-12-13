@@ -1811,6 +1811,18 @@
       "caption": "Нижний Манхэттен, где в 1882 году началось шествие рабочих",
       "question": null,
       "sha256": "304167cc0f837c660c0182f654430641add22fc1d757786fa51dfc5016f61bc3"
+    },
+    "attila-huns": {
+      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "rights": "Public Domain",
+      "question": "edition:attila-italy",
+      "caption": "Аквилея на северо-востоке Италии",
+      "coords": [
+        13.37,
+        45.77
+      ],
+      "sha256": "873d9a598ec9292017c454e41d0454bf6fa0868800da6272a09a011e9f268df0",
+      "checked": "2026-12-13"
     }
   },
   "interface": {
