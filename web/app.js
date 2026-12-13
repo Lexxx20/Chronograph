@@ -1311,7 +1311,7 @@ function showProgress() {
     .toLocaleString('ru-RU',{maximumFractionDigits:1}) : '—';
   const history = progress.slice(-10).reverse();
   const awards = badgeStats(progress);
-  app.innerHTML = `<div class="progress journal-progress"><div class="section-title"><h1>Мой прогресс</h1></div><section class="panel"><h2>Уровень ${playerLevel(progress)} / 150</h2>${levelMeter(playerLevel(progress))}${displayTitle(playerLevel(progress))}
+  app.innerHTML = `<div class="progress journal-progress"><div class="section-title"><h1>Профиль</h1></div><section class="panel"><h2>Уровень ${playerLevel(progress)} / 150</h2>${levelMeter(playerLevel(progress))}${displayTitle(playerLevel(progress))}
   <div class="stats"><div><strong>${progress.length}</strong>Завершено раундов</div><div><strong>${average}</strong>В среднем из 10</div><div><strong>${best}/10</strong>Лучший результат</div><div><strong>${numDays(stats.current)}</strong>Текущая серия · рекорд ${numDays(stats.best)}</div></div>
   </section>${studyLinks()}<section class="panel"><h2>Достижения</h2><p class="meta">Получено ${earned(awards)} из ${badges.length}</p>
   ${badgeGroups.map(([group,items])=>`<h3 class="award-group-title">${group}</h3><div class="awards">${items.map(([icon,name,rule,check])=>{
@@ -1380,8 +1380,10 @@ function render() {
   document.documentElement.dataset.screen = page==='round' && session ? 'round' : '';
   document.documentElement.dataset.page = page || 'home';
   document.querySelector('#streak').textContent = numDays(streak(progress).current);
+  const section = ['progress','mistakes','favorites'].includes(page) ? 'progress'
+    : ['settings','help'].includes(page) ? 'settings' : page==='archive' ? 'archive' : 'home';
   document.querySelectorAll('#main-menu [data-nav]').forEach(link => {
-    const active = link.dataset.nav === (page === 'help' ? 'settings' : ['archive','progress','mistakes','favorites','settings'].includes(page) ? page : 'home');
+    const active = link.dataset.nav === section;
     link.classList.toggle('active',active);
     if(active) link.setAttribute('aria-current','page'); else link.removeAttribute('aria-current');
   });
