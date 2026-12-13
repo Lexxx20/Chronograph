@@ -705,7 +705,7 @@ function dateNavigation(day,today) {
 }
 
 function modeTabs(active) {
-  const modes = [['home','Квиз Дня'],['setup','Свободный режим'],['experiment','Случайная тема']];
+  const modes = [['home',weeklyTab?'Квиз недели':'Квиз Дня'],['setup','Свободный режим'],['experiment','Случайная тема']];
   return `<nav class="mode-tabs" aria-label="Режимы квиза">${modes.map(([page,label])=>
     `<a href="#${page}" ${page===active ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav>`;
 }
@@ -902,6 +902,7 @@ function showHelp() {
       <h2>Как выбрать раунд</h2>
       <p>Новый выпуск «Квиза Дня» выходит в полночь по Москве. Чтобы начать квиз, нажмите «Играть». Если пропустили день, откройте нужную дату в архиве.</p>
       <p>После раунда откроется исторический факт по теме дня. Первый результат сохранится на вашем устройстве.</p>
+      <p>По воскресеньям в 00:00 по Москве открывается «Что было раньше?». В каждой из десяти пар выберите событие, которое произошло первым. До следующего воскресенья можно вернуться к своим ответам.</p>
       <p>В «Свободном режиме» вы сами выбираете эпоху, темы и регионы, где доступен этот фильтр. В режиме «Случайная тема» эпоха, регион и тема выпадут случайно.</p>
     </section>
     <section class="panel help-periods" aria-labelledby="help-periods-title">
@@ -1070,16 +1071,23 @@ function reportQuestion({q,edition,mode,choices}) {
   fields.details.setSelectionRange(caret,caret);
 }
 
+let weeklyTab = false;
 function home() {
   const now = new Date();
   const today = dayNumber(now);
   const day = featuredDay ?? today;
+  const weeklyCard = weeklyQuiz.card();
+  const showWeek = weeklyTab && weeklyCard;
   app.innerHTML = `<div class="edition-home">
     <section class="issue-intro" aria-labelledby="intro-title">
       <div class="intro-heading"><h1 id="intro-title">История каждый день</h1><a class="secondary intro-help" href="#help" aria-label="Справка: как играть">?</a></div>
       <p>Один выпуск «Квиза Дня» расскажет, как викинги пересекали океан, а другой приведёт в мастерскую Бенджамина Франклина. В каждом выпуске десять вопросов на одну историческую тему. После квиза откроется исторический факт по теме дня, который вам захочется пересказать.</p>
     </section>
-    ${dateNavigation(day,today)}
+    ${weeklyCard ? `<div class="issue-switch" role="group" aria-label="Выбор квиза">
+      <button data-period="day" aria-pressed="${!showWeek}">Квиз дня</button>
+      <button data-period="week" aria-pressed="${!!showWeek}">Квиз недели</button>
+    </div>` : ''}
+    ${showWeek ? weeklyCard : `${dateNavigation(day,today)}
     <div class="featured-issue"><p class="issue-kicker">${day===today?'Квиз Дня':'Из архива'}</p>
       ${dailyCard(challenge(day))}
     </div>
@@ -1088,12 +1096,14 @@ function home() {
       <p class="issue-countdown-clock" id="issue-countdown" role="timer" aria-labelledby="countdown-title"></p>
       <p class="meta">00:00 по Москве</p>
     </section>` : ''}
+    `}
     <div class="issue-links"><a class="secondary" href="#archive">Архив квизов</a>
-      ${day!==today ? '<button class="secondary" data-action="today">К сегодняшнему</button>' : ''}</div>
+      ${!showWeek && day!==today ? '<button class="secondary" data-action="today">К сегодняшнему</button>' : ''}</div>
     ${studyLinks()}
     ${modeTabs('home')}
   </div>`;
   updateIssueCountdown(now);
+  weeklyQuiz.tick(now);
 }
 
 let archiveReturnPage = 'home';
@@ -1306,12 +1316,14 @@ function dailySummary(r) {
       ${daily.visual?.question===null ? illustration(daily.visual,true) : ''}
       ${referenceMode==='reading-room' ? `<a class="source" href="${daily.url}">Источник ↗</a>` : ''}
     </section>
+    ${weeklyQuiz.card()}
     ${r.unsaved ? '<p role="status">Браузер заблокировал сохранение прогресса.</p>':''}
     <div class="issue-links">
-      <button class="secondary" data-play-day="${daily.day}">Повторить</button>
+      <button class="secondary" data-play-day="${daily.day}">Повторить квиз дня</button>
     </div>${resultShareControls()}
     ${r.score<10 ? `<details class="panel"><summary>Разбор ошибок</summary>${mistakeList(r.review,daily)}</details>` : ''}
   </div>`;
+  weeklyQuiz.tick(new Date());
 }
 
 function summary() {
@@ -1432,6 +1444,7 @@ function render() {
   else if (page === 'archive') showArchive();
   else if (page === 'favorites' || page === 'mistakes') showStudy(page==='favorites');
   else if (page === 'progress') showProgress();
+  else if (page === 'weekly') {weeklyTab=true; weeklyQuiz.show();}
   else if (page === 'setup') showSetup();
   else if (page === 'experiment') showExperiment();
   else if (page === 'settings') showSettings();
@@ -1536,6 +1549,12 @@ function toggleTopic(key) {
 app.addEventListener('click', async event => {
   const button = event.target.closest('button');
   if (!button) return;
+  if (button.dataset.period) {
+    weeklyTab=button.dataset.period==='week';
+    home();
+    app.querySelector('.issue-switch [aria-pressed=true]')?.focus({preventScroll:true});
+    return;
+  }
   if (button.classList.contains('view-art')) {
     enlarged.src=button.querySelector('img').src;
     artViewer.showModal();
@@ -1690,6 +1709,7 @@ function refreshDailyTheme() {
     if (['','#home','#archive'].includes(location.hash)) render();
   }
   updateIssueCountdown(now);
+  weeklyQuiz.tick(now);
 }
 window.setInterval(refreshDailyTheme,1000);
 document.addEventListener('visibilitychange', () => {
