@@ -4,22 +4,56 @@ const weeklyQuiz = (() => {
   const weekOf = day => day - new Date(day*86400000).getUTCDay();
   const storage = 'chronograph-weekly-v1';
   let state, unsaved = false;
+  function install(issues) {
+    window.weeklyIssues=issues;
+    if (!state?.answers.length && state?.first==null) state=null;
+  }
+  function scheduled(week) {
+    const n=(week-start)/7;
+    if (!n) return {kind:'earlier',items:weeklyPilot};
+    const issues=window.weeklyIssues;
+    if (issues[n-1]) return issues[n-1];
+    // No fresh edition offline. Only replay an issue of the scheduled kind.
+    const cycle=issues.length-issues.length%2;
+    return {...issues[(n-1)%cycle],repeat:true};
+  }
+  const title=issue=>issue.kind==='myth'?'Правда или миф?':'Что было раньше?';
 
   function current(week) {
     if (state?.week === week) return state;
     let saved;
-    try { saved = JSON.parse(localStorage.getItem(storage)); } catch {}
+    try { saved = JSON.parse(localStorage.getItem(storage+'-'+week) ?? localStorage.getItem(storage)); } catch {}
     const valid = saved?.week === week && Array.isArray(saved.answers) &&
       saved.answers.every(a=>a===0 || a===1) && Number.isInteger(saved.index) &&
       saved.index>=0 && saved.index<=saved.answers.length && saved.answers.length<=10 &&
       saved.answers.length<=saved.index+1 && (saved.first===null ||
       (Number.isInteger(saved.first) && saved.first>=0 && saved.first<=10));
     state = valid ? saved : {week,index:0,answers:[],first:null};
+    if (valid && saved.issue) {
+      // Local storage is not trusted HTML. Check the stored snapshot as a
+      // single issue before rendering an in-progress edition after an update.
+      try {
+        const n=(week-start)/7;
+        if (!n || saved.issue.legacy) throw Error();
+        const index=n%2 ? 0 : 1;
+        const copy=window.weeklyIssues.slice(0,index+1);
+        copy[index]={...saved.issue,date:copy[index].date};
+        window.validateWeekly(copy);
+      } catch {
+        if (week===start) state.issue=scheduled(week);
+        else if (saved.issue.legacy) delete state.issue;
+        else state={week,index:0,answers:[],first:null};
+      }
+    }
+    // Preserve a round begun with the 1.2.46 pairing rules.
+    if (!state.issue && valid && week>start && (saved.answers.length || saved.first!==null))
+      state.issue={kind:'earlier',legacy:true,items:weeklyPairs((week-start)/7)};
+    state.issue ??= scheduled(week);
     return state;
   }
 
   function save() {
-    try { localStorage.setItem(storage,JSON.stringify(state)); unsaved=false; }
+    try { localStorage.setItem(storage+'-'+state.week,JSON.stringify(state)); unsaved=false; }
     catch { unsaved=true; }
   }
 
@@ -27,17 +61,24 @@ const weeklyQuiz = (() => {
     return `<div class="week-clock">До выпуска ${shortDailyDate(week+7)} · 00:00 МСК <b role="timer"></b></div>`;
   }
 
-  function card() {
-    const week=weekOf(dayNumber());
+  function available(day,today=dayNumber()) {
+    return Number.isInteger(day) && day>=start && day<=today &&
+      (day-start)%7===0 && (day-start)/7<=window.weeklyIssues.length;
+  }
+
+  function card(archiveDay) {
+    const archived=archiveDay!==undefined;
+    if (archived && !available(archiveDay)) return '';
+    const week=archived ? archiveDay : weekOf(dayNumber());
     if (week<start) return '';
-    const {index,first,answers}=current(week);
+    const {index,first,answers,issue}=current(week);
     const label=index===10 ? 'Открыть результат' : answers.length ? 'Продолжить' : 'Начать квиз';
-    return `<a href="#weekly" class="week-card" data-week="${week}">
+    return `<a href="#weekly${archived?'-'+week:''}" class="week-card" ${archived?'':'data-week="'+week+'"'}>
       <span class="week-art"></span>
-      <span class="week-tags">Квиз недели · ${first===null?'10 пар событий':'✓ '+first+' из 10'}</span>
-      <strong>Что было раньше?</strong>
+      <span class="week-tags">Квиз недели · ${issue.repeat?'Повтор':first===null?(issue.kind==='myth'?'10 утверждений':'10 пар событий'):'✓ '+first+' из 10'}</span>
+      <strong>${title(issue)}</strong>
       <span class="week-action">${label} <span aria-hidden="true">→</span></span>
-      ${countdown(week)}
+      ${archived?'':countdown(week)}
     </a>`;
   }
 
@@ -58,41 +99,45 @@ const weeklyQuiz = (() => {
     timer.textContent=(left>=86400?Math.floor(left/86400)+' дн. ':'')+clock;
   }
 
-  function show() {
-    const week=weekOf(dayNumber());
+  function show(archiveDay) {
+    const archived=archiveDay!==undefined;
+    if (archived && !available(archiveDay)) { go('archive');return; }
+    const week=archived ? archiveDay : weekOf(dayNumber());
     if (week<start) {go('home');return;}
     const run=current(week);
-    const pairs=edition((week-start)/7);
+    const myth=run.issue.kind==='myth';
+    const pairs=run.issue.items.map(p=>myth?{...p,options:[{title:'Правда'},{title:'Миф'}]}:p);
     const i=run.index;
     const score=run.answers.filter((answer,j)=>answer===pairs[j].correct).length;
     const q=pairs[i];
     const answered=run.answers.length>i;
     const fact=p=>`<p>${p.fact}</p>`+(referenceMode==='reading-room'?
-      p.options.map((o,j)=>o.url?`<a class="source" href="${o.url}">Источник ${'АБ'[j]} ↗</a>`:'').join(' '):'');
-    const body=q ? `<div class="week-line"><b>Пара ${i+1} из 10</b><span>Верно · ${score}</span></div>
+      myth?`<a class="source" href="${p.url}">Источник ↗</a>`:p.options.map((o,j)=>o.url?`<a class="source" href="${o.url}">Источник ${'АБ'[j]} ↗</a>`:'').join(' '):'');
+    const body=q ? `<div class="week-line"><b>${myth?'Вопрос':'Пара'} ${i+1} из 10</b><span>Верно · ${score}</span></div>
       <div class="week-track">${pairs.map((p,j)=>`<i class="${j<run.answers.length?run.answers[j]===p.correct?'right':'wrong':j===i?'active':''}"></i>`).join('')}</div>
-      ${q.options.map((o,j)=>`<button class="week-choice ${answered?j===q.correct?'right':'wrong':''}" data-choice="${j}" ${answered?'disabled':''}>
-        <b>${answered?j===q.correct?'✓':'✗':'АБ'[j]}</b><span>${o.title}${answered?`<small>${o.date}</small>`:''}</span>
+      ${myth?`<h2 class="myth-claim">${q.claim}</h2>`:''}
+      ${q.options.map((o,j)=>`<button class="week-choice ${myth?'myth-choice':''} ${answered?j===q.correct?'right':'wrong':''}" data-choice="${j}" ${answered?'disabled':''}>
+        <b>${answered?j===q.correct?'✓':'✗':'АБ'[j]}</b><span>${o.title}${answered&&!myth?`<small>${o.date}</small>`:''}</span>
       </button>`).join('')}
-      ${answered?`<section class="week-note" role="status"><h2>${run.answers[i]===q.correct?'Верно!':'Наоборот!'}</h2>${fact(q)}</section>
-      <button class="primary" data-week-next>${i===9?'Посмотреть результат':'Следующая пара →'}</button>`:''}`
+      ${answered?`<section class="week-note" role="status"><h2>${myth?(q.correct?'Это миф':'Это правда'):run.answers[i]===q.correct?'Верно!':'Наоборот!'}</h2>${fact(q)}</section>
+      <button class="primary" data-week-next>${i===9?'Посмотреть результат':myth?'Следующий вопрос →':'Следующая пара →'}</button>`:''}`
       : `<div class="daily-result"><strong>${score} / 10</strong><span>верных ответов</span></div>
       ${run.first!==score?`<p>Первая попытка · ${run.first} из 10</p>`:''}
-      ${pairs.map((p,j)=>`<details class="panel"><summary>${run.answers[j]===p.correct?'✓':'✗'} ${j+1}. ${p.options[p.correct].title}</summary>
-        ${[p.correct,1-p.correct].map(k=>`<p><b>${p.options[k].date}</b><br>${p.options[k].title}</p>`).join('')}${fact(p)}</details>`).join('')}
+      ${pairs.map((p,j)=>`<details class="panel"><summary>${run.answers[j]===p.correct?'✓':'✗'} ${j+1}. ${myth?p.claim:p.options[p.correct].title}</summary>
+        ${myth?`<p><b>${p.options[p.correct].title}</b></p>`:[p.correct,1-p.correct].map(k=>`<p><b>${p.options[k].date}</b><br>${p.options[k].title}</p>`).join('')}${fact(p)}</details>`).join('')}
       <button class="secondary" data-week-replay>Пройти ещё раз</button>`;
-    app.innerHTML=`<div class="edition-summary daily-summary weekly" data-week="${week}">
-      <a class="daily-back" href="#home">‹ На главную</a>
+    app.innerHTML=`<div class="edition-summary daily-summary weekly" ${archived?'':'data-week="'+week+'"'}>
+      ${archived?`<a class="daily-back" href="#archive" data-archive-day="${week}">‹ В календарь</a>`:'<a class="daily-back" href="#home">‹ На главную</a>'}
       <div class="issue-kicker">Квиз недели · ${shortDailyDate(week)}</div>
-      <h1>Что было раньше?</h1>${body}
+      <h1>${title(run.issue)}</h1>${body}
       ${unsaved?'<p role="status">Не удалось сохранить ответы на устройстве.</p>':''}
-      ${countdown(week)}</div>`;
+      ${archived?'':countdown(week)}</div>`;
     tick(new Date());
     const root=app.querySelector('.weekly');
     root.onclick=event=>{
       const button=event.target.closest('button');
       if (!button || button.disabled || !root.isConnected) return;
-      if (week!==weekOf(dayNumber())) {show();return;}
+      if (!archived && week!==weekOf(dayNumber())) {show();return;}
       if (button.hasAttribute('data-choice') && !answered) {
         run.answers.push(Number(button.dataset.choice));
         if (i===9 && run.first===null) run.first=score+Number(run.answers[i]===q.correct);
@@ -100,14 +145,13 @@ const weeklyQuiz = (() => {
       else if (button.hasAttribute('data-week-replay')) {run.index=0;run.answers=[];}
       else return;
       save();
-      show();
+      show(archiveDay);
       const next=app.querySelector('[data-week-next]');
       if (next) next.focus({preventScroll:true});
       else window.scrollTo(0,0);
     };
   }
-  function edition(number) { return number===0 ? weeklyPilot : weeklyPairs(number); }
-  return {card,tick,show};
+  return {card,tick,show,install,available};
 })();
 const weeklyPilot = [
   {

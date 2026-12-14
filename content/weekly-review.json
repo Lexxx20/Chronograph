@@ -1,0 +1,647 @@
+{
+  "reviewed": "2026-12-14",
+  "issues": [
+    {
+      "date": "2026-12-20",
+      "digest": "f1aeb511da67212ec62a206c913324aaac73d25f8f2af17e5a6c003fcdf75f09",
+      "items": [
+        {
+          "position": 1,
+          "digest": "bf24c09cdefabd229fc5f2b02c807d9ae8674f1e3d0b9ee1d63d70c78e789b42",
+          "note": "Музей Дании описывает шлем из Гьермундбю и ткань из Осеберга. Отдельные изображения не доказывают, что рога были обычной частью боевого шлема.",
+          "sources": [
+            "https://en.natmus.dk/historical-knowledge/denmark/prehistoric-period-until-1050-ad/the-viking-age/weapons/helmets/",
+            "https://en.wikipedia.org/wiki/Horned_helmet"
+          ]
+        },
+        {
+          "position": 2,
+          "digest": "d2c8928890cacd9681542b5fe10acdba84231b215a1f4fd851dfd2618079cbd4",
+          "note": "Археологический парк Помпей описывает стирку в мастерской Стефана. Уточнены место и способ обработки ткани.",
+          "sources": [
+            "https://pompeiisites.org/en/archaeological-site/fullery-of-stephanus/",
+            "https://en.wikipedia.org/wiki/Fullonica"
+          ]
+        },
+        {
+          "position": 3,
+          "digest": "2fde053c32c5f68e64dc95646c6602d6ec091feedc6592b230e627f6c7c5eb86",
+          "note": "Кембриджская библиотека показывает именные сувениры. В дневнике Джона Ивлина за зиму 1683/84 года указана цена в шесть пенсов за имя.",
+          "sources": [
+            "https://specialcollections-blog.lib.cam.ac.uk/?p=4660",
+            "https://en.wikipedia.org/wiki/River_Thames_frost_fairs"
+          ]
+        },
+        {
+          "position": 4,
+          "digest": "1a6e3ba2cba6b3e0e7eb7412e0fa05ee85aa4761d632e59d43ce02b49523820a",
+          "note": "Верхняя камера пирамиды Хеопса облицована и перекрыта гранитом. Над ней находятся ещё пять полостей, разделённых гранитными плитами.",
+          "sources": [
+            "https://www.britannica.com/topic/Great-Pyramid-of-Giza",
+            "https://egymonuments.gov.eg/monuments/the-great-pyramid/",
+            "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"
+          ]
+        },
+        {
+          "position": 5,
+          "digest": "47cbdc1a621ed4f71fbb12bae0e73e882b862764aa0a017df36fc830b8827140",
+          "note": "В записи за 22 сентября 1492 года речь о ветре, 10 октября о долгом пути. Проверяется содержание дневника, поскольку мысли всех моряков неизвестны.",
+          "sources": [
+            "https://sourcebooks.fordham.edu/source/columbus1.asp",
+            "https://en.wikipedia.org/wiki/Myth_of_the_flat_Earth"
+          ]
+        },
+        {
+          "position": 6,
+          "digest": "5d62106aac1ed3e15e973ed6f3a77857e25682439bf1896097fa806864a512c0",
+          "note": "Банк Швеции в статье о 1644 годе указывает вес почти 20 кг. Речь о выпуске монет, без догадки о том, как часто ими платили.",
+          "sources": [
+            "https://www.riksbank.se/en-gb/about-the-riksbank/history/historical-timeline/1600-1699/the-worlds-largest-coin/",
+            "https://en.wikipedia.org/wiki/History_of_copper_currency_in_Sweden"
+          ]
+        },
+        {
+          "position": 7,
+          "digest": "45cb59be939c333e9e3c688a835d57cc61b9a87ea256b5fc5202c082bede8301",
+          "note": "В шестой книге «Исповеди» Руссо не называет принцессу по имени. Датировки написания расходятся в пределах 1760-х годов. Надёжных свидетельств авторства королевы нет.",
+          "sources": [
+            "https://www.britannica.com/story/did-marie-antoinette-really-say-let-them-eat-cake",
+            "https://en.wikipedia.org/wiki/Let_them_eat_cake"
+          ]
+        },
+        {
+          "position": 8,
+          "digest": "92bc0a7655dc015f461fa306deed2892de9ad0f0e62f1903bf1b10b58495a75c",
+          "note": "Премьера состоялась в Вене 7 мая 1824 года. Рассказ о певице относят и к концу второй части, и к финалу. Убрана спорная привязка.",
+          "sources": [
+            "https://www.britannica.com/topic/Symphony-No-9-in-D-Minor",
+            "https://en.wikipedia.org/wiki/Symphony_No._9_(Beethoven)"
+          ]
+        },
+        {
+          "position": 9,
+          "digest": "431e32116b12b203376b944d7d9dcaad4f3dd023984222e538f2b325af5beb8d",
+          "note": "Компания Otis датирует установку лифта 1857 годом. Министерство энергетики США описывает испытание лампы осенью 1879 года. Разница составляет 22 года.",
+          "sources": [
+            "https://www.otis.com/en/us/our-company/history",
+            "https://www.energy.gov/articles/history-light-bulb",
+            "https://en.wikipedia.org/wiki/Elevator"
+          ]
+        },
+        {
+          "position": 10,
+          "digest": "f2461ab54dbb6e5677a69b2167d29022d8f9d14422ab54bc765f6eb74a1c421c",
+          "note": "Каталог Лувра указывает масло и тополь. Музей объясняет, почему для картины важен контроль влажности и температуры.",
+          "sources": [
+            "https://collections.louvre.fr/ark:/53355/cl010062370",
+            "https://www.louvre.fr/en/explore/the-palace/from-the-mona-lisa-to-the-wedding-feast-at-cana",
+            "https://en.wikipedia.org/wiki/Mona_Lisa"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "digest": "5f5b4f57212f3393fe64357256cda26ff917ac2f4db52ad8913ea805fac717e5",
+      "items": [
+        {
+          "position": 1,
+          "digest": "f578ac16d4e45754e5193652f9a29485e315c6fee6e3ef7815972f1f39aab72a",
+          "note": "Везувий погреб Помпеи в 79 году н. э. Тит открыл амфитеатр в 80 году. Месяц извержения остаётся спорным и для сравнения не нужен.",
+          "sources": [
+            "https://www.britannica.com/place/Pompeii",
+            "https://www.britannica.com/topic/Colosseum",
+            "https://www.britannica.com/biography/Titus",
+            "https://en.wikipedia.org/wiki/Eruption_of_Mount_Vesuvius_in_79_AD",
+            "https://en.wikipedia.org/wiki/Colosseum"
+          ]
+        },
+        {
+          "position": 2,
+          "digest": "626d64bd24071adcbc4849d5c4a31b2b9a34323fcf6cc69a7ab843903371c6a9",
+          "note": "Линию от Симбаси до Иокогамы открыли в 1872 году. По данным Levi Strauss & Co., патент США № 139121 выдали 20 мая 1873 года. Половина прав принадлежала фирме Levi Strauss & Co. Убрано указание на личное владение Страусса.",
+          "sources": [
+            "https://www.levistrauss.com/2019/07/04/the-history-of-denim/",
+            "https://en.wikipedia.org/wiki/History_of_rail_transport_in_Japan",
+            "https://en.wikipedia.org/wiki/Levi_Strauss"
+          ]
+        },
+        {
+          "position": 3,
+          "digest": "fbb92c7c8c78371d8d8b761aead9dae5d8b2e92d2220068eaa94b148b159acdb",
+          "note": "Багамы в октябре 1492 года, мыс Доброй Надежды в ноябре 1497-го, Индия в мае 1498-го. Убрано указание, будто Африку обогнули через шесть лет после высадки Колумба.",
+          "sources": [
+            "https://www.britannica.com/biography/Christopher-Columbus",
+            "https://www.britannica.com/biography/Vasco-da-Gama",
+            "https://en.wikipedia.org/wiki/Voyages_of_Christopher_Columbus",
+            "https://en.wikipedia.org/wiki/Vasco_da_Gama"
+          ]
+        },
+        {
+          "position": 4,
+          "digest": "910ed6e824123487da2ea3232b00c4d449e7fd7b60efc26bc8579fb461404d5b",
+          "note": "Конгресс принял текст 4 июля 1776 года. Первый свободный полёт людей состоялся 21 ноября 1783 года. Раньше в корзине летали животные.",
+          "sources": [
+            "https://www.britannica.com/biography/Montgolfier-brothers",
+            "https://www.archives.gov/founding-docs/declaration-history",
+            "https://en.chateauversailles.fr/discover/history/key-dates/first-hot-air-balloon-flight",
+            "https://en.wikipedia.org/wiki/Montgolfier_brothers",
+            "https://en.wikipedia.org/wiki/United_States_Declaration_of_Independence"
+          ]
+        },
+        {
+          "position": 5,
+          "digest": "0f6cc85b1502a1433a9eab142c7b1460cf4cfe780c770fec2931c1a4b190333b",
+          "note": "NASA относит открытие четырёх спутников к 1610 году. Первая часть романа Сервантеса вышла в 1605 году, вторая в 1615-м.",
+          "sources": [
+            "https://science.nasa.gov/jupiter/moons/",
+            "https://www.britannica.com/topic/Don-Quixote-novel",
+            "https://en.wikipedia.org/wiki/Galilean_moons",
+            "https://en.wikipedia.org/wiki/Don_Quixote"
+          ]
+        },
+        {
+          "position": 6,
+          "digest": "6a4b8ed49c7e52d2164e0b49ed1644cebd37300f4c0aaaa3a06a0c4a9ee696e4",
+          "note": "От Ватерлоо 18 июня 1815 года до анонимного издания в январе 1818-го прошло меньше трёх лет. Уточнён интервал.",
+          "sources": [
+            "https://www.britannica.com/biography/Mary-Wollstonecraft-Shelley",
+            "https://www.nam.ac.uk/explore/battle-waterloo",
+            "https://www.britannica.com/topic/Frankenstein",
+            "https://en.wikipedia.org/wiki/Frankenstein",
+            "https://en.wikipedia.org/wiki/Battle_of_Waterloo"
+          ]
+        },
+        {
+          "position": 7,
+          "digest": "9697f9578e93046efd971f08165fb687ac494bf942b437d3e6b5d067dfbd08bc",
+          "note": "За ориентир взят курултай объединённых племён 1206 года. Темучина избирали ханом и раньше. Для 1215 года речь о согласии короля, без утверждения о личном приложении печати.",
+          "sources": [
+            "https://www.worldhistory.org/Genghis_Khan/",
+            "https://www.britannica.com/topic/Magna-Carta",
+            "https://en.wikipedia.org/wiki/Genghis_Khan",
+            "https://en.wikipedia.org/wiki/Magna_Carta"
+          ]
+        },
+        {
+          "position": 8,
+          "digest": "1d03b2a3b95ce966787ddf2db40d8dd088df85bd0ef19452bf986f4c6c64b11c",
+          "note": "Петербург основан 27 мая 1703 года по новому стилю. Уния вступила в силу 1 мая 1707 года по старому стилю, до четвёртой годовщины. Общий монарх появился в 1603 году.",
+          "sources": [
+            "https://www.britannica.com/place/Saint-Petersburg-Russia",
+            "https://www.britannica.com/topic/Act-of-Union-Great-Britain-1707",
+            "https://www.parliament.uk/about/living-heritage/evolutionofparliament/legislativescrutiny/act-of-union-1707/overview/union-of-the-crowns/",
+            "https://www.parliament.uk/about/living-heritage/evolutionofparliament/legislativescrutiny/act-of-union-1707/overview/",
+            "https://en.wikipedia.org/wiki/Saint_Petersburg",
+            "https://en.wikipedia.org/wiki/Acts_of_Union_1707"
+          ]
+        },
+        {
+          "position": 9,
+          "digest": "c842edb0ffbcc1be2fcefb29491be9b774533d5e208d548f229d360ae98a0148",
+          "note": "Набег 793 года предшествовал коронации в Риме на Рождество 800 года. English Heritage отмечает более раннее нападение в Уэссексе и сохранение общины на острове.",
+          "sources": [
+            "https://www.britannica.com/biography/Charlemagne",
+            "https://www.english-heritage.org.uk/visit/places/lindisfarne-priory/history/viking-raid/",
+            "https://en.wikipedia.org/wiki/Charlemagne",
+            "https://en.wikipedia.org/wiki/Lindisfarne"
+          ]
+        },
+        {
+          "position": 10,
+          "digest": "9618d9a01f2da16e64ad608459899937534d0f7fd5e01d553f438746f4dc9890",
+          "note": "В каталоге Российской государственной библиотеки указаны оба печатника и дата 1 марта 1564 года. Сент-Огастин основан 8 сентября 1565 года. Название связано с днём, когда с кораблей увидели землю.",
+          "sources": [
+            "https://search.rsl.ru/ru/record/01003334090",
+            "https://en.wikipedia.org/wiki/St._Augustine,_Florida",
+            "https://ru.wikipedia.org/wiki/Апостол_(книга,_1564)",
+            "https://en.wikipedia.org/wiki/Ivan_Fyodorov_(printer)"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-03",
+      "digest": "67f3545df97e405d69abda6b08ce6d947c008b6b660a36111ebe0ff81143f649",
+      "items": [
+        {
+          "position": 1,
+          "digest": "b549f0fe9f6d96d847a4d5996fd2b44ba5545b8276940b1ddf2247db887f30f5",
+          "note": "Подтверждена смена даты вступления консулов в должность. Граница консульского года сама по себе не датирует появление января в календаре.",
+          "sources": [
+            "https://penelope.uchicago.edu/~grout/encyclopaedia_romana/calendar/romancalendar.html",
+            "https://en.wikipedia.org/wiki/January_1"
+          ]
+        },
+        {
+          "position": 2,
+          "digest": "cfa310078aa5f46182587778a2d7712b2bbfabab4f4fe06043a37b219bdbe469",
+          "note": "Сверены сентябрьское начало года и текст указа о январе 1700 года. Обе даты по юлианскому календарю. Срок уточнён по интервалу между праздниками.",
+          "sources": [
+            "https://www.spbmuseum.ru/themuseum/news/55200/",
+            "https://ru.wikipedia.org/wiki/%D0%9D%D0%BE%D0%B2%D1%8B%D0%B9_%D0%B3%D0%BE%D0%B4_%D0%B2_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8",
+            "https://en.wikipedia.org/wiki/Novy_God"
+          ]
+        },
+        {
+          "position": 3,
+          "digest": "0f046399791a39d9d45a1554d23cb850865deadc6db61606c8b068c8a26758fe",
+          "note": "Геродот, VIII, 26, называет оливковый венок. Уточнение о дикой оливе подтверждает и цитата из Аристофана. Награды от родного города отделены от приза в Олимпии.",
+          "sources": [
+            "https://www.perseus.tufts.edu/hopper/text?doc=Hdt.+8.26",
+            "https://en.wikipedia.org/wiki/Olive_wreath"
+          ]
+        },
+        {
+          "position": 4,
+          "digest": "9d5d5b08a266c2d682c06e916a15c93c89c8b6d91913811f9e4bc7f408482faf",
+          "note": "В приложении M к книге Эванса опубликован текст решения. Поросят позднее конфисковали, поэтому их судьба не описана как безусловное оправдание.",
+          "sources": [
+            "https://www.gutenberg.org/files/43286/43286-h/43286-h.htm",
+            "https://en.wikipedia.org/wiki/Animal_trial"
+          ]
+        },
+        {
+          "position": 5,
+          "digest": "1f6a961c3dbfabb3dc58bbfd23fda72969187b09d76572a8fd874608e169899a",
+          "note": "Международный центр картофеля подтверждает происхождение культуры в Андах. Вопрос о первом маршруте в Европу заменён проверяемым утверждением об одомашнивании.",
+          "sources": [
+            "https://cipotato.org/potato/potato-facts-and-figures/",
+            "https://en.wikipedia.org/wiki/History_of_the_potato"
+          ]
+        },
+        {
+          "position": 6,
+          "digest": "29c5c0117670971a9b94a0d3eb54d15b07d1069084e8e470765b60edefa37cb0",
+          "note": "Подтверждены пожизненный срок и неудача попыток закрепить наследование. Уточнён последний этап процедуры, без предположения о её эффективности.",
+          "sources": [
+            "https://www.britannica.com/topic/doge",
+            "https://en.wikipedia.org/wiki/Doge_of_Venice"
+          ]
+        },
+        {
+          "position": 7,
+          "digest": "9190e61c39f3ca20f3b042fc167cc447141c3dc98119601d5e84f1824485b52b",
+          "note": "Парламент приводит выдержку из отчёта 1845 года о заложенных окнах и вреде для здоровья. Не всякое глухое окно связано с налогом, материал кладки не указан.",
+          "sources": [
+            "https://www.parliament.uk/about/living-heritage/transformingsociety/towncountry/towns/tyne-and-wear-case-study/about-the-group/housing/window-tax/",
+            "https://en.wikipedia.org/wiki/Window_tax"
+          ]
+        },
+        {
+          "position": 8,
+          "digest": "767d4a6e79ecfe84468745130e8a251485a2de018f9f67f1f64a9f99a13d0274",
+          "note": "Замена вопроса о чайном пакетике. Заявка относится к 1901 году, патент выдан в 1903 году. Оба события выходят за границу XIX века. В биографии Виктории указаны годы вступления на престол и первой поездки.",
+          "sources": [
+            "https://www.royal.uk/queen-victoria",
+            "https://patentimages.storage.googleapis.com/pdfs/US723287.pdf"
+          ]
+        },
+        {
+          "position": 9,
+          "digest": "eef9e7da75949a154b88b40106172b9ec5b39e808cc36fb800b93c43335a6669",
+          "note": "Официальная история башни подтверждает временный характер постройки и опыт Дюкрете 5 ноября 1898 года. Срок концессии и намерения самого Эйфеля различены.",
+          "sources": [
+            "https://www.toureiffel.paris/en/the-monument/eiffel-tower-and-science",
+            "https://www.toureiffel.paris/en/the-monument/history",
+            "https://en.wikipedia.org/wiki/Eiffel_Tower"
+          ]
+        },
+        {
+          "position": 10,
+          "digest": "6462cdde693cf2ccad3e0cf3586b76584f60085ec6ec30c21d0f942af5af3a3e",
+          "note": "Лондонский Музей науки указывает дату 19 августа 1897 года, число машин и обе причины прозвища.",
+          "sources": [
+            "https://blog.sciencemuseum.org.uk/the-surprisingly-old-story-of-londons-first-ever-electric-taxi/",
+            "https://en.wikipedia.org/wiki/Bersey_electric_cab"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-10",
+      "digest": "5191c147d4a5950f48d56b72c5f20406f8af20c73badab991a7d051c7946b5e3",
+      "items": [
+        {
+          "position": 1,
+          "digest": "39fe12011d80915e798acc572183f067c5d3cc2478946d2a6f7b385db981de7c",
+          "note": "Открытие статуи 28 октября 1886 года отличаем от доставки в 1885 году. Дебют Холмса в ежегоднике за 1887 год и сцена знакомства с Ватсоном подтверждены.",
+          "sources": [
+            "https://www.britannica.com/topic/Sherlock-Holmes",
+            "https://www.nps.gov/stli/learn/historyculture/places_creating_statue.htm",
+            "https://en.wikipedia.org/wiki/A_Study_in_Scarlet",
+            "https://en.wikipedia.org/wiki/Statue_of_Liberty",
+            "https://www.gutenberg.org/files/244/244-h/244-h.htm"
+          ]
+        },
+        {
+          "position": 2,
+          "digest": "0c6d678e31691d5a5cf50598838aa0806b7569f649d41c90e5e5fb1f0c7ddfa7",
+          "note": "Филипп II отправил флот в 1588 году. Первый «Глобус» открылся в 1599 году. Шекспир участвовал в расходах на строительство и стал совладельцем.",
+          "sources": [
+            "https://www.britannica.com/topic/Armada-Spanish-naval-fleet",
+            "https://www.britannica.com/topic/Globe-Theatre",
+            "https://en.wikipedia.org/wiki/Spanish_Armada",
+            "https://en.wikipedia.org/wiki/Globe_Theatre"
+          ]
+        },
+        {
+          "position": 3,
+          "digest": "f6a4a50827382037dc8d7dce5108ff3ef08392739b43ee753a047f4311dd9118",
+          "note": "Сверен текст соглашения 313 года о свободе вероисповедания. В 330 году состоялась церемония открытия Константинополя на Босфоре.",
+          "sources": [
+            "https://www.metmuseum.org/essays/byzantium-ca-330-1453",
+            "https://sourcebooks.fordham.edu/source/edict-milan.asp",
+            "https://en.wikipedia.org/wiki/Constantinople",
+            "https://en.wikipedia.org/wiki/Edict_of_Milan"
+          ]
+        },
+        {
+          "position": 4,
+          "digest": "751dfc6a444ef6f86fd411f8a22784e9addf4cd94af18be4ec4cf07d32029dcb",
+          "note": "В Лондоне роман вышел в 1719 году. Воспроизведён смысл надписи «Written by Himself». Пётр принял титул 22 октября (2 ноября) 1721 года.",
+          "sources": [
+            "https://www.prlib.ru/history/619684",
+            "https://www.britannica.com/topic/Robinson-Crusoe-novel",
+            "https://en.wikipedia.org/wiki/Peter_the_Great",
+            "https://en.wikipedia.org/wiki/Robinson_Crusoe",
+            "https://www.britannica.com/biography/Peter-the-Great"
+          ]
+        },
+        {
+          "position": 5,
+          "digest": "d754fc9f1df7289743d6e1e72ca323e602ff1a79f09a9f3e77857ef22993517b",
+          "note": "Иван носил великокняжеский титул ещё при отце. Уточнено наследование в марте 1462 года. С мая 1453 года прошло чуть меньше девяти лет.",
+          "sources": [
+            "https://www.britannica.com/event/Fall-of-Constantinople-1453",
+            "https://www.britannica.com/biography/Ivan-III",
+            "https://en.wikipedia.org/wiki/Fall_of_Constantinople",
+            "https://en.wikipedia.org/wiki/Ivan_III_of_Russia"
+          ]
+        },
+        {
+          "position": 6,
+          "digest": "243a292ca7d442375f93a295d5015febf44203da5c9e732754773f036f7ea4b6",
+          "note": "Официальное открытие в 1837 году отличаем от регулярного сообщения в 1838 году. Дагеротипию подробно описали публично 19 августа 1839 года. Материал указан именно для дагеротипов.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Tsarskoye_Selo_Railway",
+            "https://www.metmuseum.org/essays/daguerre-1787-1851-and-the-invention-of-photography",
+            "https://en.wikipedia.org/wiki/Daguerreotype"
+          ]
+        },
+        {
+          "position": 7,
+          "digest": "293655d99b833600b1c88d864e367aef8f28f0e76d52b0f6625e060c24ae74de",
+          "note": "Сведения о битве на Неве происходят из русских источников. Масштаб сражения спорен. Между июлем 1240 года и февралем 1258 года прошло меньше 18 полных лет. Конец власти Аббасидов оговорён для Багдада.",
+          "sources": [
+            "https://www.britannica.com/biography/Saint-Alexander-Nevsky",
+            "https://www.britannica.com/biography/Hulegu",
+            "https://en.wikipedia.org/wiki/Battle_of_the_Neva",
+            "https://en.wikipedia.org/wiki/Siege_of_Baghdad_(1258)"
+          ]
+        },
+        {
+          "position": 8,
+          "digest": "40c1ff0a7a8dd88c68d3d42d133cec97b447d05f7b1fba4fe69625fadf3914d4",
+          "note": "Подтверждены дата взятия Бастилии, цель штурма и семь узников. Премьера оперы прошла 30 сентября 1791 года в Видене, тогда предместье Вены.",
+          "sources": [
+            "https://www.britannica.com/event/Storming-of-the-Bastille",
+            "https://www.britannica.com/topic/The-Magic-Flute",
+            "https://en.wikipedia.org/wiki/Storming_of_the_Bastille",
+            "https://en.wikipedia.org/wiki/The_Magic_Flute"
+          ]
+        },
+        {
+          "position": 9,
+          "digest": "53ea674dad1f5ff918b12328accaf74ffb172f1c94d95e91a11c97a060eb045b",
+          "note": "Раздел империи между сыновьями Людовика Благочестивого состоялся в августе 843 года. Дата 862 относится к летописной традиции. В отрывке Орегонского университета рассказ дан под 860–862 годами.",
+          "sources": [
+            "https://pages.uoregon.edu/kimball/chronicle.htm",
+            "https://www.britannica.com/event/Treaty-of-Verdun",
+            "https://en.wikipedia.org/wiki/Rurik",
+            "https://en.wikipedia.org/wiki/Treaty_of_Verdun",
+            "https://www.britannica.com/biography/Rurik"
+          ]
+        },
+        {
+          "position": 10,
+          "digest": "5d60e7f43445a601169904c959cc48ef3c3b00264ff404ec2277ace77c60bee6",
+          "note": "Мирные договоры октября 1648 года завершили Тридцатилетнюю войну. Пожар начался 2 сентября 1666 года в доме пекаря. Полные 18 лет ещё не прошли.",
+          "sources": [
+            "https://www.britannica.com/event/Great-Fire-of-London",
+            "https://www.britannica.com/event/Thirty-Years-War",
+            "https://en.wikipedia.org/wiki/Great_Fire_of_London",
+            "https://en.wikipedia.org/wiki/Peace_of_Westphalia",
+            "https://www.britannica.com/event/Peace-of-Westphalia"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-17",
+      "digest": "3846e197baed65bfd8c52fb2f00f0b460be8a29dd1129f9bcb909ab97cc8d439",
+      "items": [
+        {
+          "position": 1,
+          "digest": "f2f5c647163a705015f8b03bee7b48ae931af1c544a8ee6688e104dfe3703459",
+          "note": "В цитате из лондонской газеты от 19 октября 1723 года на чёрном флаге изображена Смерть с песочными часами. Это документированный контрпример. Цитата проверена по перепечатке.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Jolly_Roger"
+          ]
+        },
+        {
+          "position": 2,
+          "digest": "a66df985c761825143c1753f60a8b3e3f78416033b90fdef8f5d4089f5723140",
+          "note": "Источники подтверждают эстафету и передачу кипу. Уточнено место смены гонцов, поскольку передача вести без остановки не обязательна.",
+          "sources": [
+            "https://www.britannica.com/topic/Inca",
+            "https://en.wikipedia.org/wiki/Chasqui"
+          ]
+        },
+        {
+          "position": 3,
+          "digest": "111800e7d37eed7eebd50dcf6afca6419cd7285825e26b93e1aaafd721b568c4",
+          "note": "В обзоре Чикагского университета описано право устроителя игр пощадить побеждённого и приведён термин missus. Стоимость подготовки не выдана за причину конкретного решения.",
+          "sources": [
+            "https://penelope.uchicago.edu/~grout/encyclopaedia_romana/gladiators/gladiators.html",
+            "https://en.wikipedia.org/wiki/Gladiator"
+          ]
+        },
+        {
+          "position": 4,
+          "digest": "38d3556fdad16c6deeb7b35dcc22bddb23021dc93490ba8b4408df30b1091925",
+          "note": "В рукописи Уильяма Стьюкли 1752 года, лист 15, речь о направлении падения яблока. Удара по голове в рассказе нет.",
+          "sources": [
+            "https://www.newtonproject.ox.ac.uk/view/texts/normalized/OTHE00001"
+          ]
+        },
+        {
+          "position": 5,
+          "digest": "43b8f0b4ed81f1b1881097867371317c086749d17464b322fe27115dbffae8f7",
+          "note": "Уточнено первенство среди наклеиваемых почтовых марок. На «Чёрном пенни» 1840 года видны профиль Виктории, надписи POSTAGE и ONE PENNY, но нет названия страны.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Penny_Black",
+            "https://www.britannica.com/topic/postage-stamp"
+          ]
+        },
+        {
+          "position": 6,
+          "digest": "fdc2a39f8b43163f10e42d3fbc28c89479bffbce0ed34f50cf00061a7a5b5afc",
+          "note": "Статья Britannica подтверждает заказ для выставки в Чикаго в 1893 году, 36 кабин и вместимость каждой до 60 пассажиров. Число сидячих мест в источниках расходится, его не указываем.",
+          "sources": [
+            "https://www.britannica.com/technology/Ferris-wheel",
+            "https://en.wikipedia.org/wiki/Ferris_Wheel_(1893)"
+          ]
+        },
+        {
+          "position": 7,
+          "digest": "4adf9a475c3c2a90342afd8528f7e717cdef7cc45f4ce1f45ece0e56ec1b6b6d",
+          "note": "Проект изучения палимпсеста Архимеда подтверждает повторное использование листов рукописи X века для молитвенника, готового к апрелю 1229 года.",
+          "sources": [
+            "https://www.archimedespalimpsest.org/about/",
+            "https://en.wikipedia.org/wiki/Palimpsest"
+          ]
+        },
+        {
+          "position": 8,
+          "digest": "e250a6b1e9558d5c5a0c3fe42122d3f82bf66daa57fb9a4ba0f3c5f4ee410298",
+          "note": "Музей Коцанаса связывает устройство с «Пневматикой» Герона и описывает выдачу воды. Вопрос о письменном свидетельстве, без утверждения о сохранившемся аппарате или его первенстве.",
+          "sources": [
+            "https://kotsanas.com/exhibits/religion/the-automatic-holy-water-server-with-coin-collector/",
+            "https://www.britannica.com/biography/Heron-of-Alexandria",
+            "https://en.wikipedia.org/wiki/Vending_machine"
+          ]
+        },
+        {
+          "position": 9,
+          "digest": "91bedc8ce720ee1294c7a1e08acad755688fee27628d48905d57f279dfb9c467",
+          "note": "Статьи I и IV договора 1867 года закрепляют полную уступку территории, статья VI устанавливает плату в 7,2 млн долларов золотом. Условия о возврате нет.",
+          "sources": [
+            "https://www.archives.gov/milestone-documents/check-for-the-purchase-of-alaska",
+            "https://avalon.law.yale.edu/19th_century/treatywi.asp"
+          ]
+        },
+        {
+          "position": 10,
+          "digest": "52c29cc5a7a5f3b57a9a5255fed9a47e7c89ac96b727baa5c4aa4a7c2e50de96",
+          "note": "Статья о парижской сети подтверждает подземные трубы, перепад давления и доставку курьером от станции до адресата. Вместо закрытия в 1984 году подобрана деталь XIX века.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Paris_pneumatic_post",
+            "https://en.wikipedia.org/wiki/Pneumatic_tube"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-24",
+      "digest": "7ff94aa0f74bdf8904af9758f63f45dcf338c28d3d1f81a7261466a2daf5a5b6",
+      "items": [
+        {
+          "position": 1,
+          "digest": "c9c1e3c24c8ca1df5adcb31107fb9cfda8516adbbcffcb7ea0a57ffada23eb7e",
+          "note": "Маурицхёйс датирует портрет 1632 годом. Хроника Гарварда различает выделение 400 фунтов в 1636 году, завещание в 1638-м и присвоение имени в 1639-м.",
+          "sources": [
+            "https://www.harvard.edu/about/history/timeline/",
+            "https://www.mauritshuis.nl/en/our-collection/artworks/146-the-anatomy-lesson-of-dr-nicolaes-tulp/"
+          ]
+        },
+        {
+          "position": 2,
+          "digest": "e73c0cd2a35e2656cfd4f9b8d385442848780bf613e2a4979c7bed89cde5ad15",
+          "note": "В летописи под 6496 годом Владимир созывает жителей, молитвы читают священники. Дата летописная. Для альтинга допустимы 999 и 1000 годы, в ключе сохранён традиционный 1000 год.",
+          "sources": [
+            "https://www.mgh-bibliothek.de/dokumente/a/a011458.pdf",
+            "https://www.britannica.com/place/Iceland/History",
+            "https://en.wikipedia.org/wiki/Christianization_of_Kievan_Rus%27",
+            "https://en.wikipedia.org/wiki/Christianization_of_Iceland"
+          ]
+        },
+        {
+          "position": 3,
+          "digest": "a95a8c1c93d1c993237bcdf70c007203f4b0803a295d048aa226aa2991480add",
+          "note": "Патент 1769 года касался экономии пара и топлива. Бостонское чаепитие датировано 16 декабря 1773 года. Уточнено, какое усовершенствование запатентовал Уатт.",
+          "sources": [
+            "https://www.britannica.com/biography/James-Watt",
+            "https://www.britannica.com/event/Boston-Tea-Party",
+            "https://en.wikipedia.org/wiki/James_Watt"
+          ]
+        },
+        {
+          "position": 4,
+          "digest": "52b804dbd52766173b8f5c1d91e1c02099ac0ff2353f895e5c870ce5ba783a5d",
+          "note": "Оценки исхода битвы 451 года расходятся. Указан последующий уход Аттилы из Галлии. Низложение датировано 476 годом без спорного утверждения о последнем законном императоре.",
+          "sources": [
+            "https://www.britannica.com/biography/Romulus-Augustulus",
+            "https://www.britannica.com/event/Battle-of-the-Catalaunian-Plains",
+            "https://www.britannica.com/biography/Attila-king-of-the-Huns",
+            "https://en.wikipedia.org/wiki/Romulus_Augustulus",
+            "https://en.wikipedia.org/wiki/Battle_of_the_Catalaunian_Plains"
+          ]
+        },
+        {
+          "position": 5,
+          "digest": "cffab0a1dba29b157e7fccbdf518893e813aa53b9cc67a0a6566ddeb5bcb2887",
+          "note": "Первая игра прошла в декабре 1891 года. Первое публичное исполнение симфонии состоялось 16 октября 1893 года по старому стилю, 28 октября по новому. Уточнён характер исполнения.",
+          "sources": [
+            "https://en.tchaikovsky-research.net/pages/Symphony_No._6",
+            "https://springfield.edu/where-basketball-was-invented-the-birthplace-of-basketball",
+            "https://en.wikipedia.org/wiki/History_of_basketball"
+          ]
+        },
+        {
+          "position": 6,
+          "digest": "be482ed390737dc9cee7f55b5194795fa022e22d88905418c3648d7067f8a0b6",
+          "note": "Карл погиб 5 января 1477 года, стояние завершилось в ноябре 1480 года. Между событиями почти четыре года. Мария стала наследницей, но на её земли вторглись французы. Справка уточняет исход обоих столкновений.",
+          "sources": [
+            "https://www.britannica.com/event/Battle-of-the-Ugra",
+            "https://www.britannica.com/biography/Charles-duke-of-Burgundy",
+            "https://en.wikipedia.org/wiki/Battle_of_Nancy",
+            "https://en.wikipedia.org/wiki/Great_Stand_on_the_Ugra_River",
+            "https://www.britannica.com/biography/Mary-duchess-of-Burgundy"
+          ]
+        },
+        {
+          "position": 7,
+          "digest": "4c4f46bc7637f73a46267fb651e1807a3e27025481cedefd7cce5703fe77c50b",
+          "note": "Британский закон прямо предписывает пропустить одиннадцать дат в сентябре 1752 года. Основание университета подтверждено для 1755 года. Убрано избыточное сравнение со всеми сентябрями в истории.",
+          "sources": [
+            "https://www.britannica.com/topic/Moscow-State-University",
+            "https://www.legislation.gov.uk/apgb/Geo2/24/23",
+            "https://en.wikipedia.org/wiki/Calendar_(New_Style)_Act_1750"
+          ]
+        },
+        {
+          "position": 8,
+          "digest": "a435d2149811e307797a420e670f355880aac43f18d9bbad37785e94a7a82ee7",
+          "note": "Тезисы относятся к октябрю 1517 года. Рассказ о прибивании их к двери спорен. Элькано привёл «Викторию» в Испанию в сентябре 1522 года. Сравнение привязано к самим тезисам, без предположения о длительности спора.",
+          "sources": [
+            "https://www.britannica.com/event/Ninety-five-Theses",
+            "https://www.britannica.com/biography/Juan-Sebastian-del-Cano",
+            "https://en.wikipedia.org/wiki/Magellan_expedition"
+          ]
+        },
+        {
+          "position": 9,
+          "digest": "9ba3b4715234340cb4b18e1f8910957ed4f16e1a71e3e87dc39cd410032b8c91",
+          "note": "Выставка открылась в Лондоне 1 мая 1851 года. По примечанию к тексту «Муму», рассказ написан в 1852 году и впервые напечатан в 1854 году в № 3 «Современника», том 44, страницы 9–36.",
+          "sources": [
+            "https://www.britannica.com/topic/Crystal-Palace-building-London",
+            "https://ru.wikisource.org/wiki/Муму_(Тургенев)",
+            "https://en.wikipedia.org/wiki/Great_Exhibition",
+            "https://en.wikipedia.org/wiki/Mumu_(short_story)"
+          ]
+        },
+        {
+          "position": 10,
+          "digest": "298314aced7c0d88d6576903c991fc5678052c1be8d0cd7af70dc1afcdd3c84e",
+          "note": "Приход чумы на юг Англии подтверждён для 1348 года. Первенство Мелкомба оговорено как версия хроники. Победа Дмитрия над Мамаем относится к 1380 году, разница составляет 32 года.",
+          "sources": [
+            "https://www.britannica.com/event/Battle-of-Kulikovo",
+            "https://www.britannica.com/event/Black-Death",
+            "https://en.wikipedia.org/wiki/Black_Death_in_England"
+          ]
+        }
+      ]
+    }
+  ]
+}

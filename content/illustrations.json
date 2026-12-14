@@ -1897,16 +1897,16 @@
       "checked": "2026-12-13"
     },
     "westphalia-lives": {
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "rights": "Public Domain",
+      "id": "681355",
+      "source": "https://www.metmuseum.org/art/collection/search/681355",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/681355/1537061/main-image",
+      "title": "Anonymous - Fireworks display celebrating the end of the Thirty Years War, Nuremberg, 1650",
+      "originalSha256": "f4d2a2fd68f9df326507bfa5a8e974b0069689c4153fae041ba155b2cf632b20",
+      "rights": "CC0",
+      "checked": "2026-12-14",
+      "caption": "В Нюрнберге празднуют окончание Тридцатилетней войны. Фейерверк 1650 года.",
       "question": null,
-      "caption": "Четыре города, где мир закрепил равенство католиков и лютеран в управлении.",
-      "coords": [
-        10,
-        48.2
-      ],
-      "sha256": "b844f3658583d5f075a4144b0f3c9a4ad92b2355c9490914aea98f452e331a0b",
-      "checked": "2026-12-13"
+      "sha256": "3f42d7d8a59eac7f504ac08e021c1462097e4c3f651a974fd1f25f4ebba40985"
     },
     "catherine-diplomacy": {
       "source": "https://www.naturalearthdata.com/about/terms-of-use/",
@@ -1921,16 +1921,16 @@
       "checked": "2026-12-13"
     },
     "huns-steppe": {
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "rights": "Public Domain",
+      "id": "466360",
+      "source": "https://www.metmuseum.org/art/collection/search/466360",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/466360/2338278/main-image",
+      "title": "Rock Crystal Amuletic Sphere Pendant - Hunnic or Frankish",
+      "originalSha256": "abd3ea87ae175936d426a762fa72b5a875bfddb0a87a4689e4242ea815a3b91a",
+      "rights": "CC0",
+      "checked": "2026-12-14",
+      "caption": "Подвеска из горного хрусталя и золота, IV–V века. Музей допускает гуннское или франкское происхождение.",
       "question": null,
-      "caption": "Дунай связывал Венгерскую равнину с римскими провинциями и Чёрным морем.",
-      "coords": [
-        19,
-        47.5
-      ],
-      "sha256": "ec99024527f32601e5ab3d54f8713983ea6181fa7323a4272a3db21b3a6826f8",
-      "checked": "2026-12-13"
+      "sha256": "213be5df96bc8dadc540b2e64d809e69b77ca833d7b0cd67fc8e9a6576b9c42d"
     }
   },
   "interface": {

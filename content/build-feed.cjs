@@ -22,7 +22,8 @@ function build(pack,dir,version,bases=[],legacyDir) {
   if (!dir || !Number.isSafeInteger(version) || version<=0) throw Error('Invalid output or version');
   fs.mkdirSync(dir,{recursive:true});
   const write=(name,bytes)=>fs.writeFileSync(path.join(dir,name),bytes);
-  const bytes=encode(validate(pack));
+  const {weekly,...legacyPack}=validate(pack);
+  const bytes=encode(legacyPack);
   let legacy;
   if (bytes.length<=limit) {
     legacy={format:1,version,sha256:hash(bytes)};
@@ -58,6 +59,8 @@ function build(pack,dir,version,bases=[],legacyDir) {
     const old=validate(splitPack(JSON.parse(fs.readFileSync(filename))),true);
     const previous=encode(old),from=hash(previous);
     if (from===sha256 || patches.some(p=>p.from===from)) continue;
+    // A previous client cannot add a top-level key with a patch.
+    if (!!old.weekly!==!!split.weekly) continue;
     const delta=makePatch(old,split);
     if (delta.length>=text.length) continue;
     const rebuilt=validate.applyPatch(previous,JSON.parse(delta));
@@ -83,5 +86,5 @@ if (require.main===module) {
   require('../web/thematic-editions.js');
   const {epochRows:rows,thematicArchive:archive,thematicEditions:editions}=window;
   require('./check-art.cjs')(archive.concat(editions),true);
-  build({format:1,rows,archive,editions},dir,Number(v),args,previous);
+  build({format:1,rows,archive,editions,weekly:require('./weekly.json')},dir,Number(v),args,previous);
 }

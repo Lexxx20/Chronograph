@@ -712,7 +712,7 @@ function modeTabs(active) {
 
 function calendar(today) {
   const lower = firstDailyDay;
-  today = Math.min(today-1,lastDailyDay);
+  today = Math.min(today,lastDailyDay);
   if (today<lower) return '<p>Здесь появятся выпуски после первого квиза дня.</p>';
   if (calendarDay === undefined || calendarDay < lower || calendarDay > today) {
     calendarDay = today;
@@ -725,12 +725,15 @@ function calendar(today) {
   const last = Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,1)/dayMs-1;
   const daily = calendarDay >= start && calendarDay <= last ? challenge(calendarDay) : null;
   const completed = daily && dailyResult(daily.day);
+  let hasWeekly=false;
   const dates = Array.from({length:last-start+1},(_,i)=>{
     const day = start+i;
     if (day<lower || day>today) return `<span class="calendar-date unavailable">${i+1}</span>`;
     const score = dailyResult(day);
-    return `<button class="calendar-date" data-calendar-day="${day}" aria-pressed="${day===calendarDay}"
-      aria-label="${shortDailyDate(day)}${score ? ', пройден' : ', не пройден'}">${i+1}${score ? '<span aria-hidden="true">✓</span>' : ''}</button>`;
+    const weekly=weeklyQuiz.available(day,today);
+    hasWeekly ||= weekly;
+    return `<button class="calendar-date${weekly?' double-issue':''}" data-calendar-day="${day}" aria-pressed="${day===calendarDay}"
+      aria-label="${shortDailyDate(day)}${weekly?', квиз дня и квиз недели':''}${score ? ', пройден' : ', не пройден'}">${i+1}${score ? '<span aria-hidden="true">✓</span>' : ''}</button>`;
   }).join('');
   return `<section class="panel daily-calendar" aria-labelledby="calendar-title">
     <div class="calendar-heading"><h2 id="calendar-title">Календарь</h2></div>
@@ -743,11 +746,12 @@ function calendar(today) {
       ${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(label=>`<span class="calendar-weekday">${label}</span>`).join('')}
       ${'<span aria-hidden="true"></span>'.repeat(offset)}${dates}
     </div>
+    ${hasWeekly?'<p class="meta double-legend">В этот день выходят два квиза</p>':''}
     ${daily ? `<div class="calendar-selection">
-      <div><p class="meta">${shortDailyDate(daily.day)} · ${completed ? completed.score+'/10' : 'Не пройден'}</p>
+      <div><p class="meta">Квиз дня · ${shortDailyDate(daily.day)} · ${completed ? completed.score+'/10' : 'Не пройден'}</p>
       <strong>${daily.title}</strong>${completed ? `<a class="source calendar-review" href="#daily-review-${daily.day}">Разбор ответов</a>` : ''}</div>
       <button class="secondary" data-play-day="${daily.day}">${completed?'Повторить':'Играть'}</button>
-    </div>` : ''}
+    </div>${weeklyQuiz.card(daily.day)}` : ''}
   </section>`;
 }
 
@@ -902,7 +906,7 @@ function showHelp() {
       <h2>Как выбрать раунд</h2>
       <p>Новый выпуск «Квиза Дня» выходит в полночь по Москве. Чтобы начать квиз, нажмите «Играть». Если пропустили день, откройте нужную дату в архиве.</p>
       <p>После раунда откроется исторический факт по теме дня. Первый результат сохранится на вашем устройстве.</p>
-      <p>По воскресеньям в 00:00 по Москве открывается «Что было раньше?». В каждой из десяти пар выберите событие, которое произошло первым. До следующего воскресенья можно вернуться к своим ответам.</p>
+      <p>По воскресеньям в 00:00 по Москве форматы чередуются. В «Что было раньше?» выберите более раннее событие. В «Правда или миф?» решите, верно ли утверждение. В календаре воскресенья с двумя выпусками отмечены точкой.</p>
       <p>В «Свободном режиме» вы сами выбираете эпоху, темы и регионы, где доступен этот фильтр. В режиме «Случайная тема» эпоха, регион и тема выпадут случайно.</p>
     </section>
     <section class="panel help-periods" aria-labelledby="help-periods-title">
@@ -1367,7 +1371,8 @@ function showProgress() {
 }
 
 let pendingFeed=null, feedStatus='Вопросы доступны без интернета.';
-function prepareFeed({rows,archive,editions}) {
+function prepareFeed({rows,archive,editions,weekly}) {
+  if (weekly && weekly.length<window.weeklyIssues.length) throw Error('Incomplete weekly schedule');
   const bank=makeBank(rows);
   const index=new Map(bank.map(q=>[q.identity,q]));
   const days=makeEditions(archive.concat(editions),index);
@@ -1380,6 +1385,7 @@ function prepareFeed({rows,archive,editions}) {
       })) throw Error('Incompatible content');
   return ()=>{
     pendingFeed=()=>{
+      if (weekly) weeklyQuiz.install(weekly);
       epochBank=bank;
       editionBank=index;
       themedEditions=days;
@@ -1424,7 +1430,7 @@ function render() {
     history.replaceState(history.state,'','#home');
   }
   if (!session && page!=='result') pendingFeed?.();
-  if (page === 'archive' && renderedPage && !['archive','round','result'].includes(renderedPage) && !renderedPage.startsWith('daily-review-')) {
+  if (page === 'archive' && renderedPage && !['archive','round','result'].includes(renderedPage) && !renderedPage.startsWith('weekly-') && !renderedPage.startsWith('daily-review-')) {
     archiveReturnPage = renderedPage;
   }
   renderedPage = page;
@@ -1445,6 +1451,11 @@ function render() {
   else if (page === 'favorites' || page === 'mistakes') showStudy(page==='favorites');
   else if (page === 'progress') showProgress();
   else if (page === 'weekly') {weeklyTab=true; weeklyQuiz.show();}
+  else if (/^weekly-\d+$/.test(page)) {
+    const date=Number(page.slice(7));
+    if (weeklyQuiz.available(date)) {calendarDay=date;calendarMonth=monthOf(date);}
+    weeklyQuiz.show(date);
+  }
   else if (page === 'setup') showSetup();
   else if (page === 'experiment') showExperiment();
   else if (page === 'settings') showSettings();
@@ -1621,7 +1632,7 @@ app.addEventListener('click', async event => {
     const today = dayNumber();
     const requested = Number(button.dataset.calendarDay ?? button.dataset.calendarMonth);
     if (button.dataset.calendarMonth) {
-      calendarDay = Math.min(today-1,lastDailyDay,Math.max(firstDailyDay,requested));
+      calendarDay = Math.min(today,lastDailyDay,Math.max(firstDailyDay,requested));
       calendarMonth = monthOf(calendarDay);
     } else calendarDay=requested;
     app.querySelector('#calendar').innerHTML=calendar(today);

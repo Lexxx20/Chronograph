@@ -363,3 +363,14 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .issue-switch button{min-height:44px;padding:4px;border:0;border-radius:8px;font-size:.9rem;font-weight:650;color:var(--ink);background:transparent}
 .issue-switch [aria-pressed=true]{color:var(--paper);background:var(--green)}
 [data-theme=dark] .issue-switch{background:var(--paper);border:1px solid var(--line)}
+.weekly .myth-claim{font:700 clamp(1.17rem,5vw,1.52rem)/1.35 var(--serif);margin:18px 0}
+.weekly .myth-choice{min-height:62px;padding:12px 15px}
+.daily-calendar .calendar-date{min-height:40px}
+.daily-calendar button.double-issue{background:#f7ecdb;color:#8f4426}
+[data-theme=dark] .daily-calendar button.double-issue{background:#483829;color:#f5cd9d}
+.double-issue::after,.double-legend::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.double-issue::after{position:absolute;bottom:3px}
+.daily-calendar button[aria-pressed=true]{background:var(--green);color:var(--paper)}
+.daily-calendar button[aria-pressed=true] span{color:inherit}
+.double-legend{display:flex;align-items:center;gap:7px;color:var(--accent);margin:10px 0 0}
+.daily-calendar .week-card{margin-top:12px;padding:14px}

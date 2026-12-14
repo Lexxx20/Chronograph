@@ -10,7 +10,38 @@
       text(hint) && text(note) && link(url));
     return {id,level};
   }
+  function weekly(issues) {
+    requireValid(Array.isArray(issues) && issues.length>0 && issues.length<=520);
+    const used=new Set();
+    function unique(value) {
+      requireValid(text(value) && value.length<=300 && !used.has(value.trim().toLowerCase()));
+      used.add(value.trim().toLowerCase());
+    }
+    const source=url=>link(url) && url.startsWith('https://');
+    for (const [i,issue] of issues.entries()) {
+      const expected=new Date(Date.UTC(2026,11,20+i*7)).toISOString().slice(0,10);
+      requireValid(issue.date===expected && issue.kind===(i%2?'earlier':'myth') &&
+        Array.isArray(issue.items) && issue.items.length===10);
+      for (const q of issue.items) {
+        requireValid([0,1].includes(q.correct) && text(q.fact) && q.fact.length<=900);
+        if (issue.kind==='myth') {
+          unique(q.claim);
+          requireValid(source(q.url));
+        } else {
+          requireValid(Array.isArray(q.options) && q.options.length===2);
+          for (const o of q.options) {
+            unique(o.title);
+            requireValid(Number.isInteger(o.date) && o.date>0 && o.date<=1900 && source(o.url));
+          }
+          const gap=q.options[1-q.correct].date-q.options[q.correct].date;
+          requireValid(gap>0 && gap<=40);
+        }
+      }
+    }
+    return issues;
+  }
   function validate(pack,split=false) {
+    if (pack.weekly!==undefined) weekly(pack.weekly);
     const {format,rows,archive,editions}=pack;
     requireValid(format===1 && [rows,archive,editions].every(Array.isArray) && rows.length && editions.length);
     const bank=new Map();
@@ -58,7 +89,7 @@
     requireValid(patch.format===1 && Array.isArray(patch.changes));
     for (const [path,value] of patch.changes) {
       requireValid(Array.isArray(path) && path.length>=1 && path.length<=8 && (path.length>1 || Array.isArray(value)) &&
-        ['rows','archive','editions'].includes(path[0]));
+        ['rows','archive','editions','weekly'].includes(path[0]));
       let node=pack;
       for (const [i,key] of path.entries()) {
         const last=i===path.length-1;
@@ -119,7 +150,7 @@
     } finally {db.close();}
   }
   const parse=bytes=>JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
-  if (typeof module!=='undefined') {module.exports=validate;module.exports.applyPatch=applyPatch;return;}
+  if (typeof module!=='undefined') {module.exports=validate;module.exports.weekly=weekly;module.exports.applyPatch=applyPatch;return;}
   async function download(url,limit) {
     const controller=new AbortController();
     const timer=setTimeout(()=>controller.abort(),30000);
@@ -156,7 +187,7 @@
   }
   function bundled() {
     const {epochRows:rows,thematicArchive:archive,thematicEditions:editions}=window;
-    return {format:1,rows,archive,editions};
+    return {format:1,rows,archive,editions,weekly:window.weeklyIssues};
   }
   // Normalize both the APK and a 1.2.44 cache to the same patch base without
   // modifying the arrays used by the current round.
@@ -201,6 +232,7 @@
     for (const day of days) day.visual.data=encodeImage(images.get(day.visual.data).bytes);
     return validate(pack);
   }
+  window.validateWeekly=weekly;
   window.createQuizFeed=(root,prepare,status)=>{
     let version=0,busy=false,lastCheck=0;
     async function update(m,split) {

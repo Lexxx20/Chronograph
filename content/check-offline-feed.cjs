@@ -225,6 +225,30 @@ async function run(browser) {
   mockRelease(revised);
   files.set('latest.json', bytes({format:1, version:revised.version, sha256:revised.sha256}));
   await check(page, 'Совместимость с манифестом без split', revised, 3, updated, revised.sha256 + '.json');
+  const withWeeks=fixture(8,6);
+  const issue=require('./weekly.json');
+  function setWeeks(pack,weekly) {
+    pack.split.weekly=pack.full.weekly=weekly;
+    pack.sha256=hash(bytes(pack.full));
+    pack.splitHash=hash(bytes(pack.split));
+  }
+  setWeeks(withWeeks,issue);
+  mockRelease(withWeeks);
+  await check(page,'Первая загрузка недельного календаря',withWeeks,4,updated,withWeeks.splitHash+'.json',image(withWeeks,0));
+  const amended=fixture(9,6,8);
+  const patch=structuredClone(issue);
+  patch[0].items[1].fact+=' Проверка.';
+  setWeeks(amended,patch);
+  const [file]=mockRelease(amended,withWeeks);
+  await check(page,'Правка еженедельной справки без APK',amended,5,updated,file);
+  const badWeek=fixture(10,6);
+  setWeeks(badWeek,issue.slice(1));
+  mockRelease(badWeek);
+  await check(page,'Отклонено смещение воскресений',amended,5,failed,badWeek.splitHash+'.json');
+  await page.close();
+  offline=true;
+  page=await open(migration);
+  await check(page,'Недельный календарь без сети после перезапуска',amended,1,failed);
   await migration.close();
 }
 
