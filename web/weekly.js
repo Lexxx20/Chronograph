@@ -122,6 +122,7 @@ const weeklyQuiz = (() => {
       ${answered?`<section class="week-note" role="status"><h2>${myth?(q.correct?'Это миф':'Это правда'):run.answers[i]===q.correct?'Верно!':'Наоборот!'}</h2>${fact(q)}</section>
       <button class="primary" data-week-next>${i===9?'Посмотреть результат':myth?'Следующий вопрос →':'Следующая пара →'}</button>`:''}`
       : `<div class="daily-result"><strong>${score} / 10</strong><span>верных ответов</span></div>
+      ${run.xp?`<p class="meta">+${run.xp} опыта за первую попытку</p>`:''}
       ${run.first!==score?`<p>Первая попытка · ${run.first} из 10</p>`:''}
       ${pairs.map((p,j)=>`<details class="panel"><summary>${run.answers[j]===p.correct?'✓':'✗'} ${j+1}. ${myth?p.claim:p.options[p.correct].title}</summary>
         ${myth?`<p><b>${p.options[p.correct].title}</b></p>`:[p.correct,1-p.correct].map(k=>`<p><b>${p.options[k].date}</b><br>${p.options[k].title}</p>`).join('')}${fact(p)}</details>`).join('')}
@@ -140,9 +141,12 @@ const weeklyQuiz = (() => {
       if (!archived && week!==weekOf(dayNumber())) {show();return;}
       if (button.hasAttribute('data-choice') && !answered) {
         run.answers.push(Number(button.dataset.choice));
-        if (i===9 && run.first===null) run.first=score+Number(run.answers[i]===q.correct);
+        if (i===9 && run.first===null) {
+          run.first=score+Number(run.answers[i]===q.correct);
+          run.xp=creditWeek(week,run.first,title(run.issue));
+        }
       } else if (button.hasAttribute('data-week-next') && answered) run.index++;
-      else if (button.hasAttribute('data-week-replay')) {run.index=0;run.answers=[];}
+      else if (button.hasAttribute('data-week-replay')) {run.index=0;run.answers=[];delete run.xp;}
       else return;
       save();
       show(archiveDay);
@@ -151,7 +155,7 @@ const weeklyQuiz = (() => {
       else window.scrollTo(0,0);
     };
   }
-  return {card,tick,show,install,available};
+  return {card,tick,show,install,available,weekOf,lastScheduled:()=>start+7*window.weeklyIssues.length};
 })();
 const weeklyPilot = [
   {

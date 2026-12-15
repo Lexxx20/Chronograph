@@ -366,7 +366,8 @@ function dailyRandom(day) {
   };
 }
 
-const MAX_LEVEL = 150;
+const MAX_LEVEL = 200;
+const LEGACY_MAX_LEVEL = 150;
 const LEVELS_PER_TITLE = 10;
 const titles = [
   ['📜','Новичок'],
@@ -384,9 +385,47 @@ const titles = [
   ['🦅','Граф'],
   ['💎','Герцог'],
   ['⚜️','Король'],
-  ['👑','Император']
+  ['👑','Император'],
+  ['🌍','Владыка земель'],
+  ['🏛️','Основатель династии'],
+  ['🌿','Великий покровитель'],
+  ['📚','Хранитель эпох'],
+  ['✨','Легенда истории']
 ];
-const playerLevel = rounds => Math.min(MAX_LEVEL, rounds.length);
+const XP_PER_LEVEL = 120;
+// Old rounds retain their original value, including the former level cap.
+function totalXP(rounds) {
+  let legacy=0, xp=0;
+  for(const r of rounds){
+    if(Number.isSafeInteger(r.xp) && r.xp>=0) xp+=r.xp;
+    else legacy++;
+  }
+  return Math.min(MAX_LEVEL*XP_PER_LEVEL, Math.min(legacy,LEGACY_MAX_LEVEL)*XP_PER_LEVEL+xp);
+}
+const playerLevel = rounds => Math.floor(totalXP(rounds)/XP_PER_LEVEL);
+function roundXP(score,hints,newBadges,weekBonus){
+  return 30+2*score+(hints===0?5:0)+(score===10?10:0)+10*newBadges+(weekBonus?25:0);
+}
+function creditRound(record) {
+  const before=earned(), xp=totalXP(progress);
+  const newDay=!record.archivedDaily && record.day===dayNumber() &&
+    !progress.some(r=>!r.archivedDaily && r.day===record.day);
+  record.xp=0;
+  progress.push(record);
+  const newBadges=earned()-before;
+  const bonus=newDay && streak(progress).current%7===0;
+  record.xp=Math.min(MAX_LEVEL*XP_PER_LEVEL-xp,roundXP(record.score,record.hints,newBadges,bonus));
+  return {gain:record.xp,badges:newBadges};
+}
+function creditWeek(week,score,title){
+  if(progress.some(r=>r.weeklyDay===week)) return 0;
+  const day=dayNumber();
+  const {gain}=creditRound({score,hints:0,day,weeklyDay:week,archivedDaily:week!==weeklyQuiz.weekOf(day),
+    dailyTitle:title,date:new Date().toLocaleDateString('ru-RU',{timeZone:'Europe/Moscow'})});
+  try {localStorage.setItem(key,JSON.stringify(progress));}
+  catch {progress.pop();return 0;}
+  return gain;
+}
 const titleIndex = n => Math.floor(n / LEVELS_PER_TITLE);
 
 function displayTitle(n, promoted = false) {
@@ -395,7 +434,7 @@ function displayTitle(n, promoted = false) {
   const next = titles[index+1];
   return `<div class="rank"><span class="rank-icon" aria-hidden="true">${icon}</span><div>
     ${promoted ? '<span class="meta">Новый титул</span>' : ''}<strong>${name}</strong>
-    ${next ? `<span class="meta">На уровне ${(index+1)*LEVELS_PER_TITLE} — ${next[1]}</span>` : '<span class="meta">Высший титул</span>'}
+    ${next ? `<span class="meta">На уровне ${(index+1)*LEVELS_PER_TITLE} · ${next[1]}</span>` : '<span class="meta">Высший титул</span>'}
   </div></div>`;
 }
 const repositoryUrl = 'https://github.com/__RELEASE_REPOSITORY__';
@@ -648,7 +687,10 @@ window.reportInstallStatus=(message,retry)=>{
   updateInstall.disabled=!retry;
 };
 
-const levelMeter = n => '<div class="meter" role="progressbar" aria-label="Уровень" aria-valuenow="'+n+'" aria-valuemax="150"><span style="width:'+n/MAX_LEVEL*100+'%"></span></div>';
+function levelMeter(xp) {
+  const value=xp===MAX_LEVEL*XP_PER_LEVEL ? XP_PER_LEVEL : xp%XP_PER_LEVEL;
+  return `<div class="xp-line"><div class="meter" role="progressbar" aria-label="Опыт" aria-valuenow="${value}" aria-valuemax="${XP_PER_LEVEL}"><span style="width:${value*100/XP_PER_LEVEL}%"></span></div><span class="meta">${value} / ${XP_PER_LEVEL} опыта</span></div>`;
+}
 
 const dailyDate = (day,options)=>new Date(day*dayMs).toLocaleDateString('ru-RU',{...options,timeZone:'UTC'});
 const shortDailyDate = day=>dailyDate(day,{day:'numeric',month:'long'});
@@ -695,12 +737,17 @@ function dailyCard(daily) {
   </section>`;
 }
 
-function dateNavigation(day,today) {
+function dateNavigation(day,today,weekly=false) {
+  const current=weekly ? weeklyQuiz.weekOf(today) : today;
+  const last=weekly ? weeklyQuiz.lastScheduled() : lastAvailableDay();
+  const previous=Math.min(day-(weekly?7:1),last);
+  const next=weekly ? (day>=last ? current : day+7) : day+1;
+  const attr=weekly?'data-issue-week':'data-issue-day';
   return `<div class="issue-date" aria-label="Дата выпуска">
-    <button class="secondary" data-issue-day="${day-1}" aria-label="Предыдущий выпуск" ${day<=firstDailyDay?'disabled':''}>‹</button>
-    <div><p class="issue-kicker">${day===today?'Сегодня':'Дата выпуска'}</p>
+    <button class="secondary" ${attr}="${previous}" aria-label="Предыдущий выпуск" ${(weekly ? !weeklyQuiz.available(previous,today) : previous<firstDailyDay)?'disabled':''}>‹</button>
+    <div><p class="issue-kicker">${weekly?(day===current?'Эта неделя':'Выпуск недели'):day===today?'Сегодня':'Дата выпуска'}</p>
       <strong aria-live="polite">${dailyDate(day,{day:'numeric',month:'long',year:'numeric'})}</strong></div>
-    <button class="secondary" data-issue-day="${day+1}" aria-label="Следующий выпуск" ${day>=lastAvailableDay()?'disabled':''}>›</button>
+    <button class="secondary" ${attr}="${next}" aria-label="Следующий выпуск" ${day>=(weekly?current:last)?'disabled':''}>›</button>
   </div>`;
 }
 
@@ -855,7 +902,7 @@ function streak(rounds) {
 const numDays = n => n+' '+(n%100>=11 && n%100<=14 ? 'дней' : n%10===1 ? 'день' : [2,3,4].includes(n%10) ? 'дня' : 'дней');
 function badgeStats(rounds) {
   const thematic = rounds.filter(r=>r.dailyEdition && r.editionId);
-  const free = rounds.filter(r=>!r.dailyEdition && !r.experiment);
+  const free = rounds.filter(r=>!r.dailyEdition && !r.experiment && r.weeklyDay===undefined);
   return {
     total:rounds.length, daily:new Set(thematic.filter(r=>!r.archivedDaily).map(r=>r.editionId)).size,
     archive:new Set(thematic.filter(r=>r.archivedDaily).map(r=>r.editionId)).size,
@@ -1075,12 +1122,107 @@ function reportQuestion({q,edition,mode,choices}) {
   fields.details.setSelectionRange(caret,caret);
 }
 
-let weeklyTab = false;
+let weeklyTab = false, featuredWeek;
+
+// Bind to the home card only. Native vertical scrolling and taps stay intact.
+function enableIssueSwipe(view) {
+  const slide=view.firstElementChild;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let start,dragging=false,settling=false;
+  const arrow=dx=>view.querySelector(dx>0?'.issue-date button:first-child':'.issue-date button:last-child');
+  let preview,neighbor;
+  function showNeighbor(button,dx){
+    if(neighbor===button) return;
+    neighbor=button;
+    preview?.remove();
+    if(button.disabled) return;
+    const today=dayNumber(), week=Number(button.dataset.issueWeek);
+    preview=document.createElement('div');
+    preview.className='issue-slide issue-preview';
+    preview.inert=true;
+    preview.setAttribute('aria-hidden','true');
+    preview.style.left=dx>0?'-100%':'100%';
+    preview.innerHTML=issueSlide(Number(button.dataset.issueDay),today,!!week,
+      week===weeklyQuiz.weekOf(today)?undefined:week);
+    preview.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+    preview.querySelector('[data-week]')?.removeAttribute('data-week');
+    slide.append(preview);
+  }
+  const move=x=>{slide.style.transform='translateX('+x+'px)'};
+  function cancel(){
+    start=null;
+    dragging=false;
+    slide.style.transition=reduced?'none':'transform 150ms ease-out';
+    move(0);
+  }
+  slide.addEventListener('transitionend',e=>{
+    if(e.target===slide && !dragging && !settling){
+      preview?.remove();
+      neighbor=null;
+    }
+  });
+  view.addEventListener('touchstart',e=>{
+    if(settling) return;
+    if(e.touches.length!==1) return cancel();
+    start=e.touches[0];
+    slide.style.transition='none';
+  },{passive:true});
+  view.addEventListener('touchmove',e=>{
+    if(!start) return;
+    const dx=e.touches[0].clientX-start.clientX, dy=e.touches[0].clientY-start.clientY;
+    if(!dragging){
+      if(Math.max(Math.abs(dx),Math.abs(dy))<10) return;
+      if(Math.abs(dx)<1.4*Math.abs(dy)) return cancel();
+      dragging=true;
+    }
+    if(e.cancelable) e.preventDefault();
+    if(!reduced){
+      showNeighbor(arrow(dx),dx);
+      move(arrow(dx).disabled ? dx*.12 : dx);
+    }
+  },{passive:false});
+  view.addEventListener('touchcancel',cancel);
+  view.addEventListener('touchend',e=>{
+    if(settling || !start) return;
+    if(!dragging) return cancel();
+    if(e.cancelable) e.preventDefault();
+    const dx=e.changedTouches[0].clientX-start.clientX;
+    const target=arrow(dx);
+    if(target.disabled || Math.abs(dx)<Math.min(75,view.clientWidth*.17)) return cancel();
+    settling=true;
+    start=null;
+    const direction=Math.sign(dx)*view.clientWidth;
+    function finish(){
+      if(!view.isConnected) return;
+      target.click();
+    }
+    if(reduced) return finish();
+    showNeighbor(target,dx);
+    slide.style.transition='transform 165ms ease-out';
+    move(direction);
+    setTimeout(finish,170);
+  },{passive:false});
+}
+function issueSlide(day,today,showWeek,week) {
+  if(showWeek) return dateNavigation(week ?? weeklyQuiz.weekOf(today),today,true)+weeklyQuiz.card(week);
+  return `${dateNavigation(day,today)}
+    <div class="featured-issue"><p class="issue-kicker">${day===today?'Квиз Дня':'Из архива'}</p>
+      ${dailyCard(challenge(day))}
+    </div>
+    ${challenge(today+1) ? `<section class="panel issue-countdown" aria-labelledby="countdown-title">
+      <h2 class="issue-kicker" id="countdown-title">До нового выпуска «Квиза Дня»</h2>
+      <p class="issue-countdown-clock" id="issue-countdown" role="timer" aria-labelledby="countdown-title"></p>
+      <p class="meta">00:00 по Москве</p>
+    </section>` : ''}
+    `;
+}
+
 function home() {
   const now = new Date();
   const today = dayNumber(now);
   const day = featuredDay ?? today;
-  const weeklyCard = weeklyQuiz.card();
+  if (!weeklyQuiz.available(featuredWeek,today)) featuredWeek=undefined;
+  const weeklyCard = weeklyQuiz.card(featuredWeek);
   const showWeek = weeklyTab && weeklyCard;
   app.innerHTML = `<div class="edition-home">
     <section class="issue-intro" aria-labelledby="intro-title">
@@ -1091,20 +1233,15 @@ function home() {
       <button data-period="day" aria-pressed="${!showWeek}">Квиз дня</button>
       <button data-period="week" aria-pressed="${!!showWeek}">Квиз недели</button>
     </div>` : ''}
-    ${showWeek ? weeklyCard : `${dateNavigation(day,today)}
-    <div class="featured-issue"><p class="issue-kicker">${day===today?'Квиз Дня':'Из архива'}</p>
-      ${dailyCard(challenge(day))}
-    </div>
-    ${challenge(today+1) ? `<section class="panel issue-countdown" aria-labelledby="countdown-title">
-      <h2 class="issue-kicker" id="countdown-title">До нового выпуска «Квиза Дня»</h2>
-      <p class="issue-countdown-clock" id="issue-countdown" role="timer" aria-labelledby="countdown-title"></p>
-      <p class="meta">00:00 по Москве</p>
-    </section>` : ''}
-    `}
+    <div class="issue-viewport"><div class="issue-slide">
+    ${issueSlide(day,today,showWeek,featuredWeek)}
+    </div></div>
     <div class="issue-links"><a class="secondary" href="#archive">Архив квизов</a>
+      ${showWeek && featuredWeek!==undefined ? '<button class="secondary" data-action="this-week">К текущей неделе</button>' : ''}
       ${!showWeek && day!==today ? '<button class="secondary" data-action="today">К сегодняшнему</button>' : ''}</div>
     ${modeTabs('home')}
   </div>`;
+  enableIssueSwipe(app.querySelector(".issue-viewport"));
   updateIssueCountdown(now);
   weeklyQuiz.tick(now);
 }
@@ -1241,7 +1378,6 @@ function finish() {
     go('result');
     return;
   }
-  const before = earned();
   const previousLevel = playerLevel(progress);
   result = {score:s.score,hints:s.usedHints.size,day:dayNumber(),date:new Date().toLocaleDateString('ru-RU',{timeZone:'Europe/Moscow'}),...s.settings, review:s.review};
   if (s.daily) {
@@ -1258,17 +1394,17 @@ function finish() {
   }
   const {review, ...record} = result;
   const previous = s.daily && dailyResult(s.daily.day);
-  if (!previous) progress.push(s.daily ? {...record,review} : record);
+  if (!previous) Object.assign(result,creditRound(s.daily ? {...record,review} : record));
   else {
+    result.gain=0;
+    result.badges=0;
     previous.dailyQuestions = s.initialQuestions;
     previous.review = review;
     previous.reviewScore = s.score;
     previous.reviewHints = s.usedHints.size;
   }
   try {localStorage.setItem(key,JSON.stringify(progress));} catch {result.unsaved = true;}
-  result.badges = earned()-before;
   result.level = playerLevel(progress);
-  result.gain = result.level-previousLevel;
   result.promoted = titleIndex(result.level) > titleIndex(previousLevel);
   session = null;
   go('result');
@@ -1311,6 +1447,7 @@ function dailySummary(r) {
         <p class="issue-kicker">Результат · ${shortDailyDate(daily.day)}</p>
         <h1>${daily.title}</h1>
         <div class="daily-result"><strong>${r.score} / 10</strong><span>верных ответов</span></div>
+        ${r.gain ? `<p class="meta">+${r.gain} опыта</p>` : ''}
         <dl class="score-stats"><div><dt>Ошибок</dt><dd>${10-r.score}</dd></div><div><dt>Подсказок</dt><dd>${r.hints}</dd></div></dl>
       </div>
     </section>
@@ -1344,7 +1481,7 @@ function summary() {
   displayedResultCard = {title:description(r),date:r.date,score:r.score,hints:r.hints};
   const [headline,praise]=scoreMessages[r.score];
   app.innerHTML = `<div class="quiz"><p class="meta">${r.dailyTitle || description(r)}</p><h1>${headline}</h1><p class="sub">${praise}</p>
-  <section class="panel"><h2>${r.score} из 10</h2><p><strong>Уровень ${r.level} / 150</strong> ${r.gain ? `· +${r.gain} за раунд` : ''}</p>${levelMeter(r.level)}${displayTitle(r.level, r.promoted)}
+  <section class="panel"><h2>${r.score} из 10</h2><p><strong>Уровень ${r.level} / ${MAX_LEVEL}</strong> ${r.gain ? `· +${r.gain} опыта` : ''}</p>${levelMeter(totalXP(progress))}${displayTitle(r.level, r.promoted)}
   <div class="stats"><div><strong>${r.hints}</strong>Подсказок</div><div><strong>${streak(progress).current}</strong>Дней подряд</div><div><strong>${r.badges}</strong>Новых наград</div></div>
   ${r.unsaved ? '<p role="status">Браузер заблокировал сохранение прогресса.</p>':''}
   <div class="actions">${planRound(settings,()=>0.5).picked ? '<button class="primary" data-action="start">Сыграть ещё</button>' : ''}<a class="secondary" href="#setup">Настроить раунд</a></div>${resultShareControls()}</section>
@@ -1358,8 +1495,13 @@ function showProgress() {
     .toLocaleString('ru-RU',{maximumFractionDigits:1}) : '—';
   const history = progress.slice(-10).reverse();
   const awards = badgeStats(progress);
-  app.innerHTML = `<div class="progress journal-progress"><div class="section-title"><h1>Профиль</h1></div><section class="panel"><h2>Уровень ${playerLevel(progress)} / 150</h2>${levelMeter(playerLevel(progress))}${displayTitle(playerLevel(progress))}
-  <div class="stats"><div><strong>${progress.length}</strong>Завершено раундов</div><div><strong>${average}</strong>В среднем из 10</div><div><strong>${best}/10</strong>Лучший результат</div><div><strong>${numDays(stats.current)}</strong>Текущая серия · рекорд ${numDays(stats.best)}</div></div>
+  app.innerHTML = `<div class="progress journal-progress"><div class="section-title"><h1>Профиль</h1></div><section class="panel"><h2>Уровень ${playerLevel(progress)} / ${MAX_LEVEL}</h2>${levelMeter(totalXP(progress))}${displayTitle(playerLevel(progress))}
+  <div class="stats">
+    <div>Завершено раундов<strong>${progress.length}</strong></div>
+    <div>Средний балл<strong>${average}<small> из 10</small></strong></div>
+    <div>Лучший результат<strong>${best}<small> из 10</small></strong></div>
+    <div>Текущая серия<strong>${numDays(stats.current)}</strong><span>Рекорд · ${numDays(stats.best)}</span></div>
+  </div>
   </section>${studyLinks()}<section class="panel"><h2>Достижения</h2><p class="meta">Получено ${earned(awards)} из ${badges.length}</p>
   ${badgeGroups.map(([group,items])=>`<h3 class="award-group-title">${group}</h3><div class="awards">${items.map(([icon,name,rule,check])=>{
     const unlocked = check(awards);
@@ -1454,7 +1596,7 @@ function render() {
   document.querySelector('#streak').textContent = numDays(streak(progress).current);
   const section = ['progress','mistakes','favorites'].includes(page) ? 'progress'
     : ['settings','help'].includes(page) ? 'settings' : page==='archive' ? 'archive' : 'home';
-  document.querySelectorAll('#main-menu [data-nav]').forEach(link => {
+  document.querySelectorAll('.journal-bar [data-nav]').forEach(link => {
     const active = link.dataset.nav === section;
     link.classList.toggle('active',active);
     if(active) link.setAttribute('aria-current','page'); else link.removeAttribute('aria-current');
@@ -1515,7 +1657,7 @@ document.addEventListener('click',event=>{
       confirmExit('home', true);
       return;
     }
-    featuredDay=undefined;
+    featuredDay=featuredWeek=undefined;
     if (!location.hash || location.hash==='#home') render();
   }
   if (location.hash !== '#round' || !session || !link || link.hash === '#round') return;
@@ -1631,6 +1773,14 @@ app.addEventListener('click', async event => {
     } catch {
       status.textContent = action==='copy' ? 'Не удалось скопировать. Попробуйте «Поделиться PNG».' : 'Не удалось передать карточку.';
     } finally { button.disabled = false; }
+    return;
+  }
+  if (button.dataset.issueWeek || button.dataset.action==='this-week') {
+    const current=weeklyQuiz.weekOf(dayNumber());
+    const requested=Number(button.dataset.issueWeek || current);
+    if(requested!==current && !weeklyQuiz.available(requested)) return;
+    featuredWeek=requested===current ? undefined : requested;
+    home();
     return;
   }
   if (button.dataset.issueDay || button.dataset.action==='today') {
