@@ -40,7 +40,7 @@
     }
     return issues;
   }
-  function validate(pack,split=false) {
+  function validate(pack,split=false,localSlots=null) {
     if (pack.weekly!==undefined) weekly(pack.weekly);
     const {format,rows,archive,editions}=pack;
     requireValid(format===1 && [rows,archive,editions].every(Array.isArray) && rows.length && editions.length);
@@ -61,9 +61,9 @@
         v.data.slice(11,16)==='XRUJQ') && (i%2 ? text(v.question) &&
           e.questions.some(q=>(typeof q==='string'?q:q[0])===v.question) : v.question===null));
       requireValid([e.id,e.title,e.epoch,e.region,e.fact].every(text) && link(e.source) &&
-        !ids.has(e.id) && (!e.art || e.art==='hero') && (!e.subtitle || text(e.subtitle)) &&
+        (localSlots?.has(i) || !ids.has(e.id)) && (!e.art || e.art==='hero') && (!e.subtitle || text(e.subtitle)) &&
         (!e.date || text(e.date)));
-      ids.add(e.id);
+      if (!localSlots?.has(i)) ids.add(e.id);
       const used=new Set();
       for (const group of [e.questions,e.reserve]) {
         requireValid(Array.isArray(group));
@@ -262,7 +262,13 @@
       data=data || await verified(cached);
       if (split) await hydrate(data,images,root);
       else images.clear();
-      return {cached,images,install:prepare(data)};
+      const pins=[];
+      const install=prepare(data,false,pins);
+      if (pins.length) {
+        cached.pins=new TextEncoder().encode(JSON.stringify(pins)).buffer;
+        cached.pinHash=await hash(cached.pins);
+      }
+      return {cached,images,install};
     }
     const restore=(async()=>{
       const images=new Map();
@@ -270,6 +276,16 @@
       if (!cached) return;
       const data=await verified(cached);
       if (cached.split) await hydrate(data,images);
+      if(cached.pins && cached.manifestName===manifestName){
+        requireValid(await hash(cached.pins)===cached.pinHash);
+        const localSlots=new Set();
+        for(const [slot,day] of parse(cached.pins)){
+          requireValid(Number.isInteger(slot) && slot>=0 && slot<data.editions.length);
+          data.editions[slot]=day;
+          localSlots.add(slot+data.archive.length);
+        }
+        validate(data,false,localSlots);
+      }
       prepare(data,cached.manifestName===manifestName)();
       version=cached.version;
       status('Загружены сохранённые вопросы.');

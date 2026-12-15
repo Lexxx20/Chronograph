@@ -1849,6 +1849,839 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2027-05-02",
+      "reviewed": "2026-12-15",
+      "digest": "91997b2c9a65ba2d6022fe78af45bc699b50d37b85cd4eef3eb24b52d3c76a67",
+      "items": [
+        {
+          "position": 1,
+          "digest": "74cc56d77c1d583b3ffb3899c3720af9abdea2044d9fd62e33fc1006400cb7a9",
+          "note": "Белл получил в США патент на телефон (1876), Александр III подарил жене первое пасхальное яйцо Фаберже (1885). Разница в годах по датам источников: 9.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/First_Hen",
+            "https://en.wikipedia.org/wiki/Alexander_Graham_Bell"
+          ]
+        },
+        {
+          "position": 2,
+          "digest": "b4a7aabbf488aa99e8eebb23bd1b302fe8536808ae15442974ffe0680ef5552c",
+          "note": "В Никее собрался первый Вселенский собор (325), Император Константин принял крещение (337). Разница в годах по датам источников: 12.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/First_Council_of_Nicaea",
+            "https://en.wikipedia.org/wiki/Constantine_the_Great"
+          ]
+        },
+        {
+          "position": 3,
+          "digest": "e3e96592f28bd0bb069e82d3c93792d3af1d86f4418b0691061cfcc8c4930f67",
+          "note": "Вильгельм победил при Гастингсе (1066), Традиционная дата основания Болонского университета (1088). Разница в годах по датам источников: 22.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/University_of_Bologna",
+            "https://en.wikipedia.org/wiki/Battle_of_Hastings"
+          ]
+        },
+        {
+          "position": 4,
+          "digest": "ad6c46b179b9280c5f167b264c10cb9a6e3d96c08da762430a887ba68803cb99",
+          "note": "Чёрная смерть добралась до Сицилии (1347), Вышла Золотая булла Карла IV (1356). Разница в годах по датам источников: 9.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Black_Death",
+            "https://en.wikipedia.org/wiki/Golden_Bull_of_1356"
+          ]
+        },
+        {
+          "position": 5,
+          "digest": "b20b997b49f454980b43eaa21234ba9c82164b5a87499c57a9681daffa280927",
+          "note": "Бартоломеу Диаш обогнул южную оконечность Африки (1488), Испания и Португалия заключили Тордесильясский договор (1494). Разница в годах по датам источников: 6.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Treaty_of_Tordesillas",
+            "https://en.wikipedia.org/wiki/Bartolomeu_Dias"
+          ]
+        },
+        {
+          "position": 6,
+          "digest": "96a37f63c07854b41d707986bb98f7d000c99bc9e1daa889fdf405df5de1b79d",
+          "note": "Папа утвердил орден иезуитов (1540), Открылся Тридентский собор (1545). Разница в годах по датам источников: 5.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Council_of_Trent",
+            "https://en.wikipedia.org/wiki/Society_of_Jesus"
+          ]
+        },
+        {
+          "position": 7,
+          "digest": "61bf8a1ea62571ddf057fbb51ab1e147cca012849e0c6523970806c49c2f6889",
+          "note": "Англичане основали Джеймстаун в Виргинии (1607), Шамплен основал Квебек (1608). Разница в годах по датам источников: 1.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Jamestown,_Virginia",
+            "https://en.wikipedia.org/wiki/Quebec_City"
+          ]
+        },
+        {
+          "position": 8,
+          "digest": "b291edb77e746fecba5777e7934d43417a8ba7409dd176ea8f760aa51e96269c",
+          "note": "Роберт Гук издал «Микрографию» (1665), Оле Рёмер показал, что свету нужно время на дорогу (1676). Разница в годах по датам источников: 11.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Rømer%27s_determination_of_the_speed_of_light",
+            "https://en.wikipedia.org/wiki/Micrographia"
+          ]
+        },
+        {
+          "position": 9,
+          "digest": "3cea09ecec1bdae60a349b4d891c8d583f95fb8265c026fcf6d53137614d2247",
+          "note": "Вышел первый том «Энциклопедии» Дидро и Даламбера (1751), Руссо опубликовал «Об общественном договоре» (1762). Разница в годах по датам источников: 11.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Encyclopédie",
+            "https://en.wikipedia.org/wiki/The_Social_Contract"
+          ]
+        },
+        {
+          "position": 10,
+          "digest": "ea9cffe0cd368bef6d70b3f0be58e80cbed11e6ce78da5242f83b958a27227ec",
+          "note": "Лаэннек придумал стетоскоп (1816), Карл Дрез показал свою двухколёсную беговую машину в Мангейме (1817). Разница в годах по датам источников: 1.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Stethoscope",
+            "https://en.wikipedia.org/wiki/Dandy_horse"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-05-09",
+      "reviewed": "2026-12-15",
+      "digest": "6ef4e46c87c5c1f81832671cc9269be09b07db82a1c9d0d18d83d6c31a3c7a85",
+      "items": [
+        {
+          "position": 1,
+          "digest": "f13b477330558b73791580d151c4dea915285b51306d3b5759bfcedd9804714c",
+          "note": "Основание. В 1874 году художники заняли бывшую студию Надара на парижском бульваре Капуцинок.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/First_Impressionist_Exhibition"
+          ]
+        },
+        {
+          "position": 2,
+          "digest": "b9731e8ff8c3acb04d81bf68b011ba54c01cc5dc834600ffb236a02ebb145e68",
+          "note": "Опровержение. Лондонские кофейни работали уже в XVII веке. Британские плантации чая в Ассаме появились в XIX веке.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/English_coffeehouses_in_the_17th_and_18th_centuries"
+          ]
+        },
+        {
+          "position": 3,
+          "digest": "d70033fe0770c88055f71e4a25bec7e1e4924f86a1dab2fcf7b89dd2c0a57201",
+          "note": "Опровержение. Окулюс открыт небу. Попавшую внутрь дождевую воду отводят через отверстия в полу.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Pantheon,_Rome"
+          ]
+        },
+        {
+          "position": 4,
+          "digest": "5d298a133bcb8e51dd8dcf8ac897c269e58864e9772f53d8e97045443d7a9ff1",
+          "note": "Основание. В тесном деревянном Эдо так создавали разрыв на пути огня. При пожаре старались разобрать дома с подветренной стороны.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Fires_in_Edo"
+          ]
+        },
+        {
+          "position": 5,
+          "digest": "9d06b4c9ba8edd3b4d8a46a47df31ce544fd2fa8e198c30af869d7e348a2c937",
+          "note": "Опровержение. Цвет долго не был единым. Ящики даже красили в тёмно-зелёный, но на фоне изгородей их было трудно заметить.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Pillar_box"
+          ]
+        },
+        {
+          "position": 6,
+          "digest": "3617eeabf0ace47ee55135a5906b90021ae353ef6e6de0a1c3878894d80f11fa",
+          "note": "Основание. Для кошки царевича Тутмоса изготовили известняковый саркофаг. На нём сохранились её имя и изображения.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Thutmose_(prince)"
+          ]
+        },
+        {
+          "position": 7,
+          "digest": "5cf25314fe0843ef183d87b6d256713f3cb4307151937498ac65a24a1c6b4e09",
+          "note": "Основание. В конце XVIII века миниатюры с одним глазом вставляли в броши и кольца. Узнать человека на таком портрете было непросто.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Lover%27s_eye"
+          ]
+        },
+        {
+          "position": 8,
+          "digest": "c05998b57c00b8ce6fe7763986d06480aa923591eea992c7258f143d13450bae",
+          "note": "Опровержение. Первым национальным парком обычно называют Йеллоустон. В США его учредили в 1872 году, чтобы сохранить природные чудеса, в том числе гейзеры.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Yellowstone_National_Park"
+          ]
+        },
+        {
+          "position": 9,
+          "digest": "69cb1faddf2f39635c83df7f3a9e28d39e1051f72c527e7f92a52616b57317fb",
+          "note": "Основание. Среди надписей встречаются рекомендации голосовать за конкретного кандидата. Иногда за него ручались представители целого ремесла.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Pompeii"
+          ]
+        },
+        {
+          "position": 10,
+          "digest": "27130f641a3f59083c2b7a3db7959f27d88affd6b16f32217196d9c5e1cccf64",
+          "note": "Опровержение. В романе герой едет на поездах, плывёт на судах и даже нанимает слона. Знаменитый полёт добавили в экранизацию.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Around_the_World_in_Eighty_Days"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-05-16",
+      "reviewed": "2026-12-15",
+      "digest": "0b7641091f1b34d53669fdb0d29b5e12f1422185dfda9e6450cdab9638fdcec3",
+      "items": [
+        {
+          "position": 1,
+          "digest": "78afb1b3e9a9a434a2c3d9e25925b88bcc80841b7abc3a27702619961fcdb997",
+          "note": "В Британии началось восстание Боудикки по одной из принятых датировок (60), Римляне разрушили Второй храм в Иерусалиме (70). Разница в годах по датам источников: 10.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Boudica",
+            "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(70_CE)"
+          ]
+        },
+        {
+          "position": 2,
+          "digest": "f00707a2180b967eb340e5488ca2e446e32667295726e126bceaa9cc8ef94d89",
+          "note": "Карл Мартелл выиграл битву при Пуатье (732), Пипин Короткий стал королём франков (751). Разница в годах по датам источников: 19.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Pepin_the_Short",
+            "https://en.wikipedia.org/wiki/Battle_of_Tours"
+          ]
+        },
+        {
+          "position": 3,
+          "digest": "42cc1cb9829a3b9bb432f9c3b7d85b74e6e5d4df6cee18724d446172156ef313",
+          "note": "Урбан II призвал к крестовому походу в Клермоне (1095), Владимир Мономах занял киевский престол (1113). Разница в годах по датам источников: 18.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Vladimir_Monomakh",
+            "https://en.wikipedia.org/wiki/Council_of_Clermont"
+          ]
+        },
+        {
+          "position": 4,
+          "digest": "971313c7d67bce74a19c28b75b9889018e9896e84b162e3b3418ec4d7c8dfc19",
+          "note": "Монголы впервые попытались завоевать Японию (1274), На юге Китая пала династия Сун (1279). Разница в годах по датам источников: 5.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Mongol_invasions_of_Japan",
+            "https://en.wikipedia.org/wiki/Battle_of_Yamen"
+          ]
+        },
+        {
+          "position": 5,
+          "digest": "c4d0b0d19f0f17f85fccf6772f78eaadbcec785522ef53d69a577d9b374f02ec",
+          "note": "В Руане казнили Жанну д’Арк (1431), В небе над Европой наблюдали комету Галлея (1456). Разница в годах по датам источников: 25.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Halley%27s_Comet",
+            "https://en.wikipedia.org/wiki/Joan_of_Arc"
+          ]
+        },
+        {
+          "position": 6,
+          "digest": "1d30efabe64641e85fc78a4cea01814cff568bc1efccd1eb48b219a25df5ca79",
+          "note": "Экспедиция Кабрала достигла Бразилии (1500), Бальбоа увидел Тихий океан с Панамского перешейка (1513). Разница в годах по датам источников: 13.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Pedro_Álvares_Cabral",
+            "https://en.wikipedia.org/wiki/Vasco_Núñez_de_Balboa"
+          ]
+        },
+        {
+          "position": 7,
+          "digest": "3a032e116e6ffcc4416aee56bf8081b3744a6415669cb42a6ea3072a0647dc15",
+          "note": "В Праге выбросили из окна королевских наместников (1618), Кеплер напечатал третий закон движения планет (1619). Разница в годах по датам источников: 1.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Defenestrations_of_Prague",
+            "https://en.wikipedia.org/wiki/Harmonices_Mundi"
+          ]
+        },
+        {
+          "position": 8,
+          "digest": "079446113f067a4bf633efe563eea32a9e21a38c45892cdbfd50d3c8f011f440",
+          "note": "В Британии объявили награду за определение долготы в море (1714), Джон Гаррисон закончил первые морские часы H1 (1735). Разница в годах по датам источников: 21.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Marine_chronometer",
+            "https://en.wikipedia.org/wiki/Longitude_Act"
+          ]
+        },
+        {
+          "position": 9,
+          "digest": "8c066ef8713aaf5e551ede3ecc6f73c1180d6788f5b77883be3eef97ef24c536",
+          "note": "В Британии запретили работорговлю (1807), Португальский двор прибыл в Бразилию (1808). Разница в годах по датам источников: 1.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Slave_Trade_Act_1807",
+            "https://en.wikipedia.org/wiki/Transfer_of_the_Portuguese_court_to_Brazil"
+          ]
+        },
+        {
+          "position": 10,
+          "digest": "53986472bdade01c8472b08192f2beab66cb88e6ced2dfb13ce25172e6f6eeb1",
+          "note": "В Лондоне открыли подземную железную дорогу (1863), В Нью-Йорке открыли опытную пневматическую подземку (1870). Разница в годах по датам источников: 7.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Beach_Pneumatic_Transit",
+            "https://en.wikipedia.org/wiki/Metropolitan_Railway"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-05-23",
+      "reviewed": "2026-12-15",
+      "digest": "d97c8774acf6e8017572cd75ec8df515088992f0f9e5d9068d6be9453c6b2cd9",
+      "items": [
+        {
+          "position": 1,
+          "digest": "ca766647d05f1ec6de930b64261bb262df021345e6a7ae4eb9450e3a994485e3",
+          "note": "Опровержение. В Олимпии венок сплетали из ветвей дикой оливы. Лавр ждал победителей Пифийских игр в Дельфах.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Olive_wreath"
+          ]
+        },
+        {
+          "position": 2,
+          "digest": "b007878cda2a9aff114eabcc11785f59ed4242af742b2f12b4a8776ec3d378c8",
+          "note": "Основание. Египтяне носили парики из настоящих волос. Для закрепления причёски применяли воск.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Wig"
+          ]
+        },
+        {
+          "position": 3,
+          "digest": "c8ebd869d3c4648b2406ba42ef5a3c29a26d153203c523c81e4e3030ce454c39",
+          "note": "Опровержение. Первым приехал паровой тягач графа де Диона. Жюри оценивало и удобство управления, поэтому главную награду разделили другие участники.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Paris–Rouen_(motor_race)"
+          ]
+        },
+        {
+          "position": 4,
+          "digest": "e9258a2cabc49042a7d62fc5b0f4527578a0dbe38a43f8921fa4a251d4d6b6ce",
+          "note": "Основание. На колесе Джорджа Ферриса было 36 кабин, каждая вмещала до 60 человек.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Ferris_Wheel_(1893)"
+          ]
+        },
+        {
+          "position": 5,
+          "digest": "b0f7b690e49eb8378ce107836e5b0834ef2227080d561462653f9858ac79b92e",
+          "note": "Основание. В земельных спорах за участников могли выступать их бойцы. Существовали и правила, определявшие, кто вправе стать таким представителем.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Trial_by_combat"
+          ]
+        },
+        {
+          "position": 6,
+          "digest": "4c90f38de8dfa4614deaa9ccda0124dcc8ea689655f01882e6db78e05e9efee6",
+          "note": "Опровержение. У Перро принц опускается на колени, и принцесса просыпается, потому что истёк срок волшебного сна. Поцелуй знаком многим по версии братьев Гримм.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Sleeping_Beauty"
+          ]
+        },
+        {
+          "position": 7,
+          "digest": "2fc10f0f9f19070d0f89de6cf1d0ce02e2b284807caa982e6e48b765cbc5657b",
+          "note": "Опровержение. Французская армия заняла Москву. Наполеон ждал предложения о мире, но Александр I на переговоры не пошёл.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/French_invasion_of_Russia"
+          ]
+        },
+        {
+          "position": 8,
+          "digest": "941db9735a41afe9c32d6a97f61dc45ad948e2a772fe51b2bc7503e61cf95c9d",
+          "note": "Основание. В поздней Античности и Средневековье дорогие рукописи писали золотыми и серебряными буквами на окрашенной коже.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Purple_parchment"
+          ]
+        },
+        {
+          "position": 9,
+          "digest": "6844af9446a2324f42d4ad7f0282959d4d5488ac61b1a0e30a968082f94f9f0c",
+          "note": "Опровержение. В образе римского божества Вертумна художник изобразил императора Рудольфа II. В портрете объединились плоды разных времён года.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Vertumnus_(painting)"
+          ]
+        },
+        {
+          "position": 10,
+          "digest": "ba13eb548a022ed58c5c8bbff3f4ca09921186f5a05fb709f65c0fdfcb29d00e",
+          "note": "Основание. Воздушные шары поднимали над городом мешки с письмами. Обратно вести из-за линии осады приносили почтовые голуби.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Balloon_mail"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-05-30",
+      "reviewed": "2026-12-15",
+      "digest": "3bc373de1f3fd1bda98ba78afb5b0084f356c567aef5134aff64b71676629488",
+      "items": [
+        {
+          "position": 1,
+          "digest": "741a9ab598638bfd907f44e8414b9acc3709e192f583c061531a1a75fd2fab43",
+          "note": "Траян стал императором Рима (98), Цай Лунь доложил китайскому двору о способе изготовления бумаги (105). Разница в годах по датам источников: 7.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Cai_Lun",
+            "https://en.wikipedia.org/wiki/Trajan"
+          ]
+        },
+        {
+          "position": 2,
+          "digest": "0985929f382fdc9c94544375e7a1a0650d2a72fd5fec118e729ec2b300f7ac78",
+          "note": "Теодорих Великий овладел Равенной (493), Юстиниан I стал византийским императором (527). Разница в годах по датам источников: 34.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Theodoric_the_Great",
+            "https://en.wikipedia.org/wiki/Justinian_I"
+          ]
+        },
+        {
+          "position": 3,
+          "digest": "d75a8912eaef1404efbd4329eb64124cb7d371bd3a969087d326eeac92f3b130",
+          "note": "В Риме короновали императором Оттона III (996), На побережье Ирландии произошла битва при Клонтарфе (1014). Разница в годах по датам источников: 18.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Battle_of_Clontarf",
+            "https://en.wikipedia.org/wiki/Otto_III,_Holy_Roman_Emperor"
+          ]
+        },
+        {
+          "position": 4,
+          "digest": "589c46acce1bff7ab58722b35575e9d624d2cd7cdf51f6ac1cfaa95f4c8c43db",
+          "note": "Князь Игорь отправился в поход на половцев (1185), Минамото Ёритомо получил титул сёгуна (1192). Разница в годах по датам источников: 7.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/The_Tale_of_Igor%27s_Campaign",
+            "https://en.wikipedia.org/wiki/Minamoto_no_Yoritomo"
+          ]
+        },
+        {
+          "position": 5,
+          "digest": "a342bb13d18679dbf7b91032005921eef077a586fac3bc3d7ce32be55a4a3d8d",
+          "note": "Ибн Баттута покинул Танжер и отправился в Мекку (1325), Началась Столетняя война (1337). Разница в годах по датам источников: 12.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Ibn_Battuta",
+            "https://en.wikipedia.org/wiki/Hundred_Years%27_War"
+          ]
+        },
+        {
+          "position": 6,
+          "digest": "bd2b1df79bbf5cfcb9b0871dfbe4b614bc386772f01e4fbcb92092be673ac452",
+          "note": "Иван III присоединил Новгород к Москве (1478), Генрих Тюдор победил при Босворте (1485). Разница в годах по датам источников: 7.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Battle_of_Bosworth_Field",
+            "https://en.wikipedia.org/wiki/Novgorod_Republic"
+          ]
+        },
+        {
+          "position": 7,
+          "digest": "bf286c33de85cb68355694a77168d8dbe0ac2afa8093d7332dd1197c15b26471",
+          "note": "Елизавета I взошла на английский престол (1558), Во Франции начались Религиозные войны (1562). Разница в годах по датам источников: 4.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Elizabeth_I",
+            "https://en.wikipedia.org/wiki/French_Wars_of_Religion"
+          ]
+        },
+        {
+          "position": 8,
+          "digest": "c2bc98da9013f45c5f3df2219b734946d9e31dae3e593d74e15f6a632676381f",
+          "note": "Королевское общество в Лондоне получило первую королевскую хартию (1662), В Париже учредили Академию наук (1666). Разница в годах по датам источников: 4.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/French_Academy_of_Sciences",
+            "https://en.wikipedia.org/wiki/Royal_Society"
+          ]
+        },
+        {
+          "position": 9,
+          "digest": "e21568ae0e5228e378f1da14ad9727fdec0cf11730d10de45381c1b049cf9daa",
+          "note": "Вышло «Богатство народов» Адама Смита (1776), Кант опубликовал статью «Что такое Просвещение?» (1784). Разница в годах по датам источников: 8.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/The_Wealth_of_Nations",
+            "https://en.wikipedia.org/wiki/Answering_the_Question:_What_Is_Enlightenment%3F"
+          ]
+        },
+        {
+          "position": 10,
+          "digest": "477ad3839052af4cce282db118292f1ac58cfb5311014298c6127b7d707c46c1",
+          "note": "В Британии поступил в продажу «Чёрный пенни» (1840), Маврикий выпустил собственные почтовые марки (1847). Разница в годах по датам источников: 7.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Mauritius_%22Post_Office%22_stamps",
+            "https://en.wikipedia.org/wiki/Penny_Black"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-06-06",
+      "reviewed": "2026-12-15",
+      "digest": "9cee05a870650cf8ef41715d000f73e0637c22b41855239a92fa64c623a732ab",
+      "items": [
+        {
+          "position": 1,
+          "digest": "b3cda08a811b9436b9c94250a8f7088b89581b011754e62b794500ab28764141",
+          "note": "Основание. Французский был привычным языком семьи. В лицее за знание языка и литературы Пушкина прозвали Французом.",
+          "sources": [
+            "https://ru.wikipedia.org/wiki/Пушкин,_Александр_Сергеевич"
+          ]
+        },
+        {
+          "position": 2,
+          "digest": "fad2f0bd69a055e6c00d8381996a0e67e8a92a0a156c79d4a71c019c8771c076",
+          "note": "Опровержение. Из домашней классной комнаты двенадцатилетний Пушкин попал в Царскосельский лицей. Университетским студентом он не был.",
+          "sources": [
+            "https://ru.wikipedia.org/wiki/Пушкин,_Александр_Сергеевич"
+          ]
+        },
+        {
+          "position": 3,
+          "digest": "bb9925fe56d08307558e21c30b0266126153e027409004777ce7cdea27a50b17",
+          "note": "Основание. В «Сказке о мёртвой царевне» героиню приютили семь богатырей. Сходный сюжет о Белоснежке был известен и в Западной Европе.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/The_Tale_of_the_Dead_Princess_and_the_Seven_Knights"
+          ]
+        },
+        {
+          "position": 4,
+          "digest": "d5fe71ce803580d91889ac81f3479611e48827e937e12008d2b29b6d480c381b",
+          "note": "Опровержение. Рассказчик предупреждает, что Татьяна писала по-французски. Читателю он предлагает собственный перевод.",
+          "sources": [
+            "https://ru.wikipedia.org/wiki/Евгений_Онегин"
+          ]
+        },
+        {
+          "position": 5,
+          "digest": "93c1c6b679b8e53bb2e11a0eb9fc46b7a6831cfa4b473839bcdc2d1e4f6c3036",
+          "note": "Опровержение. Они уже встречались в буран. Незнакомец вывел путников к постоялому двору, а Гринёв подарил ему заячий тулуп.",
+          "sources": [
+            "https://ru.wikipedia.org/wiki/Капитанская_дочка"
+          ]
+        },
+        {
+          "position": 6,
+          "digest": "bcd5a28b2ced56d138601e22f538e3a211a5f11b7df62a783810abbbe1a7e3b0",
+          "note": "Основание. После петербургского наводнения Евгений не находит дома, где жила Параша. Реальное бедствие произошло в 1824 году.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/The_Bronze_Horseman_(poem)"
+          ]
+        },
+        {
+          "position": 7,
+          "digest": "fa348ce5e795790a9f976255815dff9f7ad7a80e8a3feb0866959378f6ba5184",
+          "note": "Опровержение. Условие призрака графини разрешало ставить только на одну карту в сутки. Решающей стала третья ночь.",
+          "sources": [
+            "https://ru.wikipedia.org/wiki/Пиковая_дама_(повесть)"
+          ]
+        },
+        {
+          "position": 8,
+          "digest": "5aba028cdfc128e4ee72e354de0bef4748171fc0c78b6c6a9e6e4d14cce5efc8",
+          "note": "Основание. Холерные карантины 1830 года мешали уехать в Москву. За эту осень поэт написал «Повести Белкина» и «Маленькие трагедии».",
+          "sources": [
+            "https://ru.wikipedia.org/wiki/Болдинская_осень"
+          ]
+        },
+        {
+          "position": 9,
+          "digest": "ea6c63ecbd0e99a9b1d831812bea830e97d8fb632d97d25a06dee964248d4966",
+          "note": "Основание. Лебедь трижды помогает князю тайком побывать у отца. В последний раз Гвидон летит вслед за кораблём шмелём.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/The_Tale_of_Tsar_Saltan"
+          ]
+        },
+        {
+          "position": 10,
+          "digest": "b212956343052e8e1239457650266a498b930fa9ec9ed5bb8182e12ee94fdff8",
+          "note": "Опровержение. Пролог с учёным котом появился во втором издании 1828 года. Первая публикация состоялась восемью годами раньше.",
+          "sources": [
+            "https://ru.wikipedia.org/wiki/Руслан_и_Людмила"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-06-13",
+      "reviewed": "2026-12-15",
+      "digest": "709872e68d23f2a53a0355b943e0f333d2ba1c4796701117cf2be8b38ffd58da",
+      "items": [
+        {
+          "position": 1,
+          "digest": "b76b4d1dcc12cd232476909645f563ae2cd528481dde092b82fb0eb6a579e88a",
+          "note": "Каракалла даровал гражданство большинству свободных жителей империи (212), Ардашир победил парфян при Хормоздгане (224). Разница в годах по датам источников: 12.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Battle_of_Hormozdgan",
+            "https://en.wikipedia.org/wiki/Constitutio_Antoniniana"
+          ]
+        },
+        {
+          "position": 2,
+          "digest": "230a8c3d5587d7df66273b04b0b9bb774df199da03459cac6cfb7598c2ba114a",
+          "note": "Мухаммед вступил в Мекку во главе войска (630), Китайский монах Сюаньцзан вернулся из путешествия за буддийскими книгами (645). Разница в годах по датам источников: 15.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Conquest_of_Mecca",
+            "https://en.wikipedia.org/wiki/Xuanzang"
+          ]
+        },
+        {
+          "position": 3,
+          "digest": "91f961f4e7d4ce8c6eb159f1b375941237153b018749935126a5a21f5841d7ca",
+          "note": "Владение Роллона в Нормандии закрепили договором с франками (911), В Исландии впервые собрался альтинг (930). Разница в годах по датам источников: 19.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Treaty_of_Saint-Clair-sur-Epte",
+            "https://en.wikipedia.org/wiki/Althing"
+          ]
+        },
+        {
+          "position": 4,
+          "digest": "a84108fc1b677fc9d5553b08e77e6edca80e087522da4de01731755033ce619a",
+          "note": "Войско Батыя разорило Рязань (1237), Монголы победили рыцарей при Легнице (1241). Разница в годах по датам источников: 4.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Battle_of_Legnica",
+            "https://en.wikipedia.org/wiki/Siege_of_Ryazan"
+          ]
+        },
+        {
+          "position": 5,
+          "digest": "c749ccee4ed5ad0140c5799657dcaaa8bdda75661153a1d1998db4626a781e3c",
+          "note": "Чжэн Хэ отправился в первое морское путешествие на запад (1405), В Праге начались Гуситские войны (1419). Разница в годах по датам источников: 14.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Ming_treasure_voyages",
+            "https://en.wikipedia.org/wiki/Hussite_Wars"
+          ]
+        },
+        {
+          "position": 6,
+          "digest": "f67d0569ed7e3da3d774865226b25d6f10499d0f573874f08ad5ce449fd6aa46",
+          "note": "Макиавелли написал основную часть «Государя» (1513), Томас Мор издал «Утопию» (1516). Разница в годах по датам источников: 3.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Utopia_(book)",
+            "https://en.wikipedia.org/wiki/The_Prince"
+          ]
+        },
+        {
+          "position": 7,
+          "digest": "1768e04134a7b44c4f1a410521f25422dd41f477b70a8640c03fe1489428867e",
+          "note": "Токугава Иэясу стал сёгуном (1603), В Англии вышла Библия короля Якова (1611). Разница в годах по датам источников: 8.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Tokugawa_Ieyasu",
+            "https://en.wikipedia.org/wiki/King_James_Version"
+          ]
+        },
+        {
+          "position": 8,
+          "digest": "d1a3c2a0285f7d807f62ba1476cfb3563cc877995c28e15d3d133cd1c4df4e37",
+          "note": "В Кёнигсберге короновали первого прусского короля (1701), Пётр I учредил Правительствующий сенат (1711). Разница в годах по датам источников: 10.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Governing_Senate",
+            "https://en.wikipedia.org/wiki/Frederick_I_of_Prussia"
+          ]
+        },
+        {
+          "position": 9,
+          "digest": "02447149a2274b2ce0c0815067df9223d6d1ad37809f2ea67d7e863eae7057c0",
+          "note": "Лувр открылся как общедоступный музей (1793), В Лондоне основали Британский институт (1805). Разница в годах по датам источников: 12.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/British_Institution",
+            "https://en.wikipedia.org/wiki/Louvre"
+          ]
+        },
+        {
+          "position": 10,
+          "digest": "8fad8b39b0e895b9acb97b71bb8d69416f1e0ad71117f6f872df4d2d6a43965a",
+          "note": "В России подписали манифест об отмене крепостного права (1861), В США ратифицировали Тринадцатую поправку (1865). Разница в годах по датам источников: 4.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Emancipation_reform_of_1861",
+            "https://en.wikipedia.org/wiki/Thirteenth_Amendment_to_the_United_States_Constitution"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-06-20",
+      "reviewed": "2026-12-15",
+      "digest": "c98c9290f3634d25c9f8682fd086545476fa5d8abb51c8d3ccadb643fb256db0",
+      "items": [
+        {
+          "position": 1,
+          "digest": "8681475a7d0837cbb7e7cc02221f861ae2cda64b2a207edef63805b87d235668",
+          "note": "Опровержение. В 1291 году власти велели перенести печи на остров. В городе с множеством деревянных зданий боялись пожаров.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Murano_glass"
+          ]
+        },
+        {
+          "position": 2,
+          "digest": "0f3615b3c6897f209ad6f0f15db3349491f92cad788687e60b92ea4735954107",
+          "note": "Основание. В дешёвых открытых вагонах от дождя спасали только собственные плащи и зонты пассажиров.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Liverpool_and_Manchester_Railway"
+          ]
+        },
+        {
+          "position": 3,
+          "digest": "e683c076bf4e5f2b0284186e855cd492ab982addc948cb6607663c2ad87eb62f",
+          "note": "Основание. Медведя Генриху III подарил норвежский король. Зверя держали в Тауэре, а для купания привязывали длинной верёвкой.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Tower_of_London"
+          ]
+        },
+        {
+          "position": 4,
+          "digest": "9eac7e6c41f0a6ab7e77815d60ef58cfcdf828b32e2ac9b83408e7cc11744a06",
+          "note": "Опровержение. Зеркала занимают арки напротив окон. В потолочной росписи Шарль Лебрен прославил деяния Людовика XIV.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Hall_of_Mirrors"
+          ]
+        },
+        {
+          "position": 5,
+          "digest": "8cb14563a650da9dbad1fe772e34c93250d5029aec06c5c2aabc620defa70439",
+          "note": "Опровержение. На многих скульптурах сохранились следы пигментов. Цветом выделяли одежду, волосы и даже глаза.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Polychrome"
+          ]
+        },
+        {
+          "position": 6,
+          "digest": "1133388a2cd064e762fc6d4dd49cc19fdfb43405e4d0a5ce1b07f97045cd5301",
+          "note": "Основание. Для плана Имолы Леонардо измерял улицы на земле. Вид сверху позволял сразу оценить форму укреплений и расположение кварталов.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Imola"
+          ]
+        },
+        {
+          "position": 7,
+          "digest": "a1edddc410595a7fd2c1138cdb59d0b4eaa772241b62aebd5dcd63137ee4462e",
+          "note": "Основание. Так моряки сверяли корабельные хронометры. В некоторых портах сигнал подавали в полдень, в Гринвиче выбрали час дня.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Time_ball"
+          ]
+        },
+        {
+          "position": 8,
+          "digest": "29902a8916b7b4887d25f03d546ba972a303718707ce3f63c70306176e83b86d",
+          "note": "Опровержение. Клару играла ученица театрального училища Станислава Белинская. Партию Феи Драже исполнила итальянская балерина Антониетта Дель-Эра.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/The_Nutcracker"
+          ]
+        },
+        {
+          "position": 9,
+          "digest": "de4a15dfa4c7821dbb9c8c330f673a2a55a052aa885ccb6d8a7f16e95ff8d844",
+          "note": "Основание. От Марселя до Парижа жирафу вели в сопровождении натуралиста Этьена Жоффруа Сент-Илера. Животное предназначалось в подарок Карлу X.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Zarafa_(giraffe)"
+          ]
+        },
+        {
+          "position": 10,
+          "digest": "3c7b0d4c3402a96d9c8b21b1ebc8e44313ba2449e4aba08305d56966a1575f98",
+          "note": "Опровержение. Кэрролл сам нарисовал иллюстрации для рукописного подарка Алисе Лидделл. Для печатной книги рисунки выполнил Джон Тенниел.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Alice%27s_Adventures_in_Wonderland"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-06-27",
+      "reviewed": "2026-12-15",
+      "digest": "ce30f64dddc2010af658b78519278a3986201efb71b295e908cfe40c2f486a48",
+      "items": [
+        {
+          "position": 1,
+          "digest": "54ed29f4006e44a7e0c31151492f34c9f501f7e2041b434f72c26da4d7ebd42f",
+          "note": "В Риме освятили колонну Траяна (113), Началось восстание Бар-Кохбы (132). Разница в годах по датам источников: 19.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Trajan%27s_Column",
+            "https://en.wikipedia.org/wiki/Bar_Kokhba_revolt"
+          ]
+        },
+        {
+          "position": 2,
+          "digest": "d066ae7c0188b22e5a3286cfe6bd60380b78d43ae9054b73105d19211bc937ba",
+          "note": "Ираклий стал византийским императором (610), Византийцы потерпели поражение на реке Ярмук (636). Разница в годах по датам источников: 26.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Battle_of_the_Yarmuk",
+            "https://en.wikipedia.org/wiki/Heraclius"
+          ]
+        },
+        {
+          "position": 3,
+          "digest": "c67dd672a9e4b56c8fb91ca53b1062d14acea5ec3bc64948619312d158c5b25f",
+          "note": "Оттон I получил императорскую корону в Риме (962), Фатимиды основали Каир (969). Разница в годах по датам источников: 7.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Otto_the_Great",
+            "https://en.wikipedia.org/wiki/Cairo"
+          ]
+        },
+        {
+          "position": 4,
+          "digest": "474a1e0ccb087474397d3fbc0d916b76af0c1e53c58a24be3777577b2591f88c",
+          "note": "Фридрих Барбаросса занял Рим во время своего четвёртого итальянского похода (1167), Ломбардская лига победила при Леньяно (1176). Разница в годах по датам источников: 9.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Battle_of_Legnano",
+            "https://en.wikipedia.org/wiki/Frederick_Barbarossa"
+          ]
+        },
+        {
+          "position": 5,
+          "digest": "dbc57cd6bc4265606a11d69af3011b96a7f510579007a603b55974b6fca7a67a",
+          "note": "Казимир Великий основал университет в Кракове (1364), В Гейдельберге открылся университет (1386). Разница в годах по датам источников: 22.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Jagiellonian_University",
+            "https://en.wikipedia.org/wiki/Heidelberg_University"
+          ]
+        },
+        {
+          "position": 6,
+          "digest": "aa74002cb549d61fdac0e34eb67803a89bc3843dc0939103741e03027536db8c",
+          "note": "Войска Изабеллы и Фердинанда вступили в Гранаду (1492), В Риме заложили новый собор Святого Петра (1506). Разница в годах по датам источников: 14.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/St._Peter%27s_Basilica",
+            "https://en.wikipedia.org/wiki/Granada_War"
+          ]
+        },
+        {
+          "position": 7,
+          "digest": "ef25d8dbbd4afd25f727238ce69f887014ca22c61e3982711bab52c029830284",
+          "note": "Уильям Гарвей опубликовал труд о кровообращении (1628), Декарт издал «Рассуждение о методе» (1637). Разница в годах по датам источников: 9.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Discourse_on_the_Method",
+            "https://en.wikipedia.org/wiki/De_Motu_Cordis"
+          ]
+        },
+        {
+          "position": 8,
+          "digest": "12f514406c736b76aa97930e60e4e77b9b06cf7d3e667e041ef5a790e6db44f6",
+          "note": "В Петербурге вступила на престол Елизавета Петровна (1741), Бах подарил Фридриху II «Музыкальное приношение» (1747). Разница в годах по датам источников: 6.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Elizabeth_of_Russia",
+            "https://en.wikipedia.org/wiki/The_Musical_Offering"
+          ]
+        },
+        {
+          "position": 9,
+          "digest": "cfe50b92fa64bd617c26b3a7b5290fa9e47dcb07f68b150947d4e30fd8804b2a",
+          "note": "В Вене впервые прозвучала Девятая симфония Бетховена (1824), В Петербурге состоялась премьера оперы Глинки «Жизнь за царя» (1836). Разница в годах по датам источников: 12.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/A_Life_for_the_Tsar",
+            "https://en.wikipedia.org/wiki/Symphony_No._9_(Beethoven)"
+          ]
+        },
+        {
+          "position": 10,
+          "digest": "269d38972ad9c34062f0d00463d87ad4e1cf1d90c46f7fba822bf8ec0b289e23",
+          "note": "В Вашингтоне выбрали Гринвич началом отсчёта долгот (1884), В Гааге открылась первая мирная конференция (1899). Разница в годах по датам источников: 15.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/International_Meridian_Conference",
+            "https://en.wikipedia.org/wiki/Hague_Conventions_of_1899_and_1907"
+          ]
+        }
+      ]
     }
   ]
 }

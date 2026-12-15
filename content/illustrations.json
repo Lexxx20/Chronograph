@@ -2555,6 +2555,30 @@
       "caption": "Франц фон Хауслаб Младший. Аллегория победы русских над армией Наполеона. Около 1814 года.",
       "question": null,
       "sha256": "d017f413e2bf215855a2ac97042ab5d39b56dc6a2e4cd0f06016cdce733038d3"
+    },
+    "april-jokes": {
+      "id": "206046",
+      "source": "https://www.metmuseum.org/art/collection/search/206046",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/206046/415767/main-image",
+      "title": "Harlequin",
+      "originalSha256": "32a3cb7b2dd9a0f381248ddd9659626b7287501a488c1ff18bdfa1997ddedbfb",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Арлекин. Фарфоровая фигурка, около 1755 года.",
+      "question": null,
+      "sha256": "06702fa5f5187e39fa6c2d8407e9f09d919e0d4a0c349a3b0184014ed2a8c2db"
+    },
+    "early-flight": {
+      "id": "263187",
+      "source": "https://www.metmuseum.org/art/collection/search/263187",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/263187/1361860/main-image",
+      "title": "[Boston from a Hot-Air Balloon]",
+      "originalSha256": "9550858ffb2a3ad67dabf5b6d3e408cc88134a08669ca4c766ae063c6950fc61",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Джеймс Уоллес Блэк. Бостон с воздушного шара, 1860 год.",
+      "question": "edition:early-flight-7",
+      "sha256": "dbf8e73dcd941d99618a331f74ff68c772dbfe7f414daa6d9cd9936dd980bff2"
     }
   },
   "interface": {

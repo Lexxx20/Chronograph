@@ -49,8 +49,8 @@ for (const [left,right] of [
 // Fixed dates override the rotation. Fill vacated slots and extend the season
 // with displaced editions, keeping the rest of the calendar in place.
 const calendar = readShelf('calendar').concat(readShelf('summer'));
-// July 1 and 2 are occupied by moves from the original schedule.
-const continuation=calendar.filter(d=>d.date>'2027-07-02').sort((a,b)=>a.date.localeCompare(b.date));
+// July 1 through 4 are occupied by moves from the original schedule.
+const continuation=calendar.filter(d=>d.date>'2027-07-04').sort((a,b)=>a.date.localeCompare(b.date));
 const fixedDates = new Map(calendar.filter(d=>d.date<='2027-06-30').map(issue=>[issue.date,issue]));
 assert.equal(calendar.length, fixedDates.size+continuation.length, 'Duplicate calendar date');
 for (const [date,id] of Object.entries({

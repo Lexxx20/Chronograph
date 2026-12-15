@@ -45,6 +45,11 @@ const badgeGroups = [
     ['⊙','От древности до XIX века','Завершить свободный раунд в каждой из пяти эпох',s=>s.epochs===5],
     ['⌖','Знаток регионов','Пройти раунд в каждом из четырёх регионов',s=>s.regions]
   ]],
+  ['Квиз недели', [
+    ...badgeMilestones('✦',[[1,'Первое воскресенье'],[4,'Воскресная привычка'],[12,'Двенадцать выпусков']],
+      s=>s.weeks,n=>'Пройти разные еженедельные квизы · '+n),
+    ['✧','Безупречная неделя','Набрать 10 из 10 в квизе недели с первой попытки',s=>s.perfectWeek]
+  ]],
   ['Случайная тема', badgeMilestones('✷',[[1,'Неожиданный маршрут'],[5,'Любопытство']],
     s=>s.experiments,n=>'Завершить случайно подобранные раунды · '+n)]
 ];
@@ -332,7 +337,7 @@ const makeEditions = (items,editionBank)=>items.map((edition,index)=>{
   };
   const fixed = edition.questions.map(load);
   const reserve = edition.reserve.map(load);
-  return {...edition,day:firstDailyDay+index,fixed,reserve,questions:fixed.concat(reserve),
+  return {...edition,rawEdition:edition,day:firstDailyDay+index,fixed,reserve,questions:fixed.concat(reserve),
     url:edition.source};
 });
 let editionBank = new Map(epochBank.map(question=>[question.identity,question]));
@@ -902,8 +907,10 @@ function streak(rounds) {
 const numDays = n => n+' '+(n%100>=11 && n%100<=14 ? 'дней' : n%10===1 ? 'день' : [2,3,4].includes(n%10) ? 'дня' : 'дней');
 function badgeStats(rounds) {
   const thematic = rounds.filter(r=>r.dailyEdition && r.editionId);
+  const weeks=rounds.filter(r=>Number.isInteger(r.weeklyDay));
   const free = rounds.filter(r=>!r.dailyEdition && !r.experiment && r.weeklyDay===undefined);
   return {
+    weeks:new Set(weeks.map(r=>r.weeklyDay)).size,perfectWeek:weeks.some(r=>r.score===10),
     total:rounds.length, daily:new Set(thematic.filter(r=>!r.archivedDaily).map(r=>r.editionId)).size,
     archive:new Set(thematic.filter(r=>r.archivedDaily).map(r=>r.editionId)).size,
     best:Math.max(-1,...rounds.map(r=>r.score)), perfect:rounds.filter(r=>r.score===10).length,
@@ -1512,7 +1519,7 @@ function showProgress() {
 }
 
 let pendingFeed=null, feedStatus='Вопросы доступны без интернета.';
-function prepareFeed({rows,archive,editions,weekly},restoring=false) {
+function prepareFeed({rows,archive,editions,weekly},restoring=false,pins=[]) {
   if (weekly && weekly.length<window.weeklyIssues.length) throw Error('Incomplete weekly schedule');
   const bank=makeBank(rows);
   const index=new Map(bank.map(q=>[q.identity,q]));
@@ -1530,8 +1537,15 @@ function prepareFeed({rows,archive,editions,weekly},restoring=false) {
     if (!old || (restoring && session?.daily?.day!==old.day) ||
         (i>=archive.length && old.day>today && session?.daily?.day!==old.day)) continue;
     const ids=new Set(next.questions.map(questionIdentity));
-    if (next.id!==old.id || next.title!==old.title || old.questions.some(q=>!ids.has(q.identity)))
-      throw Error('Incompatible published edition');
+    if (next.id===old.id && next.title===old.title && old.questions.every(q=>ids.has(q.identity))) continue;
+    if (i<archive.length) throw Error('Incompatible published edition');
+    // A missed change to a past date must not block later weeks. Preserve
+    // played slots locally without altering the server bytes used for patches.
+    if (old.day===today || session?.daily?.day===old.day || dailyResult(old.day)) {
+      if (!old.rawEdition) throw Error('Missing local edition');
+      pins.push([i-archive.length,old.rawEdition]);
+      days[i]=old;
+    }
   }
   // Also protect completed editions after clock changes and on cold start.
   for (const r of progress) {

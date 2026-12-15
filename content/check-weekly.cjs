@@ -55,5 +55,5 @@ for (const record of review.issues) {
   }
   assert.equal(record.digest,digest(issue),'Изменился контекст '+issue.date);
 }
-for (const issue of issues)if(issue.date<='2027-04-25')assert(audited.has(issue.date),issue.date);
+for (const issue of issues) assert(audited.has(issue.date),issue.date);
 console.log('Reviewed',audited.size);

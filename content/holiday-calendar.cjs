@@ -5,6 +5,8 @@ const slot=date=>(Date.parse(date+'T00:00:00Z')-start)/86400000;
 // Clients up to 1.2.47 match the title, ID and questions of every bundled date.
 // Keep this calendar available while distributing the revised one separately.
 const moved=[
+  ['2027-04-01','2027-07-04','indian-rail-and-rule'],
+  ['2027-04-12','2027-07-03','spanish-conquest'],
   ['2027-03-17','2027-07-01','southeast-ports'],
   ['2027-05-23','2027-07-02','summer-route-23'],
   ['2027-05-09','2027-05-23','westphalia-lives']
@@ -27,7 +29,7 @@ function schedule(days,holidays) {
   assert(days.every(Boolean));
 }
 function previousCalendar(editions) {
-  const days=editions.slice(0,slot('2027-07-03'));
+  const days=editions.slice(0,slot('2027-07-05'));
   for(const {date,id} of require('./thematic-holidays.json')){
     assert.equal(days[slot(date)].id,id);
     days[slot(date)]=null;

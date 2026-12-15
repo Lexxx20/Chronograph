@@ -37,14 +37,14 @@ async function test(){
         return route.fulfill({body:files.get(name),headers:{'access-control-allow-origin':'*'}});
       return route.abort();
     });
-    async function send(change){
+    async function send(change,accept=!change){
       const data=structuredClone(pack);
       if(change) change(data);
       const bytes=Buffer.from(JSON.stringify(data)),sha256=hash(bytes);
       files.set(sha256+'.json',bytes);
       files.set('calendar.json',Buffer.from(JSON.stringify({split:{format:1,version:++version,sha256,patches:[]}})));
       const status=await page.evaluate(async()=>{await checkFeed(true);return feedStatus});
-      assert.equal(status,change?'Обновить вопросы не удалось. Сохранены прежние вопросы.':'Вопросы обновлены.',String(change));
+      assert.equal(status,!accept?'Обновить вопросы не удалось. Сохранены прежние вопросы.':'Вопросы обновлены.',String(change));
       files.delete(sha256+'.json');
     }
     const clock=s=>page.clock.setFixedTime(new Date('2027-05-'+s+'Z'));
@@ -68,9 +68,21 @@ async function test(){
     assert.deepEqual(await page.evaluate(()=>[1,2,4].map(n=>challenge(dayNumber()+n).title)),[10,11,13].map(n=>day(n).title));
     assert.equal(await history(),before);
     offline=false;
-    await send(p=>p.editions[index(9)].title+='!');
-    await send(p=>p.editions[index(7)].title+='!');
-    await send(p=>p.editions[index(9)].questions[0][0]+='-removed');
+    await send(p=>p.editions[index(9)].title+='!',true);
+    assert.equal(await page.evaluate(()=>challenge().title),b.title);
+    await send(p=>{
+      p.editions[index(7)].title+=' (правка)';
+      p.editions[index(8)].title+=' (перенос)';
+      p.editions[index(11)].title+=' (май)';
+    },true);
+    assert.equal(await history(),before);
+    offline=true;
+    await page.reload();
+    await page.waitForFunction(()=>challenge(dayNumber()+2).title.endsWith('(май)'));
+    assert.equal(await history(),before);
+    assert(await page.evaluate(()=>challenge(dayNumber()-2).title.endsWith('(правка)')));
+    offline=false;
+    await send(p=>p.editions[index(9)].questions[0][0]+='-removed',true);
     await send(p=>p.archive[0].title+='!');
     await send(p=>p.editions[index(11)].date='2027-05-10');
     await send(p=>p.editions.pop());
