@@ -1420,15 +1420,10 @@ function prepareFeed({rows,archive,editions,weekly},restoring=false) {
 const feedRepository=repositoryUrl.includes('__')?'Lexxx20/Chronograph':repositoryUrl.slice('https://github.com/'.length);
 const checkFeed=window.createQuizFeed('https://raw.githubusercontent.com/'+feedRepository+'/quiz-content/v1/',prepareFeed,message=>{
   feedStatus=message;
-  const line=document.querySelector('#feed-status');
-  if (line) line.textContent=message;
 },'calendar.json');
 function showSettings() {
   app.innerHTML = `<div class="quiz settings"><h1>Настройки</h1>
   <section class="panel"><h2>Оформление</h2><button class="secondary" data-action="theme" type="button"></button></section>
-  <section class="panel"><h2>База вопросов</h2>
-  <button class="secondary" data-action="feed">Обновить вопросы</button>
-  <p class="meta" role="status" id="feed-status">${feedStatus}</p></section>
   <section class="panel">${referenceSettings()}</section>
   ${isAndroidApp ? `<section class="panel"><h2>Версия ${appVersion}</h2><p class="sub">Обновление можно установить поверх текущей версии.</p><button class="primary" data-action="update" type="button">Проверить обновления</button></section>` : `<section class="panel"><h2>Установка на телефон</h2><p class="sub">На iPhone откройте приложение в Safari, нажмите «Поделиться» и выберите «На экран Домой». На Android в меню Chrome выберите «Установить приложение» или «Добавить на главный экран».</p><button class="secondary" data-action="install">Установить приложение</button><p class="meta" id="install-status" aria-live="polite"></p> <a class="secondary" href="${updateUrl}">Скачать APK</a></section>`}
   <section class="panel"><a class="source" href="#help">Справка</a></section></div>`;
@@ -1591,7 +1586,6 @@ app.addEventListener('click', async event => {
     artViewer.showModal();
     return;
   }
-  if (button.dataset.action==='feed') {await checkFeed(true);return;}
   if (button.dataset.action==='practice') {practice();return;}
   if (button.dataset.report!==undefined) {reportQuestion(questionActions[button.dataset.report]);return;}
   if (button.dataset.save!==undefined) {
