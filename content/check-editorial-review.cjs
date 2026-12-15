@@ -34,7 +34,7 @@ try {
   assert.equal(rows[0].needsReview, undefined);
   rows[0].source += '/changed';
   assert.equal(check(rows).stale, 1);
-  for (const [index,field] of [[1,'title'],[1,'note'],[2,'clue'],[3,'question']]) {
+  for (const [index,field] of [[1,'title'],[1,'subtitle'],[1,'note'],[2,'clue'],[3,'question']]) {
     const sample = structuredClone(original);
     sample[index][field] += '!';
     assert.equal(check(sample).stale, 3);

@@ -1,0 +1,2762 @@
+[
+  {
+    "date": "2027-05-12",
+    "id": "summer-roman-home",
+    "title": "В гостях у древних римлян",
+    "epoch": "classic",
+    "region": "Римская империя",
+    "fact": "За ужином у богатого римлянина гость мог услышать отрывок из «Энеиды» или увидеть дрессированного леопарда. Некоторые хозяева приглашали на пир акробатов, а к флейте и лире порой добавляли водяной орган.",
+    "source": "https://www.metmuseum.org/es/essays/the-roman-banquet",
+    "questions": [
+      {
+        "bankId": "classic:roman-banquet-recline",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:roman-hypocaust",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:roman-olive-lamp-fuel",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:roman-unswept-floor-mosaic",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "classic:lares-home-protection",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:roman-cochlear-spoon",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:roman-bulla-child-amulet",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:roman-mortarium-kitchen",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "classic:roman-knucklebones-material",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:roman-fresco-wet-plaster",
+        "difficulty": "medium"
+      }
+    ],
+    "reserve": [
+      {
+        "bankId": "classic:rom-window-glass",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:roman-latrunculorum-artefacts",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:roman-folding-cutlery",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "date": "2027-05-13",
+    "id": "medieval-0513",
+    "title": "Корона Англии от Гастингса до Войн Роз",
+    "region": "Англия",
+    "epoch": "postclassic",
+    "fact": "В лондонском Тауэре держали экзотических животных и чеканили деньги. Зверинец английских королей просуществовал здесь до XIX века. За крепостными стенами нашлось место и монетному двору, который оставался в Тауэре до 1810 года.",
+    "source": "https://www.hrp.org.uk/tower-of-london/history-and-stories/the-story-of-the-tower-of-london/",
+    "questions": [
+      "postclassic:pc-hastings-william",
+      "postclassic:pc-stamford-bridge-norway",
+      "postclassic:pc-magna-carta-purpose",
+      "postclassic:pc-domesday-valuation-three-times",
+      "postclassic:montfort-parliament-towns",
+      {
+        "bankId": "postclassic:pc-edward-welsh-conquest",
+        "difficulty": "medium"
+      },
+      "postclassic:pc-roses-rival-houses",
+      "postclassic:pc-lewes-royal-captives",
+      "postclassic:pc-bosworth-richard-falls",
+      {
+        "bankId": "postclassic:pc-edward-model-parliament-tax",
+        "difficulty": "medium"
+      }
+    ],
+    "reserve": [
+      "postclassic:pc-becket-canterbury-role",
+      "postclassic:pc-richard-captured-austria",
+      "postclassic:pc-marshal-henry-regent"
+    ]
+  },
+  {
+    "date": "2027-05-14",
+    "id": "summer-route-14",
+    "title": "От клавиш до воздушного шара",
+    "epoch": "modern",
+    "region": "Европа",
+    "fact": "У старинного фортепиано из музея Метрополитен есть два младших собрата. Из всех фортепиано, сделанных Бартоломео Кристофори, сохранились всего три. Самое старое датировано 1720 годом. Громкость звука музыкант мог менять прямо во время игры, сильнее или слабее нажимая на клавиши.",
+    "source": "https://www.metmuseum.org/art/collection/search/501788",
+    "questions": [
+      {
+        "bankId": "modern:editorial:em-eu-cristofori-piano-strings",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-eu-harrison-h4-watch",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "modern:editorial:em-eu-versailles-balloon-animals",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-eu-tull-seed-drill",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "modern:editorial:em-eu-senefelder-lithograph-material",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-eu-arkwright-water-power",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "modern:editorial:em-eu-cumming-toilet-trap",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-eu-watt-office-copying",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "modern:editorial:em-eu-murdoch-coal-gas-light",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-eu-john-kay-flying-shuttle",
+        "difficulty": "medium"
+      }
+    ],
+    "reserve": [
+      {
+        "bankId": "modern:editorial:em-eu-newcomen-drain-mines",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-eu-chappe-mechanism",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "modern:editorial:em-eu-jenny-multiple-threads",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "date": "2027-05-15",
+    "id": "summer-maya-food",
+    "title": "Праздники и будни древней Мезоамерики",
+    "epoch": "classic",
+    "region": "Мезоамерика",
+    "fact": "На некоторых глиняных моделях из Западной Мексики вокруг площади стоят четыре одинаковых дома. По мнению исследователей, они обозначают стороны света. А столб или ступенчатая платформа в центре превращают крошечную деревню в модель мироздания.",
+    "source": "https://www.metmuseum.org/art/collection/search/317599",
+    "questions": [
+      {
+        "bankId": "classic:meso-colima-clay-dog",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:meso-maya-chocolate-frothing",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:meso-mirador-turkey",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:meso-chiapa-chili-residues",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "classic:meso-nayarit-village-dance",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:meso-nakum-bee-tube",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:meso-honradez-comal",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:meso-canids-maize-diet",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "classic:meso-nayarit-house-roofs",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:meso-nayarit-feast-host-position",
+        "difficulty": "medium"
+      }
+    ],
+    "reserve": [
+      {
+        "bankId": "classic:meso-colima-wrap-skirt",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:meso-rubber-morning-glory-process",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:meso-nayarit-model-ballcourt-shape",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "date": "2027-05-16",
+    "id": "medieval-0516",
+    "title": "Государи и святыни средневековых Балкан",
+    "region": "Балканы",
+    "epoch": "postclassic",
+    "fact": "В окрестностях сербского монастыря Студеница сохранились каменоломни и остатки средневекового посёлка мастеров. Именно здесь добывали и обрабатывали мрамор для церкви Богородицы. По соседству с постройкой уцелели следы целой строительной площадки.",
+    "source": "https://whc.unesco.org/en/list/389/",
+    "questions": [
+      "postclassic:boris-baptism-bulgaria",
+      "postclassic:nemanja-monastery",
+      "postclassic:madara-relief-surface",
+      "postclassic:ljevisa-palaiologan",
+      "postclassic:john-rila",
+      "postclassic:pec-patriarchate",
+      "postclassic:varna-king-death",
+      "postclassic:belgrade-bells-legend",
+      "postclassic:kosovo-lazar",
+      "postclassic:nessebar-façades"
+    ],
+    "reserve": [
+      "postclassic:ivanovo-rock-cells",
+      "postclassic:sava-church",
+      {
+        "bankId": "postclassic:boyana-patron",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "date": "2027-05-17",
+    "id": "summer-route-17",
+    "title": "Реки и леса Северной Америки",
+    "epoch": "modern",
+    "region": "Северная Америка",
+    "fact": "Эдвард Хикс видел Ниагарский водопад своими глазами в 1819 году. И всё же, когда он сел писать картину, за образец взял гравюру с карты Северной Америки. Вокруг пейзажа бывший живописец вывесок аккуратно вывел строки стихотворения Александра Уилсона.",
+    "source": "https://www.metmuseum.org/art/collection/search/11080",
+    "questions": [
+      {
+        "bankId": "modern:editorial:em-am-champlain-base",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-am-seven-years-north-america-rivals",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "modern:editorial:em-am-radisson-economy",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-am-ginseng-canada",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "modern:editorial:em-am-soto-river",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-am-birch-bark-canot",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "modern:editorial:em-am-canoe-portage-function",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-am-ohio-river-control",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "modern:editorial:em-am-proclamation-appalachians",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-am-haudenosaunee-divided",
+        "difficulty": "medium"
+      }
+    ],
+    "reserve": [
+      {
+        "bankId": "modern:editorial:em-am-brant-british-alliance",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-am-lasalle-claim-region",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "modern:editorial:em-am-lasalle-gulf",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "date": "2027-05-18",
+    "id": "summer-egypt-museum",
+    "title": "День музеев. Вещи древних египтян",
+    "epoch": "early",
+    "region": "Древний Египет",
+    "fact": "У некоторых египетских настольных игр было второе дно в самом буквальном смысле. На одной стороне ящика размечали поле для игры «Двадцать клеток». Чтобы сыграть в сенет, достаточно было перевернуть ящик.",
+    "source": "https://www.metmuseum.org/pt/essays/board-games-from-ancient-egypt-and-the-near-east",
+    "questions": [
+      {
+        "bankId": "early:egypt-polished-metal-mirror",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "early:early-kohl-eye",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "early:ankh-meaning",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "early:hatnefer-chair-joinery",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "early:egypt-wood-headrest-purpose",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "early:scarab-dawn",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "early:early-senet-afterlife",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "early:hathor-sistrum-cosmetic-spoon",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "early:sobek-crocodile-image",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "early:early-egypt-weaving-loom",
+        "difficulty": "medium"
+      }
+    ],
+    "reserve": [
+      {
+        "bankId": "early:taweret-childbirth-role",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "early:egypt-glass-perfume-use",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "early:hatnefer-basket-wood-stand",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "date": "2027-05-19",
+    "id": "medieval-0519",
+    "title": "Цари и мастера Бенина и Ифе",
+    "region": "Западная Африка",
+    "epoch": "postclassic",
+    "fact": "В музейных подписях «бенинскими бронзами» могут называть даже изделия из дерева и слоновой кости. Под общим названием объединили произведения разных придворных мастерских Бенинского царства. Среди металлических работ много отливок из латуни.",
+    "source": "https://www.britannica.com/place/Benin-historical-kingdom-West-Africa",
+    "questions": [
+      "postclassic:ife-terracotta-horse",
+      "postclassic:benin-uzama-elders",
+      "postclassic:ewuare-benin-power",
+      {
+        "bankId": "postclassic:post-africa-ife-glass-production-evidence",
+        "difficulty": "hard"
+      },
+      "postclassic:post-africa-benin-earthworks-purpose",
+      "postclassic:post-africa-ife-lost-wax",
+      "postclassic:oranmiyan-benin-connection",
+      "postclassic:post-africa-yoruba-pavement-raw-clay",
+      "postclassic:benin-oba-priest-role",
+      "postclassic:ewuare-annual-rites"
+    ],
+    "reserve": [
+      "postclassic:af-pc-ife-ooni-title",
+      {
+        "bankId": "postclassic:post-africa-ife-cotton-seed-use",
+        "difficulty": "medium"
+      },
+      "postclassic:ogueola-specialist"
+    ]
+  },
+  {
+    "date": "2027-05-20",
+    "id": "summer-route-26",
+    "title": "Европейские короны и войны за престол",
+    "epoch": "modern",
+    "region": "Европа",
+    "fact": "В Зеркальной галерее Версаля даже кадки для апельсиновых деревьев были серебряными. Гравюра сохранила облик зала до того, как для оплаты военных расходов Людовика XIV серебряную обстановку отправили в переплавку.",
+    "source": "https://www.metmuseum.org/art/collection/search/387871",
+    "questions": [
+      {
+        "bankId": "modern:editorial:em-eu-dutch-revolt-crown",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-eu-pragmatic-sanction-succession",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "modern:editorial:em-eu-boyne-crown-dispute",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-eu-blenheim-vienna-stakes",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "modern:editorial:em-eu-spanish-succession-anjou",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-eu-ryswick-william-recognition",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "modern:editorial:em-eu-restoration-portugal-break",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-eu-diplomatic-revolution-alliance",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "modern:editorial:em-eu-silesia-prussia-invader",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-eu-utrecht-gibraltar",
+        "difficulty": "medium"
+      }
+    ],
+    "reserve": [
+      {
+        "bankId": "modern:editorial:em-eu-scots-parliament-alliance",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-eu-blenheim-context",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "modern:editorial:em-eu-dettingen-george-battle",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "date": "2027-05-21",
+    "id": "summer-han-craft",
+    "title": "На что были способны мастера Древнего Китая",
+    "epoch": "classic",
+    "region": "Китай",
+    "fact": "По описанию в «Книге Поздней Хань», при землетрясении из пасти одного из восьми драконов на бронзовом сосуде падал шарик. Он со звоном попадал в рот металлической жабе. По тому, какая жаба его поймала, судили, откуда пришли толчки.",
+    "source": "https://en.wikipedia.org/wiki/Science_and_technology_of_the_Han_dynasty",
+    "questions": [
+      {
+        "bankId": "classic:cn-inkstone-purpose",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:cn-bells-two-tones",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:cn-wheelbarrow-load",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:cn-houma-modular-patterns",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "classic:cn-xiping-classics-medium",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:cn-han-lead-glaze",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:cn-han-stove-model",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:cn-han-adjustable-measuring",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "classic:cn-wang-mang-knife-money",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:cn-han-vessel-residue",
+        "difficulty": "medium"
+      }
+    ],
+    "reserve": [
+      {
+        "bankId": "classic:cn-liu-hui-survey",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:cn-han-pigsty",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:cn-boshan-incense",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "date": "2027-05-22",
+    "id": "medieval-0522",
+    "title": "Как европейцы искали морской путь в Азию",
+    "region": "Атлантика",
+    "epoch": "postclassic",
+    "fact": "На четырёх судах Васко да Гамы, вышедших из Лиссабона в 1497 году, отправились и три переводчика. Двое знали арабский язык, третий говорил на нескольких языках банту. Для поисков морского пути в Индию пришлось заранее подумать о переговорах у берегов Африки.",
+    "source": "https://www.britannica.com/biography/Vasco-da-Gama",
+    "questions": [
+      "postclassic:pc-behaim-terrestrial-globe",
+      "postclassic:pc-cabot-north-atlantic-fish",
+      "postclassic:pc-caravel-lateen-sail-shape",
+      "postclassic:pc-portolan-rhumb-lines",
+      "postclassic:pc-ptolemy-geography-manuscript-revival",
+      {
+        "bankId": "postclassic:af-pc-atlantic-africa-portuguese-resistance",
+        "difficulty": "medium"
+      },
+      "postclassic:pc-portuguese-atlantic-archipelagos",
+      {
+        "bankId": "postclassic:post-america-cabot-patron",
+        "difficulty": "hard"
+      },
+      "postclassic:pc-da-gama-india-by-sea",
+      {
+        "bankId": "postclassic:post-america-columbus-first-land-people",
+        "difficulty": "medium"
+      }
+    ],
+    "reserve": [
+      "postclassic:af-pc-dias-mossel-bay-water",
+      {
+        "bankId": "postclassic:post-america-columbus-navidad-material",
+        "difficulty": "medium"
+      },
+      "postclassic:pc-caravel-redonda-foresail"
+    ]
+  },
+  {
+    "date": "2027-05-23",
+    "id": "summer-route-23",
+    "title": "Писатели, художники и композиторы России XIX века",
+    "epoch": "late",
+    "region": "Россия",
+    "fact": "Петербургская чернильница на снимке входила в набор из полусотни с лишним вещей с одной монограммой. По семейному преданию, набор принадлежал американцу Колину Ингерсоллу, который сопровождал отца во время его дипломатической службы в России.",
+    "source": "https://www.metmuseum.org/art/collection/search/210026",
+    "questions": [
+      {
+        "bankId": "Кто написал пьесу «Ревизор»?|",
+        "difficulty": "easy"
+      },
+      {
+        "id": "summer-gallery",
+        "prompt": "В 1892 году Павел Третьяков передал Москве собрание картин. Чья коллекция вошла в этот дар вместе с его собственной?",
+        "options": [
+          "Его брата Сергея",
+          "Художника Ильи Репина",
+          "Купца Саввы Мамонтова",
+          "Художника Василия Поленова"
+        ],
+        "clue": "Этот коллекционер был московским городским головой. Особенно он любил французскую живопись.",
+        "explanation": "Братья собирали картины по-разному. Павла особенно интересовали русские художники, а в собрании Сергея было много работ западноевропейских мастеров.",
+        "source": "https://www.tretyakovgallery.ru/about/history/",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "late:editorial:xix-ru-itinerants-travel",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "late:editorial:xix-ru-tol-warpeace-history",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "Кто написал «Славянский марш», впервые исполненный в 1876 году?|",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "late:editorial:xix-ru-dost-raskolnikov-question",
+        "difficulty": "medium"
+      },
+      {
+        "id": "summer-nutcracker",
+        "prompt": "Какой подарок оживает в рождественском балете Чайковского и ведёт игрушки в бой с мышами?",
+        "options": [
+          "Щелкунчик",
+          "Оловянный солдатик",
+          "Паяц",
+          "Игрушечный гусар"
+        ],
+        "clue": "В честь этой игрушки назван весь балет.",
+        "explanation": "Балет поставили по сказке Гофмана в пересказе Александра Дюма. Первые зрители увидели его в Мариинском театре в один вечер с оперой «Иоланта».",
+        "source": "https://www.britannica.com/topic/The-Nutcracker",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "late:editorial:xix-ru-press-reform-prior",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "late:editorial:xix-ru-tol-warpeace-1812-role",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "late:editorial:xix-ru-dost-petrashevsky-change",
+        "difficulty": "medium"
+      }
+    ],
+    "reserve": [
+      {
+        "id": "summer-lit-kry",
+        "prompt": "В баснях Ивана Крылова звери спорят и судят друг друга. А где сам баснописец работал с тысячами томов?",
+        "options": [
+          "В Публичной библиотеке",
+          "В канцелярии Сената",
+          "В архиве флота",
+          "В типографии Академии художеств"
+        ],
+        "clue": "Посетители приходили туда за книгами.",
+        "explanation": "Крылов начинал помощником библиотекаря. Писатель знал книжное собрание изнутри.",
+        "source": "https://ru.wikipedia.org/wiki/Крылов,_Иван_Андреевич",
+        "difficulty": "easy"
+      },
+      {
+        "id": "summer-lit-rub",
+        "prompt": "Кто в «Капитанской дочке» рассказывает о встрече с незнакомцем в буран и о подаренном ему заячьем тулупе?",
+        "options": [
+          "Пётр Гринёв",
+          "Алексей Швабрин",
+          "Капитан Миронов",
+          "Архип Савельич"
+        ],
+        "clue": "Рассказчик вспоминает, как ехал к месту своей первой службы.",
+        "explanation": "Пушкин представил повесть как записки Петра Гринёва. В незнакомом вожатом молодой офицер ещё не узнал будущего предводителя восстания.",
+        "source": "https://ru.wikipedia.org/wiki/Капитанская_дочка",
+        "difficulty": "medium"
+      },
+      {
+        "id": "summer-lit-gogol",
+        "prompt": "Кто, по воспоминаниям литератора Владимира Соллогуба, подсказал автору «Ревизора» сюжет о мнимом чиновнике?",
+        "options": [
+          "Александр Пушкин",
+          "Иван Тургенев",
+          "Виссарион Белинский",
+          "Михаил Лермонтов"
+        ],
+        "clue": "Сюжет возник до 1837 года. Рассказчик связывал его с путешествием знаменитого поэта.",
+        "explanation": "Соллогуб вспоминал, как Пушкин рассказал о случае, когда приезжего приняли за важного чиновника. Это одна из версий появления замысла комедии.",
+        "source": "https://ru.wikipedia.org/wiki/Ревизор_(комедия)",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "date": "2027-05-24",
+    "id": "summer-scrolls",
+    "title": "Что читали и на чём писали в Античности",
+    "epoch": "classic",
+    "region": "Средиземноморье",
+    "fact": "В XVIII веке при раскопках в Геркулануме часть античной библиотеки выбросили. Обугленные свитки так походили на куски древесного угля, что их ценность поняли лишь тогда, когда на одном из чёрных комков разглядели буквы.",
+    "source": "https://en.wikipedia.org/wiki/Herculaneum_papyri",
+    "questions": [
+      {
+        "bankId": "classic:herculaneum-papyrus-library",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:martial-portable-codex",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:roman-wax-reuse",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:epictetus-arrian-record",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "classic:pliny-natural-history",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:artemidorus-dream-manual",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:vindolanda-ink-wood",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:zenodotus-obelus-critical-editing",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "classic:plutarch-paired-biographies",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:oxyrhynchus-lost-comedies",
+        "difficulty": "medium"
+      }
+    ],
+    "reserve": [
+      {
+        "bankId": "classic:quintilian-ideal-orator",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:manetho-dynastic-history",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:vitruvius-architecture-treatise",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "date": "2027-05-25",
+    "id": "medieval-0525",
+    "title": "Царский двор майя глазами художников",
+    "region": "Центральная Америка",
+    "epoch": "postclassic",
+    "fact": "После того как жители покинули Паленке примерно в IX веке, джунгли скрыли дворцы и храмы майя. Густая растительность на долгие столетия стала для города охраной. По оценке ЮНЕСКО, она во многом уберегла постройки и их украшения от разграбления.",
+    "source": "https://whc.unesco.org/en/list/411/",
+    "questions": [
+      "postclassic:post-america-bonampak-court-music",
+      "postclassic:post-america-yaxchilan-bird-jaguar-iv-name",
+      "postclassic:post-america-six-sky-naranjo-reign",
+      "postclassic:post-america-ix-kabel-dynastic-origin",
+      "postclassic:post-america-maya-painted-vessel-art",
+      {
+        "bankId": "postclassic:post-america-sak-kuk-pakal-kin",
+        "difficulty": "medium"
+      },
+      "postclassic:post-america-copan-hieroglyphic-stair-where",
+      "postclassic:post-america-yaxchilan-bird-jaguar-sculptor-collab",
+      "postclassic:post-america-tikal-jasaw-temple-portrait",
+      {
+        "bankId": "postclassic:post-america-copan-altar-q-end-meeting",
+        "difficulty": "medium"
+      }
+    ],
+    "reserve": [
+      "postclassic:post-america-palenque-palace-open-courtyards",
+      {
+        "bankId": "postclassic:post-america-yohl-iknal-title",
+        "difficulty": "medium"
+      },
+      "postclassic:post-america-quirigua-stela-c-patron"
+    ]
+  },
+  {
+    "date": "2027-05-26",
+    "id": "summer-route-20",
+    "title": "Секреты восточных мастерских",
+    "epoch": "modern",
+    "region": "Азия",
+    "fact": "Самую хрупкую часть груза иногда укладывали в самый низ трюма. Китайскому фарфору не вредила просочившаяся внутрь вода, а тяжёлые ящики с посудой заодно служили кораблю балластом.",
+    "source": "https://www.metmuseum.org/essays/east-and-west-chinese-export-porcelain",
+    "questions": [
+      {
+        "bankId": "modern:editorial:em-as-jingdezhen-porcelain-material",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-as-qing-cobalt-color",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "modern:editorial:em-as-blue-mosque-name",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-as-porcelain-export-european-models",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "modern:editorial:em-as-iznik-pottery",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-as-safavid-carpet-production",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "modern:editorial:em-as-hafiz-osman-writing",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-as-ottoman-pattern-workshop",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "modern:editorial:em-as-arita-korean-potters",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-as-porcelain-export-enamel-heraldry",
+        "difficulty": "medium"
+      }
+    ],
+    "reserve": [
+      {
+        "bankId": "modern:editorial:em-as-safavid-ceramics-models",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-as-yongzheng-ming-imitation",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "modern:editorial:em-as-kakiemon-ground-color",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "date": "2027-05-27",
+    "id": "summer-india-stone",
+    "title": "Буддийские святыни Индии. От скалы до статуи",
+    "epoch": "classic",
+    "region": "Индия",
+    "fact": "Узкое ущелье над рекой Вагхора в Индии оживало с приходом дождей. На время дождливого сезона монахи уединялись здесь, в пещерах Аджанты. В перерыве между странствиями они могли подолгу обсуждать учение с другими монахами.",
+    "source": "https://asi.gov.in/pages/WorldHeritageAjantaCaves",
+    "questions": [
+      {
+        "bankId": "classic:in-indian-naga-form",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:in-ajanta-cave-window",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:in-chaitya-vihara-distinction",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:in-ajanta-vakataka",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "classic:in-maya-buddha-birth-panel",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:in-sanchi-gupta-roof",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:in-sarnath-deer-pedestal",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:in-final-ajanta-harisena-patrons",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "classic:in-kanheri-ritual-space",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:in-gandhara-fasting-sculpture",
+        "difficulty": "medium"
+      }
+    ],
+    "reserve": [
+      {
+        "bankId": "classic:in-bodh-gaya",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:in-mathura-buddha-palm",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:in-final-sanchi-dams-purpose",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "date": "2027-05-28",
+    "id": "medieval-0528",
+    "title": "От дворца до чайной чашки в средневековой Японии",
+    "region": "Япония",
+    "epoch": "postclassic",
+    "fact": "От японского театра но до нас дошло около двух тысяч полных текстов пьес. По данным энциклопедии «Британника», в современном репертуаре осталось около 230. Так что даже зритель, который видел весь этот репертуар, знаком лишь с малой частью уцелевших пьес.",
+    "source": "https://www.britannica.com/art/Noh-theatre",
+    "questions": [
+      "postclassic:as-pc-noh-masks",
+      "postclassic:as-pc-japan-periodic-markets",
+      "postclassic:as-pc-japan-whisked-tea",
+      {
+        "bankId": "postclassic:as-pc-heian-insei-retired-emperors",
+        "difficulty": "hard"
+      },
+      "postclassic:as-pc-shosoin-raised-floor",
+      "postclassic:as-pc-tomoe-legend",
+      "postclassic:as-pc-heiji-handscroll",
+      {
+        "bankId": "postclassic:as-pc-ashikaga-takauji-founder",
+        "difficulty": "hard"
+      },
+      "postclassic:as-pc-shojin-kitchen",
+      {
+        "bankId": "postclassic:as-pc-heian-incense-game",
+        "difficulty": "medium"
+      }
+    ],
+    "reserve": [
+      "postclassic:as-pc-kaguya-celestial-home",
+      "postclassic:as-pc-sesshu-ink-landscape",
+      {
+        "bankId": "postclassic:as-pc-fujiwara-marriage-court",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "date": "2027-05-29",
+    "id": "summer-route-29",
+    "title": "Как изобретатели изменили американский город",
+    "epoch": "late",
+    "region": "США",
+    "fact": "В первом экипаже, проехавшем по Бруклинскому мосту со стороны Бруклина, сидела Эмили Рёблинг. Она помогала руководить стройкой во время болезни мужа, главного инженера моста. В ту поездку Эмили взяла с собой живого петуха в знак победы.",
+    "source": "https://www.britannica.com/topic/Brooklyn-Bridge",
+    "questions": [
+      {
+        "bankId": "late:editorial:xix-am-skyscraper-frame",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "late:editorial:xix-am-kodak-process-service",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "late:editorial:xix-am-bell-telephone-speech",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "late:editorial:xix-am-linotype-whole-line",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "late:editorial:xix-am-otis-fall-preventer",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "late:editorial:xix-am-edison-electric-system",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "late:editorial:xix-am-brooklyn-bridge-link",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "late:editorial:xix-am-dishwasher-water-pressure",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "late:editorial:xix-am-kinetoscope-eyepiece",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "late:editorial:xix-am-sholes-writing",
+        "difficulty": "medium"
+      }
+    ],
+    "reserve": [
+      {
+        "bankId": "late:editorial:xix-am-singer-updates",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "late:editorial:xix-am-rotary-press-purpose",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "late:editorial:xix-am-pearl-street-location",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "date": "2027-05-30",
+    "id": "summer-caravan",
+    "title": "На караванных путях от Петры до Евфрата и дальше",
+    "epoch": "classic",
+    "region": "Ближний Восток",
+    "fact": "Путь к алтарю порой начинался за тысячи километров от храма. Ладан, который сжигали в честь богов, собирали на юго-западе Аравии. На север эту душистую смолу везли верблюжьи караваны вместе с миррой и пряностями с берегов Индийского океана.",
+    "source": "https://www.metmuseum.org/exhibitions/listings/2019/world-between-empires-art-and-identity-ancient-middle-east/exhibition-galleries",
+    "questions": [
+      {
+        "bankId": "classic:cp-final-petra-red-sandstone",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:cp-final-palmyra-silk-fabric",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:palmyra-tower-tombs",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:cp-final-palmyra-bilingual-evidence",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "classic:cp-final-petra-hydraulic-source",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:charax-gulf-trade",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:cp-final-zenobia-capital",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:cp-final-dura-buried-buildings",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "classic:cp-final-hegra-site-type",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:dura-synagogue-paintings",
+        "difficulty": "medium"
+      }
+    ],
+    "reserve": [
+      {
+        "bankId": "classic:petra-aretas-shaqilat",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:isidore-parthian-stations",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:cp-final-zenobia-aurelian",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "date": "2027-05-31",
+    "id": "medieval-0531",
+    "title": "В мастерских и библиотеках Италии эпохи Возрождения",
+    "region": "Италия",
+    "epoch": "postclassic",
+    "fact": "Название «Рождение Венеры» оставляет за кадром один поворот сюжета. У Боттичелли богиня уже родилась и подплывает к берегу Кипра. Женщина справа встречает её с плащом в цветах, а над морем ветер несёт розы.",
+    "source": "https://www.uffizi.it/en/artworks/birth-of-venus",
+    "questions": [
+      "postclassic:pc-boccaccio-decameron-author",
+      "postclassic:pc-ghiberti-baptistery-doors",
+      "postclassic:pc-botticelli-birth-venus",
+      "postclassic:pc-fra-angelico-guide-name",
+      "postclassic:pc-brunelleschi-linear-perspective",
+      "postclassic:pc-petrarch-latin-model",
+      "postclassic:pc-donatello-bronze-david",
+      "postclassic:pc-fabriano-gelatine-paper",
+      "postclassic:pc-dante-comedy-author",
+      "postclassic:pc-maiolica-opaque-glaze"
+    ],
+    "reserve": [
+      "postclassic:pc-fabriano-paper-translucent-sign",
+      "postclassic:pc-leonardo-milan-patron",
+      {
+        "bankId": "postclassic:pc-guido-arezzo-musical-notation",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "date": "2027-06-01",
+    "id": "summer-papyri",
+    "title": "Игрушки, письма и домашние заботы в римском Египте",
+    "epoch": "classic",
+    "region": "Египет",
+    "fact": "В переписной декларации из Караниса за 189 год у одной женщины записаны дом с двором и треть другого дома. Такую арифметику объясняет обычай делить имущество отца между детьми. Свою долю наследник мог продать постороннему человеку.",
+    "source": "https://exhibitions.kelsey.lsa.umich.edu/galleries/Exhibits/Karanis83/KaranisExcavation/domesticlife2.html",
+    "questions": [
+      {
+        "bankId": "classic:karanis-wooden-horse-wheels",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:oxyrhynchus-dinner-invitations",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:karanis-wooden-keys",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:oxyrhynchus-hippodrome-wine",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "classic:karanis-olive-oil-production",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:karanis-sand-raised-house-floors",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:karanis-rattle-glass-shards",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:oxyrhynchus-weaving-patterns",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "classic:karanis-cloth-doll-cloak",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:oxyrhynchus-village-entertainers",
+        "difficulty": "medium"
+      }
+    ],
+    "reserve": [
+      {
+        "bankId": "classic:karanis-oven-draught-vent",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:karanis-children-miniature-loom-tools",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:karanis-donkeyload-grain-receipt",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "date": "2027-06-02",
+    "id": "summer-olympus",
+    "title": "Как развлекались греки. Театры, пиры и состязания",
+    "epoch": "classic",
+    "region": "Древняя Греция",
+    "fact": "В греческом театре бог мог спуститься на сцену с неба. Для этого сбоку от сцены устанавливали кран, который поднимал актёра в воздух. Для перемены декораций у театра было другое приспособление, платформа на колёсах.",
+    "source": "https://www.metmuseum.org/es/essays/theater-in-ancient-greece",
+    "questions": [
+      {
+        "bankId": "classic:greek-kithara-instrument",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:red-figure-clay-colour",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:greek-orchestra",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:aeschylus-oresteia-judgement",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "classic:erechtheion-caryatids",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:greek-bronze-lost-wax",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:greek-krater-wine-water",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:antigone-burial-conflict",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "classic:lysistrata-peace-goal",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:olympia-jump-weights",
+        "difficulty": "medium"
+      }
+    ],
+    "reserve": [
+      {
+        "bankId": "classic:nemean-celery-crown",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:athenian-owl",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:pausanias-greek-sanctuaries",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "date": "2027-06-03",
+    "id": "medieval-0603",
+    "title": "Повседневная жизнь в скандинавских поселениях",
+    "region": "Скандинавия",
+    "epoch": "postclassic",
+    "fact": "На одежде знатного скандинава из кургана Бьёррингхёй в Дании сохранились следы ярких красных и синих шелков. Любимые знатью цвета и дорогая привозная ткань позволяли окружающим судить о положении владельца ещё до того, как он успевал представиться.",
+    "source": "https://en.natmus.dk/historical-knowledge/denmark/prehistoric-period-until-1050-ad/the-viking-age/the-people/clothes-and-jewellery/",
+    "questions": [
+      "postclassic:pc-viking-brooch-clasp",
+      "postclassic:pc-sweden-odal-peasants",
+      "postclassic:pc-swedish-goat-products",
+      "postclassic:pc-lapphyttan-bellows-waterwheel",
+      "postclassic:pc-viking-pan-bread",
+      "postclassic:pc-kalmar-german-pottery",
+      "postclassic:pc-viking-leather-shoes",
+      "postclassic:pc-gislinge-caulk-keel",
+      "postclassic:pc-viking-combs-bone-antler",
+      {
+        "bankId": "postclassic:pc-norrland-fur-taxes",
+        "difficulty": "medium"
+      }
+    ],
+    "reserve": [
+      "postclassic:pc-sweden-majority-farms",
+      {
+        "bankId": "postclassic:pc-viking-beads-glass-amber",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "postclassic:pc-sweden-market-week",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "date": "2027-06-04",
+    "id": "summer-route-35",
+    "title": "Кто боролся за власть в Индии",
+    "epoch": "modern",
+    "region": "Индия",
+    "fact": "При дворе Великих Моголов даже чернильница могла рассказать о вкусах владельца. В музее Метрополитен хранится чернильница, которая принадлежала императору Джахангиру. Мастер так рассчитал вес и форму сосуда, что его почти невозможно было опрокинуть.",
+    "source": "https://www.metmuseum.org/art/collection/search/448257",
+    "questions": [
+      {
+        "id": "summer-panipat",
+        "prompt": "Созданию какой державы открыла путь победа Бабура при Панипате в 1526 году?",
+        "options": [
+          "Империи Великих Моголов",
+          "Империи Виджаянагара",
+          "Державы маратхов",
+          "Бенгальского султаната"
+        ],
+        "clue": "Поход начинался с территории, где Бабур уже закрепился в Кабуле.",
+        "explanation": "После победы Бабур смог занять Агру. Его потомки выстроили одну из крупнейших держав Индийского субконтинента.",
+        "source": "https://www.metmuseum.org/de/toah/ht/08/ssa.html",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-as-jahangir-flora-fauna",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "modern:editorial:em-as-bombay-port-dowry",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-as-plassey-mirjafar-role",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "modern:editorial:em-as-nader-delhi-aftermath",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-as-nurjahan-influence",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "modern:editorial:em-as-jai-singh-jaipur-masonry",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-as-humayun-persian-refuge",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "modern:editorial:em-as-tipu-mysore-defense",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-as-buxar-revenue-company",
+        "difficulty": "medium"
+      }
+    ],
+    "reserve": [
+      {
+        "bankId": "modern:editorial:em-as-talikota-capital-effects",
+        "difficulty": "easy"
+      },
+      {
+        "id": "summer-hostages",
+        "prompt": "Почему после заключения мира в 1792 году двое сыновей Типу Султана оказались в лагере британцев?",
+        "options": [
+          "Стали заложниками до выполнения условий мира",
+          "Отправились учиться в Англию",
+          "Возглавили посольство для переговоров о выкупе",
+          "Получили должности при дворе союзников"
+        ],
+        "clue": "Они отвечали за исполнение обязательств стороны, потерпевшей поражение.",
+        "explanation": "Передача детей сделала политическое соглашение личной драмой. Это событие ещё при жизни Типу стало сюжетом британской живописи.",
+        "source": "https://www.nam.ac.uk/explore/tipu-sultans-war-turban",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "modern:editorial:em-as-panipat-third-maratha",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "date": "2027-06-05",
+    "id": "summer-water",
+    "title": "Как в древности укрощали реки и спасались от засухи",
+    "epoch": "classic",
+    "region": "Древний мир",
+    "fact": "Подземные водоводы Ирана тянулись на многие километры. Архитекторы думали и о людях, которым приходилось спускаться под землю. Среди сооружений, входящих в систему знаменитых персидских кяризов, есть даже места для отдыха рабочих.",
+    "source": "https://whc.unesco.org/en/list/1506",
+    "questions": [
+      {
+        "bankId": "classic:kom-ombo-nilometer",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:fayum-saqiya-purpose",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:shushtar-watermills",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:barbegal-carbonates",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "classic:meso-caracol-storage-reservoirs",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:meso-purron-dam-irrigation",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:shadorvan-bridge-weir",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:cp-final-qanat-access-shafts",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "classic:roman-lead-pressure-pipes",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:alexandria-late-roman-cisterns",
+        "difficulty": "medium"
+      }
+    ],
+    "reserve": [
+      {
+        "bankId": "classic:persian-qanat-gravity",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:segovia-dry-arch-blocks",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:meso-takalik-drainage-material",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "date": "2027-06-06",
+    "id": "medieval-0606",
+    "title": "Как учёные исламского мира изучали природу",
+    "region": "Ближний Восток",
+    "epoch": "postclassic",
+    "fact": "В молодости Ибн Сина вылечил правителя из династии Саманидов. В благодарность врач получил доступ в дворцовую библиотеку. Медицинское искусство открыло ему дорогу к трудам по философии и другим наукам, которые хранились при дворе.",
+    "source": "https://www.britannica.com/biography/Avicenna",
+    "questions": [
+      "postclassic:me-pc-ibn-haytham-dark-room",
+      "postclassic:me-pc-nafis-lungs-interpretation",
+      "postclassic:as-pc-al-khwarizmi-algorithm",
+      "postclassic:me-pc-astrolabe-latitude-plates",
+      "postclassic:pc-avicenna-systematic-medicine",
+      "postclassic:pc-jazari-elephant-clock",
+      "postclassic:me-pc-damascus-sundial",
+      {
+        "bankId": "postclassic:me-pc-kindi-letters",
+        "difficulty": "hard"
+      },
+      "postclassic:me-pc-razi-childhood-rashes",
+      {
+        "bankId": "postclassic:me-pc-idrisi-survey-travelers",
+        "difficulty": "medium"
+      }
+    ],
+    "reserve": [
+      "postclassic:me-pc-baytar-plant-medicines",
+      "postclassic:me-pc-jazari-pump",
+      "postclassic:me-pc-maragha-mural-quadrant"
+    ]
+  },
+  {
+    "date": "2027-06-07",
+    "id": "medieval-0615",
+    "title": "При дворе китайских императоров от Сун до Мин",
+    "region": "Китай",
+    "epoch": "postclassic",
+    "fact": "В пекинском Запретном городе, по оценке ЮНЕСКО, почти десять тысяч помещений. Даже если осматривать по десять в день без выходных, обход дворцового комплекса занял бы больше двух с половиной лет.",
+    "source": "https://whc.unesco.org/en/list/439/",
+    "questions": [
+      "postclassic:as-pc-yongle-forbidden-city",
+      "postclassic:as-pc-ming-yellow-registers",
+      "postclassic:as-pc-yuan-literati-three-arts",
+      "postclassic:as-pc-li-qingzhao-afterword",
+      "postclassic:as-pc-sui-grand-canal-grain",
+      "postclassic:as-pc-ma-huan-fleet-translator",
+      "postclassic:as-pc-tumu-emperor-captured",
+      {
+        "bankId": "postclassic:as-pc-zhao-mengfu-revival",
+        "difficulty": "hard"
+      },
+      "postclassic:as-pc-zheng-he-ocean",
+      "postclassic:as-pc-wang-zhen-bellows"
+    ],
+    "reserve": [
+      "postclassic:as-pc-quanzhou-port",
+      {
+        "bankId": "postclassic:as-pc-song-kesi-painting",
+        "difficulty": "medium"
+      },
+      "postclassic:as-pc-chanyuan-partner"
+    ]
+  },
+  {
+    "date": "2027-06-08",
+    "id": "summer-route-59",
+    "title": "Новые пути и техника в Азии XIX века",
+    "epoch": "late",
+    "region": "Азия",
+    "fact": "На пути по Суэцкому каналу корабль несколько раз выходит на озёрную гладь. С севера на юг его маршрут проходит через озёра Манзала, Тимсах, Большое и Малое Горькие озёра.",
+    "source": "https://www.britannica.com/topic/Suez-Canal",
+    "questions": [
+      {
+        "bankId": "late:editorial:xix-as-suez-waters",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "Как называлась ранняя железная дорога, построенная иностранной компанией от Шанхая к морскому порту?|",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "late:editorial:xix-as-seoul-tram",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "late:editorial:xix-as-kim-map-folds",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "late:editorial:xix-as-milne-earthquakes",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "late:editorial:xix-as-india-telegraph-wire",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "С каким портом связала Токио первая железная дорога Японии?|",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "late:editorial:xix-as-suez-lockless",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "late:editorial:xix-as-iran-shah-camera",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "late:editorial:xix-as-bombay-thane-terminal",
+        "difficulty": "medium"
+      }
+    ],
+    "reserve": [
+      {
+        "bankId": "late:editorial:xix-as-suez-route-cape",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "late:editorial:xix-as-roorkee-college-work",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "late:editorial:xix-as-japan-engineering-start",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "date": "2027-06-09",
+    "id": "medieval-0609",
+    "title": "Что нашли в портовых городах суахили",
+    "region": "Восточная Африка",
+    "epoch": "postclassic",
+    "fact": "В Килве китайский фарфор можно было увидеть высоко над головой. Строители Большой мечети украсили им часть куполов и сводов. Так в самом здании сохранилось свидетельство морской торговли восточного берега Африки с далёкой Азией.",
+    "source": "https://whc.unesco.org/en/list/144/",
+    "questions": [
+      "postclassic:post-africa-gedi-city-building-coral",
+      "postclassic:post-africa-kilwa-local-coins",
+      "postclassic:songo-rear-rooms-cooking",
+      "postclassic:zanzibar-rat-stowaway",
+      "postclassic:songo-spindle-thread",
+      "postclassic:post-africa-swahili-weeks-dhow-monsoon",
+      "postclassic:unguja-poultry",
+      "postclassic:songo-earthen-richness",
+      "postclassic:post-africa-songo-mnara-fishing-food",
+      "postclassic:post-africa-gedi-drinking-water"
+    ],
+    "reserve": [
+      "postclassic:post-africa-gedi-walled-city-fences",
+      "postclassic:zanzibar-early-tuna",
+      "postclassic:post-africa-songo-mnara-pottery-food-residues"
+    ]
+  },
+  {
+    "date": "2027-06-10",
+    "id": "summer-route-41",
+    "title": "Тринадцать колоний. От споров к переменам",
+    "epoch": "modern",
+    "region": "США",
+    "fact": "Джордж Вашингтон позировал для этого портрета примерно в то время, когда его армия стояла лагерем в Вэлли-Фордж. На миниатюре Чарлза Уилсона Пила мы видим будущего президента ещё до того, как в США появилась сама эта должность.",
+    "source": "https://www.metmuseum.org/art/collection/search/11706",
+    "questions": [
+      {
+        "bankId": "modern:editorial:em-am-washington-commander",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-am-federalist-purpose",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "modern:editorial:em-am-constitution-branch",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-am-confederation-states-vote",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "modern:editorial:em-am-paine-common-sense",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-am-goddard-declaration-names",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "modern:editorial:em-am-first-amendment-content",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-am-philadelphia-convention-mandate",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "modern:editorial:em-am-peace-recognition",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-am-abigail-remember-ladies",
+        "difficulty": "medium"
+      }
+    ],
+    "reserve": [
+      {
+        "bankId": "modern:editorial:em-am-virginia-religious-freedom",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-am-read-declaration-army",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "modern:editorial:em-am-banneker-jefferson-argument",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "date": "2027-06-11",
+    "id": "summer-roman-last",
+    "title": "Последние века единой римской державы и судьба Запада",
+    "epoch": "classic",
+    "region": "Римская империя",
+    "fact": "Будущая правительница Запада Галла Плацидия несколько лет провела среди готов. За её возвращение ко двору брата, императора Гонория, римляне согласились отдать готам 600 тысяч мер зерна.",
+    "source": "https://www.worldhistory.org/Galla_Placidia/",
+    "questions": [
+      {
+        "bankId": "classic:constantine-bosphorus",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:ravenna-western-capital",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:tetrarchy-diocletian",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:nicaea-debate",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "classic:alaric-sack-rome",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:caracalla-citizenship",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:milan-toleration",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:galla-placidia-valentinian",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "classic:odoacer-deposition",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:theodosian-code-content",
+        "difficulty": "medium"
+      }
+    ],
+    "reserve": [
+      {
+        "bankId": "classic:isis-cult-roman-world",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:armenia-partition-empires",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:cp-final-julian-fatal-war",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "date": "2027-06-12",
+    "id": "medieval-0612",
+    "title": "От Владимира до Москвы. Как менялись центры власти на Руси",
+    "region": "Русь",
+    "epoch": "postclassic",
+    "fact": "На Спасской и Никольской башнях Московского Кремля можно увидеть следы инженерной школы Милана. Обе башни в 1491 году построил итальянский зодчий Пьетро Антонио Солари. Он же участвовал в создании Грановитой палаты.",
+    "source": "https://whc.unesco.org/en/list/545/",
+    "questions": [
+      "postclassic:don-victory",
+      "postclassic:ivan-moscow-title",
+      "postclassic:palace-of-facets-use",
+      "postclassic:moscow-metropolitan",
+      "postclassic:novgorod-bell-transfer",
+      "postclassic:fioravanti-moscow",
+      "postclassic:tokhtamysh-after-kulikovo",
+      {
+        "bankId": "postclassic:iona-moscow-choice",
+        "difficulty": "hard"
+      },
+      "postclassic:rublev-vladimir",
+      "postclassic:ugra-result"
+    ],
+    "reserve": [
+      "postclassic:vladimir-stone",
+      "postclassic:shelon-river",
+      "postclassic:moscow-tower-milan"
+    ]
+  },
+  {
+    "date": "2027-06-13",
+    "id": "summer-route-44",
+    "title": "Как менялась жизнь в промышленных городах Европы",
+    "epoch": "late",
+    "region": "Европа",
+    "fact": "В 1854 году лондонский врач Джон Сноу нанёс на карту случаи холеры. След привёл к колонке на Брод-стрит. Чтобы перекрыть доступ к воде, властям хватило простого решения. С колонки сняли рукоятку.",
+    "source": "https://www.britannica.com/biography/John-Snow-British-physician",
+    "questions": [
+      {
+        "bankId": "late:editorial:xix-eu-rail-liverpool-manchester",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "late:editorial:xix-eu-great-stink-build",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "late:editorial:xix-eu-rover-bicycle-form",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "late:editorial:xix-eu-jacquard-punched-cards",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "late:editorial:xix-eu-swan-lamp",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "late:editorial:xix-eu-cholera-snow-map",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "late:editorial:xix-eu-davy-miners-lamp",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "late:editorial:xix-eu-thames-tunnel-purpose",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "late:editorial:xix-eu-bessemer-output",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "late:editorial:xix-eu-perkin-discovery-dye",
+        "difficulty": "medium"
+      }
+    ],
+    "reserve": [
+      {
+        "bankId": "late:editorial:xix-eu-trevithick-rail-experiment",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "late:editorial:xix-eu-dunlop-tyre",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "late:editorial:xix-eu-shield-thames-solution",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "date": "2027-06-14",
+    "id": "summer-route-38",
+    "title": "1812 год. От вторжения до отступления",
+    "epoch": "late",
+    "region": "Россия",
+    "fact": "В разгар Бородинской битвы Наполеон так и не ввёл в бой Императорскую гвардию. Кутузов к тому времени уже использовал все доступные силы. С наступлением темноты грохот канонады стих, а за ночь русская армия оставила поле.",
+    "source": "https://www.britannica.com/event/Battle-of-Borodino",
+    "questions": [
+      {
+        "bankId": "late:editorial:xix-ru-napoleon-border",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "late:editorial:xix-ru-borodino-before-capital",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "late:editorial:xix-ru-barclay-strategy",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "late:editorial:xix-ru-borodino-french-result",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "late:editorial:xix-ru-fili-what-save",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "late:editorial:xix-ru-moscow-fire",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "late:editorial:xix-ru-davydov-supply",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "late:editorial:xix-ru-tarutino-old-kaluga",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "late:editorial:xix-ru-berezina-action",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "late:editorial:xix-ru-berezina-assess",
+        "difficulty": "medium"
+      }
+    ],
+    "reserve": [
+      {
+        "bankId": "late:editorial:xix-ru-raevsky-position",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "late:editorial:xix-ru-tarutino-after",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "late:editorial:xix-ru-coalition-after-1812",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "date": "2027-06-15",
+    "id": "summer-route-32",
+    "title": "На полотне и на бумаге. Две Америки",
+    "epoch": "modern",
+    "region": "Америка",
+    "fact": "Перуанский мастер написал на полотне статую в нарядном платье. У самой статуи тоже был образец. Её заказали в Кито в 1584 году как копию почитаемого в Испании образа Богоматери. Так одна святыня проделала путь от скульптуры до картины на другом континенте.",
+    "source": "https://www.metmuseum.org/art/collection/search/437271",
+    "questions": [
+      {
+        "bankId": "modern:editorial:em-am-wheatley-genre",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-am-sor-juana-education",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "modern:editorial:em-am-stuart-washington",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-am-guaman-poma-topic",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "modern:editorial:em-am-simmons-book-genre",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-am-florentine-illustration",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "modern:editorial:em-am-copley-watson-story",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-am-lima-trilingual-doctrine",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "modern:editorial:em-am-mexico-first-press",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-am-revere-print-event",
+        "difficulty": "medium"
+      }
+    ],
+    "reserve": [
+      {
+        "bankId": "modern:editorial:em-am-cuzco-painted-angel",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-am-guadalupe-image",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "modern:editorial:em-am-west-wolfe-history-painting",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "date": "2027-06-16",
+    "id": "summer-route-47",
+    "title": "Картографы и путешественники России XVIII века",
+    "epoch": "modern",
+    "region": "Россия",
+    "fact": "Корабли для Великой Северной экспедиции строили в Архангельске, Тобольске, Якутске и Охотске. Два из этих городов стоят за сотни километров от морского берега. Речные пути были для исследователей Арктики так же важны, как морские.",
+    "source": "https://ecology.gpntb.ru/ecolibworld/GreatNorthExpedition/ExpInf/",
+    "questions": [
+      {
+        "bankId": "modern:editorial:em-ru-alaska-fur-trade",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-ru-greatn-map-assignment",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "modern:editorial:em-ru-chel-north-tip",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-ru-rac-charter-monopoly",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "modern:editorial:em-ru-shelikhov-kodiak",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-ru-pallas-exped-area",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "modern:editorial:em-ru-miller-siberia-archives",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-ru-kyakhta-trade-overland",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "modern:editorial:em-ru-gvozdev-shore",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-ru-pallas-field-artefacts",
+        "difficulty": "medium"
+      }
+    ],
+    "reserve": [
+      {
+        "bankId": "modern:editorial:em-ru-navigation-school-purpose",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-ru-navigation-school-skills",
+        "difficulty": "medium"
+      },
+      {
+        "id": "summer-laptev-driftwood",
+        "difficulty": "hard",
+        "prompt": "В 1739 году отряд Харитона Лаптева зимовал в устье реки Блудной на Таймыре. Где в тундре моряки взяли дерево для постройки изб?",
+        "options": [
+          "Собрали стволы, вынесенные на берег водой",
+          "Разобрали часть обшивки своего судна",
+          "Привезли с собой готовые срубы из Якутска",
+          "Получили брёвна с караваном оленьих упряжек"
+        ],
+        "clue": "Строительный материал мог попасть в безлесный край ещё до прибытия людей.",
+        "explanation": "Избы сложили из плавника, то есть из прибитых к берегу деревьев. Лаптев позаботился и о питании команды. Каждый день на стол подавали свежемороженую рыбу.",
+        "source": "https://ecology.gpntb.ru/ecolibworld/GreatNorthExpedition/ExpInf/"
+      }
+    ]
+  },
+  {
+    "date": "2027-06-17",
+    "id": "medieval-0627",
+    "title": "От Праги до Кракова. Чем жили города",
+    "region": "Центральная Европа",
+    "epoch": "postclassic",
+    "fact": "В Величке и Бохне выработка соли оставляла под землёй огромные пустоты. Некоторые из них превращали в мастерские, склады и даже часовни. За материалом для статуй можно было не подниматься на поверхность. Фигуры вырезали из каменной соли.",
+    "source": "https://whc.unesco.org/en/list/32/",
+    "questions": [
+      "postclassic:charles-prague-university",
+      "postclassic:hus-university-office",
+      "postclassic:wieliczka-mineral",
+      "postclassic:kutna-university-decree",
+      "postclassic:wawel-dragon",
+      "postclassic:prague-medieval-faculty",
+      "postclassic:kutna-silver",
+      "postclassic:orloj-clockmaker",
+      "postclassic:orloj-celestial",
+      "postclassic:krakow-salt-royal"
+    ],
+    "reserve": [
+      "postclassic:charles-quarters",
+      "postclassic:hussite-wagons",
+      {
+        "bankId": "postclassic:pc-karlstejn-crown-policy",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "date": "2027-06-18",
+    "id": "medieval-0618",
+    "title": "Что ели в Америке до Колумба",
+    "region": "Америка",
+    "epoch": "postclassic",
+    "fact": "В деревне Хойя-де-Серен в Сальвадоре во время извержения люди бросили даже горшки с фасолью. Вулканический пепел сохранил и циновки для сна, и садовые инструменты. Археологи смогли рассмотреть, как был устроен дом обычных земледельцев.",
+    "source": "https://whc.unesco.org/en/list/675/",
+    "questions": [
+      "postclassic:post-america-aztec-cacao-market-unit",
+      "postclassic:post-america-ceren-manioc-voids",
+      "postclassic:post-america-maya-paynes-boiling-brine",
+      "postclassic:post-america-casarabe-maize-microfossils",
+      "postclassic:post-america-inca-chuno-potato",
+      "postclassic:post-america-great-plains-settled-villages",
+      "postclassic:post-america-inca-quinoa-diet",
+      "postclassic:post-america-tiwanaku-raised-fields-frost",
+      "postclassic:post-america-inca-llama-road-transport",
+      "postclassic:post-america-inca-vertical-ag-expansion"
+    ],
+    "reserve": [
+      "postclassic:post-america-maya-paynes-fish-preserve",
+      "postclassic:post-america-taab-nuk-na-residence",
+      "postclassic:post-america-maya-paynes-paddle-trade"
+    ]
+  },
+  {
+    "date": "2027-06-19",
+    "id": "summer-rome-harbor",
+    "title": "Античное Средиземноморье. Из порта в порт",
+    "epoch": "classic",
+    "region": "Средиземноморье",
+    "fact": "У самой цели грузу, шедшему через Средиземное море в Рим, предстояла ещё одна пересадка. В морской гавани у устья Тибра товары перегружали с больших судов на маленькие. На них груз поднимался по реке до города.",
+    "source": "https://ostiaantica.cultura.gov.it/en/sites/imperial-harbours-of-claudius-and-trajan/",
+    "questions": [
+      {
+        "bankId": "classic:pharos-lighthouse",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:roman-maritime-volcanic-ash",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:testaccio-olive-oil",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:portus-basin-shape",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "classic:antikythera-other-cargo",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:rhodes-amphora-stamps",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:diolkos-portage",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:delos-roman-free-port",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "classic:trireme-three-rows",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:heptastadion-bridges-harbours",
+        "difficulty": "medium"
+      }
+    ],
+    "reserve": [
+      {
+        "bankId": "classic:cfw-long-walls-link",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:mareotis-amphora-resin-lining",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:qaitbay-wreck-amphorae-cargo",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "date": "2027-06-20",
+    "id": "summer-persia-silver",
+    "title": "Сокровища Персии. Что ценили цари и придворные",
+    "epoch": "classic",
+    "region": "Иран",
+    "fact": "В Бишапуре царское искусство выходило далеко за стены дворца. На скалах по берегам реки у города сохранилось шесть царских рельефов. Три из них появились по воле одного и того же правителя, Шапура I.",
+    "source": "https://www.iranicaonline.org/articles/bisapur/",
+    "questions": [
+      {
+        "bankId": "classic:cp-final-rhyton-function",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:cp-final-bowl-metal",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:cp-final-seal-roll-clay",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:cp-final-paste-brick-polychromy",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "classic:cp-final-oxus-armlet",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:cp-final-oldpersian-word-divider",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:sasanian-coin-altar",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:cp-final-bulla-function",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "classic:daric-archer",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:bishapur-marble-mosaic",
+        "difficulty": "medium"
+      }
+    ],
+    "reserve": [
+      {
+        "bankId": "classic:cp-final-oxus-chariot",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:cp-final-stucco-architecture",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:cp-final-sasanian-textile-trade",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "date": "2027-06-21",
+    "id": "medieval-0621",
+    "title": "В стенах средневекового собора",
+    "region": "Западная Европа",
+    "epoch": "postclassic",
+    "fact": "Шартрский собор виден с равнины Бос на расстоянии свыше 25 километров. Путник, шедший пешком, мог увидеть цель своего паломничества, когда ему оставалось провести в дороге ещё несколько часов.",
+    "source": "https://whc.unesco.org/en/list/81/",
+    "questions": [
+      "postclassic:pc-chartres-cathedral-gothic",
+      "postclassic:pc-stained-glass-lead-came",
+      "postclassic:pc-reliquary-purpose-medieval",
+      "postclassic:pc-suger-saint-denis-remodel",
+      {
+        "bankId": "postclassic:pc-salisbury-clock-no-dial",
+        "difficulty": "easy"
+      },
+      "postclassic:pc-neumes-musical-signs",
+      "postclassic:pc-pilgrim-canterbury-badge",
+      "postclassic:pc-buttress-arch-external",
+      "postclassic:pc-saint-denis-west-portal",
+      "postclassic:pc-pilgrim-staff-practical"
+    ],
+    "reserve": [
+      "postclassic:pc-book-hours-daily-prayers",
+      "postclassic:pc-mont-saint-michel-tides",
+      "postclassic:pc-champleve-french-decoration"
+    ]
+  },
+  {
+    "date": "2027-06-22",
+    "id": "summer-route-53",
+    "title": "Как менялась карта Латинской Америки",
+    "epoch": "late",
+    "region": "Латинская Америка",
+    "fact": "На первый взгляд это пейзаж с Кубы. Слева у горизонта художник Чарлз Браунелл изобразил сахарный завод, а на переднем плане справа видна фигура работника. За идиллическим видом скрывается история плантаций, где в XIX веке трудились рабы.",
+    "source": "https://www.metmuseum.org/art/collection/search/816791",
+    "questions": [
+      {
+        "bankId": "late:editorial:xix-am-spain-us-island",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "late:editorial:xix-am-tucuman-congress",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "late:editorial:xix-am-pedro-title",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "late:editorial:xix-am-caseros-rosas-defeat",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "late:editorial:xix-am-haiti-after-french",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "late:editorial:xix-am-pacific-war-allied",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "late:editorial:xix-am-pacific-nitrates",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "late:editorial:xix-am-argentina-federal-constitution",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "late:editorial:xix-am-maximilian-role",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "late:editorial:xix-am-paraguay-corrientes",
+        "difficulty": "medium"
+      }
+    ],
+    "reserve": [
+      {
+        "bankId": "late:editorial:xix-am-haiti-louverture-capture",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "late:editorial:xix-am-lesseps-panama-failure",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "late:editorial:xix-am-teller-purpose",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "date": "2027-06-23",
+    "id": "summer-route-56",
+    "title": "Морские пути и богатства Востока",
+    "epoch": "modern",
+    "region": "Индийский и Тихий океаны",
+    "fact": "В обратный рейс из Америки в Манилу галеон вёз мексиканское серебро. От прихода одного корабля зависело столько сделок, что его гибель или захват пиратами могли вызвать экономический спад во всей колонии.",
+    "source": "https://www.britannica.com/technology/Manila-galleon",
+    "questions": [
+      {
+        "bankId": "modern:editorial:em-as-banda-nutmeg-product",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-as-albuquerque-pilots",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "modern:editorial:em-as-manila-american-silver",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-as-malacca-dutch-capture",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "modern:editorial:em-as-mokha-yemen-export",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-as-legazpi-manila-capital",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "modern:editorial:em-as-hormuz-portugal",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-as-diu-ottoman-indian-ocean",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "modern:editorial:em-as-ming-american-foods",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-as-legazpi-cebu-initial",
+        "difficulty": "medium"
+      }
+    ],
+    "reserve": [
+      {
+        "bankId": "modern:editorial:em-as-zheng-taiwan-fort",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-as-qing-taiwan-annexation",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "modern:editorial:em-as-cihannuma-atlas-maps",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "date": "2027-06-24",
+    "id": "medieval-0624",
+    "title": "Фес и его соседи. Жизнь в городах Магриба",
+    "region": "Северная Африка",
+    "epoch": "postclassic",
+    "fact": "На двух берегах реки в Фесе когда-то стояли два отдельно укреплённых квартала. Один носил имя выходцев из Андалусии, другой помнил переселенцев из Кайруана. Только в XI веке Альморавиды обнесли их общей стеной.",
+    "source": "https://whc.unesco.org/en/list/170/",
+    "questions": [
+      "postclassic:mena-fez-attarin-souk",
+      "postclassic:me-pc-kairouan-settling-basin",
+      "postclassic:mena-fez-noria-use",
+      "postclassic:mena-fez-habous-meaning",
+      "postclassic:me-pc-fez-zellij-tile-pieces",
+      "postclassic:post-africa-koutoubia-minaret-model",
+      "postclassic:mena-fez-student-cells",
+      "postclassic:me-pc-fez-hour-signal",
+      "postclassic:mena-fez-candlemakers",
+      "postclassic:pc-muhtasib-market-oversight"
+    ],
+    "reserve": [
+      "postclassic:pc-sousse-norman-invasion",
+      "postclassic:me-pc-fez-carved-cedar",
+      {
+        "bankId": "postclassic:pc-hammadid-hilalian-threat",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "date": "2027-06-25",
+    "id": "summer-maya-sign",
+    "title": "Как читать изображения майя",
+    "epoch": "classic",
+    "region": "Мезоамерика",
+    "fact": "На сосуде майя из Метрополитен-музея у птицы квадратные глаза со знаком, похожим на латинскую букву L. Так мастера показывали, что божество видит больше, чем доступно простому смертному. Из клюва птицы свисает двуглавая змея.",
+    "source": "https://www.metmuseum.org/art/collection/search/310542",
+    "questions": [
+      {
+        "bankId": "classic:meso-maya-stelae",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:meso-maya-peccary-feet",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:meso-maya-ballgame-waistguard",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:meso-calakmul-jade-belt-sound",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "classic:meso-maya-whistling-pot",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:meso-sanbartolo-coronation-jewel",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:meso-maya-ajaw-rank",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:final-mesoamerica-zotz-sun-sculpture",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "classic:meso-maya-deity-jade-breath",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:final-mesoamerica-choch-mask-material",
+        "difficulty": "medium"
+      }
+    ],
+    "reserve": [
+      {
+        "bankId": "classic:meso-maya-bird-fish-lid",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:final-mesoamerica-copan-quartz-mirror",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:final-mesoamerica-car-founder-name-evidence",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "date": "2027-06-26",
+    "id": "summer-silk",
+    "title": "Послы, паломники и купцы на дорогах Азии",
+    "epoch": "classic",
+    "region": "Азия",
+    "fact": "Китайский монах Фа Сянь оставил мрачное описание перехода через пустыню. Вокруг не было видно ни птиц, ни зверей. Как ни вглядывались путники вдаль, единственным указателем дороги им служили белевшие на песке кости погибших.",
+    "source": "https://depts.washington.edu/silkroad/texts/faxian.html",
+    "questions": [
+      {
+        "bankId": "classic:cn-faxian-destination",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:cn-ferghana-horses",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:cn-gan-ying-rome",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:in-tamil-brahmi-egypt",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "classic:cn-xuanquan-horse-stations",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:cn-kumarajiva-translation",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:in-pompeii-ivory-statuette",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:cn-han-gold-seal-japan",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "classic:cn-ban-chao-west",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:in-final-kanishka-routes",
+        "difficulty": "medium"
+      }
+    ],
+    "reserve": [
+      {
+        "bankId": "classic:cn-wang-zhaojun-marriage",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:in-roman-amphorae-india",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:cn-zhang-qian-yuezhi",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "date": "2027-06-27",
+    "id": "summer-india-craft",
+    "title": "Что оставили после себя ремесленники Древней Индии",
+    "epoch": "classic",
+    "region": "Индия",
+    "fact": "Железная колонна в Дели весит больше шести тонн. Но исследователей особенно заинтересовал тончайший слой на её поверхности. Высокое содержание фосфора в железе помогло образоваться защитной плёнке, которая замедляет дальнейшую коррозию.",
+    "source": "https://en.wikipedia.org/wiki/Iron_pillar_of_Delhi",
+    "questions": [
+      {
+        "bankId": "classic:in-ancient-conch-craft",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:in-final-arikamedu-bead-debris",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:in-ganges-cloth",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:in-final-beads-drilling",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "classic:in-final-terracotta-make",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:in-final-ajanta-ochre",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:in-final-pillar-forged-build",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:in-final-wootz-crucible",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "classic:in-pallava-copper-charters",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:in-final-ring-well-stack",
+        "difficulty": "medium"
+      }
+    ],
+    "reserve": [
+      {
+        "bankId": "classic:in-final-sugarcane-crystallize",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:in-final-brahmi-carving",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:in-final-rice-temper-provenance",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "date": "2027-06-28",
+    "id": "summer-china-throne",
+    "title": "Кто решал судьбу ханьского престола",
+    "epoch": "classic",
+    "region": "Китай",
+    "fact": "По рассказу о восстании Красных бровей, избрание императором так напугало четырнадцатилетнего пастуха Лю Пэньцзы, что он попытался сжевать доставшийся ему жребий. Полководцы уже кланялись мальчику. Отказаться от трона ему не удалось.",
+    "source": "https://en.wikipedia.org/wiki/Liu_Penzi",
+    "questions": [
+      {
+        "bankId": "classic:cn-yellow-turbans",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:cn-liu-he-short-reign",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:cn-liu-penzi-lottery",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:cn-seven-states-cause",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "classic:cn-tiying-petition",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:cn-deng-sui-regency",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:cn-red-cliffs",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:cn-empress-lu",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "classic:cn-guandu-supply",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:cn-cao-cao-other-pursuit",
+        "difficulty": "medium"
+      }
+    ],
+    "reserve": [
+      {
+        "bankId": "classic:cn-wang-mang-land",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "classic:cn-red-eyebrows",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "classic:cn-cao-pi-han-abdication",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "date": "2027-06-29",
+    "id": "summer-route-50",
+    "title": "Чем увлекались в Японии XVI–XVIII веков",
+    "epoch": "modern",
+    "region": "Япония",
+    "fact": "Чайную чашу раку формовали руками без гончарного круга. Для обжига хватало небольшой печи, которую можно было поставить прямо в помещении. Это помогло таким чашам завоевать популярность в Киото.",
+    "source": "https://www.metmuseum.org/art/collection/search/62898",
+    "questions": [
+      {
+        "bankId": "modern:editorial:em-as-ukiyoe-wood-print",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-as-okuni-kabuki-profession",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "modern:editorial:em-as-senrikyu-tea-art",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-as-netsuke-carvers-record",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "modern:editorial:em-as-inro-contents",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-as-print-genji-urban",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "Что демонстрировал японский изобретатель Хирага Гэннай с помощью прибора, дававшего искры?|",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-as-kakiemon-dresden-meissen",
+        "difficulty": "hard"
+      },
+      {
+        "bankId": "modern:editorial:em-as-imari-export-window",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "modern:editorial:em-as-ukiyoe-color-woodblocks",
+        "difficulty": "medium"
+      }
+    ],
+    "reserve": [
+      {
+        "bankId": "modern:editorial:em-as-ukiyoe-separate-roles",
+        "difficulty": "easy"
+      },
+      {
+        "bankId": "Чем прославился японский учёный Сэки Такакадзу?|",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "modern:editorial:em-as-fumie-purpose",
+        "difficulty": "hard"
+      }
+    ]
+  },
+  {
+    "date": "2027-06-30",
+    "id": "medieval-0630",
+    "title": "Сказки и стихи от Багдада до Шираза",
+    "region": "Ближний Восток",
+    "epoch": "postclassic",
+    "fact": "Аладдин и Али-Баба стали для многих читателей едва ли не главными героями «Тысячи и одной ночи». Однако в раннее ядро сборника их истории не входили. В Европе они получили известность благодаря французскому изданию Антуана Галлана в XVIII веке.",
+    "source": "https://www.britannica.com/topic/The-Thousand-and-One-Nights",
+    "questions": [
+      "postclassic:me-pc-arabian-nights-frame",
+      "postclassic:me-pc-kalila-indian-roots",
+      "postclassic:pc-omar-khayyam-robaiyat-form",
+      "postclassic:me-pc-attar-thirty-meaning",
+      "postclassic:me-pc-hariri-maqamat-wanderer",
+      "postclassic:me-pc-gulistan-form",
+      "postclassic:pc-bihzad-art-court",
+      {
+        "bankId": "postclassic:me-pc-maarri-letter-setting",
+        "difficulty": "hard"
+      },
+      "postclassic:me-pc-nizami-tragic-lovers",
+      "postclassic:me-pc-nizami-bahram-pavilions"
+    ],
+    "reserve": [
+      "postclassic:as-pc-ferdowsi-epic",
+      {
+        "bankId": "postclassic:pc-hafez-persian-lyric",
+        "difficulty": "medium"
+      },
+      {
+        "bankId": "postclassic:pc-rumi-konya-life",
+        "difficulty": "hard"
+      }
+    ]
+  }
+]

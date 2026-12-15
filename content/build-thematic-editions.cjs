@@ -48,9 +48,11 @@ for (const [left,right] of [
 }
 // Fixed dates override the rotation. Fill vacated slots and extend the season
 // with displaced editions, keeping the rest of the calendar in place.
-const calendar = readShelf('calendar');
-const fixedDates = new Map(calendar.map(issue=>[issue.date,issue]));
-assert.equal(calendar.length, fixedDates.size, 'Duplicate calendar date');
+const calendar = readShelf('calendar').concat(readShelf('summer'));
+// July 1 and 2 are occupied by moves from the original schedule.
+const continuation=calendar.filter(d=>d.date>'2027-07-02').sort((a,b)=>a.date.localeCompare(b.date));
+const fixedDates = new Map(calendar.filter(d=>d.date<='2027-06-30').map(issue=>[issue.date,issue]));
+assert.equal(calendar.length, fixedDates.size+continuation.length, 'Duplicate calendar date');
 for (const [date,id] of Object.entries({
   '2026-12-20':'american-revolution',
   '2026-12-25':'peter-reforms',
@@ -66,7 +68,7 @@ const scheduled = new Set(fixedDates.values());
 const deferred = [];
 const slots = [];
 const start = Date.UTC(2026,11,12);
-const end = editions.length + calendar.length;
+const end = editions.length + calendar.length - continuation.length;
 for (let i=0;i<end;i++) {
   const date = new Date(start + i*86400000).toISOString().slice(0,10);
   const old = editions[i];
@@ -80,6 +82,11 @@ for (let i=0;i<end;i++) {
 assert.equal(fixedDates.size,0,'Date outside continuous calendar');
 assert.equal(deferred.length,slots.length);
 for (const [i,slot] of slots.entries()) editions[slot] = deferred[i];
+if (!allowIncomplete || editions.length>=201) require('./holiday-calendar.cjs').schedule(editions,readShelf('holidays'));
+for (const day of continuation) {
+  assert.equal(day.date, new Date(start+editions.length*86400000).toISOString().slice(0,10));
+  editions.push(day);
+}
 const all = archive.concat(editions);
 // The archive starts on December 2 and is already played. Check upcoming issues only.
 const ancientEgypt = new Set(["egyptian-pyramids","egyptian-afterlife","alexandrian-science","egypt-pharaohs","egypt-building"]);
@@ -155,7 +162,7 @@ function checkedQuestion(question, edition, reserve = false) {
 for (const edition of all) {
   const {id,title,epoch,region,fact,source,questions,reserve=[]} = edition;
   assert.ok(slug.test(id) && !seenEditions.has(id) && title?.trim() && !seenTitles.has(normalize(title)),id);
-  assert.ok(['early','classic','postclassic','modern','late'].includes(epoch) && region?.trim(),id);
+  assert.ok(['early','classic','postclassic','modern','late','all'].includes(epoch) && region?.trim(),id);
   assert.ok(fact?.trim() && [...fact].length<=450 && hasSource(source),`${id}: fact or source`);
   assert.ok(!/\b[A-Z]{1,5}&[A-Z]{1,5}\b/.test(fact), id + ': spell out the abbreviation in the fact');
   assert.equal(questions.length,order.length,id);

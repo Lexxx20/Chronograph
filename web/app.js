@@ -652,10 +652,10 @@ const levelMeter = n => '<div class="meter" role="progressbar" aria-label="Ур�
 
 const dailyDate = (day,options)=>new Date(day*dayMs).toLocaleDateString('ru-RU',{...options,timeZone:'UTC'});
 const shortDailyDate = day=>dailyDate(day,{day:'numeric',month:'long'});
-const dailyScope = daily=>[epochNames[daily.epoch],daily.region].join(' · ');
+const dailyScope = daily=>daily.epoch==='all'?daily.region:[epochNames[daily.epoch],daily.region].join(' · ');
 const monthOf = day=>new Date(day*dayMs).toISOString().slice(0,7);
 const editionArt = daily=>daily.art==='hero' ? 'hero.jpg' :
-  ({early:'discoveries.jpg',classic:'state.jpg',postclassic:'culture.jpg',modern:'all.jpg',late:'war.jpg'})[daily.epoch];
+  ({all:'hero.jpg',early:'discoveries.jpg',classic:'state.jpg',postclassic:'culture.jpg',modern:'all.jpg',late:'war.jpg'})[daily.epoch];
 const artViewer=document.querySelector('#art-viewer');
 const enlarged=artViewer.querySelector('img');
 artViewer.querySelector('button').addEventListener('click',()=>artViewer.close());
@@ -1103,7 +1103,6 @@ function home() {
     `}
     <div class="issue-links"><a class="secondary" href="#archive">Архив квизов</a>
       ${!showWeek && day!==today ? '<button class="secondary" data-action="today">К сегодняшнему</button>' : ''}</div>
-    ${studyLinks()}
     ${modeTabs('home')}
   </div>`;
   updateIssueCountdown(now);
@@ -1371,18 +1370,39 @@ function showProgress() {
 }
 
 let pendingFeed=null, feedStatus='Вопросы доступны без интернета.';
-function prepareFeed({rows,archive,editions,weekly}) {
+function prepareFeed({rows,archive,editions,weekly},restoring=false) {
   if (weekly && weekly.length<window.weeklyIssues.length) throw Error('Incomplete weekly schedule');
   const bank=makeBank(rows);
   const index=new Map(bank.map(q=>[q.identity,q]));
   const days=makeEditions(archive.concat(editions),index);
-  if (archive.length!==thematicArchive.length || epochBank.some(q=>!index.has(q.identity)) ||
-      themedEditions.some((old,i)=>{
-        const next=days[i];
-        if (!next || next.id!==old.id || next.title!==old.title) return true;
-        const ids=new Set(next.questions.map(questionIdentity));
-        return old.questions.some(q=>!ids.has(q.identity));
-      })) throw Error('Incompatible content');
+  if (archive.length!==thematicArchive.length || days.length<themedEditions.length ||
+      epochBank.some(q=>!index.has(q.identity))) throw Error('Incomplete content');
+
+  // A verified local calendar can differ from the APK even on past dates:
+  // yesterday's download may have replaced what is now today's edition.
+  const today=dayNumber();
+  for (const [i,next] of days.entries()) {
+    if (next.date && next.date!==new Date(next.day*dayMs).toISOString().slice(0,10))
+      throw Error('Misplaced edition');
+    const old=themedEditions[i];
+    if (!old || (restoring && session?.daily?.day!==old.day) ||
+        (i>=archive.length && old.day>today && session?.daily?.day!==old.day)) continue;
+    const ids=new Set(next.questions.map(questionIdentity));
+    if (next.id!==old.id || next.title!==old.title || old.questions.some(q=>!ids.has(q.identity)))
+      throw Error('Incompatible published edition');
+  }
+  // Also protect completed editions after clock changes and on cold start.
+  for (const r of progress) {
+    if (!r.dailyEdition || !Number.isInteger(r.dailyDay) || !r.editionId || !r.dailyTitle ||
+        !Number.isInteger(r.score) || r.score<0 || r.score>10 ||
+        !Array.isArray(r.review) || r.review.length!==roundOrder.length ||
+        new Set(r.review.map(a=>a?.identity)).size!==roundOrder.length ||
+        r.review.some(a=>!a?.identity || typeof a.selected!=='string' || typeof a.correct!=='string')) continue;
+    const next=days[r.dailyDay-firstDailyDay];
+    if (!next || next.id!==r.editionId || next.title!==r.dailyTitle ||
+        r.review.some(a=>!next.questions.some(q=>q.identity===a.identity)))
+      throw Error('Incompatible saved result');
+  }
   return ()=>{
     pendingFeed=()=>{
       if (weekly) weeklyQuiz.install(weekly);
@@ -1402,7 +1422,7 @@ const checkFeed=window.createQuizFeed('https://raw.githubusercontent.com/'+feedR
   feedStatus=message;
   const line=document.querySelector('#feed-status');
   if (line) line.textContent=message;
-});
+},'calendar.json');
 function showSettings() {
   app.innerHTML = `<div class="quiz settings"><h1>Настройки</h1>
   <section class="panel"><h2>Оформление</h2><button class="secondary" data-action="theme" type="button"></button></section>

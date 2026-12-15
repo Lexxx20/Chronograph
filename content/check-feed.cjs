@@ -54,7 +54,7 @@ for (const [hash,session,result] of [
     streak:()=>({current:0}),numDays:String,showPendingUpdate(){},renderedPage:undefined,
     home:()=>screens.push('home'),summary:()=>screens.push('result'),round:()=>screens.push('round'),
     dailyReview:()=>screens.push('review'),makeBank:rows=>rows,makeEditions:days=>days,
-    themedEditions:[],epochBank:[],thematicArchive:[],firstDailyDay:1
+    themedEditions:[],epochBank:[],thematicArchive:[],firstDailyDay:1,dayNumber:()=>1
   });
   vm.runInContext(section('let pendingFeed=', 'const feedRepository=')+
     section('function render() {','const exitDialog =')+

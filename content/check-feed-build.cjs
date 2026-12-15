@@ -2,7 +2,7 @@
 // Exercise the publisher against both installed client generations.
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
-const {build,splitPack}=require('./build-feed.cjs');
+const {build,splitPack,legacyCalendar}=require('./build-feed.cjs');
 const {hash}=require('./feed-patch.cjs');
 const validate=require('../web/content-feed.js');
 const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'chronograph-check-'));
@@ -35,6 +35,13 @@ try {
   assert.equal(current.split.patches.length,1);
   const delta=read(out,current.split.patches[0].sha256);
   assert.deepEqual(Buffer.from(validate.applyPatch(encode(splitPack(old)),JSON.parse(delta))),text);
+  const moved=structuredClone(base);
+  moved.editions[0].title+='!';
+  moved.editions[1].fact+='!';
+  const compatible=legacyCalendar(moved,out);
+  assert.deepEqual(compatible.editions[0],base.editions[0]);
+  assert.deepEqual(compatible.editions[1],moved.editions[1]);
+  assert.equal(moved.editions[0].title,base.editions[0].title+'!');
   const heavy=structuredClone(base);
   const largest=heavy.editions.reduce((a,b)=>a.visual.data.length>b.visual.data.length?a:b);
   for(const day of heavy.editions) day.visual.data=largest.visual.data;

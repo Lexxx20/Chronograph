@@ -642,6 +642,1213 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2027-01-31",
+      "reviewed": "2026-12-15",
+      "digest": "7e916d2c9a0744d9fe01e4961912ed429cf637ba2b84870e1a0cf71673aabc3f",
+      "items": [
+        {
+          "position": 1,
+          "digest": "dcb68383df826c108e453830fe8a5ae503516c78e30cfb8f928c48987719c40d",
+          "note": "Британский музей различает два вида египетского письма и греческий текст указа.",
+          "sources": [
+            "https://www.britishmuseum.org/collection/object/Y_EA24"
+          ]
+        },
+        {
+          "position": 2,
+          "digest": "0bcb17d5d9927db60b79a976ec9ca51476ff5a9638ad3f1da1bdc9027bce7cfc",
+          "note": "Музей описывает крушение и подъём в апреле 1961 года. Длина пути взята из сводной статьи.",
+          "sources": [
+            "https://www.vasamuseet.se/en/explore/history-of-the-ship-vasa/the-accident",
+            "https://www.vasamuseet.se/en/explore/history-of-the-ship-vasa/the-raising",
+            "https://en.wikipedia.org/wiki/Vasa_(ship)"
+          ]
+        },
+        {
+          "position": 3,
+          "digest": "d8474300ddc44b29133bcec2d9970baf495c2ea21bc2e6228118fcec4d51abda",
+          "note": "Служба национальных парков США датирует сборку в Париже 1881–1884 годами.",
+          "sources": [
+            "https://www.nps.gov/stli/learn/historyculture/places_creating_statue.htm"
+          ]
+        },
+        {
+          "position": 4,
+          "digest": "b89ebeb83782cccfcb0ec26102763c05b43d40301163ca60d60a1c12f022b0df",
+          "note": "В описании письменности прямо указаны слоговые знаки. Русское имя служит аналогией.",
+          "sources": [
+            "https://www.britannica.com/topic/Mayan-hieroglyphic-writing"
+          ]
+        },
+        {
+          "position": 5,
+          "digest": "ff0b44fc3f174948563b501aed2f6daaaf59f79ea942d9b2bde2c3adf6dde944",
+          "note": "В описании пенни-фартинга указан прямой привод. Расстояние следует из геометрии колеса.",
+          "sources": [
+            "https://www.britannica.com/technology/penny-farthing",
+            "https://en.wikipedia.org/wiki/Penny-farthing"
+          ]
+        },
+        {
+          "position": 6,
+          "digest": "532f6f08652a2fd7699b190f435aa5525fb32346dcc97a1301ee6719b160c762",
+          "note": "Энциклопедия описывает уничтожение груза и обе причины протеста.",
+          "sources": [
+            "https://www.britannica.com/event/Boston-Tea-Party"
+          ]
+        },
+        {
+          "position": 7,
+          "digest": "d54ab3f17a5c76ba5224e7954d2d7748fd4609bd1431519f20e2bbd64cae9d4c",
+          "note": "НАСА разбирает именно миф о видимости стены с Луны.",
+          "sources": [
+            "https://www.nasa.gov/image-article/great-wall/"
+          ]
+        },
+        {
+          "position": 8,
+          "digest": "74d056d037e7712f6d202e26f1962ef68b4d6d8d914392b5f93acd2f2d277511",
+          "note": "Britannica объясняет происхождение названия Domesday Book и датирует его серединой XII века.",
+          "sources": [
+            "https://www.britannica.com/topic/Domesday-Book"
+          ]
+        },
+        {
+          "position": 9,
+          "digest": "565b601a88744f1b9002f48257dd84d56c0ae4935f733e4e5748b9a9e48ee6d2",
+          "note": "Лондонский музей и пожарная служба сообщают место и время начала пожара и характер застройки.",
+          "sources": [
+            "https://www.londonmuseum.org.uk/collections/london-stories/great-fire-of-london/",
+            "https://www.london-fire.gov.uk/museum/history-and-stories/the-great-fire-of-london/"
+          ]
+        },
+        {
+          "position": 10,
+          "digest": "9d0ddc0b74890d690c90a6fa8b1d1d05ac10a948a7bc3355da0bfb45b5f418d5",
+          "note": "Свидетельство Плутарха приведено с атрибуцией. Сводная биография подтверждает греческую речь в семье.",
+          "sources": [
+            "https://www.britannica.com/biography/Cleopatra-queen-of-Egypt",
+            "https://en.wikipedia.org/wiki/Cleopatra"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-02-07",
+      "reviewed": "2026-12-15",
+      "digest": "83d4dbde4aeee69b12f15ea4b010fd2c4222196ebf8dee46c9cc517571502dba",
+      "items": [
+        {
+          "position": 1,
+          "digest": "fba3da5e197654c4a558bb7e94fe539962a5c1684c850f9a1983d7858ff22649",
+          "note": "Фонограф и его показ в декабре (1877 г.). Завершение строительства моста (1883 г.).",
+          "sources": [
+            "https://www.britannica.com/biography/Thomas-Edison",
+            "https://www.britannica.com/topic/Brooklyn-Bridge"
+          ]
+        },
+        {
+          "position": 2,
+          "digest": "69072e18e1960c4bd6be27e7e03590e02b5edff4c8b6cec943110354f9c3a4ed",
+          "note": "Вторжение при Клавдии, а не походы Юлия Цезаря (43 г.). Пожар в столице при Нероне (64 г.).",
+          "sources": [
+            "https://www.britannica.com/biography/Nero-Roman-emperor",
+            "https://www.britannica.com/biography/Claudius-Roman-emperor"
+          ]
+        },
+        {
+          "position": 3,
+          "digest": "5ec47edd51d3fceb57330a47553c81a0cce6026e37819a0cbf296863b0b00d85",
+          "note": "Выход камеры, а не изобретение рулонной плёнки (1888 г.). Открытие излучения (1895 г.).",
+          "sources": [
+            "https://www.britannica.com/biography/George-Eastman",
+            "https://www.britannica.com/biography/Wilhelm-Rontgen",
+            "https://www.britannica.com/topic/Eastman-Kodak-Company"
+          ]
+        },
+        {
+          "position": 4,
+          "digest": "e73be844bc9e9e489cde036b7a7e87c48d32dcf12189d7fdacb0be1c5a21f355",
+          "note": "Второй брак Алиеноры (1152 г.). Принятая дата начала строительства, а не освящения (1163 г.).",
+          "sources": [
+            "https://www.britannica.com/biography/Eleanor-of-Aquitaine",
+            "https://www.britannica.com/topic/Notre-Dame-de-Paris"
+          ]
+        },
+        {
+          "position": 5,
+          "digest": "8bd798e2ba7c311eae0aa1e26da156daeb2c8002ffb64f45e5a208da2474ed62",
+          "note": "Провозглашение независимости 1 января (1804 г.). Начало русского похода (1812 г.).",
+          "sources": [
+            "https://www.britannica.com/event/French-invasion-of-Russia",
+            "https://www.britannica.com/event/Haitian-Revolution"
+          ]
+        },
+        {
+          "position": 6,
+          "digest": "2dda643bbf56a923fd1f79a0d708b5e9ecaffdf5b2f30686dbe8e0895aa361c2",
+          "note": "Битва при Азенкуре (1415 г.). Первое заселение дворцового комплекса (1420 г.).",
+          "sources": [
+            "https://www.britannica.com/topic/Forbidden-City",
+            "https://www.britannica.com/event/Battle-of-Agincourt"
+          ]
+        },
+        {
+          "position": 7,
+          "digest": "f0a4d71895d70cad46f6b7b9221b32af20699743054b2e759dfe32d677d1cb09",
+          "note": "Рождение Петра в Москве (1672 г.). Первое издание «Начал» (1687 г.).",
+          "sources": [
+            "https://www.britannica.com/biography/Peter-the-Great",
+            "https://www.britannica.com/science/Principia"
+          ]
+        },
+        {
+          "position": 8,
+          "digest": "6b131dcf9174c085f322c7b62bd8667c28791acce70e10e6406d69cec3783eee",
+          "note": "Отплытие из Англии 27 декабря (1831 г.). Публикация повести о Скрудже (1843 г.).",
+          "sources": [
+            "https://www.britannica.com/topic/A-Christmas-Carol-novel",
+            "https://www.britannica.com/biography/Charles-Darwin"
+          ]
+        },
+        {
+          "position": 9,
+          "digest": "971363f5e150bf19080e32d99008734f94faa24219bd7cebf8a16280b0a1bd66",
+          "note": "Казнь в Кахамарке, без спорного дня смерти (1533 г.). Венчание, а не наследование великокняжеского престола (1547 г.).",
+          "sources": [
+            "https://www.britannica.com/biography/Atahuallpa",
+            "https://www.britannica.com/biography/Ivan-the-Terrible"
+          ]
+        },
+        {
+          "position": 10,
+          "digest": "7cb7c0ee8b7f76d2812400a362e6cd750d59dd23bdc054bad377cb64f0c22002",
+          "note": "Начало раскопок, название подтверждено надписью в 1763 году (1748 г.). Открытие для посетителей, основание музея в 1753 году (1759 г.).",
+          "sources": [
+            "https://www.britannica.com/topic/British-Museum",
+            "https://www.britannica.com/place/Pompeii/History-of-excavations"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-02-14",
+      "reviewed": "2026-12-15",
+      "digest": "09582ee7076504f4db80563baa9ec307ff733233f078e6aacc7e0080e75b2ad8",
+      "items": [
+        {
+          "position": 1,
+          "digest": "3d45ceab1fc14091bf4716ff2157c2b06df7becfbb18439e276cef2b3028c47e",
+          "note": "Britannica различает ранние печатные карточки и начало печати коммерческих валентинок в США.",
+          "sources": [
+            "https://www.britannica.com/topic/Valentines-Day"
+          ]
+        },
+        {
+          "position": 2,
+          "digest": "003c1ed3d7715f62e6561ab2024ee89a64168ba6419c392679c36fe5ae9fc181",
+          "note": "В биографии супругом назван Джон Рольф.",
+          "sources": [
+            "https://www.britannica.com/biography/Pocahontas"
+          ]
+        },
+        {
+          "position": 3,
+          "digest": "fae82b8925218d6270762e0642eefb2ba46ab90d094fb24f1b1f5811e376db90",
+          "note": "ЮНЕСКО называет заказчика, назначение мавзолея и даты его постройки.",
+          "sources": [
+            "https://whc.unesco.org/en/list/252/"
+          ]
+        },
+        {
+          "position": 4,
+          "digest": "8dede3f3a7d1e050de60e8704187cb33c6fe42293d333ee511eb690e45c94a91",
+          "note": "В статье о тюльпаномании предметом спекуляции названы луковицы.",
+          "sources": [
+            "https://www.britannica.com/event/Tulip-Mania"
+          ]
+        },
+        {
+          "position": 5,
+          "digest": "ab4a9ca28106df27a0fcec7597d771364d31006cb90c34307adeecc2d7d287c0",
+          "note": "Официальная биография сообщает о девяти детях между 1840 и 1857 годами.",
+          "sources": [
+            "https://www.royal.uk/queen-victoria"
+          ]
+        },
+        {
+          "position": 6,
+          "digest": "a4055898728a1b93d7ca9528af773be926700ece2c05077971c44dc1fbf22fad",
+          "note": "В статье о валлийских любовных ложках описаны традиция ухаживания и декоративные рукояти XVIII–XIX веков.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Love_spoon"
+          ]
+        },
+        {
+          "position": 7,
+          "digest": "00a7694261d2a739cf540ed74b8e9ed712b29d16986965a258e88c6dc6ad38fb",
+          "note": "В музейной подписи Britannica указаны лён и шерсть, техника определена как вышивка.",
+          "sources": [
+            "https://www.britannica.com/topic/Bayeux-Tapestry"
+          ]
+        },
+        {
+          "position": 8,
+          "digest": "53a433465a4335805d3166d7463c39472a23af29c26f865430ec8bbc2b092298",
+          "note": "Сопоставлены супруги и дети в биографии и периоды двух браков.",
+          "sources": [
+            "https://www.britannica.com/biography/Eleanor-of-Aquitaine",
+            "https://en.wikipedia.org/wiki/Eleanor_of_Aquitaine"
+          ]
+        },
+        {
+          "position": 9,
+          "digest": "a495859949c8170f77a30d2b2233271af3e090bcd6b22aea6e1a3942ed7acd85",
+          "note": "Статья о ванили объясняет, почему за пределами ареала природных опылителей требуется искусственное опыление.",
+          "sources": [
+            "https://www.britannica.com/plant/vanilla",
+            "https://en.wikipedia.org/wiki/Edmond_Albius"
+          ]
+        },
+        {
+          "position": 10,
+          "digest": "5c1812806a1b0bb1e98f68a3864cf45f2e4488bb1123fabdc3ef576cb930210c",
+          "note": "В описании механизма есть обстоятельства находки и сведения о шкалах затмений и игр.",
+          "sources": [
+            "https://www.britannica.com/topic/Antikythera-mechanism"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-02-21",
+      "reviewed": "2026-12-15",
+      "digest": "19fafc79edc3a91fbee94daba5501858a4a2e2990f3cb920d960d9af17766a33",
+      "items": [
+        {
+          "position": 1,
+          "digest": "55586285c04ae96fed7d49cb7c87faef0741b972555261283424e14c4d36fe3a",
+          "note": "Журнальная версия романа Уайльда (1890 г.). Первое издание романа Стокера (1897 г.).",
+          "sources": [
+            "https://www.britannica.com/topic/Dracula-novel",
+            "https://www.britannica.com/topic/The-Picture-of-Dorian-Gray-novel-by-Wilde"
+          ]
+        },
+        {
+          "position": 2,
+          "digest": "aef5aa4aa7354140aed404b478e8aa7b6bbea5aa0025392eed4b37b0ec722cce",
+          "note": "Первое печатное издание трактата (1543 г.). Успешная осада Казани (1552 г.).",
+          "sources": [
+            "https://www.britannica.com/biography/Nicolaus-Copernicus",
+            "https://www.britannica.com/biography/Ivan-the-Terrible"
+          ]
+        },
+        {
+          "position": 3,
+          "digest": "65637870372aaa7705163f20a612002c3f299b89ad8142fae3af0b173ad4d6eb",
+          "note": "Находка в Калифорнии, а не массовый наплыв старателей годом позже (1848 г.). Начало боя часов по данным парламента, колокол поднят в 1858 году (1859 г.).",
+          "sources": [
+            "https://www.britannica.com/event/California-Gold-Rush",
+            "https://www.parliament.uk/about/living-heritage/building/palace/big-ben/building-clock-tower/key-dates-/"
+          ]
+        },
+        {
+          "position": 4,
+          "digest": "bbd881ba8e599b718c868971c03cde898fadb22541f1217cf7ccc37fb90e0c71",
+          "note": "Избрание после Смуты (1613 г.). Прибытие переселенцев к берегам Америки (1620 г.).",
+          "sources": [
+            "https://www.britannica.com/topic/Mayflower-ship",
+            "https://www.britannica.com/biography/Michael-tsar-of-Russia"
+          ]
+        },
+        {
+          "position": 5,
+          "digest": "085a6df1916292ab4a9acc86dda917f4b70fb2f66445c30b6f010bb706a1791d",
+          "note": "Сдача города в октябре после битвы при Хаттине (1187 г.). Разграбление в апреле, а не первый захват города в 1203 году (1204 г.).",
+          "sources": [
+            "https://www.britannica.com/event/Fourth-Crusade",
+            "https://www.britannica.com/biography/Saladin"
+          ]
+        },
+        {
+          "position": 6,
+          "digest": "3bcfa4b8f81387f8bdc6b38e698d8ac4d73a5211c9f8fe29f43e16a6b08641d9",
+          "note": "Смена Юань династией Мин (1368 г.). Гибель Мурада в первой битве на Косовом поле (1389 г.).",
+          "sources": [
+            "https://www.britannica.com/topic/Ming-dynasty-Chinese-history",
+            "https://www.britannica.com/biography/Murad-I"
+          ]
+        },
+        {
+          "position": 7,
+          "digest": "e426dd1091fc7ed673e87391c0767465cb9aa2b4ebaee7bc254a19eca6ff2f5d",
+          "note": "Победа России в Северной войне (1709 г.). Первая документированная установка возле Дадли (1712 г.).",
+          "sources": [
+            "https://www.britannica.com/event/Battle-of-Poltava",
+            "https://www.britannica.com/biography/Thomas-Newcomen"
+          ]
+        },
+        {
+          "position": 8,
+          "digest": "7906c08d25a048fca8a84be50c17d38137f70c3f6c636fc7edbc34cfc121fc83",
+          "note": "Открытие собора при Юстиниане (537 г.). Первая вспышка в столице весной, а не начало эпидемии в Египте (542 г.).",
+          "sources": [
+            "https://www.britannica.com/event/Plague-of-Justinian",
+            "https://www.britannica.com/topic/Hagia-Sophia"
+          ]
+        },
+        {
+          "position": 9,
+          "digest": "d48f94431addbb203fab70facdd09034d4e444d1a0ceb9e64efcdfa533bbd908",
+          "note": "Наблюдение Джузеппе Пьяцци 1 января (1801 г.). Пожар во время войны, начавшейся в 1812 году (1814 г.).",
+          "sources": [
+            "https://www.britannica.com/place/Ceres-dwarf-planet",
+            "https://www.britannica.com/place/White-House-Washington-DC"
+          ]
+        },
+        {
+          "position": 10,
+          "digest": "bb1b40120830816367346dd3ff8037ccb6c3e87c743b7c9dbf78121c600a6867",
+          "note": "Подписание договора 30 марта (1867 г.). Учреждение парка законом Конгресса (1872 г.).",
+          "sources": [
+            "https://www.nps.gov/yell/learn/historyculture/yellowstoneestablishment.htm",
+            "https://www.archives.gov/milestone-documents/check-for-the-purchase-of-alaska"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-02-28",
+      "reviewed": "2026-12-15",
+      "digest": "f5a7709af42f9a5cc45a19c95332be0b7ef1e54dca3a589f0c74a0e16c1e2ed8",
+      "items": [
+        {
+          "position": 1,
+          "digest": "7694ebf5b8e8d3010ec54ce45ac1abc4109d358f62063e93df3962f9177c1529",
+          "note": "В истории шоколада перечислены денежная и ритуальная функции какао.",
+          "sources": [
+            "https://www.britannica.com/topic/chocolate"
+          ]
+        },
+        {
+          "position": 2,
+          "digest": "c01785b633493254dd2aaedb4498d634367b8b074f369c7b19bfa88370fa1315",
+          "note": "В географическом описании указаны отсутствие шлюзов и оба озера.",
+          "sources": [
+            "https://www.britannica.com/topic/Suez-Canal"
+          ]
+        },
+        {
+          "position": 3,
+          "digest": "a8a71012e460bee31b1ebfee6e04bdc095624b31e4d7ca94c9ac624a0e2273f7",
+          "note": "Britannica называет предшественником дворца охотничью резиденцию Людовика XIII.",
+          "sources": [
+            "https://www.britannica.com/topic/Palace-of-Versailles"
+          ]
+        },
+        {
+          "position": 4,
+          "digest": "a1dc1874fd3663e742e17add8c9ac09202f35546d69e5a8c62d86021c0dd581a",
+          "note": "Энциклопедия приводит состав пассажиров, дату и длительность полёта.",
+          "sources": [
+            "https://www.britannica.com/technology/hot-air-balloon"
+          ]
+        },
+        {
+          "position": 5,
+          "digest": "76e4cb7ac02a09ff9e5ec5dbea2a676daea2df5fa6b84d829d0f1095d50841aa",
+          "note": "В перечне функций Тауэра есть тюрьма, зверинец, монетный двор и хранилище записей.",
+          "sources": [
+            "https://www.britannica.com/topic/Tower-of-London"
+          ]
+        },
+        {
+          "position": 6,
+          "digest": "75c87bd800ba7faec551ab38d6e1e75534176672e574c8388a05f50aa164710b",
+          "note": "В биографии мастера отдельно упомянуты его виолончели и альты.",
+          "sources": [
+            "https://www.britannica.com/biography/Antonio-Stradivari"
+          ]
+        },
+        {
+          "position": 7,
+          "digest": "0d9eb0975acb3bb51fdec35a4b2914d83b656523a766afb8309f35c7bc2dd579",
+          "note": "Сопоставлены история наборной печати в Азии и европейская печать Библии около 1455 года.",
+          "sources": [
+            "https://www.britannica.com/technology/printing-press",
+            "https://www.britannica.com/biography/Johannes-Gutenberg"
+          ]
+        },
+        {
+          "position": 8,
+          "digest": "946212863b62e694549fa53a4312e699d5d5744ba2e558941052439d561ea793",
+          "note": "В истории машинки прямо упомянут ранний образец без переключения регистра.",
+          "sources": [
+            "https://www.britannica.com/technology/typewriter"
+          ]
+        },
+        {
+          "position": 9,
+          "digest": "03ac9464f0c4e61a0237aaa911f7a92e7afed33c7d9fc70b8fe4bf3e5ff78ba9",
+          "note": "В описании Теночтитлана выделены два исходных острова и последующее расширение.",
+          "sources": [
+            "https://www.britannica.com/place/Tenochtitlan"
+          ]
+        },
+        {
+          "position": 10,
+          "digest": "0112f31ddf16c8615a2ac98e805041a070e92fccf4a9a70dc6258bffec756f81",
+          "note": "Биография связывает материальную поддержку семьи с работой Чехова в годы учёбы.",
+          "sources": [
+            "https://www.britannica.com/biography/Anton-Chekhov"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-07",
+      "reviewed": "2026-12-15",
+      "digest": "b7a83a45bbc165728bdb49b464c3ff87667d543d6cf0e6bf0010f6849266d010",
+      "items": [
+        {
+          "position": 1,
+          "digest": "1c35b5a814630f79f367c033a6e08f819c86b23dc3c9f390345f500c9e2071fd",
+          "note": "Перепись земель по приказу Вильгельма (1086 г.). Захват города крестоносцами (1099 г.).",
+          "sources": [
+            "https://www.britannica.com/topic/Domesday-Book",
+            "https://www.britannica.com/event/First-Crusade"
+          ]
+        },
+        {
+          "position": 2,
+          "digest": "38a332b53069195779a70da201753ab0215a15672abbf7ad7afbe4ff2a691ab2",
+          "note": "Победа паровоза в конкурсе (1829 г.). Вступление на престол, а не коронация (1837 г.).",
+          "sources": [
+            "https://www.royal.uk/queen-victoria",
+            "https://www.britannica.com/biography/George-Stephenson"
+          ]
+        },
+        {
+          "position": 3,
+          "digest": "3009c4cb964f9268f48ad65eadb4802347dee5c8d04af9a2833578fbe5c9d60d",
+          "note": "Отъезд Марко Поло, возвращение в 1295 году (1271 г.). Завоевание города мамлюками (1291 г.).",
+          "sources": [
+            "https://www.britannica.com/place/Akko",
+            "https://www.britannica.com/biography/Marco-Polo"
+          ]
+        },
+        {
+          "position": 4,
+          "digest": "4b4bbef62d6da1248199f186df7ba14b7bfa467443091ae045c8fa856f2b2caf",
+          "note": "Отплытие экспедиции, наблюдение Венеры состоялось в 1769 году (1768 г.). Первое наблюдение Гершеля, а не признание планетой (1781 г.).",
+          "sources": [
+            "https://www.britannica.com/biography/James-Cook",
+            "https://www.britannica.com/biography/William-Herschel"
+          ]
+        },
+        {
+          "position": 5,
+          "digest": "137223cc5ed66fb30e5b95e09534c55316c5920a96f433107699adb17257a0cb",
+          "note": "Завершение скульптуры по каталогу Галереи Академии (1504 г.). Конец осады города войсками Кортеса и их союзников (1521 г.).",
+          "sources": [
+            "https://www.galleriaaccademiafirenze.it/en/artworks/david-michelangelo/",
+            "https://www.britannica.com/event/Battle-of-Tenochtitlan"
+          ]
+        },
+        {
+          "position": 6,
+          "digest": "ded794f5015fd93ae0669e2ef37150a7a021e4d1ceed4a594053322065cc068b",
+          "note": "Первое издание «Алисы», включая отозванный тираж (1865 г.). Появление последних томов, а не начало публикации в журнале (1869 г.).",
+          "sources": [
+            "https://www.britannica.com/topic/War-and-Peace",
+            "https://www.britannica.com/topic/Alices-Adventures-in-Wonderland"
+          ]
+        },
+        {
+          "position": 7,
+          "digest": "b2867bf4a5990c94751286330ace0d0c94f0535a96c29f244c22970dc6c7ffa4",
+          "note": "Смерть императора (117 г.). Начало строительства вала (122 г.).",
+          "sources": [
+            "https://www.britannica.com/topic/Hadrians-Wall",
+            "https://www.britannica.com/biography/Trajan"
+          ]
+        },
+        {
+          "position": 8,
+          "digest": "43c76fe3a8726d6f4be2e2856d28c79e29161f1a7cef35c8cab522ed82b3a076",
+          "note": "Начало курса прививок 6 июля (1885 г.). Работы Беккереля об излучении урана (1896 г.).",
+          "sources": [
+            "https://www.britannica.com/biography/Louis-Pasteur/Vaccine-development",
+            "https://www.britannica.com/biography/Henri-Becquerel"
+          ]
+        },
+        {
+          "position": 9,
+          "digest": "3cac2621f475e8648e2f582b1ddf2c67f45fd93fd98cbe81be3e8652927cb197",
+          "note": "Начало обвинений и разбирательств (1692 г.). Шведская победа у Нарвы, а не взятие города русскими в 1704 году (1700 г.).",
+          "sources": [
+            "https://www.britannica.com/biography/Charles-XII",
+            "https://www.britannica.com/event/Salem-witch-trials"
+          ]
+        },
+        {
+          "position": 10,
+          "digest": "36dda59441e54485b0820e556cc38f97d88d68ae3540d80ba042c8c6ee0a3f97",
+          "note": "Начало открытой войны в Англии в августе (1642 г.). Переход столицы к Цин, а не основание династии (1644 г.).",
+          "sources": [
+            "https://www.britannica.com/event/English-Civil-Wars",
+            "https://www.britannica.com/place/Beijing/History",
+            "https://www.britannica.com/topic/Qing-dynasty"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-14",
+      "reviewed": "2026-12-15",
+      "digest": "c7909285e86f986bb2335f8c57a7dd2accb71b5fa81d95527012fec03f1b89ca",
+      "items": [
+        {
+          "position": 1,
+          "digest": "f6307a6c5dd4d4d36e1578617f4b0f599cad85d238f5cff146360bfbefe2b0b3",
+          "note": "Статья о числе пи описывает оба многоугольника и верхний предел в 96 сторон.",
+          "sources": [
+            "https://www.britannica.com/science/pi-mathematics"
+          ]
+        },
+        {
+          "position": 2,
+          "digest": "7431a515eecad391fa8d13e6e8606add52c4b1316c1ae37571146fcf0b83c1cb",
+          "note": "Биография разделяет изобретение телескопа и открытия Галилея.",
+          "sources": [
+            "https://www.britannica.com/biography/Galileo-Galilei"
+          ]
+        },
+        {
+          "position": 3,
+          "digest": "97bb7ef1ba775767004775e0b80c25e98fc46727eb7e2f96e4ab0161488d0922",
+          "note": "Проверены цилиндрическая форма носителя и способ записи на фольгу.",
+          "sources": [
+            "https://www.britannica.com/technology/phonograph"
+          ]
+        },
+        {
+          "position": 4,
+          "digest": "64f881bd514f91f85adca0b6c1ce69ee7580de657e44702e2894b0120d761fd3",
+          "note": "В статье о производстве бумаги среди источников волокна упомянута льняная одежда.",
+          "sources": [
+            "https://www.britannica.com/technology/papermaking"
+          ]
+        },
+        {
+          "position": 5,
+          "digest": "e5f363e6ea4fcf968ecbdca8b2fa3b42ac02be4ae26f45294021a587dc6be5e1",
+          "note": "Britannica подчёркивает неопределённость местоположения. Версия о Ниневии названа гипотезой.",
+          "sources": [
+            "https://www.britannica.com/place/Hanging-Gardens-of-Babylon"
+          ]
+        },
+        {
+          "position": 6,
+          "digest": "6fca3bb43f97c6b6334af0b9f45fb71f492213cd14344c9a2801cd198588f08f",
+          "note": "В биографии Вольты перечислены металлы и материалы влажных прослоек.",
+          "sources": [
+            "https://www.britannica.com/biography/Alessandro-Volta"
+          ]
+        },
+        {
+          "position": 7,
+          "digest": "ab9294e6eb49286722b8d71bfd26a29bb4eeb14341b637e67669c6fb8dbafbbc",
+          "note": "Для открытия линии в Лондоне указаны паровая тяга и топливо.",
+          "sources": [
+            "https://www.britannica.com/topic/London-Underground"
+          ]
+        },
+        {
+          "position": 8,
+          "digest": "ac1138ce8091118bda647f01312a6afafbc5c84cb98f989802b2247b62faa2b9",
+          "note": "Сверены медная основа и состав поверхностного слоя.",
+          "sources": [
+            "https://www.britannica.com/technology/daguerreotype"
+          ]
+        },
+        {
+          "position": 9,
+          "digest": "189ae8e25802ff821c89313d88b26569d638c826a26ab8e7622f30299a1cb111",
+          "note": "Энциклопедия сообщает о трёх неделях работы и менее чем 750 сообщениях.",
+          "sources": [
+            "https://www.britannica.com/topic/Transatlantic-cable"
+          ]
+        },
+        {
+          "position": 10,
+          "digest": "e692a855fd837c58218c2df576f93fc5f28fc1d088524e0c0d82e85485b110c3",
+          "note": "В биографии названы фортепианный оригинал, посвящение и позднейшая оркестровка Равеля.",
+          "sources": [
+            "https://www.britannica.com/biography/Modest-Mussorgsky"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-21",
+      "reviewed": "2026-12-15",
+      "digest": "cc969b32375d775711f8a19e69587941cccbddac46c07952e5da6035b5e4137a",
+      "items": [
+        {
+          "position": 1,
+          "digest": "83fb38c346ca37b66732a8151dfe7b4a8fa55c5aee53fe6656b0d7b29541e842",
+          "note": "Соединение линий в Юте 10 мая (1869 г.). Первый чемпионат по теннису в Уимблдоне (1877 г.).",
+          "sources": [
+            "https://www.britannica.com/sports/Wimbledon-Championships",
+            "https://www.britannica.com/topic/Transcontinental-Railroad"
+          ]
+        },
+        {
+          "position": 2,
+          "digest": "bcb8aab9951b8024028ae5e701de352dd5e7a66fa4850bdce2a6f86341db8309",
+          "note": "Нантский эдикт, а не его отмена (1598 г.). Решающая победа, а не получение титула (1600 г.).",
+          "sources": [
+            "https://www.britannica.com/event/Edict-of-Nantes",
+            "https://www.britannica.com/event/Battle-of-Sekigahara"
+          ]
+        },
+        {
+          "position": 3,
+          "digest": "d4bb053f4d5c6ef1c48e85095e3dda1ae25f8876cda1c4dcb985cd451cfb3866",
+          "note": "Возвращение Козимо, а не признание за его потомками герцогского титула (1434 г.). Первая битва при Сент-Олбансе как традиционное начало войны (1455 г.).",
+          "sources": [
+            "https://www.britannica.com/event/Wars-of-the-Roses",
+            "https://www.britannica.com/biography/Cosimo-de-Medici"
+          ]
+        },
+        {
+          "position": 4,
+          "digest": "97609ac700f08e6f7a3fa4f5dd27e8b296abd71836d1c25d6b9a75e763ea215d",
+          "note": "Европейский конфликт, столкновения в Северной Америке начались раньше (1756 г.). Начало правления Екатерины (1762 г.).",
+          "sources": [
+            "https://www.britannica.com/biography/Catherine-the-Great",
+            "https://www.britannica.com/event/Seven-Years-War",
+            "https://www.britannica.com/biography/Peter-III-emperor-of-Russia",
+            "https://www.britannica.com/biography/Frederick-II-king-of-Prussia/The-Seven-Years-War"
+          ]
+        },
+        {
+          "position": 5,
+          "digest": "81eedcae6a6e8a868a1b562b76e75ee463d17ebd7e295d593925dfb4115cfc98",
+          "note": "Завершение постройки моста (1894 г.). Обнаружение золота, а не массовый наплыв в 1897 году (1896 г.).",
+          "sources": [
+            "https://www.britannica.com/topic/Tower-Bridge",
+            "https://www.britannica.com/event/Klondike-gold-rush"
+          ]
+        },
+        {
+          "position": 6,
+          "digest": "a2c7c46d47d630f955ddc22ba15111d3d4765b2df9c5cb6bb7c6285f076b1d6f",
+          "note": "Начало правления Тан (618 г.). Год хиджры (622 г.).",
+          "sources": [
+            "https://www.britannica.com/topic/Tang-dynasty",
+            "https://www.britannica.com/event/Hijrah-Islam"
+          ]
+        },
+        {
+          "position": 7,
+          "digest": "59f3af4b01823a701e0e8ec724a1134003d381e0ba01cc3f5014c61e5e2244de",
+          "note": "Июльские события во Франции (1830 г.). Обнаружение планеты в сентябре по предсказанию французского математика (1846 г.).",
+          "sources": [
+            "https://www.nasa.gov/history/175-years-ago-astronomers-discover-neptune-the-eighth-planet/",
+            "https://www.britannica.com/event/July-Revolution"
+          ]
+        },
+        {
+          "position": 8,
+          "digest": "7d740811fa4d5d4915b651188aa244416e9c1c75918f6f7038a54ba47b2d3ed3",
+          "note": "Победа в апреле на Чудском озере (1242 г.). Созыв парламента де Монфора (1265 г.).",
+          "sources": [
+            "https://www.britannica.com/biography/Saint-Alexander-Nevsky",
+            "https://www.britannica.com/biography/Simon-de-Montfort-earl-of-Leicester"
+          ]
+        },
+        {
+          "position": 9,
+          "digest": "135f287102c4d4a90f97e1f90ed0a9bac7043b30c8c497ee8568c67456986867",
+          "note": "Учредительная встреча в ноябре, а не получение королевской хартии (1660 г.). Заявление короля 10 марта (1661 г.).",
+          "sources": [
+            "https://www.britannica.com/topic/Royal-Society",
+            "https://www.britannica.com/biography/Louis-XIV-king-of-France"
+          ]
+        },
+        {
+          "position": 10,
+          "digest": "e2edd6cc686c7f822637066f0d24d0fb0e22aae8e0da39ffe2325d87b2f14c28",
+          "note": "Опыт с коровьей оспой, а не публикация результатов (1796 г.). Обнаружение камня (1799 г.).",
+          "sources": [
+            "https://www.britannica.com/topic/Rosetta-Stone",
+            "https://www.britannica.com/biography/Edward-Jenner"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-28",
+      "reviewed": "2026-12-15",
+      "digest": "3b6bc58698f883c2c89b7d7ae722d69af06489f2d8207d43885417bb6e584b15",
+      "items": [
+        {
+          "position": 1,
+          "digest": "41ced20eaab0cb4c96ddbaff7b0d52f35f1710df222d10fbde9d71386359871b",
+          "note": "Статья о Токио даёт перевод названия и историю переезда двора.",
+          "sources": [
+            "https://www.britannica.com/place/Tokyo"
+          ]
+        },
+        {
+          "position": 2,
+          "digest": "5ff110f83619a6218a5a6ce799d6ca8f69e249cddf894f5e9658bba4b4c46cdb",
+          "note": "Служба национальных парков датирует подписание закона и экспедицию Хейдена.",
+          "sources": [
+            "https://www.nps.gov/yell/learn/historyculture/yellowstoneestablishment.htm"
+          ]
+        },
+        {
+          "position": 3,
+          "digest": "bb5069a65e9d32ef311034330da6439c45f2c833cae2aec3e552ed1df43200f8",
+          "note": "Подтверждена смена назначений здания и дата разрушения при обстреле Акрополя.",
+          "sources": [
+            "https://www.britannica.com/topic/Parthenon"
+          ]
+        },
+        {
+          "position": 4,
+          "digest": "d59c5d93bf2b06f70f1f30ac002f3843eed2764be708d8968b2371d948d12016",
+          "note": "Сводка о Первом флоте сопоставляет более 700 заключённых и свыше 250 сопровождающих.",
+          "sources": [
+            "https://www.britannica.com/topic/First-Fleet"
+          ]
+        },
+        {
+          "position": 5,
+          "digest": "879cb27305af93f548df32b905e106ea0137cebbffb4551b521aa741d4a3c547",
+          "note": "Статья указывает происхождение диких томатов и связь с белладонной.",
+          "sources": [
+            "https://www.britannica.com/plant/tomato"
+          ]
+        },
+        {
+          "position": 6,
+          "digest": "a8f7ac8c41ed0e35cd22db8eadb20cfa74ef590dd178019521439aed93b76280",
+          "note": "Описана повторная сборка на Сиденемском холме в 1852–1854 годах.",
+          "sources": [
+            "https://www.britannica.com/topic/Crystal-Palace-building-London"
+          ]
+        },
+        {
+          "position": 7,
+          "digest": "c29adbdf2395a57f13ce297786b25fc90263775c9bd0d75e8ebc086a1a98d18e",
+          "note": "Проверены неспособность к полёту, место обитания и век исчезновения вида.",
+          "sources": [
+            "https://www.britannica.com/animal/dodo-extinct-bird"
+          ]
+        },
+        {
+          "position": 8,
+          "digest": "0c48d6d5f3d3cd89bf84d7fd17ab2632e8c97b38c30c81af49a3785bf7f26342",
+          "note": "Указаны годы работы, примерное число станций и роль телеграфа.",
+          "sources": [
+            "https://www.britannica.com/topic/Pony-Express"
+          ]
+        },
+        {
+          "position": 9,
+          "digest": "bff2228756134fbd29a676c17aa96c585bc3241328d189eccf767a6fadc71dff",
+          "note": "В истории моста описана поездка Эмили Роблинг с петухом и устройство променада.",
+          "sources": [
+            "https://www.britannica.com/topic/Brooklyn-Bridge"
+          ]
+        },
+        {
+          "position": 10,
+          "digest": "7f872c8e4f27c118563040df55fe49372e1680e650d56935bc8b3696048b0f1b",
+          "note": "Биография указывает оба названия и государственную принадлежность города.",
+          "sources": [
+            "https://www.britannica.com/biography/Catherine-the-Great"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-04-04",
+      "reviewed": "2026-12-15",
+      "digest": "412014fdb9eadd7a57f280297f39aeeb2b8e647846337c25c2cacc783c2cff65",
+      "items": [
+        {
+          "position": 1,
+          "digest": "ea92af8583ba4e7d7b1d339133b7676a4531158e4b742bafe45ab233ab96448c",
+          "note": "Церемония в декабре в Париже (1804 г.). Публикация книги, а не создание ранней рукописи (1813 г.).",
+          "sources": [
+            "https://www.britannica.com/topic/The-Coronation-of-Napoleon",
+            "https://www.britannica.com/topic/Pride-and-Prejudice"
+          ]
+        },
+        {
+          "position": 2,
+          "digest": "8d3620836ba35e97ab5c6ebddce5e10c2c68d03df82ee8b4bcf10b0de6e96774",
+          "note": "Смерть Феодосия I и переход власти к сыновьям (395 г.). Захват Рима вестготами (410 г.).",
+          "sources": [
+            "https://www.britannica.com/biography/Theodosius-I",
+            "https://www.britannica.com/biography/Alaric"
+          ]
+        },
+        {
+          "position": 3,
+          "digest": "0fe0fe76bdbfd30f75d39e228c149b5543096678d4282b6d862c18081e7fff75",
+          "note": "Прибытие Климента V в Авиньон в марте (1309 г.). Победа Шотландии, её независимость признали в 1328 году (1314 г.).",
+          "sources": [
+            "https://www.britannica.com/event/Battle-of-Bannockburn",
+            "https://www.britannica.com/event/Avignon-papacy",
+            "https://www.britannica.com/biography/Robert-the-Bruce"
+          ]
+        },
+        {
+          "position": 4,
+          "digest": "7ebdd4cf841e286fc2e11834f7a67fd9f9026a936816c7bd449ef67722e39a0e",
+          "note": "Гибель Александра II в марте (1881 г.). Извержение Кракатау, а не более позднего вулкана Анак-Кракатау (1883 г.).",
+          "sources": [
+            "https://www.britannica.com/biography/Alexander-II-emperor-of-Russia",
+            "https://www.britannica.com/place/Krakatoa"
+          ]
+        },
+        {
+          "position": 5,
+          "digest": "439dce2fd9f7dd8ee30dd88f2b6d6b8aa342fda45d449e7df6e0727f4aa3a7e7",
+          "note": "Конец обороны в сентябре, мир подписали годом позже (1855 г.). Публикация романа, а не время действия (1859 г.).",
+          "sources": [
+            "https://www.britannica.com/topic/A-Tale-of-Two-Cities-novel",
+            "https://www.britannica.com/event/Siege-of-Sevastopol"
+          ]
+        },
+        {
+          "position": 6,
+          "digest": "8e6ceb84619237fd73e1ede2d453aed4eaca024370d3c29ba96b4c0d00ddd4fc",
+          "note": "Введение календаря, в ряде стран сразу убрали десять дней (1582 г.). Смерть царя в марте (1584 г.).",
+          "sources": [
+            "https://www.britannica.com/biography/Ivan-the-Terrible",
+            "https://www.britannica.com/science/Gregorian-calendar"
+          ]
+        },
+        {
+          "position": 7,
+          "digest": "cbbe6fe5e27b7a48ae7a7d7b3845d309107a36e39a102257584c44fd9ac52104",
+          "note": "Отлучения в Константинополе, сам раскол был длительным процессом (1054 г.). Покаяние в Каноссе (1077 г.).",
+          "sources": [
+            "https://www.britannica.com/event/East-West-Schism-1054",
+            "https://www.britannica.com/biography/Henry-IV-Holy-Roman-emperor"
+          ]
+        },
+        {
+          "position": 8,
+          "digest": "facab8880f1bf45d75170309f81f2fb3d6c3283ca84260b6172d5c5860b3fb78",
+          "note": "Снятие османской осады в сентябре (1683 г.). Английский Билль о правах (1689 г.).",
+          "sources": [
+            "https://www.britannica.com/topic/Bill-of-Rights-British-history",
+            "https://www.britannica.com/event/Siege-of-Vienna-1683"
+          ]
+        },
+        {
+          "position": 9,
+          "digest": "94103345bd3d0b2e5f431589daa3cd7b77508b8ca4665594c05c90e7671cb217",
+          "note": "Начало восстания Пугачёва (1773 г.). Первые бои в апреле, до провозглашения независимости (1775 г.).",
+          "sources": [
+            "https://www.britannica.com/event/American-Revolution",
+            "https://www.britannica.com/biography/Yemelyan-Pugachov"
+          ]
+        },
+        {
+          "position": 10,
+          "digest": "74aca2c16069355d1b27e7d61cb42109b0359e0f1d7e23b8035a0c902623d7e9",
+          "note": "Основание британского порта, а не первого поселения на острове (1819 г.). Доклад Шампольона в Париже 27 сентября (1822 г.).",
+          "sources": [
+            "https://www.britannica.com/biography/Stamford-Raffles",
+            "https://www.britishmuseum.org/blog/everything-you-ever-wanted-know-about-rosetta-stone"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-04-11",
+      "reviewed": "2026-12-15",
+      "digest": "d01a725344979838bf2a68a4794e39a28338b0e215b213d250a3bb0dad9d0c63",
+      "items": [
+        {
+          "position": 1,
+          "digest": "46af6bb3ae7af0002dff588b17663720e3f51c3ef3561bff5b7c6614f5be606b",
+          "note": "ЮНЕСКО перечисляет растения, животных и геометрические мотивы.",
+          "sources": [
+            "https://whc.unesco.org/en/list/700/"
+          ]
+        },
+        {
+          "position": 2,
+          "digest": "4108a0b48a6d45c2f0ed2e643f37082fb614abf1806a48fa4335052e37e857c7",
+          "note": "В биографии описан договор Кука с железнодорожной компанией на 5 июля 1841 года.",
+          "sources": [
+            "https://www.britannica.com/biography/Thomas-Cook"
+          ]
+        },
+        {
+          "position": 3,
+          "digest": "fc7d65e37161a1a4b27161a50c9b501fda8e123faf3d41a1fce026588623baa9",
+          "note": "В описании костяного фарфора указаны прокалённые кости и работа Споуда около 1800 года.",
+          "sources": [
+            "https://www.britannica.com/art/porcelain"
+          ]
+        },
+        {
+          "position": 4,
+          "digest": "38f84c50844deca95006154088e1111d3e635bacbe10475ba441abe2aae637ae",
+          "note": "ЮНЕСКО приводит высоту цитадели и век строительства.",
+          "sources": [
+            "https://whc.unesco.org/en/list/274/"
+          ]
+        },
+        {
+          "position": 5,
+          "digest": "450d98f24d003a916710c3a658a3d62e9797aeb8c39c6f829e2d5a01f7ff7c09",
+          "note": "Britannica описывает паровой привод и частоту разводки в 1894 году.",
+          "sources": [
+            "https://www.britannica.com/topic/Tower-Bridge"
+          ]
+        },
+        {
+          "position": 6,
+          "digest": "59dc930bceeaee7a79513705c663d03bfd9166ee0a45b0f8eb4dab205df63d53",
+          "note": "В статье о маршруте указаны встречные потоки товаров.",
+          "sources": [
+            "https://www.britannica.com/topic/Silk-Road-trade-route"
+          ]
+        },
+        {
+          "position": 7,
+          "digest": "f129155f613a41010cbd3d1570b560ce80e9a66e1f9bad213222c01151f7bdb8",
+          "note": "В описании раскопок приведены следы корпуса, заклёпки и размеры судна.",
+          "sources": [
+            "https://www.britannica.com/place/Sutton-Hoo"
+          ]
+        },
+        {
+          "position": 8,
+          "digest": "02a66a5ad0c64f4412352e5f8044fc204f9eefe184380932ae9497f50dc0fffc",
+          "note": "Статья о Петре описывает положение города и торговлю пряностями при набатеях.",
+          "sources": [
+            "https://www.britannica.com/place/Petra-ancient-city-Jordan"
+          ]
+        },
+        {
+          "position": 9,
+          "digest": "b09ed07678da7536cbd7d01b86b639f815cc796d402804bf2df196cf522a089a",
+          "note": "В статье разъяснено, какие колокола отбивают часы и четверти.",
+          "sources": [
+            "https://www.britannica.com/topic/Big-Ben-clock-London"
+          ]
+        },
+        {
+          "position": 10,
+          "digest": "6ab3c7a9346a3eb47b64d0cd976c23f68cca7edcdf92edf8cd74af58fb22890b",
+          "note": "В статье приведён перевод. Связь со стенами обозначена как вероятное объяснение.",
+          "sources": [
+            "https://www.britannica.com/topic/Alhambra-fortress-Granada-Spain"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-04-18",
+      "reviewed": "2026-12-15",
+      "digest": "ac47bd8aba3db6ebc25ee00decf0764ad3d1294f621f4877fb0675f8c1d231cc",
+      "items": [
+        {
+          "position": 1,
+          "digest": "75a462919ec1faddf32b517e232e604a300eefe2f6183f11381f49f883fb2041",
+          "note": "Полотно из собрания нью-йоркского Музея современного искусства (1889 г.). Год первых двух вариантов (1893 г.).",
+          "sources": [
+            "https://www.britannica.com/topic/The-Scream-by-Munch",
+            "https://www.moma.org/collection/works/79802"
+          ]
+        },
+        {
+          "position": 2,
+          "digest": "33620d4b8bb81126974a0b52a4fe1326db518fb619ded2f3fe9e5b9798b27350",
+          "note": "Захват Москвы Тохтамышем (1382 г.). Победа Ягайло и Витовта 15 июля (1410 г.).",
+          "sources": [
+            "https://www.britannica.com/biography/Wladyslaw-II-Jagiello",
+            "https://www.britannica.com/biography/Tokhtamysh"
+          ]
+        },
+        {
+          "position": 3,
+          "digest": "7ddc74e6a481b27b81a06119918c668032c85a6adcde77d4128c7de2dcfbbb42",
+          "note": "Назначение Ришельё первым министром (1624 г.). Приговор, а не первое предупреждение Галилею (1633 г.).",
+          "sources": [
+            "https://www.britannica.com/biography/Louis-XIII",
+            "https://www.britannica.com/biography/Galileo-Galilei"
+          ]
+        },
+        {
+          "position": 4,
+          "digest": "6a58d0cb3d5804a2f266461052cd1b9b75b2145214186965a65afb0e568b9a7d",
+          "note": "Гибель легионов Вара (9 г.). Смерть Августа в Ноле (14 г.).",
+          "sources": [
+            "https://www.britannica.com/biography/Augustus-Roman-emperor",
+            "https://www.britannica.com/event/Battle-of-the-Teutoburg-Forest"
+          ]
+        },
+        {
+          "position": 5,
+          "digest": "2b8354abb880d4f5b1b8205a63f211022c110a7ab45f9e2da8701d1a0929ba6b",
+          "note": "Соглашение об инвеституре (1122 г.). Год летописной записи, а не доказанная дата основания Москвы (1147 г.).",
+          "sources": [
+            "https://www.britannica.com/event/Concordat-of-Worms",
+            "https://www.britannica.com/place/Moscow/History"
+          ]
+        },
+        {
+          "position": 6,
+          "digest": "52bf42cb1e545fa27fbdf9eb34afeff11d3136d15614c395888c2c681a96f5b1",
+          "note": "Объявление о реставрации Мэйдзи (1868 г.). Провозглашение Вильгельма германским императором (1871 г.).",
+          "sources": [
+            "https://www.britannica.com/event/Meiji-Restoration",
+            "https://www.britannica.com/event/Franco-German-War"
+          ]
+        },
+        {
+          "position": 7,
+          "digest": "48180c5c720a25289a7eb233ec3aeb06a6e5f3fa1e4c91085e5940693883e9ae",
+          "note": "Публикация цикла, а не предположительная дата сочинения (1725 г.). Премьера в Дублине 13 апреля (1742 г.).",
+          "sources": [
+            "https://www.britannica.com/topic/The-Four-Seasons-by-Vivaldi",
+            "https://www.britannica.com/topic/Messiah-oratorio-by-Handel"
+          ]
+        },
+        {
+          "position": 8,
+          "digest": "fda9cfe326f87b82ad671e9642207d36583fd8b22cd8cc6458c4318d221061b0",
+          "note": "Перелёт Бланшара и Джеффриса в январе (1785 г.). Подписание 17 сентября, а не ратификация (1787 г.).",
+          "sources": [
+            "https://constitutioncenter.org/the-constitution/articles/article-vii",
+            "https://www.britannica.com/biography/Jean-Pierre-Francois-Blanchard",
+            "https://www.britannica.com/topic/Constitutional-Convention"
+          ]
+        },
+        {
+          "position": 9,
+          "digest": "e74ba06e9be910de015ab320eb85c9951ee445c06f9e42f7f2577b6b40d748a5",
+          "note": "Завершение росписи свода, а не «Страшного суда» (1512 г.). Смерть Леонардо в Кло-Люсе (1519 г.).",
+          "sources": [
+            "https://www.britannica.com/topic/Sistine-Chapel",
+            "https://www.britannica.com/biography/Leonardo-da-Vinci"
+          ]
+        },
+        {
+          "position": 10,
+          "digest": "7c5f27ac5d64d505d48a7336d3fbe6dac5fdc8ee037a0765f8cdf1c7c382cd1c",
+          "note": "Смерть Пушкина от раны на дуэли (1837 г.). Послание 24 мая на линии Вашингтон и Балтимор (1844 г.).",
+          "sources": [
+            "https://www.britannica.com/biography/Samuel-F-B-Morse",
+            "https://www.britannica.com/biography/Aleksandr-Sergeyevich-Pushkin/Return-from-exile",
+            "https://www.britannica.com/biography/Aleksandr-Sergeyevich-Pushkin"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-04-25",
+      "reviewed": "2026-12-15",
+      "digest": "1b219677c15a33c93614a51d0e6a810bf3e462ce6b7b4771844fdb226a1948f1",
+      "items": [
+        {
+          "position": 1,
+          "digest": "c85e1ecd4f20c1fe115ec583ae6da4d923072e9d756ad97c3386251980f80057",
+          "note": "Оба источника приводят прозвище. Они расходятся в том, за что платили пенни, поэтому цену не уточняем.",
+          "sources": [
+            "https://www.historic-uk.com/CultureUK/English-Coffeehouses-Penny-Universities/",
+            "https://en.wikipedia.org/wiki/Coffeehouse"
+          ]
+        },
+        {
+          "position": 2,
+          "digest": "f388900bbeabade2de50b2b08b22cb48333220739fe97ad97b6525d45324a649",
+          "note": "В истории китайской службы приведено название багу вэнь и описана структура из восьми частей.",
+          "sources": [
+            "https://www.britannica.com/topic/Chinese-civil-service"
+          ]
+        },
+        {
+          "position": 3,
+          "digest": "dfb468efa5ecaf269d1f1ba8c53a6f8f6caff50bb9cb1b0838e0f05319117ade",
+          "note": "Для столицы принята датировка Britannica, в формулировке нет привязки к конкретному дню.",
+          "sources": [
+            "https://www.britannica.com/place/Saint-Petersburg-Russia"
+          ]
+        },
+        {
+          "position": 4,
+          "digest": "926ca80d24c11c1ddefa53dc18d3e155da38e1b8ecc3a0c49c90b6bb822e1402",
+          "note": "Britannica называет остров Фарос и примерное время постройки.",
+          "sources": [
+            "https://www.britannica.com/topic/Seven-Wonders-of-the-World"
+          ]
+        },
+        {
+          "position": 5,
+          "digest": "8513b1267451ccfe172676b2d7382d2582790019dab1582fdbf491a75150cb9e",
+          "note": "В биографии Колумба Китай и Индия перечислены как азиатские цели экспедиции.",
+          "sources": [
+            "https://www.britannica.com/biography/Christopher-Columbus"
+          ]
+        },
+        {
+          "position": 6,
+          "digest": "b225881cc5a290f7194d8cb26e6996253229f9953e0c6393b354df2b8d34c88b",
+          "note": "В описании пожара перечислены уцелевшие зал и башня.",
+          "sources": [
+            "https://www.britannica.com/topic/Houses-of-Parliament-buildings-London-United-Kingdom"
+          ]
+        },
+        {
+          "position": 7,
+          "digest": "8076ffd084d900b4cfd2c48f1ca2d05951e437ae455fd61864c0c5c9a3c98d85",
+          "note": "В пересказе завязки указано, за что поначалу принимали субмарину.",
+          "sources": [
+            "https://www.britannica.com/topic/Twenty-Thousand-Leagues-Under-the-Sea"
+          ]
+        },
+        {
+          "position": 8,
+          "digest": "dcc8a9edf0e2f9b42da245b7cee24eb0eb0742b84185796403f6c0ad5dc64b75",
+          "note": "В реестре всемирного наследия указано 118 островов.",
+          "sources": [
+            "https://whc.unesco.org/en/list/394/"
+          ]
+        },
+        {
+          "position": 9,
+          "digest": "875203e27e5eb6acdd1201daf0121655c1a7c40ccb844d275074133969fe3869",
+          "note": "Проверена последовательность возвращения с Эльбы и последней ссылки на остров Святой Елены.",
+          "sources": [
+            "https://www.britannica.com/biography/Napoleon-I"
+          ]
+        },
+        {
+          "position": 10,
+          "digest": "4f0e8387e7c4f1a551c87418a30851bc1572e0aadfa94338399b8ec88aa7ffbe",
+          "note": "В хронологии Святой Софии католический период указан с 1204 по 1261 год.",
+          "sources": [
+            "https://www.britannica.com/topic/Hagia-Sophia"
+          ]
+        }
+      ]
     }
   ]
 }

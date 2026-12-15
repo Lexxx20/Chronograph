@@ -233,7 +233,7 @@
     return validate(pack);
   }
   window.validateWeekly=weekly;
-  window.createQuizFeed=(root,prepare,status)=>{
+  window.createQuizFeed=(root,prepare,status,manifestName='latest.json')=>{
     let version=0,busy=false,lastCheck=0;
     async function update(m,split) {
       const images=new Map();
@@ -245,7 +245,7 @@
           new TextEncoder().encode(JSON.stringify(source)).buffer;
         base={bytes,sha256:await hash(bytes)};
       }
-      const cached={format:1,version:m.version,sha256:m.sha256,split};
+      const cached={format:1,version:m.version,sha256:m.sha256,split,manifestName};
       let data;
       if (base.sha256===m.sha256 && await hash(base.bytes)===m.sha256) cached.bytes=base.bytes;
       const patch=Array.isArray(m.patches) && m.patches.find(p=>p?.from===base.sha256);
@@ -270,7 +270,7 @@
       if (!cached) return;
       const data=await verified(cached);
       if (cached.split) await hydrate(data,images);
-      prepare(data)();
+      prepare(data,cached.manifestName===manifestName)();
       version=cached.version;
       status('Загружены сохранённые вопросы.');
     })().catch(()=>status('Используются вопросы из приложения.'));
@@ -281,7 +281,7 @@
       try {
         await restore;
         status('Проверяем обновления…');
-        const latest=parse(await download(root+'latest.json',2048));
+        const latest=parse(await download(root+manifestName,2048));
         const m=latest.split || latest;
         manifest(m);
         if (m.version<=version) return status('У вас последняя версия вопросов.');

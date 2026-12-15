@@ -38,6 +38,9 @@ jobs:
             last=$(jq -er '.split.version // .version' "$dir/latest.json")
             full=$(jq -er '.sha256 | select(test("^[a-f0-9]{64}$"))' "$dir/latest.json")
             git show "FETCH_HEAD:v1/$full.json" > "$dir/$full.json"
+            if git cat-file -e FETCH_HEAD:v1/calendar.json; then
+              git archive FETCH_HEAD:v1 | tar -x -C "$dir"
+            fi
             legacy=(--legacy-dir "$dir")
             (( GITHUB_RUN_ID > last ))
             for rev in $(git rev-list --max-count=5 FETCH_HEAD); do

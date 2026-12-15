@@ -67,7 +67,7 @@ for(const [i,d] of daily.entries()){
   const date=new Date(d.day*86400000).toISOString().slice(0,10);
   if(d.date)assert.equal(d.date,date);
   assert.equal(d.fixed.map(q=>q.difficulty).join(),roundOrder.join());
-  const info={date,title:d.title,edition:d.id};
+  const info={date,title:d.title,edition:d.id,...(d.subtitle ? {subtitle:d.subtitle} : {})};
   const list=d.questions.map((q,j)=>record(q,i<archive.length?'Архив':'Календарь',
     j<10?String(j+1):'З'+(j-9),{...info,illustrated:d.visual.question===q.identity}));
   const main=list.slice(0,10),reserve=list.slice(10);
@@ -75,7 +75,7 @@ for(const [i,d] of daily.entries()){
   // original prompt and choices, but not its post-answer note.
   for(let replace=-1;replace<main.length;replace++){
     paths++;
-    const seen=[];
+    const seen=d.subtitle ? [['Подзаголовок',d.subtitle]] : [];
     for(const [j,original] of main.entries()){
       const q=j===replace?reserve.find(r=>r.level===original.level):original;
       if(j===replace)seen.push([original.position+' до замены',[original.question,...original.options].join(' ')]);

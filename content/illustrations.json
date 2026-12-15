@@ -1,16 +1,16 @@
 {
   "days": {
     "rome-carthage": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        12.44,
-        37.8
-      ],
-      "caption": "Лилибей на западной оконечности Сицилии",
+      "id": "437795",
+      "source": "https://www.metmuseum.org/art/collection/search/437795",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/437795/800070/main-image",
+      "title": "Giovanni Battista Tiepolo - The Capture of Carthage",
+      "originalSha256": "f10324bccceae9cb1beb0d8e767e285932f97cd50caf40a04f06013a1ee988e2",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Джованни Баттиста Тьеполо. «Взятие Карфагена». Художник XVIII века представил падение города в 146 году до н. э.",
       "question": null,
-      "sha256": "171cee634ac50fdf92f1af6efb7efc3ce7120e45d6c439a72d4e7dc90d8f453b"
+      "sha256": "4e7691e1c6bdc7e23416287c9f46c5232e3e29306f1091d1cbbb77a551eac1c6"
     },
     "parliament-against-charles": {
       "id": "202424",
@@ -169,16 +169,16 @@
       "sha256": "62828fa2d8758ed3648151ed71ec3d720d09a8f9dd09b2225ab18392b9067d07"
     },
     "railways-century": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        -2.59,
-        51.45
-      ],
-      "caption": "Бристоль на западе Англии, где сохранились часы с двумя минутными стрелками",
+      "id": "286355",
+      "source": "https://www.metmuseum.org/art/collection/search/286355",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/286355/607954/main-image",
+      "title": "Unknown - [Railroad Wipers]",
+      "originalSha256": "d7eedb6f1baede2f05a83f7eb7ff698bc734bc03b4329109431d8677b566c19e",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Рабочие железной дороги на фотографии конца 1850-х годов. По одежде исследователи предположили, что снимок сделан в Бразилии.",
       "question": null,
-      "sha256": "201d9f3c06948be03e378ebb942678f1824f2481ace16f29e4a5f086514d0780"
+      "sha256": "880ca0b730a4d42e72116b48ce1818985846f3edfa37fd241ee27eac7cccc1f6"
     },
     "jerusalem-crusades": {
       "id": "187476",
@@ -205,16 +205,16 @@
       "sha256": "ebe9e7e94476477167cfd24c69751bc8cef22cff841701aae0cd43bcb7524e46"
     },
     "siberia": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        68.26,
-        58.2
-      ],
-      "caption": "Окрестности столицы Сибирского ханства на Иртыше",
-      "question": "edition:siberia-item-1",
-      "sha256": "5886227bcca4a48acac0548179d00504292afae952d77a74be62c3e8d7ea371c"
+      "id": "286293",
+      "source": "https://www.metmuseum.org/art/collection/search/286293",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/286293/2025429/main-image",
+      "title": "P. Bianchy - [Room of Curiosities, Stroganov Palace, St. Petersburg]",
+      "originalSha256": "52d42c864987c48530f30d8c3ab45cba4d16068f43f9743466ead196d581d985",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Кабинет редкостей в петербургском дворце Строгановых. Снимок около 1857 года, почти через три столетия после похода Ермака.",
+      "question": "edition:siberia-item-2",
+      "sha256": "4ac2fefff72e037f101c1cd3103355a7962ce2e760f3a07a7b0a4ec63465fa92"
     },
     "american-revolution": {
       "id": "16584",
@@ -241,16 +241,16 @@
       "sha256": "97f31397fd046ca7cb139f7abc816561e37a5d29efc3308179a9f7e0dcfdb82d"
     },
     "hansa": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        10.69,
-        53.87
-      ],
-      "caption": "Любек, один из главных городов Ганзы",
+      "id": "467484",
+      "source": "https://www.metmuseum.org/art/collection/search/467484",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/467484/937543/main-image",
+      "title": "Cruet - German",
+      "originalSha256": "e44c41b48fb6fa3442f3bec8313cc0fb934b5372a3a89c3a89f732858e52f09d",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Серебряный сосуд с позолотой. Вероятно, его изготовили в ганзейском Любеке в 1518 году.",
       "question": null,
-      "sha256": "fec65ba1501367d613df22769211434a3731f49f341a0e619618892e9810e385"
+      "sha256": "9439b2ffb522c86abebc4b6d50ced63350f25f578f7b4abd6be24021e07adb84"
     },
     "new-world-table": {
       "id": "312915",
@@ -385,28 +385,28 @@
       "sha256": "66eda5141d60bfb0d293011b727a68648bf92f0e9fe878326698894a451dcb75"
     },
     "decembrists": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        30.3,
-        59.94
-      ],
-      "caption": "Сенатская площадь в Санкт-Петербурге, у берега Невы",
+      "id": "207362",
+      "source": "https://www.metmuseum.org/art/collection/search/207362",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/207362/419155/main-image",
+      "title": "Watchmaker: Firm of Perret & Cie - Watch with a portrait of Nicholas I, czar of Russia (r. 1825–55) - Swiss, Geneva",
+      "originalSha256": "936762aab7d862cfbf557ae199ec3efc49e0f73476013534db0c6e30ca792e67",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Портрет Николая I на женевских часах. Вероятно, они изготовлены в последние годы его царствования, около 1850–1855 годов.",
       "question": null,
-      "sha256": "20aecd9d5048b19a08f699d61224e6bc5eaa8b20a0e34014f79eda1314f1c9fc"
+      "sha256": "c356e81eb6d9aaaf0dcd0f0a9335f1001ca3a858dbb80c4aa676c8becf8b8dbb"
     },
     "swahili-ports": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        39.52,
-        -8.96
-      ],
-      "caption": "Килва на побережье Индийского океана",
-      "question": "postclassic:kilwa-chinese-porcelain-vaults",
-      "sha256": "fae430d5a778b5354e3a5e0fd34236c3b1792b50035a51f17f84698950ae6ee3"
+      "id": "48373",
+      "source": "https://www.metmuseum.org/art/collection/search/48373",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/48373/1426545/main-image",
+      "title": "Tea bowl - China - Southern Song dynasty (1127–1279)",
+      "originalSha256": "5a32a12a80b69a95f7fd75ae9f2937c3a796369ba5f75b9184a271c6712f1984",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Китайская чайная чаша из Лунцюаня. Так выглядит селадон XIII века с характерной зеленоватой глазурью.",
+      "question": "postclassic:af-pc-malindi-ming-giraffe-diplomacy",
+      "sha256": "a1fc69f80ec60aa1b4498a94363135550d687eba4d150ba1270948c50ca52b4d"
     },
     "charlemagne": {
       "id": "359448",
@@ -601,16 +601,16 @@
       "sha256": "9f6e5206c48a2ebfddd698473c5efa14b2afa8c6adc1656650abbb6d9232e96c"
     },
     "bosch": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        5.3,
-        51.69
-      ],
-      "caption": "Хертогенбос, родной город Иеронима Босха",
+      "id": "435724",
+      "source": "https://www.metmuseum.org/art/collection/search/435724",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/435724/1554934/main-image",
+      "title": "Hieronymus Bosch - The Adoration of the Magi",
+      "originalSha256": "cdb5a976d5f31f9735fa7464c12e989060fade3b2b83284e84735ee6b5a12477",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Иероним Босх. «Поклонение волхвов». Около 1475 года. Художник писал на дубовой доске.",
       "question": null,
-      "sha256": "c3c08159f710ceafb3eb22ad78cd389d13d14fef1d24e1da39d9a4d97a626e8a"
+      "sha256": "a2f17fcaebb7c86063e528efb0e1080c9fc83849068af76eb50e5123aba9e6e8"
     },
     "abbasid-baghdad": {
       "id": "447639",
@@ -649,28 +649,28 @@
       "sha256": "02c30f51a00bf2628d902be3af2ee1ab84d746a98b1c8be701aeb0171fa78508"
     },
     "medieval-novgorod": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        31.28,
-        58.52
-      ],
-      "caption": "Великий Новгород, где нашли грамоты Онфима",
+      "id": "437578",
+      "source": "https://www.metmuseum.org/art/collection/search/437578",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/437578/801086/main-image",
+      "title": "Russian (Novgorod?) Painter - Christ in Glory",
+      "originalSha256": "c438f77e99e665d42eeaa6d13715181f7261ce9355864826b1141a33a7c996b4",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "«Христос во славе». Эту икону музей предположительно связывает с новгородской школой.",
       "question": null,
-      "sha256": "0f2895ad26a736ef46945c3ae7ff22fcf05dfbd7d0b40266cb4ac1409fcf5070"
+      "sha256": "ba3ad808e396cc0065be677b461654c75f652c9a9b9f6163b27e2a89100ed18d"
     },
     "spanish-american-independence": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        -73.43,
-        5.45
-      ],
-      "caption": "Мост Бояка, место сражения 1819 года",
-      "question": "late:editorial:xix-am-boyaca-opens-bogota",
-      "sha256": "48996a7bf2baaccbfad37b50a7782abec0f1c3cacb2f52a312131fbdd4238f8d"
+      "id": "291117",
+      "source": "https://www.metmuseum.org/art/collection/search/291117",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/291117/616785/main-image",
+      "title": "Edward Anthony - [Stereographic View of Statue of Simon Bolivar by R. de la Cora, Central Park, New York]",
+      "originalSha256": "444f3dca58c00b8a7091ef307f19cc56f1034f209be9e8c95f4e43a6e785b7fc",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Памятник Симону Боливару в Центральном парке Нью-Йорка. Стереопара конца XIX века давала объёмное изображение.",
+      "question": "late:editorial:xix-am-guayaquil-negotiators",
+      "sha256": "fcc728a263f3a108aad8d028404a42007442e2dff50f0bceafaa12486e9ce07a"
     },
     "zapotec-monte-alban": {
       "id": "319468",
@@ -685,16 +685,16 @@
       "sha256": "de3bd7e1676552d0c83549c9e357b9661aec0f2a9ecb3fa0943933649f2ff3b3"
     },
     "angkor-khmer": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        103.87,
-        13.41
-      ],
-      "caption": "Ангкор к северу от озера Тонлесап",
-      "question": "postclassic:as-pc-angkor-empire",
-      "sha256": "7206b65a516dd70079a78edba96a5cfc30cf930717c558970fedddaf3aab9b2c"
+      "id": "39100",
+      "source": "https://www.metmuseum.org/art/collection/search/39100",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/39100/102580/main-image",
+      "title": "Buddha Sheltered by a Naga - Cambodia - Angkor period",
+      "originalSha256": "27d9bdab0296f01347aa3773d8cf16f44438926487716c429ed81d2747553c0d",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Бронзовая скульптура Будды под защитой змея нага. Камбоджа эпохи Ангкора, XII век.",
+      "question": "postclassic:as-pc-angkor-ayutthaya-chronicles",
+      "sha256": "4670dfb8531ea928c96f279add7e3f931f58163a7c5feea236b5d5739acbf0c9"
     },
     "alexander-reforms": {
       "id": "206058",
@@ -709,16 +709,16 @@
       "sha256": "ee969922b70f2be923169c54b8dfd7def96762c883887bf8332393737f9f135b"
     },
     "maya-tikal": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        -89.62,
-        17.22
-      ],
-      "caption": "Тикаль в низменностях майя",
-      "question": "classic:meso-tikal-zeolite",
-      "sha256": "0d9f1d57d9cefc117d53cb8fdfb7eb9660e41124df11660083ad62383e8c4d5d"
+      "id": "313240",
+      "source": "https://www.metmuseum.org/art/collection/search/313240",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/313240/662004/main-image",
+      "title": "Chakalte' - Relief with enthroned ruler - Maya",
+      "originalSha256": "5352e9add1fb4275e65e88bffc48c301e88f0c39dc21e1fff17bd51ba292ac9e",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Владыка майя на троне. Рельеф около 770 года, вероятно, находился над входом в храм в Ла-Пасадите в Гватемале.",
+      "question": "classic:meso-tikal-royal-north-acropolis",
+      "sha256": "cf0a2bd0a669ad7732be30d791284037827a6c7d40aa0cdf8eb07aa68a329e7e"
     },
     "silk-road-caravans": {
       "id": "48868",
@@ -757,16 +757,16 @@
       "sha256": "a64dc3442824fafd68d3c8bcccfc6693315d3ee9b0412e0a8b733644ea0d29de"
     },
     "ottoman-rise": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        32.85,
-        39.93
-      ],
-      "caption": "Анкара, у которой встретились армии Тимура и Баязида",
-      "question": "postclassic:as-pc-ankara-prisoner",
-      "sha256": "f34afd263990dc3ad421374a9da5f9e6ac4992f932c8cc1476bb150b7c6e7ace"
+      "id": "460839",
+      "source": "https://www.metmuseum.org/art/collection/search/460839",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/460839/916946/main-image",
+      "title": "Bertoldo di Giovanni - Medal: Sultan Mehmed II",
+      "originalSha256": "ec6b0115ac2d2744b04699744a881cbd4b782e824d811d208c41893ceb87b2b7",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Султан Мехмед II на медали Бертольдо ди Джованни. Модель создана в 1480 году.",
+      "question": "postclassic:pc-orhan-nicaea-capture",
+      "sha256": "1773174fc840f4655c0a13e571d188fbc102dbe2a613f55f9c09cb196fa653da"
     },
     "american-west": {
       "id": "10154",
@@ -877,16 +877,16 @@
       "sha256": "cbb9e923a4e9b6c67cd18b149f88e43611a815cdc4ae62ca8902273fb5e8f67e"
     },
     "rus-start": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        30.66,
-        51.7
-      ],
-      "caption": "Любеч на Днепре",
-      "question": "postclassic:yaroslav-liubech",
-      "sha256": "968587e6f92f879f1b633facd87caad0661c3445e8123100ff516d1326c54ca8"
+      "id": "464581",
+      "source": "https://www.metmuseum.org/art/collection/search/464581",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/464581/941873/main-image",
+      "title": "Temple Pendant with Filigree Border - Kyivan Rus’",
+      "originalSha256": "249deea1d67131139e52b36c482f2b5a0fb0eb91c29fcb8b3bef610ae0c67e6e",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Серебряная височная подвеска с филигранной каймой. Киев, XI–XII века.",
+      "question": "postclassic:serensk-mould-similarity",
+      "sha256": "401756379b0d3b9f987c9648f86585b73d4e7e09f0ef5ddf9f540d1ea062fa1d"
     },
     "mogul-rulers": {
       "id": "451268",
@@ -901,16 +901,16 @@
       "sha256": "8dc7ffed0a5d11e22aa563e58dbb04daeede628ca743f27d8e358ce40667f67b"
     },
     "viking-north-atlantic": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        2.35,
-        48.86
-      ],
-      "caption": "Париж на реке Сене",
-      "question": "postclassic:pc-viking-raid-paris-seine",
-      "sha256": "50f17f96d2e9b38cbcf28dc4dd6c9d6bce2971c01d7a025c16dba41ae71bcbd4"
+      "id": "466090",
+      "source": "https://www.metmuseum.org/art/collection/search/466090",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/466090/924187/main-image",
+      "title": "Round Box Brooch - Viking",
+      "originalSha256": "dfccadaa18d71b02b9602097c3afcf548221467a276ba452c3a8ad6ac6df7641",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Круглая застёжка эпохи викингов с острова Готланд. XI век.",
+      "question": "postclassic:pc-farm-viking-wooden-dishes",
+      "sha256": "cdf9f381099acc254aa3e6e4e415e7539fbfbbfe0e1afd68d2bc6fef1e1f2939"
     },
     "rome-frontier": {
       "id": "547951",
@@ -925,16 +925,16 @@
       "sha256": "010070651bb5baa916224bdef08d69751df0ca6af9856cc2e709dd8b7ec4d29a"
     },
     "medieval-towns": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        21.28,
-        49.29
-      ],
-      "caption": "Бардеёв у подножия Карпат",
-      "question": "postclassic:bardejov-square",
-      "sha256": "670d41e783ac245e6b8fcf314437aba5297c07203dae83ab10fc18f8fa9b2726"
+      "id": "193589",
+      "source": "https://www.metmuseum.org/art/collection/search/193589",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/193589/395208/main-image",
+      "title": "Flagon with cover - German, probably Lübeck",
+      "originalSha256": "221267c0daa204319a9cd80e950ac310c4ddf3c131cddacc208ef84835b5c467",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Серебряный кувшин с крышкой. Вероятно, работа мастеров ганзейского Любека рубежа XVI и XVII веков.",
+      "question": "postclassic:pc-stralsund-peace-denmark-hansa",
+      "sha256": "133045c169ea51848c4ecf5ebc5f73dee4cddea9509722326a46bdae1ea4f32b"
     },
     "hellenistic-heirs": {
       "id": "330170",
@@ -961,28 +961,28 @@
       "sha256": "dd73252fa2e34b37400b26c49c8d6d8f759b6efd8624f2655d5770bd6e286666"
     },
     "russia-time-troubles": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        38.13,
-        56.35
-      ],
-      "caption": "Деулино к северо-востоку от Москвы",
+      "id": "206321",
+      "source": "https://www.metmuseum.org/art/collection/search/206321",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/206321/1791071/main-image",
+      "title": "The Kremlin Armory Workshops, Moscow - Triptych with the Mandylion - Russian, Moscow",
+      "originalSha256": "f96b4a9ef7dfcf4e7f28065f95e87d49ce8762a5b5457b3bad634756bdbde80d",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Складень со Спасом Нерукотворным. Мастера Московского Кремля изготовили его в 1637 году, при первом царе из рода Романовых.",
       "question": null,
-      "sha256": "11265f0e787596183a3b5160d432aa17aa8b678cad80034b7ef87fea14510c59"
+      "sha256": "d73d2b63e8cbe1c3d38d26f39ec42d93fa2e864b051ed83f6621a2674ffb3457"
     },
     "byzantine-neighbours": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        21.43,
-        42
-      ],
-      "caption": "Сербский царский двор в Скопье при Стефане Душане",
-      "question": "postclassic:dusan-code",
-      "sha256": "93c32fccfc0d9115bac2a21d4f6344665108a437e8d49d55ecbd0f333435837e"
+      "id": "464239",
+      "source": "https://www.metmuseum.org/art/collection/search/464239",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/464239/1582558/main-image",
+      "title": "Casket with Warriors and Dancers - Byzantine",
+      "originalSha256": "8671250bf444105276d9e09d380ce5f8914277ebcf13114c4b2f74716ba61b8c",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Византийский ларец с воинами и танцорами. Константинополь, XI век.",
+      "question": "postclassic:pc-fork-byzantine-venetian-dining",
+      "sha256": "bc85d0d3e6937f170a4c50422a675e5c24c903ed1cc3ec6517057e407bd0ff97"
     },
     "bruegel": {
       "id": "435809",
@@ -1021,52 +1021,52 @@
       "sha256": "c803bb8eb9767467767681ce3ba9282ed4bf9bddfdb46572a3b6ad04cdbd980c"
     },
     "geniza-merchants": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        31.23,
-        30.01
-      ],
-      "caption": "Фустат в южной части современного Каира",
-      "question": "postclassic:me-pc-fustat-geniza-synagogue",
-      "sha256": "05404743a4e75a18b4b3bfb09f2a359f4ef292122539f1e3aa5c0eeedc81c24f"
+      "id": "448111",
+      "source": "https://www.metmuseum.org/art/collection/search/448111",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/448111/1414365/main-image",
+      "title": "Textile Fragment",
+      "originalSha256": "b3ac50c74f1e62477609b9120ce63ddf02a9bb50951784e7441454164c8e0a14",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Фрагмент узорной ткани из Фустата XI века. В нём сочетаются два разных способа переплетения нитей.",
+      "question": "postclassic:mena-cairo-dowry-document",
+      "sha256": "cd998051d0e2b2a8fb574087dd915b44f8d00696b34d75140e3d29a6ccafbd10"
     },
     "russia-frontiers": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        106.45,
-        50.35
-      ],
-      "caption": "Кяхта на пути китайского чая в Россию",
+      "id": "199793",
+      "source": "https://www.metmuseum.org/art/collection/search/199793",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/199793/423719/main-image",
+      "title": "Johan Henrik Blom - Teapot (part of a set) - Russian, St. Petersburg",
+      "originalSha256": "9c9c0fe6a79aa06e11334c187703d1fb9c9975c562ae302ccea0b1c2c9e78488",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Серебряный чайник из петербургского сервиза 1773 года. В эту эпоху чай из Китая везли через Кяхту.",
       "question": null,
-      "sha256": "a901aab36d5fb0c85bc9e8eeed5fd9b8a20dce306836e054d2e1848cd66b596c"
+      "sha256": "e1f77452437a03428228ae996906d4bffe49b6ac288cce8feea2cdfe342cb980"
     },
     "iran-caravan-cities": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        39.73,
-        39.95
-      ],
-      "caption": "Район сражения при Кёсе-даге в Анатолии",
-      "question": "postclassic:pc-kose-dagh-mongol-victory",
-      "sha256": "8099a29d1e07e73ae76bdabfa72bd8486f223e38d022fca83d89517f66930885"
+      "id": "445638",
+      "source": "https://www.metmuseum.org/art/collection/search/445638",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/445638/874023/main-image",
+      "title": "Bowl",
+      "originalSha256": "89dff9020c7e661cde01c895592095f12cc134b5866776d78aa7f30d1bd79281",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Чаша из иранского Рея. Роспись поверх белой глазури даёт металлический блеск. XII–XIII века.",
+      "question": "postclassic:me-pc-seljuk-stonepaste-quartz",
+      "sha256": "35f4838cc1ea7761bec3ad508b7be42bc815f2fb0b64e1f2e9c638d54712265a"
     },
     "russian-art": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        30.33,
-        59.93
-      ],
-      "caption": "Санкт-Петербург, где в 1871 году открылась первая выставка передвижников",
+      "id": "435570",
+      "source": "https://www.metmuseum.org/art/collection/search/435570",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/435570/2183416/main-image",
+      "title": "Ivan Konstantinovich Aivazovsky (Hovhannes Aivazian) - A Ship in a Stormy Sea",
+      "originalSha256": "bd0d8380cc72f2e24f6f768a9dae3cac244f95213dc48a873f6aefa3a62d5074",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Иван Айвазовский. «Корабль в бурном море». 1892 год. Эту морскую сцену художник написал на картоне.",
       "question": null,
-      "sha256": "9896887b539293ecf5b425ca1737d278d9fd4b6d999773b00f41f45d2a25f390"
+      "sha256": "5a1164d96e6952472613ad4f9840093e50cd532f534f24ce35eba5e3ff7f5e8d"
     },
     "delphi-olympia": {
       "id": "248902",
@@ -1081,28 +1081,28 @@
       "sha256": "01e7504b87cc20039d1aac4e71a1320a51399fc400196c6e3c5e473ae8ccd9ae"
     },
     "nubian-kingdoms": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        30.88,
-        18.19
-      ],
-      "caption": "Банганарти в долине Нила",
+      "id": "547802",
+      "source": "https://www.metmuseum.org/art/collection/search/547802",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/547802/1223802/main-image",
+      "title": "The Temple of Dendur - Roman Period",
+      "originalSha256": "2c89d7d21ff3cfba8c932fa710c51fa0fc2a3e439704b383885c5cdcd6644481",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Храм из Дендура в Нижней Нубии. Сегодня здание вновь собрано в Метрополитен-музее в Нью-Йорке.",
       "question": null,
-      "sha256": "18b8885a06d86e350735f403b1dc56ea51346ddedd3519559d75b8f89c141ad4"
+      "sha256": "73d3327ee8c38373349863d4fa023f33edc2b86a100cc3bcc6faaefed43a766c"
     },
     "han-confucian": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        116.99,
-        35.6
-      ],
-      "caption": "Цюйфу, родина Конфуция",
+      "id": "916536",
+      "source": "https://www.metmuseum.org/art/collection/search/916536",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/916536/2304000/main-image",
+      "title": "Kano Tan'yū - Portrait of Confucius - Japan - Edo period (1615–1868)",
+      "originalSha256": "b26e61b258b478762a9983d2d1f3fc76b2ab75a8cd9e0db8c792b1aa67729eab",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Конфуций на японском свитке Кано Танъю. Так художник представлял мудреца около 1658 года.",
       "question": "classic:cn-confucius-analects",
-      "sha256": "6a94dc49075506548ac89a387ac3f54ebc0baa456111a933cbb04f8e48414b40"
+      "sha256": "f1ad59109d1bb9698422ed901f7ec239ba59869fb7460a0ab43caf05a5a63b8f"
     },
     "dutch-baltic": {
       "id": "348233",
@@ -1117,16 +1117,16 @@
       "sha256": "e1aa88d783d1124e4012967297e40f761e90ab13a7f4aa37d4d4d1461d10f582"
     },
     "great-zimbabwe-trade": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        30.93,
-        -20.27
-      ],
-      "caption": "Большой Зимбабве на юге Африки",
-      "question": "postclassic:post-africa-zimbabwe-soapstone-bird-material",
-      "sha256": "cee327932e75b9959cfcef65f2ba3a4fa04db6865d9473aadef6371918aa6b5c"
+      "id": "450828",
+      "source": "https://www.metmuseum.org/art/collection/search/450828",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/450828/1317520/main-image",
+      "title": "Bead",
+      "originalSha256": "387dedef30b60c180529c53fa42d0b14aae512da666d178c975d376c392bddb4",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Для сравнения показана стеклянная бусина из иранского Нишапура. Её нашли в Азии, вдали от африканских поселений. IX–XII века.",
+      "question": "postclassic:post-africa-mapungubwe-glass-composition",
+      "sha256": "74a3839c9977c9ea1c12567f463073939c41fb8fc826876c54290dc2a3011b41"
     },
     "russian-explorers": {
       "id": "311159",
@@ -1189,16 +1189,16 @@
       "sha256": "4e8d9798e37f1405a085b2512c7530e47f961fe34e88455531f9d6090a0e7f01"
     },
     "alexandrian-science": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        29.9,
-        31.2
-      ],
-      "caption": "Александрия у западного края дельты Нила",
-      "question": "classic:euclid-elements-alexandria",
-      "sha256": "48ee66a7b8ecc9daecaf056be6aaecfdc34dea8182fbcc3c8976d625adea6448"
+      "id": "466645",
+      "source": "https://www.metmuseum.org/art/collection/search/466645",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/466645/1359351/main-image",
+      "title": "Medallion with a Portrait of Gennadios - Roman",
+      "originalSha256": "2a7e91fe641ce6a4f3327e51f8656108269101092403e49f9acc2a86329ed15a",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Портрет юноши Геннадия из Александрии. Мастер III века поместил тонкий слой золота на тёмно-синее стекло.",
+      "question": "classic:hypatia-alexandria-teaching",
+      "sha256": "434f47137a40b1e5e6016e37d7350fc474c4e1224e03c040e1764029a1b75834"
     },
     "korea-dynasties": {
       "id": "57354",
@@ -1237,40 +1237,40 @@
       "sha256": "f31c3ebdbd0398bbc046d577a83712d237d68ffd41f8aee37751b7b758ae101a"
     },
     "habsburg-ottoman": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        16.37,
-        48.21
-      ],
-      "caption": "Вена, столица Габсбургов",
-      "question": "Кто в 1740 году унаследовал владения Габсбургов?|",
-      "sha256": "0f20b6fa260c8d19a04445eb126c29258f6240bed272ff461c9cf86dbefcc3f9"
+      "id": "187250",
+      "source": "https://www.metmuseum.org/art/collection/search/187250",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/187250/390023/main-image",
+      "title": "Johan Ignaz Bendl - The Relief of Vienna, September 12, 1683 - Austrian",
+      "originalSha256": "b1c919aed3d8b445de6a1b7030e008723746ec88b9765ca8f08ed554230bb95f",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Снятие осады Вены 12 сентября 1683 года на рельефе того же года. Работа Иоганна Игнаца Бендля.",
+      "question": "modern:editorial:em-ru-ushakov-kaliakria-initiative",
+      "sha256": "6e088e1de27297fbfea50a9f91ee4776bc05fdd89e54365f7b2ccc28448d943f"
     },
     "balkan-states": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        25.32,
-        42.75
-      ],
-      "caption": "Шипкинский перевал в Балканских горах",
+      "id": "158993",
+      "source": "https://www.metmuseum.org/art/collection/search/158993",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/158993/331377/main-image",
+      "title": "Shirt",
+      "originalSha256": "2ba4521f96699fb05a451440caf7e1f540e6b8aff9649d5d4f912ea9d472f0e5",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Болгарская рубаха из льна и шерсти. Её изготовили между 1840 и 1880 годами.",
       "question": null,
-      "sha256": "83ba3096b3ac88b130f95d33aad30512e8d182530781421be2ab2e9e1b4131a2"
+      "sha256": "91ce5e440b2ca366a2695bb1164dded2cf02d69b08758e514958f584358d8ccf"
     },
     "southeast-ports": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        102.25,
-        2.19
-      ],
-      "caption": "Малакка у морского пути между Индией и Китаем",
-      "question": "edition:southeast-ports-extension-19",
-      "sha256": "a3577d90088e9680ee61c15e955bcdcb718c764abbe4fe211aaf91d5e7aeecc3"
+      "id": "37694",
+      "source": "https://www.metmuseum.org/art/collection/search/37694",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/37694/89668/main-image",
+      "title": "Pellet Bell in the Form of a Monkey - Indonesia (Java) - Eastern Javanese period",
+      "originalSha256": "9ea070f1ae336823df1ec9bc03aa8a499c2e0b7343d56c1587e1228d149ce09f",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Бронзовый бубенчик в виде обезьяны. Ява, приблизительно XIII–XIV века.",
+      "question": "postclassic:as-pc-prapanca-court-poem",
+      "sha256": "f6a9057dcc0aae6e92632fc0841e288e2cafa499a908c47b9f0459aee23bec7b"
     },
     "babylon-sumer": {
       "id": "322585",
@@ -1285,40 +1285,40 @@
       "sha256": "792fa9b259bc15aa1e1b98150cad67c3273aaec89546b1d8dce19b3440ec8418"
     },
     "india-learning": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        75.79,
-        23.18
-      ],
-      "caption": "Удджайн, один из городов на пути вестника в поэме Калидасы",
-      "question": "classic:in-final-kalidasa-cloud-message",
-      "sha256": "9699e853998f2fe5908e98788cb38e43077438ff00cc411c878a3fad1fd7f632"
+      "id": "38175",
+      "source": "https://www.metmuseum.org/art/collection/search/38175",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/38175/142485/main-image",
+      "title": "Head of a Male Figure - India (probably Uttar Pradesh) - Gupta period",
+      "originalSha256": "db3bc608d2e2eaa6723e42eae1d2764a3b08f57cbd0704e7a79067e45e90be18",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Голова мужской фигуры. Северная Индия, V век. Скульптура относится к эпохе Гуптов, к концу которой родился Арьябхата.",
+      "question": "classic:in-aryabhata-circle",
+      "sha256": "c0a668ec135340f3be4e2a34b6359334fc4612de32ee5516e974c76e236bee99"
     },
     "mississippian-mounds": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        -90.06,
-        38.66
-      ],
-      "caption": "Кахокия близ Миссисипи",
+      "id": "319178",
+      "source": "https://www.metmuseum.org/art/collection/search/319178",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/319178/679229/main-image",
+      "title": "Pipe - Hopewellian",
+      "originalSha256": "cb26edb302d381fd2c9e0290c0e8c6de5cb8379217faf5ce545a2f22429d3f52",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Задолго до расцвета Кахокии курганы в Северной Америке возводили и носители культуры Хоупвелл. Перед вами их керамическая трубка.",
       "question": null,
-      "sha256": "be3d341e3679de81ff5461d2d5194189c708237fbec8133af53fbf7348958c2d"
+      "sha256": "03edb091f437e1d882fdfd0aaa1a39e8fcabecc42fcf76128d8c2952bd2d999c"
     },
     "britain-stuart": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        -3.51,
-        50.43
-      ],
-      "caption": "Торбей, место высадки Вильгельма Оранского в 1688 году",
-      "question": "edition:britain-stuart-extension-28",
-      "sha256": "a6a1841370c9f03f6ff1bd620039b15e9af50771bfbca7b2a98a76ebe9129947"
+      "id": "671526",
+      "source": "https://www.metmuseum.org/art/collection/search/671526",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/671526/1624423/main-image",
+      "title": "Charger with double portrait of William III and Mary II - Dutch, Delft",
+      "originalSha256": "e940e9bd6cb50f75d7f8cc2d64ccec4752b6b0a2c830c6ea7f744c6d123e30f3",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Вильгельм III и Мария II на расписном блюде из Делфта. Около 1690 года.",
+      "question": "edition:britain-stuart-extension-29",
+      "sha256": "7c81e56f7764f64e00d867e06f600b64e2090b36bf2487b82986f3e373e0ebbe"
     },
     "electric-city": {
       "id": "420657",
@@ -1429,16 +1429,16 @@
       "sha256": "eb784d318abaad7da7f96a286d9f36997be9529194defee2006c439bcab56b24"
     },
     "new-france": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        -71.21,
-        46.81
-      ],
-      "caption": "Квебек на берегу реки Святого Лаврентия",
-      "question": "modern:editorial:em-am-cartier-river-route",
-      "sha256": "ed59811a88eeec95a69fea054b69bbf1c7edcfe43010c3e8e1aa2ab9893c8ca2"
+      "id": "8390",
+      "source": "https://www.metmuseum.org/art/collection/search/8390",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/8390/6177/main-image",
+      "title": "[View of Quebec, Canada] - British (American market)",
+      "originalSha256": "a80eaf4a9f0c54ca98c1914e810c0e2312d9d5945abaa674a0f0a5ed8fb90fa2",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Вид Квебека на британском чайнике для американского рынка. Около 1825–1835 годов.",
+      "question": "modern:editorial:em-am-plains-both-commanders",
+      "sha256": "9877f8713cf1d67cbe768a4bbd69c6c5893031d9cff4d9df49417af04884ad60"
     },
     "indian-rail-and-rule": {
       "id": "264521",
@@ -1501,16 +1501,16 @@
       "sha256": "ce22cadb7bef042eeb9acbd2b9061179c87ab08ab9bfcd2932744492424e31af"
     },
     "brazil-empire": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        -43.17,
-        -22.91
-      ],
-      "caption": "Рио-де-Жанейро, столица Бразильской империи",
-      "question": "edition:brazil-empire-extension-70",
-      "sha256": "da0307e53cf732854db38e18860462f3cce09189a55ec59bebb8af72e6378b6e"
+      "id": "157985",
+      "source": "https://www.metmuseum.org/art/collection/search/157985",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/157985/332732/main-image",
+      "title": "Fixed fan - Brazilian",
+      "originalSha256": "6f7bf3cfed3bb5d1d91cc6b9194b25dc347b2aa5a8e964a41e264d996dafb06a",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Бразильский веер из перьев, кости и жуков. Бразилия времён принцессы Изабеллы, 1865–1875 годы.",
+      "question": "late:editorial:xix-am-brazil-golden-law",
+      "sha256": "91d72d8e4252cbe3e3d225cd5d4fd0434fa827f227fcd7b77a6f6119aa44395e"
     },
     "roman-arabia": {
       "id": "322266",
@@ -1573,16 +1573,16 @@
       "sha256": "12bc260201451058d25c19f7b0ae05fac573e9f131d54f3780f370a1bf98bdc6"
     },
     "spanish-conquest": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        -71.97,
-        -13.52
-      ],
-      "caption": "Куско в Андах",
+      "id": "313152",
+      "source": "https://www.metmuseum.org/art/collection/search/313152",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/313152/676032/main-image",
+      "title": "Tunic - Inca",
+      "originalSha256": "7eafbd2d6baa61809dbfd9ed7e048b5e2f9919b3866526c23337c1b37268b87f",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Туника инков из Перу. Соткана из шерсти животных семейства верблюдовых примерно в 1450–1550 годах.",
       "question": "Какой город был центром империи инков до испанского завоевания?|",
-      "sha256": "a09f7eafc75880ab472979559e9d88e0d7f2c9794af023ef9a47ea90b3440cdf"
+      "sha256": "64e9f1d3f32eb1e52989ad35b7d53bf6ef5794c6349a849e82b962c5481f31f2"
     },
     "indian-rebellion": {
       "id": "286085",
@@ -1645,16 +1645,16 @@
       "sha256": "24d585f6f41b835487f8c8fa6bb079c59efa269f98eacc2d019c15c61bb08663"
     },
     "empire-of-mali": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        -3.01,
-        16.77
-      ],
-      "caption": "Тимбукту на южной окраине Сахары",
-      "question": "postclassic:timbuktu-book-market",
-      "sha256": "cc1083caca9d23596e3fafca14cdae9a6281a69c22eb006720b67f9b64173976"
+      "id": "314915",
+      "source": "https://www.metmuseum.org/art/collection/search/314915",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/314915/2192942/main-image",
+      "title": "Soninke blacksmith - Male figure - Soninke peoples (?)",
+      "originalSha256": "96152dba20fb5bfb1fe7edb61233163d2247933c3af8f47bd4a1bf129e0e06fe",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Деревянная фигура мужчины с территории современного Мали. XIII век, время Сундиаты.",
+      "question": "postclassic:sundiata-balla-role",
+      "sha256": "9b854f53deb5ad8f5f75c21aa77827cb3bd1dc4b4fedca881468ead1befec971"
     },
     "catherine-court": {
       "id": "201442",
@@ -1669,16 +1669,16 @@
       "sha256": "50c31154d1bb48297d0eeaa56a58d5da0dbe1fa5ce6b1ccada6740903b5586b4"
     },
     "greco-persian-wars": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        22.53,
-        38.8
-      ],
-      "caption": "Фермопильский проход на востоке Греции",
-      "question": "classic:thermopylae-leonidas",
-      "sha256": "15246e4d5be021b62a26651af8d5ed8e3fb142eac5fda73695a4f413cd315ed0"
+      "id": "543949",
+      "source": "https://www.metmuseum.org/art/collection/search/543949",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/543949/1873945/main-image",
+      "title": "Jar with the name of Xerxes the Great in four languages - Late Period",
+      "originalSha256": "20197a6f7108fa22aa295c1af08cd52f8de194f31b19fd4bfeb0765dfcc39fd8",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "На египетском сосуде имя персидского царя Ксеркса высекли на четырёх языках. V век до н. э.",
+      "question": "classic:xerxes-hellespont-pontoons",
+      "sha256": "319902f0d9c04cf0c93f9cf0f99634e6003f57e85158ff59c49cdc9088449266"
     },
     "ethiopian-churches": {
       "id": "477148",
@@ -1705,28 +1705,28 @@
       "sha256": "e9fc44a592e257a30f4605d86c3eba678c525095f716051afb502bdd186f8292"
     },
     "pacific-routes": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        -23.51,
-        14.92
-      ],
-      "caption": "Остров Сантьягу в архипелаге Зелёного Мыса",
+      "id": "338713",
+      "source": "https://www.metmuseum.org/art/collection/search/338713",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/338713/768275/main-image",
+      "title": "Pieter Bruegel the Elder - Three Caravels in a Rising Squall with Arion on a Dolphin from \"The Sailing Vessels\"",
+      "originalSha256": "4b67b16467671735b5cf6beee5ddc027ca5a879d58d736668c2fd8ade7f62818",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Три каравеллы в шквале. Гравюра Франса Хёйса по рисунку Питера Брейгеля Старшего, 1561–1565 годы.",
       "question": null,
-      "sha256": "b65ecd8f99c319eb7346b671978826ba086fb681023fca20072650bd1ab74bd5"
+      "sha256": "6d2069c6a715be499ceeb45a34644c665db53bb6e10eeaa4fcef2fbac2f00d75"
     },
     "inca-empire": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        -72.55,
-        -13.16
-      ],
-      "caption": "Мачу-Пикчу высоко в Андах",
-      "question": "postclassic:post-america-machu-picchu-terraces-use",
-      "sha256": "9bef99214391ca4bedaab75ae76a74174f6c73636450f673b999765ac2fe4a16"
+      "id": "319574",
+      "source": "https://www.metmuseum.org/art/collection/search/319574",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/319574/664966/main-image",
+      "title": "Tunic - Inca",
+      "originalSha256": "d3b4a988fd5b9c2c1ed8416cdfa4d7430ada5443eeafab9284a78b2b0ddfd9bc",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Полосатая туника инков из Перу. XV или начало XVI века.",
+      "question": "postclassic:post-america-inka-storehouse-supply",
+      "sha256": "6eef40d7cc73df0cb1603cd3059c8c25fdd19f74401c7c7b3c3aabc0a539b93c"
     },
     "ashoka-edicts": {
       "id": "38084",
@@ -1753,40 +1753,40 @@
       "sha256": "e3ad232ac0c61d07b9488039ebd0799c728148497835c67f75aae49cb9c27abb"
     },
     "russia-caucasus": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        46.96,
-        42.39
-      ],
-      "caption": "Гуниб в Дагестане",
+      "id": "447473",
+      "source": "https://www.metmuseum.org/art/collection/search/447473",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/447473/1368976/main-image",
+      "title": "Carpet",
+      "originalSha256": "b6944b98b38b1a0eb8f160342c6628c9be47d02e6617870da5a142c13223aeb0",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Шерстяной ковёр XIX века с Кавказа. Узор образуют тысячи узелков цветной пряжи.",
       "question": null,
-      "sha256": "5288d71e37a4d48ccdec3e3978ecc229fee65edcb645d198e96c9888217159f8"
+      "sha256": "36cd8338f9bb6ff5593e8647b8dc0344f25fc97883e7112d4a11ee425ceab987"
     },
     "mamluk-sultans": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        31.26,
-        30.04
-      ],
-      "caption": "Каир, столица мамлюкских султанов",
+      "id": "781974",
+      "source": "https://www.metmuseum.org/art/collection/search/781974",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/781974/1955152/main-image",
+      "title": "Mamluk Plate",
+      "originalSha256": "7657fcfc4c73632a818c33bcf213e2f155ff213d9f359d096a0928c2df219067",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Медное блюдо из мамлюкского Египта. Мастер покрыл поверхность оловом и украсил гравировкой. Около 1412–1421 годов.",
       "question": "postclassic:af-pc-makuria-dongola-mamluk-south",
-      "sha256": "6041adc748d5c32ccd5edde0ea2389e80cf66fd4e115a330e4579342c380a200"
+      "sha256": "dbf38c16bc1eebd56d664c576371725da80ffd80bdb2d947b873b3bc88bd836a"
     },
     "sahel-empires": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        -0.04,
-        16.27
-      ],
-      "caption": "Гао на берегу Нигера",
+      "id": "310171",
+      "source": "https://www.metmuseum.org/art/collection/search/310171",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/310171/675706/main-image",
+      "title": "Middle Niger artist - Figure: Bird - Middle Niger civilization",
+      "originalSha256": "1664795d9373056577a77333db767663eefe275af32af86843bde7e2d3a04500",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Терракотовая птица из области среднего течения Нигера на территории современного Мали. XIII–XIV века.",
       "question": null,
-      "sha256": "d99903e1e547b1b73a657e5bd5a4d59411c9e8e2fb8cbb84bfe45c4732ab646f"
+      "sha256": "b3b41d547a837968034af2b66952f5dd7cfaa5e4315cd0b472d085ab15038e5d"
     },
     "science-societies": {
       "id": "206892",
@@ -1801,76 +1801,76 @@
       "sha256": "4a060d3386b6274234a9e4d0938d0c3f971e73ae3e870e341c8b04186f157cf4"
     },
     "may-day": {
-      "rights": "Public Domain",
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "checked": "2026-12-13",
-      "coords": [
-        -74.01,
-        40.71
-      ],
-      "caption": "Нижний Манхэттен, где в 1882 году началось шествие рабочих",
+      "id": "270327",
+      "source": "https://www.metmuseum.org/art/collection/search/270327",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/270327/1714291/main-image",
+      "title": "Unknown - [476 Broadway, New York]",
+      "originalSha256": "d20fd20cfd51535356c2840418fc5ac97dc78a4b9abcff0d3ecf3bd992b2ff20",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Дом на Бродвее в Нью-Йорке. Снимок 1870 года, за двенадцать лет до первого городского праздника труда.",
       "question": null,
-      "sha256": "304167cc0f837c660c0182f654430641add22fc1d757786fa51dfc5016f61bc3"
+      "sha256": "87319d4e0c382cc91876850511893d3d999a2f1fa42fd784bc4ad0c533c2da5a"
     },
     "attila-huns": {
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "rights": "Public Domain",
-      "question": "edition:attila-italy",
-      "caption": "Аквилея на северо-востоке Италии",
-      "coords": [
-        13.37,
-        45.77
-      ],
-      "sha256": "873d9a598ec9292017c454e41d0454bf6fa0868800da6272a09a011e9f268df0",
-      "checked": "2026-12-13"
+      "id": "464569",
+      "source": "https://www.metmuseum.org/art/collection/search/464569",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/464569/920940/main-image",
+      "title": "Shoe Buckle - Hunnic or Frankish",
+      "originalSha256": "570345a75a84b8e3c56c2bc11cc5ccfa0de6187e75867247830c5ecad86ff595",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Золотая обувная пряжка с гранатами. Она могла принадлежать гуннам или франкам. Первая половина V века.",
+      "question": "edition:attila-bath",
+      "sha256": "91b99780cae638300abdeb53e5995c422c534a295390c929126e56d7e956976f"
     },
     "pugachev-uprising": {
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "rights": "Public Domain",
+      "id": "198159",
+      "source": "https://www.metmuseum.org/art/collection/search/198159",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/198159/423056/main-image",
+      "title": "Catherine II (1729–1796), Empress of Russia - Russian",
+      "originalSha256": "ba7d14bd4d2d804ddc6b5d5b4ab58c85367337fc55735ad8cf1aeb34c373fb93",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Силуэт Екатерины II, в годы правления которой вспыхнуло восстание Пугачёва. Работа на стекле второй половины XVIII века.",
       "question": null,
-      "caption": "Уральск и Оренбург на реке Урал, которая прежде называлась Яиком",
-      "coords": [
-        51.37,
-        51.23
-      ],
-      "sha256": "8a4df7a1dcbc6722f7fb113b4c9bc5d8654d62bea294755c0bb2b9427a311d1b",
-      "checked": "2026-12-13"
+      "sha256": "1e98b7b066d093b152254f244695dfe5708e87843938f9674aa063c799c2f7be"
     },
     "britain-rome": {
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "rights": "Public Domain",
-      "question": "edition:brit-channel",
-      "caption": "Переправа через пролив из Галлии в Британию. Направление условное.",
-      "coords": [
-        0,
-        50.5
-      ],
-      "sha256": "65c65069e601e679f9ee95849433c447b00e1b85236b6f965087cfc10e84088a",
-      "checked": "2026-12-13"
+      "id": "246869",
+      "source": "https://www.metmuseum.org/art/collection/search/246869",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/246869/1391924/main-image",
+      "title": "Gold aureus of Claudius - Roman - Early Imperial, Julio-Claudian",
+      "originalSha256": "084de56ff0eac326584edc43bdf213da78164dc2864a41db3f609c6bb05ece1d",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Золотая монета императора Клавдия. Её отчеканили в 41–45 годах, примерно во время вторжения в Британию.",
+      "question": "edition:brit-exile",
+      "sha256": "9c13bd3357e6650eb5b8014c1b1ee1079e3328cdde1afb8a4b385e57825cbaea"
     },
     "old-prussians": {
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "rights": "Public Domain",
+      "id": "468504",
+      "source": "https://www.metmuseum.org/art/collection/search/468504",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/468504/965573/main-image",
+      "title": "Bow Brooch - Baltic or Scandinavian",
+      "originalSha256": "76b6208256f5429346373ce7afe9b52a56661b3de4a195d53cb8d2eb8b6fb5ed",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Золотая застёжка VII века. Музей относит её к балтийской или скандинавской традиции. Точно назвать её владельцев нельзя.",
       "question": null,
-      "caption": "Земли древних пруссов на юго-востоке Балтики. Отмечен район Трусо.",
-      "coords": [
-        20.5,
-        54.8
-      ],
-      "sha256": "33dd0570f49b817eaf0fbf409c6e3af0a96c27eb27fef97c760e3b37b75dfacc",
-      "checked": "2026-12-13"
+      "sha256": "a89ed81d6d1451e3f8bab41a012d4f9ca47c229ad6d711cfffe6cb1970d0cad0"
     },
     "lublin-union": {
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "rights": "Public Domain",
-      "question": "edition:lublin-shared",
-      "caption": "Люблин между Краковом и Вильной. Государственные границы не показаны.",
-      "coords": [
-        21.8,
-        52.6
-      ],
-      "sha256": "57192d25662db3f4000d3aec8d49241b486bc61a2e7d68533bca357b8f73d778",
-      "checked": "2026-12-13"
+      "id": "192360",
+      "source": "https://www.metmuseum.org/art/collection/search/192360",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/192360/394036/main-image",
+      "title": "Draw-top table - German, Danzig (Gdansk)",
+      "originalSha256": "25dc20390a141e911e861cb191bdf5a187db995eb878bcb849daae7dfd183dee",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Дубовый раздвижной стол из Гданьска. Работа городских мастеров последней четверти XVII века.",
+      "question": "edition:lublin-port",
+      "sha256": "38ce6454633837c8e2bf0a5f7d317287232b90d341c0f6d4e717d37fa458e4d7"
     },
     "meiji-life": {
       "id": "291981",
@@ -1885,16 +1885,16 @@
       "sha256": "89dc8fc2f08bbaf6809284011767d833bd9e6916d441a0ae7a138f0b6b4cc257"
     },
     "crimean-shores": {
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "rights": "Public Domain",
-      "question": "edition:cw-calendar",
-      "caption": "Петропавловск на тихоокеанском побережье Камчатки.",
-      "coords": [
-        158,
-        54
-      ],
-      "sha256": "0232f8473a1bfe760477d84ed0dce801e88863de35587d510e6bc5ae04aa85a7",
-      "checked": "2026-12-13"
+      "id": "207067",
+      "source": "https://www.metmuseum.org/art/collection/search/207067",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/207067/418110/main-image",
+      "title": "Imperial Porcelain Manufactory, St. Petersburg - Man from Kamchatka - Russian, St. Petersburg",
+      "originalSha256": "292876e85bf02a60bc2c9d628609ca78cec88a0dd2a512a5daefefbc2cc3d18c",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Житель Камчатки в фарфоре. Статуэтка с Императорского завода в Петербурге создана в конце XVIII века, задолго до обороны Петропавловска.",
+      "question": "edition:cw-empty",
+      "sha256": "183999ed29dcc35435a2a5a44d119887cdd763c47a9648bd86b599bcdd06963b"
     },
     "westphalia-lives": {
       "id": "681355",
@@ -1909,16 +1909,16 @@
       "sha256": "3f42d7d8a59eac7f504ac08e021c1462097e4c3f651a974fd1f25f4ebba40985"
     },
     "catherine-diplomacy": {
-      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
-      "rights": "Public Domain",
-      "question": "edition:catherine-diplomacy-2",
-      "caption": "Путь из Чёрного моря через Босфор, Мраморное море и Дарданеллы.",
-      "coords": [
-        28.5,
-        40.5
-      ],
-      "sha256": "a1d31ec883700adcfa14df6d35a032374634c24858a4913e264bc6d8b3fb0e35",
-      "checked": "2026-12-13"
+      "id": "201443",
+      "source": "https://www.metmuseum.org/art/collection/search/201443",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/201443/406577/main-image",
+      "title": "Jean-Baptiste Nini - Empress Catherine II - French, Chaumont-sur-Loire",
+      "originalSha256": "7749fae64037fcf72538739cbc8ec75c7d7ba76798c7f1f98f4475af633bbf65",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Екатерина II на медальоне Жана-Батиста Нини. Франция, 1771 год.",
+      "question": "edition:catherine-diplomacy-3",
+      "sha256": "d8167f699cb1237a562dfe6e9ad9ac4da0a3ccaae018725abe01b1f2b70b5cca"
     },
     "huns-steppe": {
       "id": "466360",
@@ -1931,6 +1931,630 @@
       "caption": "Подвеска из горного хрусталя и золота, IV–V века. Музей допускает гуннское или франкское происхождение.",
       "question": null,
       "sha256": "213be5df96bc8dadc540b2e64d809e69b77ca833d7b0cd67fc8e9a6576b9c42d"
+    },
+    "summer-roman-home": {
+      "id": "245787",
+      "source": "https://www.metmuseum.org/art/collection/search/245787",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/245787/533269/main-image",
+      "title": "Glass garland bowl - Roman - Early Imperial, Augustan",
+      "originalSha256": "d6ba8c1fb9f941a74e80f521f640f1a80c831cb5917840203c284f7b0a841b11",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Римская стеклянная чаша с гирляндами. I век до н. э.",
+      "question": "classic:roman-banquet-recline",
+      "sha256": "2a9810264c4851bc6c4e557e57ecfa524988fb115cba4438275e2699d516ba5b"
+    },
+    "medieval-0513": {
+      "id": "468600",
+      "source": "https://www.metmuseum.org/art/collection/search/468600",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/468600/951529/main-image",
+      "title": "Reliquary Pendant with Queen Margaret of Sicily Blessed by Bishop Reginald of Bath - British",
+      "originalSha256": "d2185a0722c3aa3bd75de820f0c85369759ebd4bc2914714bd0479f638470573",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Подвеска-реликварий с изображением королевы Сицилии Маргариты и епископа Бата. Англия, XII век.",
+      "question": null,
+      "sha256": "9b73eb10e0a8687b79f204eefaca974218d8f2787cd0d4a5a062cf6ad483ef8c"
+    },
+    "summer-route-14": {
+      "id": "501788",
+      "source": "https://www.metmuseum.org/art/collection/search/501788",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/501788/1467363/main-image",
+      "title": "Bartolomeo Cristofori - Grand Piano - Italian (Florence)",
+      "originalSha256": "372e193182b57293e269f3636217dc552d0b7197d68a270f4d75b70e6ccb2fca",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Фортепиано Бартоломео Кристофори. Флоренция, 1720 год.",
+      "question": "modern:editorial:em-eu-cristofori-piano-strings",
+      "sha256": "18efa10015f3f3bb92a1c21b450017e189afc15f07d4d259e240dc848d6c3bc4"
+    },
+    "summer-maya-food": {
+      "id": "318405",
+      "source": "https://www.metmuseum.org/art/collection/search/318405",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/318405/2346931/main-image",
+      "title": "Maya artist - Bowl - Maya",
+      "originalSha256": "2579a8ea8e5813a1bab3aff5306aa7a9c8c3a3d66be6d067d47a7049da0a9d41",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Чаша майя из Центральной Америки. VI век.",
+      "question": null,
+      "sha256": "200ae96a7c62644d3b9702a997f4f8b21eeb46e9c26618597b936ab43278941f"
+    },
+    "medieval-0516": {
+      "id": "477499",
+      "source": "https://www.metmuseum.org/art/collection/search/477499",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/477499/947837/main-image",
+      "title": "Jaharis Byzantine Lectionary - Byzantine",
+      "originalSha256": "d04b597a44dacf13fbb8f1f84b461219bf665d5023eaaa2aed7aafdd03e6742b",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Византийский лекционарий. Сборник чтений для богослужения, около 1100 года.",
+      "question": "postclassic:ljevisa-palaiologan",
+      "sha256": "1862171d6489d1cbbeb5f9b24a08758657e4ada1da290d52c43ea89b65b0de10"
+    },
+    "summer-route-17": {
+      "id": "11080",
+      "source": "https://www.metmuseum.org/art/collection/search/11080",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/11080/34307/main-image",
+      "title": "Edward Hicks - The Falls of Niagara - American",
+      "originalSha256": "96e1d33332b5ca5993d5858f042fb621d122be8fbc8ae1e470a7ad2a1f66ed19",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Эдвард Хикс. Ниагарский водопад. XIX век.",
+      "question": null,
+      "sha256": "b47c300a776a9ae8af2e53e35aa7ac76a29f114c41ec5bc7187e13c507e4a674"
+    },
+    "summer-egypt-museum": {
+      "id": "544210",
+      "source": "https://www.metmuseum.org/art/collection/search/544210",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/544210/1216908/main-image",
+      "title": "Estate Figure - Middle Kingdom",
+      "originalSha256": "c37019558490741a47f3a54fb73a1b4bf57ed0fca7226f637cf2665c49d429ea",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Фигурка женщины с корзиной. Египет, Среднее царство. Обратите внимание на узор её одежды.",
+      "question": "early:early-egypt-weaving-loom",
+      "sha256": "bbdcd862d7e790c63b67d41412cd1d9a211be791137c090368fd33a7de6b090a"
+    },
+    "medieval-0519": {
+      "id": "318622",
+      "source": "https://www.metmuseum.org/art/collection/search/318622",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/318622/674997/main-image",
+      "title": "Ìgbèsànmwà (ivory- and wood- carving guild) artists - Pendant mask of Ìyọ́bà Idià - Edo peoples",
+      "originalSha256": "4026138aff5b1a5db6f6b943e49a77d8322f47fa9babb73324166e269bcb99b6",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Подвесная маска из слоновой кости с изображением Идии, матери правителя Бенина. XVI век.",
+      "question": null,
+      "sha256": "66db75f6aea55fcd706c6970f1646e0d42ce7281cff881698debf7f9b557e0cb"
+    },
+    "summer-route-26": {
+      "id": "387871",
+      "source": "https://www.metmuseum.org/art/collection/search/387871",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/387871/1527791/main-image",
+      "title": "Sébastien Leclerc I - Galerie des Glaces at Versailles",
+      "originalSha256": "fc3b9533d7580e7daa0d92ecb1d55a7f3c0545a497672d94884f09110c439f46",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Себастьен Леклер. Зеркальная галерея Версаля, 1684 год. Дворец Людовика XIV.",
+      "question": "modern:editorial:em-eu-spanish-succession-anjou",
+      "sha256": "f4d700e248f31cc9f121b064164e75dd45bfed1da51d66ce9b2a85867d72c4bf"
+    },
+    "summer-han-craft": {
+      "id": "61410",
+      "source": "https://www.metmuseum.org/art/collection/search/61410",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/61410/76996/main-image",
+      "title": "Mirror - China - Eastern Han dynasty (25-220)",
+      "originalSha256": "57450901fff9ff6bb071964c89127401f455ba7427217740a811617d73c88c45",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Китайское зеркало эпохи Восточной Хань. Перед нами его оборотная сторона.",
+      "question": null,
+      "sha256": "b10f31ca30962530811991daf7bea41a3985268ac16eda2638ea2d571254e8c0"
+    },
+    "medieval-0522": {
+      "id": "444408",
+      "source": "https://www.metmuseum.org/art/collection/search/444408",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/444408/898284/main-image",
+      "title": "‘Umar ibn Yusuf ibn ‘Umar ibn ‘Ali ibn Rasul al-Muzaffari - Astrolabe of ‘Umar ibn Yusuf ibn ‘Umar ibn ‘Ali ibn Rasul al-Muzaffari",
+      "originalSha256": "5ea6e64f23b7521539f5af331bc1d00a4aa085e95a8a4983855e8b4cd67a6da3",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Астролябия конца XIII века. С помощью подобных приборов определяли положение небесных светил.",
+      "question": "postclassic:pc-portolan-rhumb-lines",
+      "sha256": "7faa44632d87e2ece393b286e58aa2dcb1efc95090cfb0ecd95a69e8251fc721"
+    },
+    "summer-route-23": {
+      "id": "210026",
+      "source": "https://www.metmuseum.org/art/collection/search/210026",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/210026/412727/main-image",
+      "title": "Ink bottle (part of a set) - Russian, St. Petersburg",
+      "originalSha256": "8818d575feaa666ed31a9d378ede6125c5c3d479f3662ccdd8e0190a240cd553",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Чернильница из петербургского набора. Середина XIX века.",
+      "question": null,
+      "sha256": "1a428e8e15e3ef449e639f071414163e0707898c2f58bf483ff7591b0fe132f4"
+    },
+    "summer-scrolls": {
+      "id": "248134",
+      "source": "https://www.metmuseum.org/art/collection/search/248134",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/248134/534364/main-image",
+      "title": "Papyrus fragment with lines from Homer's Odyssey - Greek, Ptolemaic - Early Hellenistic",
+      "originalSha256": "88c9a82ac939ae5f04e720128959675019291ccb330a379cd9787a62135bf325",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Фрагмент «Одиссеи» на папирусе. Египет, III век до н. э.",
+      "question": "classic:zenodotus-obelus-critical-editing",
+      "sha256": "880b44d7cdddbf037ebaf4c4c8a838a114382bfff23f92b7acb09d113d63c9fa"
+    },
+    "medieval-0525": {
+      "id": "318345",
+      "source": "https://www.metmuseum.org/art/collection/search/318345",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/318345/667055/main-image",
+      "title": "Maya artist - Censer with seated king - Maya",
+      "originalSha256": "a22d8590e047aab2d8934bb9c9c66992f1e6bbbf4c0cf8ad55f02ac0c409370c",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Курильница майя с фигурой сидящего правителя. IV век.",
+      "question": null,
+      "sha256": "9078f945fa5ea96abc4462949e92f45feefabf44876c06329c74ae945d6dd7b6"
+    },
+    "summer-route-20": {
+      "id": "61974",
+      "source": "https://www.metmuseum.org/art/collection/search/61974",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/61974/196176/main-image",
+      "title": "Vase with bird and flowers - China - Qing dynasty (1644–1911)",
+      "originalSha256": "1950f79ce96da2b7e745ee0cc94eddd19fafded15739bcb9d7393f89bdeb7716",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Китайская ваза с изображением птицы и цветов. Эпоха Цин.",
+      "question": "modern:editorial:em-as-qing-cobalt-color",
+      "sha256": "1aaf227fd8d88a5c597352c593d269742f369ea5df9f253a6e4c3b843707235e"
+    },
+    "summer-india-stone": {
+      "id": "38238",
+      "source": "https://www.metmuseum.org/art/collection/search/38238",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/38238/1955755/main-image",
+      "title": "Drum panel depicting a stupa with the Buddha’s descent from Trayastrimsa Heaven - India, Nagarjunakonda Stupa Site 6, Guntur district, Andhra Pradesh - Ikshvaku",
+      "originalSha256": "d786f96729fc2999274afc9ad1f4efc6bae61a97bb34a484cf65ab999d2c5fc9",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Рельеф из Нагарджунаконды со сценой нисхождения Будды. Индия, III век.",
+      "question": null,
+      "sha256": "a45e4a2f32c064932d936da96c96067cdcdc98080db51b70bdc59ec9b502d41d"
+    },
+    "medieval-0528": {
+      "id": "39707",
+      "source": "https://www.metmuseum.org/art/collection/search/39707",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/39707/150929/main-image",
+      "title": "Zaō Gongen - Japan - Heian period (794–1185)",
+      "originalSha256": "ed6eee7f6db653287677519047ab3b2be278bb09cd89b841b1bd915cc5b57964",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Дзао Гонгэн, божество горных подвижников Японии. Скульптура XI века.",
+      "question": "postclassic:as-pc-shojin-kitchen",
+      "sha256": "f0e9743045aa11e90acfe1f19abff8343dab8a97d377a716b358fc12dba5b3ca"
+    },
+    "summer-route-29": {
+      "id": "10087",
+      "source": "https://www.metmuseum.org/art/collection/search/10087",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/10087/33801/main-image",
+      "title": "G. Baker - New York Harbor with Brooklyn Bridge - American",
+      "originalSha256": "52a334ec573583fbfc5e1b5cdc3e052228b766a93448e1eed409be74effb347a",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Нью-Йоркская гавань с Бруклинским мостом. Картина Дж. Бейкера.",
+      "question": null,
+      "sha256": "2e81c931233be342c7eb106c311c71f13e52051bde4c89d276d7c448cfdc1da0"
+    },
+    "summer-caravan": {
+      "id": "325901",
+      "source": "https://www.metmuseum.org/art/collection/search/325901",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/325901/691486/main-image",
+      "title": "Lamp - Nabataean - Nabataean",
+      "originalSha256": "042a89fb0a07d8690aa5ead02609f0272c5f63e66e15063e747746aa829f0243",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Набатейский светильник. I век н. э. Такие предметы помогают представить быт жителей караванных городов.",
+      "question": "classic:cp-final-petra-hydraulic-source",
+      "sha256": "a6653c55cfa21ded5313927895d0fe5321fd7e7af8ff17549a44e7017339e224"
+    },
+    "medieval-0531": {
+      "id": "192716",
+      "source": "https://www.metmuseum.org/art/collection/search/192716",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/192716/484962/main-image",
+      "title": "Antonio Rossellino - Madonna and Child with Angels - Italian, Florence",
+      "originalSha256": "0a0001893314c0e5b4d60dab54660e82342882cc39399eb14b6ff575ea5bfb40",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Антонио Росселлино. Мадонна с младенцем и ангелами. Флоренция, XV век.",
+      "question": null,
+      "sha256": "236dd44523b5a70fcf4aeb980bd353fefcb00361dc00ae82662f2344a8baecc4"
+    },
+    "summer-route-38": {
+      "id": "359601",
+      "source": "https://www.metmuseum.org/art/collection/search/359601",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/359601/1918481/main-image",
+      "title": "Louis Philibert Debucourt - Napoleon I",
+      "originalSha256": "96d11d72313cf6237f47a1ec4b2a6aba95c6dfe21b87bdbc93bd20c24dcc9106",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Луи Филибер Дебюкур. Наполеон I за пять лет до похода в Россию. 1807 год.",
+      "question": null,
+      "sha256": "8f919d52048d9f5bb0d72ff5649be8885c26ac0f3d3c577fb9de3dba5e7aa806"
+    },
+    "summer-olympus": {
+      "id": "254649",
+      "source": "https://www.metmuseum.org/art/collection/search/254649",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/254649/2065926/main-image",
+      "title": "Attributed to the Group of Boston 00.348 - Terracotta column-krater (bowl for mixing wine and water) - Greek, South Italian, Apulian - Late Classical",
+      "originalSha256": "522e82b0295500c7532303773976853f1495ccd258b4abc4a325632798630703",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Южноиталийский греческий кратер. На пирах в таких сосудах разбавляли вино водой. IV век до н. э.",
+      "question": null,
+      "sha256": "76f3cc8acd3e92069d30b2d7f61b465274d9c6d7000b9a6f2bbc451ca412e175"
+    },
+    "medieval-0603": {
+      "id": "466247",
+      "source": "https://www.metmuseum.org/art/collection/search/466247",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/466247/924832/main-image",
+      "title": "Round Box Brooch - Viking",
+      "originalSha256": "fab84397482ff578063302ebef4a6c683bf4848e03df8fce37ab42d1c21a73a9",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Круглая брошь эпохи викингов. Скандинавия, VIII–IX века.",
+      "question": "postclassic:pc-viking-brooch-clasp",
+      "sha256": "7d5c6b521d5bd5d6ce693fa52f5a19034e10744d767752b354c04837a606991a"
+    },
+    "summer-route-35": {
+      "id": "448257",
+      "source": "https://www.metmuseum.org/art/collection/search/448257",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/448257/2204920/main-image",
+      "title": "Mu'min Jahangir - Inkpot of the Emperor Jahangir",
+      "originalSha256": "88bb47ef883868266be1f3c83d84fad96f2e8704686dc82e7500f79ae0074f37",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Чернильница императора Джахангира. Начало XVII века.",
+      "question": null,
+      "sha256": "09b3667880a8914f608006fa1436aecad5b6776322ed72381cd6468eb8a83d69"
+    },
+    "summer-water": {
+      "id": "312586",
+      "source": "https://www.metmuseum.org/art/collection/search/312586",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/312586/682973/main-image",
+      "title": "Teotihuacan artist(s) - Tripod vessel - Teotihuacan",
+      "originalSha256": "41e02797371011e9ac3b4cebb0aebd40f0b0e1dcaea79740fe2238a14c18f314",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Сосуд на трёх ножках из Теотиуакана. Для сравнения с находками из других городов Мезоамерики.",
+      "question": "classic:meso-caracol-storage-reservoirs",
+      "sha256": "1a75b4cfe94aa271980c9b0f3c5b47e2890709328525dbe84377459d9d8be389"
+    },
+    "medieval-0606": {
+      "id": "451400",
+      "source": "https://www.metmuseum.org/art/collection/search/451400",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/451400/893628/main-image",
+      "title": "'Abdullah ibn al-Fadl - \"Preparing Medicine from Honey\", from a Dispersed Manuscript of an Arabic Translation of De Materia Medica of Dioscorides",
+      "originalSha256": "066bf5206f01ad40adae9f1a937f6adce660655bf04bdac29795a21cad7e9fee",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Приготовление лекарства из мёда. Иллюстрация к арабскому переводу труда Диоскорида, XIII век.",
+      "question": null,
+      "sha256": "58b55c78a96e497991a09956f3eeb961356f8fa25831fe8871c3de68a1ba07f2"
+    },
+    "summer-route-32": {
+      "id": "437271",
+      "source": "https://www.metmuseum.org/art/collection/search/437271",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/437271/1847748/main-image",
+      "title": "Peruvian (Cuzco) Painter - Our Lady of Guápulo - Peruvian",
+      "originalSha256": "da4ad8592b3e601592f1ba56c3d9325cf3a6e932e36cb323d881a1ca3f035135",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Богоматерь из Гуапуло. Картина мастера из Куско, Перу, XVIII век.",
+      "question": "modern:editorial:em-am-lima-trilingual-doctrine",
+      "sha256": "5ab5acb5ed1f92fbe6c04694ea7d6cda59a3b80bdc87b558e6a2a8c17f84cb64"
+    },
+    "summer-china-throne": {
+      "id": "49519",
+      "source": "https://www.metmuseum.org/art/collection/search/49519",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/49519/2555997/main-image",
+      "title": "Central Watchtower - China - Eastern Han dynasty (25–220)",
+      "originalSha256": "223f99e07a3db5a51576c898a6cdcd65d6d81ecfff84ed90b9e5207e71d9139c",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Модель сторожевой башни эпохи Хань. Китай.",
+      "question": null,
+      "sha256": "2a011b5699af5e235c0e5265a8ecad9790fa6771cf307e4f8416d9fc79c736a6"
+    },
+    "medieval-0609": {
+      "id": "42455",
+      "source": "https://www.metmuseum.org/art/collection/search/42455",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/42455/1551585/main-image",
+      "title": "Tea bowl - China - Song dynasty (960–1279)",
+      "originalSha256": "7ddd5e8afd3359ad1554df2ef4f9a2a1a13ebf8102074ec19c4565525855eaf5",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Чайная чаша эпохи Сун. Пример китайской керамики для сравнения с привозными находками на востоке Африки.",
+      "question": "postclassic:songo-earthen-richness",
+      "sha256": "f6d346c03950f3da40cae1da14844e4ef06deb3eb3b846203f161c6f36199dc2"
+    },
+    "summer-route-41": {
+      "id": "11706",
+      "source": "https://www.metmuseum.org/art/collection/search/11706",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/11706/34254/main-image",
+      "title": "Charles Willson Peale - George Washington - American",
+      "originalSha256": "e5a917d2cb2f4dfa3150746d802dfa987535d1473def89e28ee0f0d916abca03",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Чарлз Уилсон Пил. Миниатюрный портрет Джорджа Вашингтона.",
+      "question": null,
+      "sha256": "48405fe0987e06a3e39cd79cc3447514cbb385bcd9e4704b6dc947bf92ce3b86"
+    },
+    "summer-roman-last": {
+      "id": "252884",
+      "source": "https://www.metmuseum.org/art/collection/search/252884",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/252884/534895/main-image",
+      "title": "Marble portrait head of the Emperor Constantine I - Roman - Late Imperial, Constantinian",
+      "originalSha256": "9680eb9d6672c185d5dd8f612cb7c411d4957acc8bbb4f4b89cbef67174bacad",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Мраморная голова императора Константина I. IV век.",
+      "question": "classic:constantine-bosphorus",
+      "sha256": "9efbc9eb546b941e2b8ac5753a8a95da12d03f92d091e402b4d204d85e2744fb"
+    },
+    "medieval-0612": {
+      "id": "283157",
+      "source": "https://www.metmuseum.org/art/collection/search/283157",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/283157/596016/main-image",
+      "title": "Roger Fenton - Moscow, Domes of Churches in the Kremlin",
+      "originalSha256": "22d9f2909ca838a57753f6ddf455565aa585ba4f905f895b6b106ac5c62ff1a4",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Роджер Фентон. Купола церквей Московского Кремля. Снимок 1852 года.",
+      "question": null,
+      "sha256": "8716d31430e41557a2988d6eea5f67db85b68f54112b264dc3ee109ee9b96825"
+    },
+    "summer-route-44": {
+      "id": "372503",
+      "source": "https://www.metmuseum.org/art/collection/search/372503",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/372503/763338/main-image",
+      "title": "James McNeill Whistler - Thames Warehouses",
+      "originalSha256": "2df219a02e7961216dc2d7fe4ebc5011f8dedf40d540949dc5748ba01a950e95",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Джеймс Уистлер. Склады на Темзе. Офорт 1859 года.",
+      "question": "late:editorial:xix-eu-jacquard-punched-cards",
+      "sha256": "ff1e4772e3de3af2b27d88af50e5a1164d8d2317f01e28dad846e010ee558085"
+    },
+    "summer-papyri": {
+      "id": "251788",
+      "source": "https://www.metmuseum.org/art/collection/search/251788",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/251788/534366/main-image",
+      "title": "Papyrus letter in Greek - Roman, Egyptian - Late Imperial",
+      "originalSha256": "a61f86be5722970d4026208ccb858b4fe2f15fd722d5331e950f1501f767f8a4",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Письмо на греческом языке из римского Египта. Начало III века.",
+      "question": "classic:oxyrhynchus-dinner-invitations",
+      "sha256": "18b7ecdfbd22ce1b29a892d12e13cc1e8157ae810a74b225e09a6b18cc3dc6ac"
+    },
+    "medieval-0615": {
+      "id": "45636",
+      "source": "https://www.metmuseum.org/art/collection/search/45636",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/45636/1985394/main-image",
+      "title": "Ni Zan - Woods and Valleys of Mount Yu - China - Yuan dynasty (1271–1368)",
+      "originalSha256": "07ff0dcddd23be2b31dfd7f42a8f351020639fc2fdebdac1e53a46c787872062",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Ни Цзань. Леса и долины горы Юйшань. Китай, 1372 год. Над пейзажем видны строки рукописного текста.",
+      "question": "postclassic:as-pc-yuan-literati-three-arts",
+      "sha256": "e4dd4af9904400452278941d8f64cab4c4d69e98673bd53f103fc752a7336575"
+    },
+    "summer-route-47": {
+      "id": "313297",
+      "source": "https://www.metmuseum.org/art/collection/search/313297",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/313297/678209/main-image",
+      "title": "Amulet - Alaska or British Columbia",
+      "originalSha256": "ac70f4d16928e03c74a076b4f8b5ed08a3c9a70d17ba59389721f640c8902344",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Амулет с тихоокеанского побережья Северной Америки. Аляска или Британская Колумбия, XIX век. Более поздний предмет из этого региона.",
+      "question": null,
+      "sha256": "fe8a0249132ff9fb64bdc0e291769de7e2b1d62fded6968dbbf2c819a8504ffe"
+    },
+    "summer-india-craft": {
+      "id": "38634",
+      "source": "https://www.metmuseum.org/art/collection/search/38634",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/38634/1567509/main-image",
+      "title": "Crowned  Bodhisattva - North India (Uttar Pradesh, Mathura) - late Kushan dynasty",
+      "originalSha256": "867a94261abadd7b6c855ec8e00967a9894ffe16a34d21b61d334a2431eb2078",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Бодхисаттва в короне. Северная Индия, мастерская Матхуры. Образец работы скульптора.",
+      "question": "classic:in-final-terracotta-make",
+      "sha256": "6990f0ae7c5d1377b5566a12d1cd1aa42fc1444f65c83d0cafb1d48609445462"
+    },
+    "medieval-0618": {
+      "id": "317760",
+      "source": "https://www.metmuseum.org/art/collection/search/317760",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/317760/2165250/main-image",
+      "title": "Maya artist - Pair of carved ornaments with the Maize God - Maya",
+      "originalSha256": "fc45a7be54f5b42f2b88c98a5091328f291670824be7f08e6fca1ff0a3279458",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Парные украшения майя с изображением бога кукурузы.",
+      "question": null,
+      "sha256": "fecbde296f7e5d98f41ba383fe3bf39008ee0ce0074ac5bae3b31e91009b46e4"
+    },
+    "summer-route-50": {
+      "id": "62898",
+      "source": "https://www.metmuseum.org/art/collection/search/62898",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/62898/184176/main-image",
+      "title": "Black Raku Tea Bowl - Japan - Momoyama period (1573–1615)",
+      "originalSha256": "931e6698fc77ba977a4154f1aecac368be28c2f93fccc346f580d52c2104e4c2",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Чёрная чаша раку для чая. Япония, начало XVII века.",
+      "question": "modern:editorial:em-as-imari-export-window",
+      "sha256": "d599f897817dea748d564e83c9a044a7d19ed0378532b01a44ac10f2b1efb7de"
+    },
+    "summer-persia-silver": {
+      "id": "327497",
+      "source": "https://www.metmuseum.org/art/collection/search/327497",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/327497/711720/main-image",
+      "title": "Plate with a hunting scene from the tale of Bahram Gur and Azadeh - Sasanian - Sasanian",
+      "originalSha256": "6e1e6fdee7c962abe4c952f03e5b06450fdc1c4ec7d40002a22914ad5a82e82a",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Сасанидское блюдо со сценой охоты Бахрама Гура и Азаде. V век.",
+      "question": null,
+      "sha256": "01b899d66d2a5c3bfbce33d46c9386c52c0d6083d58ffaf300e53f574c8388ba"
+    },
+    "medieval-0621": {
+      "id": "471187",
+      "source": "https://www.metmuseum.org/art/collection/search/471187",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/471187/960419/main-image",
+      "title": "Lancet Window - French",
+      "originalSha256": "c202cd1e1a32bd0dd6bd645a5a476835eeb42e83157ad02daa39f6cd506999d7",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Стрельчатое окно с витражом. Франция, вторая половина XIII века.",
+      "question": "postclassic:pc-stained-glass-lead-came",
+      "sha256": "cbaec5d2c73f999b5330edae70ca3da5c66058bd01fc53e749ffd9efe76d2d0b"
+    },
+    "summer-route-53": {
+      "id": "816791",
+      "source": "https://www.metmuseum.org/art/collection/search/816791",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/816791/2061717/main-image",
+      "title": "Charles Dewolf Brownell - Ingenio, San Martín, Cuba - American",
+      "originalSha256": "2db75bfe4350ca7a0d69d6bc3bc3dbbc569290fb0bbd2f3d3c63afe7b22aa2f6",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Чарлз Браунелл. Сахарный завод Сан-Мартин на Кубе. XIX век.",
+      "question": null,
+      "sha256": "646aea6e714a8c2ff13b8c319ab35c8a16d0c0769c134af087c374ac1390fed3"
+    },
+    "summer-rome-harbor": {
+      "id": "241551",
+      "source": "https://www.metmuseum.org/art/collection/search/241551",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/241551/2060569/main-image",
+      "title": "Terracotta oil lamp - Greek or Roman - Late Hellenistic or Early Imperial",
+      "originalSha256": "e2aed89faf3bf2a8ba7f7bacc4b53601a8dbbe4ba60da59adea10cc4647fbcda",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Античный глиняный светильник. Часть масла, которое везли через Средиземное море, шла на освещение.",
+      "question": "classic:rhodes-amphora-stamps",
+      "sha256": "683bbf4f3146a1cd2155bcce815bd0e0f61b3e0afedcc4b2dbce506f2a0b059c"
+    },
+    "medieval-0624": {
+      "id": "453262",
+      "source": "https://www.metmuseum.org/art/collection/search/453262",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/453262/905861/main-image",
+      "title": "Panel with Cusped Arches",
+      "originalSha256": "010a25e91cbb1b84b3e13c2940b2b8784905a5431ee081e29133f12928b2a96f",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Панель с фигурными арками. Марокко, XIV век.",
+      "question": null,
+      "sha256": "7758fe403804d4a31116dd7cbc867bd367b0c25b23964381f94400ae7c933965"
+    },
+    "summer-route-56": {
+      "id": "370461",
+      "source": "https://www.metmuseum.org/art/collection/search/370461",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/370461/747905/main-image",
+      "title": "Willem van de Velde II - Dutch Ships in a Bay",
+      "originalSha256": "ae3d82532a6503f872f13909f872b500a3715a33bbdb6a597391cf1be6454e0e",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Виллем ван де Велде Младший. Голландские корабли в бухте.",
+      "question": "modern:editorial:em-as-albuquerque-pilots",
+      "sha256": "3477d4cdf3dd497384346b7e3ee3dc9d2c4fd076185ec651f659efd5c4ad7e26"
+    },
+    "summer-silk": {
+      "id": "62843",
+      "source": "https://www.metmuseum.org/art/collection/search/62843",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/62843/2469890/main-image",
+      "title": "Horse and rider - China - Han dynasty (206 BCE–220 CE)",
+      "originalSha256": "ec676b6308a5598a5164984c275c34396d726d4cba99646eb3e5efbb324f21cc",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Всадник. Китайская фигурка эпохи Восточной Хань.",
+      "question": null,
+      "sha256": "77ed7fd543415c48ceff0841ae20910e0569c7d30afa241a7680cfd5f8f7ca60"
+    },
+    "medieval-0627": {
+      "id": "469869",
+      "source": "https://www.metmuseum.org/art/collection/search/469869",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/469869/942462/main-image",
+      "title": "Double Cup - German or Bohemian",
+      "originalSha256": "7976384fbb61991c5ed01e2584cd1fbaa6b9c7bd215f2b82a14c2e0464662db8",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Двойной кубок из Германии или Богемии. Работа мастера XIV века.",
+      "question": "postclassic:kutna-silver",
+      "sha256": "0d3b81feaef24d810682e089a0b7d72bcc81fe1c3411185d9c9ce187b4e4c898"
+    },
+    "summer-route-59": {
+      "id": "73461",
+      "source": "https://www.metmuseum.org/art/collection/search/73461",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/73461/147508/main-image",
+      "title": "Utagawa Yoshikazu - “America”: A Steamship in Transit - Japan - Edo period (1615–1868)",
+      "originalSha256": "7fd7e660fc34724aafcc690920aace49bd5fc5a71e43782668db44a49d164c91",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Утагава Ёсикадзу. Американский пароход в изображении японского художника, 1861 год.",
+      "question": null,
+      "sha256": "eee732709c5c946ef3622d1e4b0c00acf7ac41b82934eb8741546d42c40f21c7"
+    },
+    "summer-maya-sign": {
+      "id": "309404",
+      "source": "https://www.metmuseum.org/art/collection/search/309404",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/309404/662095/main-image",
+      "title": "Maya artist - Chahk (rain god) - Maya",
+      "originalSha256": "0a352bddffe1885822642c9ce71901850be76197c08333e9f9e22f517f78aa05",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Чак, божество дождя у майя. Скульптура из Мексики.",
+      "question": "classic:meso-maya-stelae",
+      "sha256": "d0b278d9f01b73ba7f722598e0e30a49d48b3561d02675d5cf063d6474553631"
+    },
+    "medieval-0630": {
+      "id": "448938",
+      "source": "https://www.metmuseum.org/art/collection/search/448938",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/448938/904030/main-image",
+      "title": "Abu'l Qasim Firdausi - \"The Funeral of Isfandiyar,\" Folio from a Shahnama (Book of Kings)",
+      "originalSha256": "fb1dcc3de4e009fd9ccb1dd39f400ad3ba6e0d72fc809f43d2e3401cd7b7ccf2",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Похороны Исфандияра. Страница рукописи «Шахнаме» Фирдоуси, XIV век.",
+      "question": null,
+      "sha256": "b19f67376c4088a89a4768c0c16839e7211a2d75ad674973b62344f16c371975"
+    },
+    "patrick-ireland": {
+      "id": "420362",
+      "source": "https://www.metmuseum.org/art/collection/search/420362",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/420362/1954756/main-image",
+      "title": "Jacques Callot, St. Patrick, Bishop of Ireland",
+      "originalSha256": "d631e472e6e1e0a0554f6b2534486c7efc47f61b13f648de9a819058498ee989",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Жак Калло. Святой Патрик, епископ Ирландии. Офорт XVII века.",
+      "question": "edition:patrick-ireland-3",
+      "sha256": "c9a7829b0eaa84c063b56c90d779b97213864867be6d64292034c80ae5628f5e"
+    },
+    "rus-victories": {
+      "id": "382747",
+      "source": "https://www.metmuseum.org/art/collection/search/382747",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/382747/752888/main-image",
+      "title": "Franz von Hauslab the Younger, Allegory of Victory of Russians over Napoleon’s Army",
+      "originalSha256": "b76698a75012f74faa8cb9a83e3d1f14ccd318ba171ef8a712fafd13ebcce8ce",
+      "rights": "CC0",
+      "checked": "2026-12-15",
+      "caption": "Франц фон Хауслаб Младший. Аллегория победы русских над армией Наполеона. Около 1814 года.",
+      "question": null,
+      "sha256": "d017f413e2bf215855a2ac97042ab5d39b56dc6a2e4cd0f06016cdce733038d3"
     }
   },
   "interface": {

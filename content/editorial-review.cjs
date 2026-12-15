@@ -16,7 +16,7 @@ function fingerprints(rows, visuals) {
     assert(!versions.has(key), 'Duplicate editorial record ' + key);
     const digest = hash([q.id, q.date, q.edition, q.title, q.date ? q.position : null,
       q.group, q.epoch, q.region, q.level, q.question, q.options, q.clue, q.note,
-      q.source, q.illustrated]);
+      q.source, q.illustrated, ...(q.subtitle ? [q.subtitle] : [])]);
     versions.set(key, digest);
     if (q.date) {
       // The title, illustration and other cards can disclose an answer, even
