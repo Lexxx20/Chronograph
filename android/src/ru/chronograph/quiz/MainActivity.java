@@ -41,6 +41,7 @@ public final class MainActivity extends Activity {
     private WebView web;
     private FrameLayout root;
     private UpdateInstaller updater;
+    private ProfileTransfer profile;
 
     @Override
     public void onCreate(Bundle state) {
@@ -68,8 +69,17 @@ public final class MainActivity extends Activity {
         updater = new UpdateInstaller(this, RELEASE_DOWNLOADS, (message, retry) ->
                 web.evaluateJavascript("window.reportInstallStatus(" + JSONObject.quote(message) + "," + retry + ")", null));
         web.addJavascriptInterface(new AndroidControls(), "ChronographAndroid");
+        Object retained = getLastNonConfigurationInstance();
+        profile = retained instanceof ProfileTransfer ? (ProfileTransfer) retained : new ProfileTransfer();
+        profile.attach(this);
+        web.addJavascriptInterface(profile, "ChronographProfile");
         web.setWebChromeClient(new WebChromeClient());
         web.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                if (onAppPage()) profile.pageReady(MainActivity.this);
+            }
+
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 return handleNavigation(request.getUrl());
@@ -200,10 +210,34 @@ public final class MainActivity extends Activity {
         }
     }
 
+    boolean onAppPage() {
+        if (isFinishing() || isDestroyed()) return false;
+        String url = web.getUrl();
+        return url != null && (START.equals(url) || url.startsWith(START + "#"));
+    }
+
+    void reportProfile(String status, String text) {
+        String quoted = JSONObject.quote(text).replace("\u2028", "\\u2028").replace("\u2029", "\\u2029");
+        web.evaluateJavascript("window.profileTransferResult && window.profileTransferResult("
+                + JSONObject.quote(status) + "," + quoted + ")", null);
+    }
+
+    @Override
+    public Object onRetainNonConfigurationInstance() {
+        return profile;
+    }
+
+    @Override
+    protected void onDestroy() {
+        profile.detach(this);
+        super.onDestroy();
+    }
+
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == UpdateInstaller.SETTINGS_REQUEST) updater.afterPermission();
+        else profile.result(requestCode, resultCode, data);
     }
 
     private boolean handleNavigation(Uri uri) {

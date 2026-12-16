@@ -87,6 +87,17 @@ for (const day of continuation) {
   assert.equal(day.date, new Date(start+editions.length*86400000).toISOString().slice(0,10));
   editions.push(day);
 }
+// Keep the reviewed text independent of later edits to the free bank.
+const scopes=require('./h2-schedule.json');
+const secondHalf=require('./H2-draft.json').filter(x=>x.questions);
+assert.equal(secondHalf.length,180);
+assert.equal(Object.keys(scopes).length,secondHalf.length);
+for (const day of secondHalf) {
+  assert.equal(day.date,new Date(start+editions.length*86400000).toISOString().slice(0,10));
+  const [epoch,region]=scopes[day.date];
+  const {date,title,questions,reserve,fact,source}=day;
+  editions.push({id:'day-'+date,date,title,epoch,region,questions,reserve,fact,source});
+}
 const all = archive.concat(editions);
 // The archive starts on December 2 and is already played. Check upcoming issues only.
 const ancientEgypt = new Set(["egyptian-pyramids","egyptian-afterlife","alexandrian-science","egypt-pharaohs","egypt-building"]);
@@ -125,8 +136,9 @@ let reused = 0;
 const totals = {easy:0,medium:0,hard:0};
 
 function checkedQuestion(question, edition, reserve = false) {
+  const inline=Array.isArray(question);
   const bankId = typeof question === 'string' ? question : question.bankId;
-  const row = bankId ? bank.get(bankId) : [
+  const row = bankId ? bank.get(bankId) : inline ? [edition.epoch,'','',question[1],question[0],question[2],'',...question.slice(3)] : [
     edition.epoch, '', '', question.difficulty, 'edition:' + question.id, question.prompt,
     '', question.options, question.clue, question.explanation, question.source];
   assert.ok(row,`${edition.id}: unknown bank item ${question}`);
@@ -137,7 +149,7 @@ function checkedQuestion(question, edition, reserve = false) {
   const {prompt=originalPrompt,options=originalOptions,clue=originalClue,
     explanation=originalExplanation,source=originalSource} = edit || {};
   assert.ok(epoch===edition.epoch && Object.hasOwn(totals,difficulty),`${edition.id}: ${id} epoch or difficulty`);
-  assert.ok(bankId || slug.test(question.id),`${edition.id}: ${id} invalid id`);
+  assert.ok(bankId || (inline ? typeof id==='string' && id.trim() : slug.test(question.id)),`${edition.id}: ${id} invalid id`);
   assert.ok(prompt?.endsWith('?') && !exactDate.test(prompt),`${edition.id}: ${id} prompt`);
   if (edition.id==='industry-world-fairs' || /всемирн[а-яё]+ выставк/iu.test(prompt)) {
     assert.ok(/\b\d{4}\b/.test(prompt),`${edition.id}: ${id} exhibition year missing`);

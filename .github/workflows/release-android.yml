@@ -22,7 +22,10 @@ jobs:
           persist-credentials: false
       - name: Проверить выпуски теста дня и запасные вопросы
         run: |
+          node content/build-weekly.cjs
           node content/build-thematic-editions.cjs
+          node content/check-h2-draft.cjs
+          git diff --exit-code -- web/weekly-data.js
           git diff --exit-code -- web/thematic-editions.js
           node content/check-classic-play.cjs --daily
       - uses: actions/setup-java@v6

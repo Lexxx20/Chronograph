@@ -9,7 +9,7 @@ require('../web/epoch-bank.js');
 require('../web/thematic-editions.js');
 const files=new Map();
 const pack=splitPack({format:1,rows:window.epochRows,archive:window.thematicArchive,
-  editions:window.thematicEditions,weekly:require('./weekly.json')},(name,data)=>files.set(name,data));
+  editions:window.thematicEditions,weekly:require('./build-weekly.cjs')},(name,data)=>files.set(name,data));
 const index=n=>(Date.UTC(2027,4,n)-Date.UTC(2026,11,12))/86400000;
 const day=n=>pack.editions[index(n)];
 const a=day(9),b=day(11);

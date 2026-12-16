@@ -62,8 +62,28 @@ try {
   if (localStorage.getItem(referenceModeKey)==='reading-room') referenceMode='reading-room';
 } catch {}
 
-let progress;
-try { progress = JSON.parse(localStorage.getItem(key)) || []; } catch { progress = []; }
+let progress = [];
+let damagedHistory = null;
+try {
+  const raw = localStorage.getItem(key);
+  if (raw !== null) {
+    damagedHistory = raw;
+    const records = JSON.parse(raw);
+    if (Array.isArray(records)) {
+      progress = records.filter(r=>r && Number.isInteger(r.score) && r.score>=0 && r.score<=10);
+      if (progress.length === records.length) damagedHistory = null;
+    }
+  }
+} catch { /* Storage may be unavailable or the last write incomplete. */ }
+
+function saveRounds() {
+  // Keep the original until the first successful recovery write.
+  if (damagedHistory !== null) {
+    localStorage.setItem(key+'-recovery', damagedHistory);
+  }
+  localStorage.setItem(key,JSON.stringify(progress));
+  damagedHistory = null;
+}
 const questionHistoryKey = 'chronograph-question-history-v1';
 const repeatWindow = 10;
 const questionHistory = new Map();
@@ -427,7 +447,7 @@ function creditWeek(week,score,title){
   const day=dayNumber();
   const {gain}=creditRound({score,hints:0,day,weeklyDay:week,archivedDaily:week!==weeklyQuiz.weekOf(day),
     dailyTitle:title,date:new Date().toLocaleDateString('ru-RU',{timeZone:'Europe/Moscow'})});
-  try {localStorage.setItem(key,JSON.stringify(progress));}
+  try {saveRounds();}
   catch {progress.pop();return 0;}
   return gain;
 }
@@ -488,8 +508,11 @@ feedbackForm.addEventListener('submit', async event => {
   }
   feedbackSend.disabled = true;
   feedbackStatus.textContent = 'Отправляем…';
+  const controller = new AbortController();
+  const timeout = setTimeout(()=>controller.abort(),15000);
   try {
     const response = await fetch(feedbackEndpoint,{
+      signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({
@@ -509,8 +532,9 @@ feedbackForm.addEventListener('submit', async event => {
     feedbackForm.reset();
     feedbackStatus.textContent = 'Спасибо! Отзыв отправлен. Запись №'+number+'.';
   } catch {
-    feedbackStatus.textContent = 'Не удалось отправить. Проверьте подключение и повторите.';
+    feedbackStatus.textContent = 'Не удалось подтвердить отправку. Текст остался в форме.';
   } finally {
+    clearTimeout(timeout);
     feedbackSend.disabled = false;
   }
 });
@@ -724,6 +748,92 @@ let calendarMonth;
 let experiment;
 let focusCalendar = false;
 
+// Only approved, non-question illustrations, tied to the exact issue and museum record.
+const coverObjects = new Map([
+  ['roman-arena','358362'],
+  ['venice-republic','437853'],
+  ['maya-cities','286467'],
+  ['qing-century','12903'],
+  ['american-west','10154'],
+  ['dutch-baltic','348233'],
+  ['thirty-years','681226'],
+  ['qing-foundation','49156'],
+  ['pacific-routes','338713'],
+  ['summer-route-17','11080'],
+  ['westphalia-lives','681355'],
+  ['medieval-0612','283157'],
+  ['indian-rail-and-rule','264521']
+]);
+// Original illustration for the New Year issues. All geometry is local.
+const newYearIssues = new Set(['year-end','new-year','day-2027-12-31']);
+let winterScene;
+function newYearCover() {
+  if (!winterScene) {
+    let seed=2027;
+    const random=n=>Math.floor((seed=seed*16807%2147483647)/2147483647*n);
+    const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+    const pine=(x,y,h)=>`<g transform="translate(${x} ${y-h}) scale(${h/200})">
+      <path d="M-5 160h10v45H-5z" fill="#122d2d"/>
+      ${repeat(6,i=>{
+        const w=17+9*i,t=3+23*i;
+        return `<path fill="#102e30" d="M0 ${t}l${w} ${48+i*4}l${-w} -9l${-w} 9z"/>
+          <path fill="#99c3bb" d="M0 ${t}l${w} ${48+i*4}l-9 -4l-2 2l${-w+11} ${-33-i*4}l${-w+16} ${34+i*4}l-2 -3l-14 5z"/>`;
+      })}</g>`;
+    const fire=(x,y,r,c,n)=>`<g transform="translate(${x} ${y})" stroke="${c}" stroke-linecap="round" fill="none">
+      ${repeat(n,i=>{
+        const l=r*(.58+random(43)/100);
+        return `<g transform="rotate(${i*360/n})"><path d="M0 10Q-3 ${l*.65} 0 ${l}" stroke-width="${1+random(3)}" stroke-dasharray="2 5 20 4 2 6 14 5"/><circle cy="${l+6}" r="1.5"/></g>`;
+      })}</g>`;
+    const houses=(y,step,wall,roof)=>repeat(Math.ceil(1200/step),i=>{
+      const h=35+random(57),w=step-3;
+      return `<g transform="translate(${i*step} ${y-h})"><path d="M0 0h${w}v${h+55}H0z" fill="${wall}"/>
+        <path d="M5 -4v-29h8v29M-4 0l${w/2+4} -33L${w+4} 0z" fill="${roof}"/>
+        <path d="M-4 0l${w/2+4} -33L${w+4} 0" fill="none" stroke="#c8dbcb" stroke-width="5"/>
+        ${repeat(9,j=>`<rect x="${w*(j%3+.45)/3}" y="${9+Math.floor(j/3)*22}" width="${step/10}" height="12" rx="2" fill="${random(3)?'#ffcd78':'#153235'}"/>`)}</g>`;
+    });
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400">
+      <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#081f2d"/><stop offset=".58" stop-color="#286367"/><stop offset="1" stop-color="#ffce91"/></linearGradient>
+      <radialGradient id="dial"><stop stop-color="#fffad5"/><stop offset="1" stop-color="#f6bd65"/></radialGradient></defs>
+      <rect width="1200" height="400" fill="url(#sky)"/>
+      ${repeat(200,()=>`<circle cx="${random(1200)}" cy="${random(280)}" r="${random(15)/10+.5}" fill="#f3ead0"/>`)}
+      ${fire(338,145,112,'#ffc177',32)}${fire(466,218,58,'#e1e9be',22)}${fire(836,130,93,'#ffe196',28)}${fire(956,202,62,'#ee9677',24)}
+      ${houses(319,44,'#437172','#244748')}${houses(389,76,'#224447','#123139')}
+      <path d="M527 400V155H673V400" fill="#743e32"/><path d="M608 400V155H673V400" fill="#492e2a"/>
+      <path d="M516 156L600 35L684 156Z" fill="#122f37" stroke="#d7dac0" stroke-width="6"/>
+      <path d="M581 152L600 35L627 152M600 18V58" stroke="#deac68" stroke-width="4" fill="none"/>
+      <path d="M600 10l5 14 15 1-12 9 4 16-12-9-12 9 4-16-12-9 15-1Z" fill="#ffda82"/>
+      <path d="M517 158H683M517 303H683" stroke="#f4dbae" stroke-width="11"/>
+      <path d="M535 171V292M665 171V292" stroke="#c38456" stroke-width="6"/>
+      <g transform="translate(600 230)"><circle r="65" fill="#102d32" stroke="#e1a65a" stroke-width="5"/><circle r="56" fill="url(#dial)"/>
+      ${repeat(60,i=>`<path d="M0 -53v${i%5?4:12}" transform="rotate(${i*6})" stroke="#382f25" stroke-width="${i%5?1.6:5}"/>`)}
+      <path d="M0 -31V0L-14 -42" fill="none" stroke="#20292b" stroke-width="6" stroke-linecap="round"/><circle r="6" fill="#ab572b"/></g>
+      ${repeat(4,i=>`<path d="M${544+i*32} 395v-58a8 8 0 0 1 16 0v58" fill="#ffc16a"/>`)}
+      <path d="M0 321Q160 298 375 366T800 371T1200 299V400H0" fill="#d2e0ce"/>
+      ${[[-5,397,335],[107,400,270],[208,413,207],[272,417,135],[398,425,114],[770,430,132],[939,401,155],[1038,424,280],[1146,409,357],[1200,434,245]].map(p=>pine(...p)).join('')}
+      ${repeat(135,()=>`<circle cx="${random(1200)}" cy="${random(400)}" r="${1+random(24)/10}" fill="#fff6da" opacity=".8"/>`)}</svg>`;
+    winterScene='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+  }
+  return `<span aria-hidden="true" class="issue-illustration museum-cover new-year-cover"><img alt="" src="${winterScene}"></span>`;
+}
+
+// Match the issue itself, including archived quizzes and rescheduled dates.
+const holidayCovers = new Map([
+  ['christmas','christmas.svg'],
+  ['day-2027-12-25','christmas.svg'],
+  ['women','march.svg']
+]);
+function dailyCover(daily) {
+  if (newYearIssues.has(daily.id)) return newYearCover();
+  const holiday=holidayCovers.get(daily.id);
+  if (holiday) return `<span aria-hidden="true" class="issue-illustration museum-cover holiday-cover"><img alt="" src="${holiday}"></span>`;
+  const visual = daily.visual, object = coverObjects.get(daily.id);
+  if (!object || visual?.question !== null || visual.rights !== 'CC0' ||
+      visual.source !== 'https://www.metmuseum.org/art/collection/search/'+object ||
+      !visual.data || !/^[A-Za-z0-9+/]+=*$/.test(visual.data))
+    return epochArt(daily.epoch,' issue-illustration');
+  return `<span aria-hidden="true" class="issue-illustration museum-cover"><img alt="" src="data:image/webp;base64,${visual.data}"></span>`;
+}
+
 function dailyCard(daily) {
   if (!daily) return `<section class="panel issue-empty"><h2 id="daily-title">Сегодня без выпуска</h2>
     <p>Сегодня выпуск ещё не опубликован. В архиве можно выбрать любой вышедший квиз.</p>
@@ -735,7 +845,7 @@ function dailyCard(daily) {
       <h2 id="daily-title">${daily.title}</h2>
       ${daily.subtitle ? `<p class="issue-subtitle">${daily.subtitle}</p>` : ''}
       <p class="meta">${dailyScope(daily)}</p>
-      ${epochArt(daily.epoch,' issue-illustration')}
+      ${dailyCover(daily)}
       <button class="primary issue-action" data-play-day="${daily.day}">${completed?'Пройти ещё раз':'Играть'}<span aria-hidden="true">→</span></button>
       ${completed ? `<a class="source" href="#daily-review-${daily.day}">Открыть результат</a>` : ''}
     </div>
@@ -1410,7 +1520,7 @@ function finish() {
     previous.reviewScore = s.score;
     previous.reviewHints = s.usedHints.size;
   }
-  try {localStorage.setItem(key,JSON.stringify(progress));} catch {result.unsaved = true;}
+  try {saveRounds();} catch {result.unsaved = true;}
   result.level = playerLevel(progress);
   result.promoted = titleIndex(result.level) > titleIndex(previousLevel);
   session = null;
@@ -1449,7 +1559,7 @@ function dailySummary(r) {
   app.innerHTML = `<div class="quiz daily-summary edition-summary">
     <a class="daily-back" href="#archive" data-archive-day="${daily.day}">‹ К архиву</a>
     <section class="panel score-card">
-      ${epochArt(daily.epoch,' issue-illustration')}
+      ${dailyCover(daily)}
       <div class="issue-body">
         <p class="issue-kicker">Результат · ${shortDailyDate(daily.day)}</p>
         <h1>${daily.title}</h1>
@@ -1509,13 +1619,21 @@ function showProgress() {
     <div>Лучший результат<strong>${best}<small> из 10</small></strong></div>
     <div>Текущая серия<strong>${numDays(stats.current)}</strong><span>Рекорд · ${numDays(stats.best)}</span></div>
   </div>
-  </section>${studyLinks()}<section class="panel"><h2>Достижения</h2><p class="meta">Получено ${earned(awards)} из ${badges.length}</p>
+  </section>${studyLinks()}
+  <details class="panel" id="profile-transfer"><summary>Перенос профиля</summary>
+    <p class="meta">В файл войдут результаты, избранное, ошибки и настройки. Храните копию в надёжном месте.</p>
+    <div class="actions"><button type="button" class="secondary" data-export>Сохранить в файл</button>
+    <button type="button" class="secondary" data-import>Загрузить из файла</button></div>
+    <input type="file" accept=".json,application/json" hidden>
+    <p class="meta" role="status" id="transfer-status"></p>
+  </details><section class="panel"><h2>Достижения</h2><p class="meta">Получено ${earned(awards)} из ${badges.length}</p>
   ${badgeGroups.map(([group,items])=>`<h3 class="award-group-title">${group}</h3><div class="awards">${items.map(([icon,name,rule,check])=>{
     const unlocked = check(awards);
     return `<article class="award ${unlocked ? '' : 'locked'}"><span class="symbol" aria-hidden="true">${icon}</span><strong>${name}</strong><p class="meta">${rule}</p><small>${unlocked ? 'Получена' : 'Не получена'}</small></article>`;
   }).join('')}</div>`).join('')}</section>
   <section class="panel"><h2>Последние раунды</h2>${history.length ? '<ul class="history">'+history.map(r=>'<li><strong>'+r.score+'/10</strong> · '+(r.dailyTitle || description(r))+' · '+r.date+'</li>').join('')+'</ul>' : '<p>Здесь появятся результаты после первого раунда.</p>'}</section>
   </div>`;
+  profileTransfer.mount();
 }
 
 let pendingFeed=null, feedStatus='Вопросы доступны без интернета.';

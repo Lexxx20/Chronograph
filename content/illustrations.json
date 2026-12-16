@@ -205,16 +205,16 @@
       "sha256": "ebe9e7e94476477167cfd24c69751bc8cef22cff841701aae0cd43bcb7524e46"
     },
     "siberia": {
-      "id": "286293",
-      "source": "https://www.metmuseum.org/art/collection/search/286293",
-      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/286293/2025429/main-image",
-      "title": "P. Bianchy - [Room of Curiosities, Stroganov Palace, St. Petersburg]",
-      "originalSha256": "52d42c864987c48530f30d8c3ab45cba4d16068f43f9743466ead196d581d985",
-      "rights": "CC0",
-      "checked": "2026-12-15",
-      "caption": "Кабинет редкостей в петербургском дворце Строгановых. Снимок около 1857 года, почти через три столетия после похода Ермака.",
+      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "rights": "Public Domain",
       "question": "edition:siberia-item-2",
-      "sha256": "4ac2fefff72e037f101c1cd3103355a7962ce2e760f3a07a7b0a4ec63465fa92"
+      "caption": "Прикамье к западу от Урала. Для ориентира отмечены Чердынь и современная Пермь.",
+      "coords": [
+        55,
+        58
+      ],
+      "sha256": "56410d8c01d6010f05abad1af6f94f1c68a0b9199c6270711b049af02fdc12f3",
+      "checked": "2026-12-16"
     },
     "american-revolution": {
       "id": "16584",
@@ -265,16 +265,16 @@
       "sha256": "0bb6ed5cf48d3027ecc1f0203211700226093ac414b63182ff11a4c769be021c"
     },
     "medici-paris": {
-      "id": "437313",
-      "source": "https://www.metmuseum.org/art/collection/search/437313",
-      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/437313/795938/main-image",
-      "title": "Camille Pissarro - The Garden of the Tuileries on a Spring Morning",
-      "originalSha256": "30b4720c4b46f48e25a4e9ccf5729ec9746673dd67f7f58f546a423e41ef5ceb",
-      "rights": "CC0",
-      "checked": "2026-12-13",
-      "caption": "Сад Тюильри в Париже, 1899 год",
+      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "rights": "Public Domain",
       "question": null,
-      "sha256": "5bd01434596d9ce05525e47c16881e19c2c5a09a4236143b71454f9f7d25bf65"
+      "caption": "Париж и Краков. В одном городе Генрих встречал польских послов, в другом его короновали.",
+      "coords": [
+        11,
+        49
+      ],
+      "sha256": "7cbd7493a95ac50883725fe939ef6456a44ef8443fb7843a14f0727df23d71c4",
+      "checked": "2026-12-16"
     },
     "peter-reforms": {
       "id": "193118",
@@ -997,16 +997,16 @@
       "sha256": "0ee02d23894e8825ebb8837f9dda6e4b66a44ec3b5a24868049b3d7ca2976b66"
     },
     "defenders": {
-      "id": "186738",
-      "source": "https://www.metmuseum.org/art/collection/search/186738",
-      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/186738/424811/main-image",
-      "title": "Medalist (obverse): Bertrand Andrieu - Entry into Moscow, 1812 - French",
-      "originalSha256": "a48c31f97d73adb6baa94f89beaaf370c01765620502d748494267093012e596",
+      "id": "201875",
+      "source": "https://www.metmuseum.org/art/collection/search/201875",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/201875/407194/main-image",
+      "title": "After an original by Antoine Denis Chaudet - Napoleon - Italian",
+      "originalSha256": "c3cfe639b5771523781bb222c161c6f95fe8669e9d7fa787ab96bad96a06a3a2",
       "rights": "CC0",
-      "checked": "2026-12-13",
-      "caption": "Вступление в Москву в 1812 году. Работа XIX века",
+      "checked": "2026-12-16",
+      "caption": "Наполеон I. Итальянский бюст XIX века по оригиналу Антуана Дени Шоде.",
       "question": "edition:defenders-item-1",
-      "sha256": "92054ccd7b2ed9ae3298c927e0385c2c56a55ca6bb318054560ba422865e235a"
+      "sha256": "cfbfb36c7ef1487ace73401e0353b6fbb6d7fb0f675cd23672b4ae2e8e72c9ee"
     },
     "sasanian-court": {
       "id": "324830",
@@ -1117,16 +1117,16 @@
       "sha256": "e1aa88d783d1124e4012967297e40f761e90ab13a7f4aa37d4d4d1461d10f582"
     },
     "great-zimbabwe-trade": {
-      "id": "450828",
-      "source": "https://www.metmuseum.org/art/collection/search/450828",
-      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/450828/1317520/main-image",
-      "title": "Bead",
-      "originalSha256": "387dedef30b60c180529c53fa42d0b14aae512da666d178c975d376c392bddb4",
-      "rights": "CC0",
-      "checked": "2026-12-15",
-      "caption": "Для сравнения показана стеклянная бусина из иранского Нишапура. Её нашли в Азии, вдали от африканских поселений. IX–XII века.",
+      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "rights": "Public Domain",
       "question": "postclassic:post-africa-mapungubwe-glass-composition",
-      "sha256": "74a3839c9977c9ea1c12567f463073939c41fb8fc826876c54290dc2a3011b41"
+      "caption": "Мапунгубве и Большое Зимбабве. В поселениях к югу от Замбези археологи находят привозное стекло.",
+      "coords": [
+        30,
+        -21.5
+      ],
+      "sha256": "59be884963b752da842a6767cae236aa56445d58c06bec1cfb52e4abd359ce64",
+      "checked": "2026-12-16"
     },
     "russian-explorers": {
       "id": "311159",
@@ -1189,16 +1189,16 @@
       "sha256": "4e8d9798e37f1405a085b2512c7530e47f961fe34e88455531f9d6090a0e7f01"
     },
     "alexandrian-science": {
-      "id": "466645",
-      "source": "https://www.metmuseum.org/art/collection/search/466645",
-      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/466645/1359351/main-image",
-      "title": "Medallion with a Portrait of Gennadios - Roman",
-      "originalSha256": "2a7e91fe641ce6a4f3327e51f8656108269101092403e49f9acc2a86329ed15a",
-      "rights": "CC0",
-      "checked": "2026-12-15",
-      "caption": "Портрет юноши Геннадия из Александрии. Мастер III века поместил тонкий слой золота на тёмно-синее стекло.",
-      "question": "classic:hypatia-alexandria-teaching",
-      "sha256": "434f47137a40b1e5e6016e37d7350fc474c4e1224e03c040e1764029a1b75834"
+      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "rights": "Public Domain",
+      "question": "classic:heron-moon-eclipse-longitude",
+      "caption": "Рим и Александрия. Герон предложил сравнить показания местных часов в этих двух городах.",
+      "coords": [
+        21.5,
+        36.5
+      ],
+      "sha256": "2aea9aa4b9377d092987d5386b24e58729d66f247a5e548469ae2e4734acc296",
+      "checked": "2026-12-16"
     },
     "korea-dynasties": {
       "id": "57354",
@@ -1249,16 +1249,16 @@
       "sha256": "6e088e1de27297fbfea50a9f91ee4776bc05fdd89e54365f7b2ccc28448d943f"
     },
     "balkan-states": {
-      "id": "158993",
-      "source": "https://www.metmuseum.org/art/collection/search/158993",
-      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/158993/331377/main-image",
-      "title": "Shirt",
-      "originalSha256": "2ba4521f96699fb05a451440caf7e1f540e6b8aff9649d5d4f912ea9d472f0e5",
-      "rights": "CC0",
-      "checked": "2026-12-15",
-      "caption": "Болгарская рубаха из льна и шерсти. Её изготовили между 1840 и 1880 годами.",
+      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "rights": "Public Domain",
       "question": null,
-      "sha256": "91ce5e440b2ca366a2695bb1164dded2cf02d69b08758e514958f584358d8ccf"
+      "caption": "Шипкинский перевал между Габрово и городом Шипка. Здесь в 1877 году оборонялись российские войска и болгарские ополченцы.",
+      "coords": [
+        25.3,
+        42.85
+      ],
+      "sha256": "ca6651e10212a4ed9112139a0e26a6ed44e1d7c5419d6a1ecd4cee4c93da0605",
+      "checked": "2026-12-16"
     },
     "southeast-ports": {
       "id": "37694",
@@ -1801,16 +1801,16 @@
       "sha256": "4a060d3386b6274234a9e4d0938d0c3f971e73ae3e870e341c8b04186f157cf4"
     },
     "may-day": {
-      "id": "270327",
-      "source": "https://www.metmuseum.org/art/collection/search/270327",
-      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/270327/1714291/main-image",
-      "title": "Unknown - [476 Broadway, New York]",
-      "originalSha256": "d20fd20cfd51535356c2840418fc5ac97dc78a4b9abcff0d3ecf3bd992b2ff20",
-      "rights": "CC0",
-      "checked": "2026-12-15",
-      "caption": "Дом на Бродвее в Нью-Йорке. Снимок 1870 года, за двенадцать лет до первого городского праздника труда.",
+      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "rights": "Public Domain",
       "question": null,
-      "sha256": "87319d4e0c382cc91876850511893d3d999a2f1fa42fd784bc4ad0c533c2da5a"
+      "caption": "Две даты в истории рабочего движения США. В Нью-Йорке в сентябре 1882 года прошёл первый парад Дня труда, в Чикаго в мае 1886 года бастовали за восьмичасовой рабочий день.",
+      "coords": [
+        -81,
+        41
+      ],
+      "sha256": "5d825e445b840d37dc8f6dd17a5b27a3af74a5e2cd45c6ee46fdb81ea7f588ad",
+      "checked": "2026-12-16"
     },
     "attila-huns": {
       "id": "464569",
@@ -2221,16 +2221,16 @@
       "sha256": "09b3667880a8914f608006fa1436aecad5b6776322ed72381cd6468eb8a83d69"
     },
     "summer-water": {
-      "id": "312586",
-      "source": "https://www.metmuseum.org/art/collection/search/312586",
-      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/312586/682973/main-image",
-      "title": "Teotihuacan artist(s) - Tripod vessel - Teotihuacan",
-      "originalSha256": "41e02797371011e9ac3b4cebb0aebd40f0b0e1dcaea79740fe2238a14c18f314",
-      "rights": "CC0",
-      "checked": "2026-12-15",
-      "caption": "Сосуд на трёх ножках из Теотиуакана. Для сравнения с находками из других городов Мезоамерики.",
+      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "rights": "Public Domain",
       "question": "classic:meso-caracol-storage-reservoirs",
-      "sha256": "1a75b4cfe94aa271980c9b0f3c5b47e2890709328525dbe84377459d9d8be389"
+      "caption": "Караколь в глубине полуострова Юкатан, на территории современного Белиза.",
+      "coords": [
+        -88.8,
+        17
+      ],
+      "sha256": "e985c1d9fcaca344260ed0cb377c1d431c7ce81e2786cac42ca5a1cf7d0cbcb4",
+      "checked": "2026-12-16"
     },
     "medieval-0606": {
       "id": "451400",
@@ -2353,16 +2353,16 @@
       "sha256": "e4dd4af9904400452278941d8f64cab4c4d69e98673bd53f103fc752a7336575"
     },
     "summer-route-47": {
-      "id": "313297",
-      "source": "https://www.metmuseum.org/art/collection/search/313297",
-      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/313297/678209/main-image",
-      "title": "Amulet - Alaska or British Columbia",
-      "originalSha256": "ac70f4d16928e03c74a076b4f8b5ed08a3c9a70d17ba59389721f640c8902344",
-      "rights": "CC0",
-      "checked": "2026-12-15",
-      "caption": "Амулет с тихоокеанского побережья Северной Америки. Аляска или Британская Колумбия, XIX век. Более поздний предмет из этого региона.",
+      "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "rights": "Public Domain",
       "question": null,
-      "sha256": "fe8a0249132ff9fb64bdc0e291769de7e2b1d62fded6968dbbf2c819a8504ffe"
+      "caption": "Четыре города, где строили суда для Великой Северной экспедиции. Тобольск и Якутск находятся далеко от морского берега.",
+      "coords": [
+        91,
+        62
+      ],
+      "sha256": "c0a2bad691d8416dde202c0e78f74df90dd9b736388952d0be350003b25cf479",
+      "checked": "2026-12-16"
     },
     "summer-india-craft": {
       "id": "38634",
@@ -2635,6 +2635,16 @@
       "source": "v1.2.41:web/epoch-art.png",
       "checked": "2026-12-13",
       "sha256": "1b529231d6fae9efca30bd69cf36d81f3f07996bb9d125de385f5a68a699087a"
+    },
+    "christmas.svg": {
+      "rights": "Project original",
+      "source": "v1.2.53:web/christmas.svg",
+      "sha256": "1aace2a268c904465528978f30d5f7ebe425c1b136be034b8b8cebc4ec02a045"
+    },
+    "march.svg": {
+      "rights": "Project original",
+      "source": "v1.2.53:web/march.svg",
+      "sha256": "734c242f313b3c4cfdac89e82c3647b8f9f3953f74ba97160f49fdda489db514"
     }
   }
 }

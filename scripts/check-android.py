@@ -1,0 +1,107 @@
+"""Local Android smoke build, no credentials or signing.
+
+python3 scripts/check-android.py --java-bin "$JAVA_HOME/bin" \
+    --tools "$ANDROID_HOME/build-tools/35.0.0" \
+    --platform "$ANDROID_HOME/platforms/android-35/android.jar"
+"""
+from pathlib import Path
+import argparse
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+import zipfile
+import xml.etree.ElementTree as ET
+
+
+def run(*args):
+    subprocess.run(args, check=True)
+
+
+def check_manifest(manifest):
+    document = ET.parse(manifest)
+    a = '{http://schemas.android.com/apk/res/android}'
+    app = document.find('application')
+    if app is None or app.get(a+'usesCleartextTraffic') != 'false':
+        raise ValueError('Cleartext HTTP must stay disabled')
+    if app.get(a+'debuggable', 'false') != 'false':
+        raise ValueError('Debug build flag in release manifest')
+    for component in app:
+        if component.tag not in {'provider', 'receiver', 'activity', 'activity-alias', 'service'}:
+            continue
+        name = component.get(a+'name')
+        launcher = component.tag == 'activity' and name == '.MainActivity'
+        if component.get(a+'exported') != ('true' if launcher else 'false'):
+            raise ValueError(f'Unexpected component exposure: {name}')
+    print('Manifest cleartext, debug and component flags OK')
+
+
+def check(work, tools, platform, java_bin):
+    root = Path(__file__).resolve().parents[1]
+    android = root / 'android'
+    package = android / 'src/ru/chronograph/quiz'
+    exe = '.exe' if os.name == 'nt' else ''
+    java, javac, jar = (java_bin / (name + exe) for name in ['java', 'javac', 'jar'])
+    aapt, align = (tools / (name + exe) for name in ['aapt2', 'zipalign'])
+    classes, tests, dex = (work / name for name in ['classes', 'tests', 'dex'])
+    for folder in (classes, tests, dex):
+        folder.mkdir()
+    assets = work / 'assets'
+    shutil.copytree(root / 'web', assets)
+    main = work / 'MainActivity.java'
+    manifest = work / 'AndroidManifest.xml'
+    shutil.copyfile(package / main.name, main)
+    shutil.copyfile(android / manifest.name, manifest)
+
+    # Mirror the transformations in build-apk.ps1 in an isolated directory.
+    for path in [main, manifest, assets/'app.js', assets/'style.css']:
+        text = path.read_text(encoding='utf-8')
+        text = text.replace('__RELEASE_REPOSITORY__', 'example/Chronograph')
+        text = text.replace('__APP_VERSION__', '1.2.0')
+        text = text.replace('android:versionCode="2" android:versionName="1.1"',
+                            'android:versionCode="1002000" android:versionName="1.2.0"')
+        text = re.sub(r"(?m)^(?:if \('serviceWorker'|@import)[^\r\n]*[\r\n]+", "", text)
+        path.write_text(text, encoding='utf-8')
+
+    check_manifest(manifest)
+    sources = [main] + sorted(p for p in package.glob('*.java') if p.name != main.name)
+    build = [javac, '-encoding', 'UTF-8', '--release', '8']
+    run(*build, '-classpath', platform, '-d', classes, *sources)
+    run(*build, '-classpath', classes, '-d', tests, root/'scripts/ProfileDocumentCheck.java')
+    run(java, '-ea', '-cp', os.pathsep.join(map(str, [classes, tests])),
+        'ru.chronograph.quiz.ProfileDocumentCheck')
+
+    archive, resources = work/'classes.jar', work/'resources.zip'
+    unsigned, aligned = work/'unsigned.apk', work/'aligned.apk'
+    run(aapt, 'compile', '--dir', android/'res', '-o', resources)
+    run(aapt, 'link', '-o', unsigned, '-I', platform, '--manifest', manifest, '-A', assets, resources)
+    run(jar, '--create', '--file', archive, '-C', classes, '.')
+    run(java, '-cp', tools/'lib/d8.jar', 'com.android.tools.r8.D8', '--min-api', '23',
+        '--lib', platform, '--output', dex, archive)
+    run(jar, '--update', '--file', unsigned, '-C', dex, 'classes.dex')
+    run(align, '-f', '-P', '16', '4', unsigned, aligned)
+    run(align, '-c', '-P', '16', '4', aligned)
+    with zipfile.ZipFile(aligned) as apk:
+        if apk.testzip() is not None:
+            raise ValueError('APK checksum error')
+        bytecode = apk.read('classes.dex')
+        for symbol in [b'ChronographProfile', b'ProfileDocument;', b'ProfileTransfer;',
+                       b'exportProfile', b'importProfile', b'profileTransferResult']:
+            if symbol not in bytecode:
+                raise ValueError('Missing DEX symbol: ' + symbol.decode())
+        if b'ProfileDocumentCheck' in bytecode or b'__RELEASE_REPOSITORY__' in bytecode:
+            raise ValueError('Unexpected test code or placeholder in APK')
+        for src in assets.rglob('*'):
+            if src.is_file() and src.read_bytes() != apk.read(src.relative_to(work).as_posix()):
+                raise ValueError('Asset mismatch: ' + src.name)
+    print('Unsigned APK, DEX profile bridge, assets and alignment OK')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ('--tools', '--platform', '--java-bin'):
+        parser.add_argument(name, required=True, type=Path)
+    args = parser.parse_args()
+    with tempfile.TemporaryDirectory(prefix='chronograph-') as tmp:
+        check(Path(tmp), args.tools.resolve(), args.platform.resolve(), args.java_bin.resolve())

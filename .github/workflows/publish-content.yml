@@ -14,7 +14,10 @@ jobs:
         run: |
           set -euo pipefail
           node content/build-epoch-bank.cjs
+          node content/build-weekly.cjs
           node content/build-thematic-editions.cjs
+          node content/check-h2-draft.cjs
+          git diff --exit-code -- web/weekly-data.js
           node content/check-classic-play.cjs --daily
           node content/check-classic-play.cjs --all
           node content/check-feed.cjs
@@ -28,6 +31,7 @@ jobs:
           previous=$(git ls-remote --heads origin "$ref")
           parents=()
           bases=()
+          calendar_bases=()
           legacy=()
           if [[ -n "$previous" ]]; then
             git fetch --depth=5 origin "$ref"
@@ -47,9 +51,14 @@ jobs:
               sha=$(git show "$rev:v1/latest.json" | jq -er '(.split.sha256 // .sha256) | select(test("^[a-f0-9]{64}$"))')
               git show "$rev:v1/$sha.json" > "$RUNNER_TEMP/$sha.json"
               bases+=("$RUNNER_TEMP/$sha.json")
+              if git cat-file -e "$rev:v1/calendar.json"; then
+                sha=$(git show "$rev:v1/calendar.json" | jq -er '(.split.sha256 // .sha256) | select(test("^[a-f0-9]{64}$"))')
+                git show "$rev:v1/$sha.json" > "$RUNNER_TEMP/$sha.json"
+                calendar_bases+=("$RUNNER_TEMP/$sha.json")
+              fi
             done
           fi
-          node content/build-feed.cjs "$RUNNER_TEMP/feed/v1" "$GITHUB_RUN_ID" "${legacy[@]}" "${bases[@]}"
+          node content/build-feed.cjs "$RUNNER_TEMP/feed/v1" "$GITHUB_RUN_ID" "${legacy[@]}" "${bases[@]}" --calendar-bases "${calendar_bases[@]}"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           export GIT_INDEX_FILE="$RUNNER_TEMP/content-index"

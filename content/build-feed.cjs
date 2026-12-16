@@ -22,10 +22,13 @@ function build(pack,dir,version,bases=[],legacyDir,manifestName='latest.json') {
   if (!dir || !Number.isSafeInteger(version) || version<=0) throw Error('Invalid output or version');
   fs.mkdirSync(dir,{recursive:true});
   const write=(name,bytes)=>fs.writeFileSync(path.join(dir,name),bytes);
-  const {weekly,...legacyPack}=validate(pack);
-  const bytes=encode(legacyPack);
+  validate(pack);
+  // Only latest.json has readers that need inline images. Avoid allocating
+  // a second full calendar of base64 pictures for the modern channel.
+  const {weekly,...legacyPack}=pack;
+  const bytes=manifestName==='calendar.json' ? null : encode(legacyPack);
   let legacy;
-  if (manifestName==='calendar.json') {
+  if (!bytes) {
     // All clients supporting the revised calendar use split images.
     legacy={};
   } else if (bytes.length<=limit) {
@@ -58,7 +61,8 @@ function build(pack,dir,version,bases=[],legacyDir,manifestName='latest.json') {
   if (text.length>limit) throw Error('Text alone exceeds 16 MiB');
   write(sha256+'.json',text);
   const patches=[];
-  for (const filename of bases.slice(0,5)) {
+  for (const filename of new Set(bases)) {
+    if (patches.length===5) break;
     const old=validate(splitPack(JSON.parse(fs.readFileSync(filename))),true);
     const previous=encode(old),from=hash(previous);
     if (from===sha256 || patches.some(p=>p.from===from)) continue;
@@ -77,7 +81,7 @@ function build(pack,dir,version,bases=[],legacyDir,manifestName='latest.json') {
   if (json.length>2048) throw Error('Manifest exceeds 2 KiB');
   write(manifestName,json);
   console.log({version,questions:pack.rows.length,days:pack.archive.length+pack.editions.length,
-    fullBytes:bytes.length,textBytes:text.length,sha256,patches});
+    weeks:weekly?.length,manifestName,fullBytes:bytes?.length,textBytes:text.length,imageBytes:total,sha256,patches});
   return manifest;
 }
 // After the first dual release the previous legacy feed is the source of
@@ -92,16 +96,25 @@ function previousSplit(dir,name) {
 function legacyCalendar(current,dir){
   const old=validate(JSON.parse(fs.readFileSync(previousSplit(dir,'latest.json'))),true);
   const ids=e=>e.questions.concat(e.reserve).map(q=>typeof q==='string'?q:q[0]);
-  function compatible(day,next){
-    if (next && next.id===day.id && next.title===day.title &&
-        ids(day).every(id=>ids(next).includes(id))) return next;
+  const currentDays=new Map([...current.archive,...current.editions].map(d=>[d.id,d]));
+  function compatible(day){
+    const next=currentDays.get(day.id);
+    // Transfers between dates must not strand corrections on the new
+    // calendar. Keep the old slot, including dates that were implicit.
+    if (next && next.title===day.title &&
+        Boolean(next.visual.question)===Boolean(day.visual.question) &&
+        ids(day).every(id=>ids(next).includes(id))) {
+      if (next.date===day.date) return next;
+      const revised={...next,date:day.date};
+      if (!day.date) delete revised.date;
+      return revised;
+    }
     const bytes=fs.readFileSync(path.join(dir,day.visual.data+'.webp'));
     if(hash(bytes)!==day.visual.data) throw Error('Invalid legacy image');
     day.visual.data=bytes.toString('base64');
     return day;
   }
-  return {...current,archive:old.archive.map((day,i)=>compatible(day,current.archive[i])),
-    editions:old.editions.map((day,i)=>compatible(day,current.editions[i]))};
+  return {...current,archive:old.archive.map(compatible),editions:old.editions.map(compatible)};
 }
 module.exports={build,splitPack,legacyCalendar};
 if (require.main===module) {
@@ -112,12 +125,25 @@ if (require.main===module) {
   require('../web/thematic-editions.js');
   const {epochRows:rows,thematicArchive:archive,thematicEditions:editions}=window;
   require('./check-art.cjs')(archive.concat(editions),true);
-  const current={format:1,rows,archive,editions,weekly:require('./weekly.json')};
+  const current={format:1,rows,archive,editions,weekly:require('./build-weekly.cjs')};
+  // Keep the five patch bases for each manifest separate. After a schedule
+  // change a latest.json hash usually has no readers on calendar.json.
+  const index=args.indexOf('--calendar-bases');
+  const calendarBases=index<0 ? args.slice() : args.splice(index).slice(1);
   const dual=previous && fs.existsSync(path.join(previous,'calendar.json'));
   const compatible=dual ? legacyCalendar(current,previous) :
     {...current,editions:require('./holiday-calendar.cjs').previousCalendar(editions)};
   if (!dual) require('./check-art.cjs')(archive.concat(compatible.editions),true);
-  const calendarBases=dual ? [previousSplit(previous,'calendar.json'),...args] : args;
+  if (dual) {
+    const file=previousSplit(previous,'calendar.json');
+    const before=JSON.parse(fs.readFileSync(file));
+    if (before.editions.length>editions.length || before.archive.length!==archive.length ||
+        (before.weekly?.length||0)>current.weekly.length) throw Error('Calendar would lose published dates');
+    const bank=new Set(rows.map(r=>r[4]));
+    if (before.rows.some(r=>!bank.has(r[4]))) throw Error('Missing published bank IDs');
+    // Without explicit history the latest revision is still patchable.
+    if (!calendarBases.some(f=>path.basename(f)===path.basename(file))) calendarBases.unshift(file);
+  }
   build(compatible,dir,Number(v),args,previous);
   build(current,dir,Number(v),calendarBases,previous,'calendar.json');
 }

@@ -1,6 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
 const catalog=require('./illustrations.json');
+const extended=new Map(require('./H2-draft.json').filter(x=>x.questions).map(d=>['day-'+d.date,d]));
 const web=path.resolve(__dirname,'../web');
 const checksum=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
 function inspectSource(a) {
@@ -24,18 +25,20 @@ function artwork(days,verifyOnly=false){
     const record=catalog.interface[name];
     assert.ok(record,'Unverified image '+name);
     if (record.rights==='Project original') {
-      assert.equal(record.source,'v1.2.41:web/'+name);
+      const origin=['christmas.svg','march.svg'].includes(name)?'v1.2.53':'v1.2.41';
+      assert.equal(record.source,origin+':web/'+name);
     } else (record.tiles || [record]).forEach(inspectSource);
     assert.equal(checksum(fs.readFileSync(path.join(web,name))),record.sha256,name);
   }
   for(const [i,day] of days.entries()){
-    const item=catalog.days[day.id];
+    const added=extended.get(day.id);
+    const item=added ? added.visual : catalog.days[day.id];
     assert.ok(item,'Missing image rights for '+day.id);
     inspectSource(item);
     const {source,rights,question,caption}=item;
     assert.ok(caption.trim() && !caption.includes('<'));
     assert.ok(i%2 ? question && day.questions.some(q=>(typeof q==='string'?q:q[0])===question) : question===null,day.id);
-    const bytes=fs.readFileSync(path.join(__dirname,'illustrations',day.id+'.webp'));
+    const bytes=fs.readFileSync(path.join(__dirname,added?'h2-preview':'illustrations',(added?added.date:day.id)+'.webp'));
     assert.equal(checksum(bytes),item.sha256,'Unverified replacement '+day.id);
     assert.equal(bytes.toString('ascii',8,12),'WEBP');
     const visual={source,rights,question,caption,data:bytes.toString('base64')};

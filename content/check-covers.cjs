@@ -22,8 +22,35 @@ const {chromium}=require('playwright');
       await img.decode();
       if(img.width*2!==img.height*3)throw Error('Invalid epoch sheet');
       const epochs=['all','early','classic','postclassic','modern','late'];
-      function check(root,d){
+      const seen=new Set(), festive=new Set();
+      const expected={christmas:'christmas.svg','day-2027-12-25':'christmas.svg',women:'march.svg'};
+      async function check(root,d){
         const art=root.querySelector('.issue-illustration');
+        if(Object.hasOwn(expected,d.id)){
+          const photo=art.querySelector('img');
+          if(!art.classList.contains('holiday-cover') || photo.getAttribute('src')!==expected[d.id])throw Error(d.id);
+          await photo.decode();
+          if(photo.naturalWidth!==960 || photo.naturalHeight!==320 || art.clientHeight<60)throw Error('Missing cover '+d.id);
+          festive.add(d.id);
+          return;
+        }
+        if(newYearIssues.has(d.id)){
+          const photo=art.querySelector('img');
+          if(!art.classList.contains('new-year-cover') || !photo.src.startsWith('data:image/svg+xml;'))throw Error(d.id);
+          await photo.decode();
+          if(!photo.naturalWidth || art.clientHeight<60)throw Error('Missing festive cover '+d.id);
+          return;
+        }
+        if(coverObjects.has(d.id)){
+          const photo=art.querySelector('img');
+          if(!photo || !art.classList.contains('museum-cover') || d.visual.question!==null ||
+             d.visual.rights!=='CC0' || d.visual.source!=='https://www.metmuseum.org/art/collection/search/'+coverObjects.get(d.id) ||
+             photo.src!=='data:image/webp;base64,'+d.visual.data)throw Error('Wrong museum cover: '+d.id);
+          await photo.decode();
+          if(!photo.naturalWidth || art.clientHeight<60)throw Error('Missing cover: '+d.id);
+          seen.add(d.id);
+          return;
+        }
         const i=epochs.indexOf(d.epoch);
         if(i<0||art.dataset.artEpoch!==d.epoch)throw Error(d.id);
         const css=getComputedStyle(art,'::before');
@@ -35,13 +62,15 @@ const {chromium}=require('playwright');
            Math.abs(m.m41/size+i%3+0.5)>0.001||Math.abs(m.m42/size+Math.floor(i/3)+0.5)>0.001)
           throw Error('Wrong cover: '+[d.id,rect.width,rect.height,size,m.m41,m.m42,i]);
       }
-      check(app,challenge());
+      await check(app,challenge());
       for(const d of themedEditions){
         app.innerHTML=`<div class="edition-home">${dailyCard(d)}</div>`;
-        check(app,d);
+        await check(app,d);
         dailySummary({dailyDay:d.day,score:10,hints:0});
-        check(app,d);
+        await check(app,d);
       }
+      if(festive.size!==3)throw Error('Incomplete holiday schedule');
+      if(seen.size!==coverObjects.size)throw Error('Missing museum cover in calendar');
       return themedEditions.length;
     });
     for(const [width,height] of [[320,680],[360,960],[768,1024],[390,844]]){

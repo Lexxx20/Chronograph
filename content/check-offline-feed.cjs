@@ -226,7 +226,7 @@ async function run(browser) {
   files.set('latest.json', bytes({format:1, version:revised.version, sha256:revised.sha256}));
   await check(page, 'Совместимость с манифестом без split', revised, 3, updated, revised.sha256 + '.json');
   const withWeeks=fixture(8,6);
-  const issue=require('./weekly.json');
+  const issue=require('./build-weekly.cjs');
   function setWeeks(pack,weekly) {
     pack.split.weekly=pack.full.weekly=weekly;
     pack.sha256=hash(bytes(pack.full));

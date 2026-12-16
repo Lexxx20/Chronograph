@@ -21,7 +21,7 @@ for(let i=0;i<=57;i++){
   }
 }
 console.log(seen.size,'legacy pairs (1.2.46 migration)');
-const issues=require('./weekly.json');
+const issues=require('./build-weekly.cjs');
 const validate=require('../web/content-feed.js').weekly;
 validate(issues);
 const ctx={window:{}};
@@ -57,3 +57,53 @@ for (const record of review.issues) {
 }
 for (const issue of issues) assert(audited.has(issue.date),issue.date);
 console.log('Reviewed',audited.size);
+
+// Appending H2 must preserve the order, contents and storage keys of H1.
+const original=require('./weekly.json');
+assert.deepEqual(issues.slice(0,original.length),original);
+const extension=issues.slice(original.length);
+assert.equal(extension.length,26);
+for(const [i,issue] of extension.entries()){
+  assert.equal(issue.date,new Date(Date.UTC(2027,6,4+i*7)).toISOString().slice(0,10));
+  assert.equal(issue.kind,i%2?'earlier':'myth');
+}
+const day=date=>Date.parse(date+'T00:00:00Z')/86400000;
+const last=day('2027-12-26');
+const saved=new Map();
+const runtime={
+  window:{weeklyIssues:original,validateWeekly:validate},
+  localStorage:{getItem:key=>saved.get(key)??null},
+  app:{querySelector:selector=>selector==='.weekly'?{}:null},
+  referenceMode:'',dayNumber:()=>last,shortDailyDate:String
+};
+const quiz=vm.runInNewContext(source+'\n;weeklyQuiz',runtime);
+assert.equal(quiz.lastScheduled(),day('2027-06-27'));
+for(const [i,issue] of original.entries()){
+  const week=day(issue.date), complete=i%2===0;
+  const answers=issue.items.slice(0,complete?10:4).map(q=>q.correct);
+  saved.set('chronograph-weekly-v1-'+week,JSON.stringify({
+    week,issue,answers,index:answers.length,first:complete?10:null
+  }));
+}
+quiz.install(issues);
+assert.equal(quiz.lastScheduled(),last);
+for(const [i,issue] of original.entries()){
+  const week=day(issue.date);
+  quiz.show(week);
+  const html=runtime.app.innerHTML;
+  assert(html.includes(i%2?'Верно · 4':'10 / 10'),issue.date);
+  const question=issue.items[i%2?4:0];
+  assert(html.includes(question.claim??question.options[question.correct].title),issue.date);
+}
+for(const issue of extension){
+  const week=day(issue.date);
+  assert(!quiz.available(week,week-1));
+  assert(quiz.available(week,week));
+  assert.equal(quiz.weekOf(week+6),week);
+  assert.doesNotMatch(quiz.card(week),/Повтор/);
+  quiz.show(week);
+  const first=issue.items[0];
+  assert(runtime.app.innerHTML.includes(first.claim??first.options[0].title),issue.date);
+}
+assert(!quiz.available(last+7,last+7));
+console.log('Restored',saved.size,'previous rounds, checked',extension.length,'new Sundays');

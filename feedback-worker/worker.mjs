@@ -4,6 +4,9 @@ const origins = new Set([
 ]);
 const limits = [{seconds:600,count:3},{seconds:3600,count:35}];
 const submissions = new Map();
+// This random key lives only in the current Worker isolate. Never persist it.
+let rateKey;
+const deliveryTimeoutMs = 8000;
 
 function respond(status, body, origin) {
   const headers = {'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','Vary':'Origin'};
@@ -18,23 +21,26 @@ function respond(status, body, origin) {
 async function readJson(request) {
   const reader = request.body?.getReader();
   if (!reader) return null;
-  let length = 0;
-  let raw = '';
-  const decoder = new TextDecoder();
-  while (true) {
-    const {value,done} = await reader.read();
-    if (done) break;
-    length += value.byteLength;
-    if (length > 4096) {
-      await reader.cancel();
-      return null;
-    }
-    raw += decoder.decode(value,{stream:true});
-  }
   try {
+    let length = 0;
+    let raw = '';
+    const decoder = new TextDecoder('utf-8', {fatal:true});
+    while (true) {
+      const {value,done} = await reader.read();
+      if (done) break;
+      length += value.byteLength;
+      if (length > 4096) {
+        await reader.cancel();
+        return null;
+      }
+      raw += decoder.decode(value,{stream:true});
+    }
     return JSON.parse(raw + decoder.decode());
   } catch {
+    // Includes interrupted bodies, malformed UTF-8 and invalid JSON.
     return null;
+  } finally {
+    reader.releaseLock();
   }
 }
 
@@ -45,13 +51,21 @@ function clean(value,max) {
 async function reserve(request) {
   const ip = request.headers.get('CF-Connecting-IP');
   const now = Math.floor(Date.now()/1000);
-  const bytes = ip ? await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ip)) : null;
-  const device = bytes ? Array.from(new Uint8Array(bytes), x => x.toString(16).padStart(2,'0')).join('') : null;
+  let addressKey;
+  if (ip) {
+    const key = rateKey || await crypto.subtle.generateKey(
+      {name:'HMAC',hash:'SHA-256',length:256},false,['sign']
+    );
+    // Concurrent first requests must use the same winner.
+    rateKey ||= key;
+    const bytes = await crypto.subtle.sign('HMAC',rateKey,new TextEncoder().encode(ip));
+    addressKey = Array.from(new Uint8Array(bytes), x => x.toString(16).padStart(2,'0')).join('');
+  }
   for (const [key,bucket] of submissions) {
     if (bucket.ends <= now) submissions.delete(key);
   }
   const buckets = limits.flatMap((rule,index) => {
-    const key = index ? 'shared' : device;
+    const key = index ? 'shared' : addressKey;
     return key ? [{key,rule,entry:submissions.get(key) || {used:0,ends:now+rule.seconds}}] : [];
   });
   if (buckets.some(({rule,entry}) => entry.used >= rule.count)) return false;
@@ -84,10 +98,15 @@ export default {
     if (!/^\d{5,16}:[\w-]{25,80}$/.test(token || '') || !/^-?\d{1,20}$/.test(chat || '')) {
       return respond(503,{error:'unavailable'},origin);
     }
+    let timer;
     try {
       if (!await reserve(request)) return respond(429,{error:'rate_limited'},origin);
+      const controller = new AbortController();
+      // Keep the timeout active while decoding the reply. Never resend on timeout.
+      timer = setTimeout(()=>controller.abort(),deliveryTimeoutMs);
       const message = await fetch('https://api.telegram.org/bot'+token+'/sendMessage',{
         method:'POST',
+        signal:controller.signal,
         redirect:'manual',
         headers:{'Content-Type':'application/json'},
         body:JSON.stringify({
@@ -98,10 +117,13 @@ export default {
       });
       if (!message.ok) return respond(502,{error:'telegram_rejected',status:message.status},origin);
       const result = await message.json();
-      if (!result.ok || !Number.isInteger(result.result?.message_id)) return respond(502,{error:'delivery_failed'},origin);
-      return respond(201,{number:result.result.message_id},origin);
+      const id = result?.result?.message_id;
+      if (result?.ok !== true || !Number.isSafeInteger(id) || id <= 0) return respond(502,{error:'delivery_failed'},origin);
+      return respond(201,{number:id},origin);
     } catch {
       return respond(502,{error:'delivery_failed'},origin);
+    } finally {
+      if (timer !== undefined) clearTimeout(timer);
     }
   }
 };
