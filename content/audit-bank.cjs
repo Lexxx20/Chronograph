@@ -86,7 +86,7 @@ for(const [i,d] of daily.entries()){
   }
   const fact={group:'Факт',...info,position:'Ф',id:d.id,question:d.fact,source:d.source,
     flags:{},illustrated:!d.visual.question};
-  if([...d.fact].length>450)mark(fact,'Факт длиннее 450 знаков');
+  if([...d.fact].length>550)mark(fact,'Факт длиннее 550 знаков');
   if(!fact.source)mark(fact,'Нет ссылки');
   else if(new URL(fact.source).hostname.endsWith('.wikipedia.org'))mark(fact,'Википедия');
   output.push(fact);
