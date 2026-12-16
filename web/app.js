@@ -701,8 +701,8 @@ const dailyDate = (day,options)=>new Date(day*dayMs).toLocaleDateString('ru-RU',
 const shortDailyDate = day=>dailyDate(day,{day:'numeric',month:'long'});
 const dailyScope = daily=>daily.epoch==='all'?daily.region:[epochNames[daily.epoch],daily.region].join(' · ');
 const monthOf = day=>new Date(day*dayMs).toISOString().slice(0,7);
-const editionArt = daily=>daily.art==='hero' ? 'hero.jpg' :
-  ({all:'hero.jpg',early:'discoveries.jpg',classic:'state.jpg',postclassic:'culture.jpg',modern:'all.jpg',late:'war.jpg'})[daily.epoch];
+const epochArt = (epoch, extraClass='') =>
+  `<span class="epoch-art${extraClass}" data-art-epoch="${Object.hasOwn(epochNames,epoch) ? epoch : 'all'}" aria-hidden="true"></span>`;
 const artViewer=document.querySelector('#art-viewer');
 const enlarged=artViewer.querySelector('img');
 artViewer.querySelector('button').addEventListener('click',()=>artViewer.close());
@@ -735,7 +735,7 @@ function dailyCard(daily) {
       <h2 id="daily-title">${daily.title}</h2>
       ${daily.subtitle ? `<p class="issue-subtitle">${daily.subtitle}</p>` : ''}
       <p class="meta">${dailyScope(daily)}</p>
-      <img class="issue-illustration" src="${editionArt(daily)}" alt="">
+      ${epochArt(daily.epoch,' issue-illustration')}
       <button class="primary issue-action" data-play-day="${daily.day}">${completed?'Пройти ещё раз':'Играть'}<span aria-hidden="true">→</span></button>
       ${completed ? `<a class="source" href="#daily-review-${daily.day}">Открыть результат</a>` : ''}
     </div>
@@ -1267,7 +1267,7 @@ function showArchive() {
 function showSetup() {
   const cards = settings.epoch ? `<fieldset><legend>Эпоха</legend><div class="epoch-options">${Object.entries(epochNames).map(([key,label])=>
     `<button type="button" class="epoch-option" data-epoch="${key}" aria-pressed="${settings.epoch===key}">
-    <span class="epoch-art" aria-hidden="true"></span><strong>${label}</strong>
+    ${epochArt(key)}<strong>${label}</strong>
     ${epochDates[key] ? '<small>'+epochDates[key]+'</small>' : ''}</button>`).join('')}</div></fieldset>` : '';
   app.innerHTML = `${modeTabs('setup')}
   <div class="layout"><section class="panel"><h2>Свободный выбор</h2>
@@ -1449,7 +1449,7 @@ function dailySummary(r) {
   app.innerHTML = `<div class="quiz daily-summary edition-summary">
     <a class="daily-back" href="#archive" data-archive-day="${daily.day}">‹ К архиву</a>
     <section class="panel score-card">
-      <img class="issue-illustration" src="${editionArt(daily)}" alt="">
+      ${epochArt(daily.epoch,' issue-illustration')}
       <div class="issue-body">
         <p class="issue-kicker">Результат · ${shortDailyDate(daily.day)}</p>
         <h1>${daily.title}</h1>
