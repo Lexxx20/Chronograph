@@ -546,6 +546,7 @@ try {savedTheme=localStorage.getItem('chronograph-theme');} catch {}
 function applyTheme() {
   const dark=savedTheme ? savedTheme==='dark' : systemTheme.matches;
   document.documentElement.dataset.theme=dark?'dark':'light';
+  window.chronographUI?.theme();
   document.querySelector('meta[name="theme-color"]').content=dark?'#16211e':'#f6f3eb';
   const themeButton=app.querySelector('[data-action=theme]');
   if (themeButton) themeButton.textContent=dark?'Светлая тема':'Тёмная тема';
@@ -1589,9 +1590,11 @@ function dailySummary(r) {
       <div class="issue-body">
         <p class="issue-kicker">Результат · ${shortDailyDate(daily.day)}</p>
         <h1>${daily.title}</h1>
-        <div class="daily-result"><strong>${r.score} / 10</strong><span>верных ответов</span></div>
+        <div class="daily-result"><strong>${r.score} / 10</strong><span>верных ответов</span>
+          <span class="score-track" aria-hidden="true">${Array.from({length:10},(_,i)=>`<i class="${i<r.score?'correct':''}"></i>`).join('')}</span>
+        </div>
         ${r.gain ? `<p class="meta">+${r.gain} опыта</p>` : ''}
-        <dl class="score-stats"><div><dt>Ошибок</dt><dd>${10-r.score}</dd></div><div><dt>Подсказок</dt><dd>${r.hints}</dd></div></dl>
+        ${resultStats(r.score,r.hints ?? 0)}
       </div>
     </section>
     <section class="panel issue-fact" aria-labelledby="fact-title">
@@ -1749,6 +1752,7 @@ function render() {
   if (page === 'archive' && renderedPage && !['archive','round','result'].includes(renderedPage) && !renderedPage.startsWith('weekly-') && !renderedPage.startsWith('daily-review-')) {
     archiveReturnPage = renderedPage;
   }
+  if (!session && page!=='round' && !page.startsWith('weekly')) window.chronographUI?.begin(dayNumber());
   renderedPage = page;
   document.documentElement.dataset.screen = page==='round' && session ? 'round' : '';
   document.documentElement.dataset.page = page || 'home';
@@ -1777,6 +1781,7 @@ function render() {
   else if (page === 'settings') showSettings();
   else if (page === 'help') showHelp();
   else home();
+  window.chronographUI?.finish(app);
   window.scrollTo(0,0);
   if (focusCalendar && page==='archive') {
     focusCalendar=false;
@@ -2056,10 +2061,20 @@ if(window.quizArt){
 window.setInterval(refreshDailyTheme,1000);
 document.addEventListener('visibilitychange', () => {
   refreshDailyTheme();
-  if (!document.hidden) {checkUpdateOnEntry(); if (autoFeed) checkFeed();}
+  if (!document.hidden) {checkUpdateOnEntry(); if (autoFeed) synchronize();}
 });
 render();
 checkUpdateOnEntry();
 
+function synchronize(){
+  checkFeed();
+  window.chronographUI?.sync('https://raw.githubusercontent.com/'+feedRepository+'/quiz-content/v1/ui.json');
+}
+window.chronographUI?.ready.then(()=>{
+  if(!session && !renderedPage.startsWith('weekly')){
+    window.chronographUI.begin(dayNumber());
+    window.chronographUI.finish(app);
+  }
+});
 const autoFeed=isAndroidApp || location.hostname.endsWith('.github.io');
-if (autoFeed) checkFeed();
+if (autoFeed) synchronize();

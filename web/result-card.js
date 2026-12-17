@@ -1,66 +1,78 @@
 'use strict';
 
-function resultCard({title,date,score,hints}) {
-  const canvas = document.createElement('canvas');
-  canvas.width = 1080;
-  const ctx = canvas.getContext('2d');
-  const titleFont = 'bold 53px Georgia, serif';
-  ctx.font = titleFont;
-  const lines = [];
-  let line = '';
-  for (const word of title.split(/\s+/)) {
-    const next = line ? line + ' ' + word : word;
-    if (line && ctx.measureText(next).width > 925) {
-      lines.push(line);
-      line = word;
-    } else line = next;
+const resultIcons = [
+  'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M9 9l6 6m0-6-6 6',
+  'M9 16c0-3-4-3-4-8a7 7 0 0 1 14 0c0 5-4 5-4 8H9z M9 19h6m-5 3h4'
+];
+
+function resultStats(score,hints) {
+  return '<dl class="score-stats">'+['Ошибок','Подсказок'].map((label,i)=>
+    `<div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${resultIcons[i]}"/></svg>${label}</dt><dd>${i?hints:10-score}</dd></div>`
+  ).join('')+'</dl>';
+}
+
+function resultCard({title,date,score,hints=0}) {
+  const canvas=document.createElement('canvas');
+  canvas.width=1080;
+  const ctx=canvas.getContext('2d');
+  // Resolve the current theme on export, even if the result was opened earlier.
+  const css=getComputedStyle(document.documentElement);
+  const color=name=>css.getPropertyValue('--'+name).trim();
+  const titleFont=document.documentElement.dataset.heading==='sans'?'bold 53px system-ui,sans-serif':'bold 53px Georgia, serif';
+  ctx.font=titleFont;
+  const lines=[];
+  let line='';
+  for(const word of title.split(/\s+/)){
+    const next=line?line+' '+word:word;
+    if(line && ctx.measureText(next).width>936){lines.push(line);line=word;}
+    else line=next;
   }
   lines.push(line);
-  const top = 255 + (lines.length-1)*60;
-  canvas.height = top+300;
-  ctx.fillStyle = '#172824';
-  ctx.fillRect(0,0,canvas.width,canvas.height);
-  ctx.strokeStyle = '#506c61';
-  ctx.lineWidth = 2;
-  ctx.strokeRect(32,32,1016,canvas.height-64);
-
-  ctx.fillStyle = '#aed9c3';
-  ctx.font = '32px Georgia, serif';
-  ctx.fillText('◈',68,96);
-  ctx.fillStyle = '#faf1dd';
-  ctx.font = 'bold 36px Georgia, serif';
-  ctx.fillText('Хронограф',108,96);
-  ctx.font = '25px system-ui, sans-serif';
-  ctx.textAlign = 'right';
-  ctx.fillStyle = '#d7bd93';
-  ctx.fillText(date,1006,94);
-  ctx.textAlign = 'left';
-
-  ctx.strokeStyle = '#506c61';
-  ctx.beginPath();
-  ctx.moveTo(70,124);
-  ctx.lineTo(1008,124);
-  ctx.stroke();
-  ctx.fillStyle = '#faf1dd';
-  ctx.font = titleFont;
-  lines.forEach((text,index)=>ctx.fillText(text,70,195+index*60));
-
-  for (let index=0; index<10; index++) {
-    ctx.fillStyle = index < score ? '#aed9c3' : '#39554b';
-    ctx.fillRect(72+index*95,top,82,12);
+  const top=247+(lines.length-1)*63;
+  canvas.height=top+383;
+  function text(value,x,y,font,tone,align='left',width=936){
+    ctx.font=font;
+    ctx.fillStyle=color(tone);
+    ctx.textAlign=align;
+    ctx.fillText(value,x,y,width);
   }
-  ctx.fillStyle = '#faf1dd';
-  ctx.font = 'bold 116px Georgia, serif';
-  ctx.fillText(String(score),67,top+145);
-  const scoreWidth = ctx.measureText(String(score)).width;
-  ctx.font = '40px Georgia, serif';
-  ctx.fillText('/ 10',85+scoreWidth,top+137);
-  ctx.fillStyle = '#aed9c3';
-  ctx.font = '27px system-ui, sans-serif';
-  ctx.fillText('верных ответов',74,top+200);
-  ctx.textAlign = 'right';
-  ctx.fillText('Ошибок  '+(10-score),1006,top+112);
-  ctx.fillText('Подсказок  '+hints,1006,top+160);
+  function box(x,y,w,h,r,tone){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);
+    ctx.arcTo(x+w,y,x+w,y+h,r);
+    ctx.arcTo(x+w,y+h,x,y+h,r);
+    ctx.arcTo(x,y+h,x,y,r);
+    ctx.arcTo(x,y,x+w,y,r);
+    ctx.fillStyle=color(tone);
+    ctx.fill();
+  }
+  ctx.fillStyle=color('paper');
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.strokeStyle=color('result-rule');
+  ctx.lineWidth=2;
+  ctx.strokeRect(30,30,1020,canvas.height-60);
+  ctx.beginPath();ctx.moveTo(72,124);ctx.lineTo(1008,124);ctx.stroke();
+  text('◈',70,96,'40px Georgia,serif','green');
+  text('Хронограф',116,96,'bold 38px Georgia,serif','ink');
+  text(date,1008,94,'600 27px system-ui,sans-serif','muted','right',530);
+  lines.forEach((value,i)=>text(value,72,194+i*63,titleFont,'ink'));
+  box(72,top,936,186,22,'result-bg');
+  text(score+' / 10',110,top+109,'bold 84px system-ui,sans-serif','result-ink','left',360);
+  text('верных ответов',970,top+104,'600 38px system-ui,sans-serif','result-ink','right');
+  if(document.documentElement.dataset.score==='continuous'){
+    box(110,top+137,860,14,4,'result-track');
+    if(score)box(110,top+137,86*score,14,4,'result-fill');
+  }else for(let i=0;i<10;i++)box(110+87*i,top+137,77,14,4,i<score?'result-fill':'result-track');
+  ['Ошибок','Подсказок'].forEach((label,i)=>{
+    const x=72+478*i, y=top+206, tone=i?'hint':'error';
+    box(x,y,458,105,18,tone+'-bg');
+    ctx.save();ctx.translate(x+28,y+32);ctx.scale(1.7,1.7);
+    ctx.strokeStyle=color(tone+'-ink');
+    ctx.lineWidth=2;ctx.lineJoin='round';ctx.lineCap='round';
+    ctx.stroke(new Path2D(resultIcons[i]));ctx.restore();
+    text(label,x+84,y+65,'600 33px system-ui,sans-serif',tone+'-ink');
+    text(i?hints:10-score,x+428,y+71,'bold 51px system-ui,sans-serif',tone+'-ink','right');
+  });
   return canvas;
 }
 

@@ -1,12 +1,61 @@
 name: Обновить вопросы без APK
 on:
   workflow_dispatch:
+    inputs:
+      ui_only:
+        description: Обновить только оформление
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency: quiz-content
 jobs:
+  verify-ui:
+    permissions:
+      contents: read
+    if: github.ref == 'refs/heads/main' && inputs.ui_only
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/test-ui" --ignore-scripts --no-save playwright@1.56.1
+          export NODE_PATH="$RUNNER_TEMP/test-ui/node_modules"
+          "$RUNNER_TEMP/test-ui/node_modules/.bin/playwright" install chromium
+          node content/check-ui.cjs
+  ui:
+    needs: verify-ui
+    if: github.ref == 'refs/heads/main' && inputs.ui_only
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          set -euo pipefail
+          ref=refs/heads/quiz-content
+          git fetch --depth=1 origin "$ref"
+          base=$(git rev-parse FETCH_HEAD)
+          if git cat-file -e "$base:v1/ui.json"; then
+            git show "$base:v1/ui.json" > "$RUNNER_TEMP/old-ui.json"
+          fi
+          node scripts/ui-config.cjs verify content/ui.json "$RUNNER_TEMP/old-ui.json"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/ui-index"
+          git read-tree "$base"
+          git update-index --add --cacheinfo "100644,$(git hash-object -w content/ui.json),v1/ui.json"
+          git diff --cached --quiet "$base" && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          commit=$(git commit-tree "$(git write-tree)" -p "$base" -m "Оформление из $GITHUB_SHA")
+          git push origin "$commit:$ref"
   publish:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && !inputs.ui_only
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -59,6 +108,9 @@ jobs:
             done
           fi
           node content/build-feed.cjs "$RUNNER_TEMP/feed/v1" "$GITHUB_RUN_ID" "${legacy[@]}" "${bases[@]}" --calendar-bases "${calendar_bases[@]}"
+          if [[ -f "$RUNNER_TEMP/legacy/ui.json" ]]; then
+            cp "$RUNNER_TEMP/legacy/ui.json" "$RUNNER_TEMP/feed/v1/ui.json"
+          fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           export GIT_INDEX_FILE="$RUNNER_TEMP/content-index"

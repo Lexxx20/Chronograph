@@ -201,9 +201,21 @@ button.calendar-date[aria-current=date]{font-weight:800}
 .daily-summary .daily-back{color:var(--green);display:inline-flex;align-items:center;min-height:44px;margin-bottom:8px}
 .daily-summary .panel{margin-top:12px}
 .daily-summary .panel p{margin:8px 0}
-.daily-result{display:flex;align-items:center;gap:12px;margin-top:12px;padding:8px 13px;border-radius:10px;background:#e8efe7}
-[data-theme=dark] .daily-result{background:#283f34;color:var(--green)}
-.daily-result strong{font-size:1.65rem;font-variant-numeric:tabular-nums}
+/* The on-screen result and the PNG share the same palette. */
+:root{
+  --result-bg:#105440;--result-ink:#fffdf3;--result-fill:#94efbb;--result-track:#417664;--result-rule:#9eaf9d;
+  --error-bg:#f9e7dd;--error-ink:#8e371e;--hint-bg:#f9efce;--hint-ink:#764d08;
+}
+:root[data-theme=dark]{
+  --result-bg:#a5e5c1;--result-ink:#103d32;--result-fill:#10533e;--result-track:#77b194;--result-rule:#638475;
+  --error-bg:#483029;--error-ink:#ffb69a;--hint-bg:#403620;--hint-ink:#ffdc89;
+}
+.daily-result{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;margin-top:12px;padding:12px 14px;border-radius:11px;background:var(--result-bg);color:var(--result-ink);font:600 .94rem/1.2 system-ui,sans-serif}
+.daily-result strong{font-size:clamp(1.55rem,7.3vw,2rem);font-weight:750;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.daily-result .score-track{flex:0 0 100%;display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:4px}
+.score-track i{height:5px;border-radius:2px;background:var(--result-track)}
+.score-track i.correct{background:var(--result-fill)}
+.daily-summary .daily-result+.meta{font-weight:700;color:var(--green);font-size:.9rem}
 .daily-back-calendar{width:100%;min-height:44px;margin-top:12px}
 .daily-summary details summary{cursor:pointer;font-weight:700}
 :root[data-page]:not([data-page=settings]) body>footer{display:none}
@@ -275,10 +287,14 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .edition-summary .issue-fact p{margin-bottom:0}
 .edition-summary .issue-fact .source{display:inline-block;margin-top:8px}
 .edition-summary .issue-links{margin-top:12px}
-.score-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0 0}
-.score-stats div,.journal-progress .stats>div{border:1px solid var(--line);border-radius:8px;padding:8px 11px;background:var(--cream)}
-.score-stats dt{color:var(--muted);font-size:.81rem}
-.score-stats dd{margin:0;font-size:1.1rem;font-weight:750}
+.score-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:9px 0 0;font-family:system-ui,sans-serif}
+.score-stats div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 6px;padding:9px clamp(8px,2.7vw,15px);border-radius:9px;background:var(--error-bg);color:var(--error-ink)}
+.score-stats div+div{background:var(--hint-bg);color:var(--hint-ink)}
+.score-stats dt{display:flex;align-items:center;gap:5px;font-size:.86rem;font-weight:650}
+.score-stats svg{width:1.28em;height:1.28em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.score-stats dd{margin:0;font:750 1.32rem/1.25 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+@media(max-width:355px){.score-stats svg{display:none}.daily-result{font-size:.83rem;padding-inline:10px;column-gap:5px}.score-stats dt{font-size:.8rem}}
+.journal-progress .stats>div{border:1px solid var(--line);border-radius:8px;padding:8px 11px;background:var(--cream)}
 .journal-progress .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 .journal-progress .awards{grid-template-columns:repeat(2,minmax(0,1fr))}
 .journal-progress .award:not(.locked){border-color:var(--green)}
@@ -375,8 +391,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .double-legend{display:flex;align-items:center;gap:7px;color:var(--accent);margin:10px 0 0}
 .daily-calendar .week-card{margin-top:12px;padding:14px}
 .journal-bar{flex-wrap:nowrap}
-.journal-bar a,.journal-menu summary{-webkit-tap-highlight-color:transparent}
-.brand{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.brand{user-select:none;-webkit-user-select:none}
 .journal-bar .streak{display:inline-flex;align-items:center;gap:4px}
 .profile-link{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:8px;color:var(--ink)}
 .profile-link.active{background:var(--green);color:var(--paper)}
@@ -426,3 +441,20 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 #profile-transfer .actions,.transfer .actions {display:flex;flex-wrap:wrap;gap:8px}
 #profile-transfer button,.transfer button {flex:1 1 144px;min-height:44px}
 #transfer-status:empty {display:none}
+
+/* Android WebView applies its own highlight even to nested links and SVGs. */
+*,*::before,*::after{-webkit-tap-highlight-color:transparent}
+:root{accent-color:var(--green)}
+:where(button,summary,[role=button],a){-webkit-user-select:none;user-select:none}
+:is(button:enabled,summary,[role=button],a):active{opacity:.79}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+::selection{background:var(--green);color:var(--paper)}
+
+/* Only bundled variants can be selected by the signed UI profile. */
+:root[data-score=continuous] .daily-result .score-track{gap:0;overflow:hidden;border-radius:4px}
+:root[data-score=continuous] .score-track i{border-radius:0}
+:root[data-density=compact] :is(.issue-body,.journal-progress>.panel,.issue-fact){padding:12px}
+:root[data-density=compact] .issue-intro h1{font-size:clamp(1.7rem,7vw,2.7rem)}
+:root[data-heading=sans] :is(h1,h2,h3){font-family:system-ui,sans-serif}
+:root[data-corners=soft] :is(.panel,.daily-result,.score-stats div){border-radius:6px}
+:is(#intro-title,.edition-archive h1,#fact-title,.help h1){overflow-wrap:anywhere}

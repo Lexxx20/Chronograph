@@ -99,7 +99,7 @@ public final class MainActivity extends Activity {
                     return null;
                 }
                 if ("GET".equals(method) && uri.toString().startsWith(CONTENT_ROOT)
-                        && uri.toString().substring(CONTENT_ROOT.length()).matches("(?:latest|calendar)[.]json|[a-f0-9]{64}[.](?:json|webp)")) {
+                        && uri.toString().substring(CONTENT_ROOT.length()).matches("(?:latest|calendar|ui)[.]json|[a-f0-9]{64}[.](?:json|webp)")) {
                     return null;
                 }
                 if (FEEDBACK.equals(uri.toString()) && ("POST".equals(method) || "OPTIONS".equals(method))) {
