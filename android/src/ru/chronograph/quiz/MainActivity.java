@@ -99,7 +99,7 @@ public final class MainActivity extends Activity {
                     return null;
                 }
                 if ("GET".equals(method) && uri.toString().startsWith(CONTENT_ROOT)
-                        && uri.toString().substring(CONTENT_ROOT.length()).matches("latest[.]json|[a-f0-9]{64}[.](?:json|webp)")) {
+                        && uri.toString().substring(CONTENT_ROOT.length()).matches("(?:latest|calendar)[.]json|[a-f0-9]{64}[.](?:json|webp)")) {
                     return null;
                 }
                 if (FEEDBACK.equals(uri.toString()) && ("POST".equals(method) || "OPTIONS".equals(method))) {
@@ -165,8 +165,8 @@ public final class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public void installRelease(String tag) {
-            runOnUiThread(() -> updater.download(tag));
+        public void installRelease(String tag, long size) {
+            runOnUiThread(() -> updater.download(tag, size));
         }
 
         @JavascriptInterface
@@ -270,6 +270,7 @@ public final class MainActivity extends Activity {
         if (name.endsWith(".js")) return "application/javascript";
         if (name.endsWith(".css")) return "text/css";
         if (name.endsWith(".jpg")) return "image/jpeg";
+        if (name.endsWith(".svg")) return "image/svg+xml";
         if (name.endsWith(".png")) return "image/png";
         return "application/manifest+json";
     }

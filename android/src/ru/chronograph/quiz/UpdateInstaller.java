@@ -33,7 +33,6 @@ public final class UpdateInstaller {
     private static final String CONTENT_TYPE = "application/vnd.android.package-archive";
     private static final Set<String> DOWNLOAD_HOSTS = new HashSet<>(Arrays.asList(
             "github.com", "release-assets.githubusercontent.com", "objects.githubusercontent.com"));
-    private static final long MAX_BYTES = 16L * 1024 * 1024;
     private final Activity activity;
     private final String releaseDownloads;
     private final Status status;
@@ -49,9 +48,9 @@ public final class UpdateInstaller {
         this.status = status;
     }
 
-    void download(String tag) {
+    void download(String tag, long expected) {
         if (downloading) return;
-        if (tag == null || !tag.matches("v[0-9]+\\.[0-9]+\\.[0-9]+")) {
+        if (expected <= 0 || tag == null || !tag.matches("v[0-9]+\\.[0-9]+\\.[0-9]+")) {
             status.show("Не удалось определить версию обновления. Откройте страницу выпуска.", false);
             return;
         }
@@ -60,7 +59,14 @@ public final class UpdateInstaller {
             File partial = new File(activity.getCacheDir(), "chronograph-update-pending.apk");
             File apk = new File(activity.getCacheDir(), APK_NAME);
             try {
-                fetchApk(partial, releaseDownloads + tag + "/chronograph.apk");
+                if (partial.getParentFile().getUsableSpace() < expected) {
+                    activity.runOnUiThread(() -> {
+                        downloading = false;
+                        status.show("Для обновления не хватает места на устройстве.", true);
+                    });
+                    return;
+                }
+                fetchApk(partial, releaseDownloads + tag + "/chronograph.apk", expected);
                 verifyApk(partial, tag.substring(1));
                 if (apk.exists() && !apk.delete()) throw new IOException("Cannot replace update");
                 if (!partial.renameTo(apk)) throw new IOException("Cannot save update");
@@ -78,7 +84,7 @@ public final class UpdateInstaller {
         }, "chronograph-update").start();
     }
 
-    private void fetchApk(File target, String url) throws IOException {
+    private void fetchApk(File target, String url, long expected) throws IOException {
         URL next = new URL(url);
         for (int attempt = 0; attempt < 5; attempt++) {
             if (!"https".equals(next.getProtocol()) || !DOWNLOAD_HOSTS.contains(next.getHost())
@@ -99,14 +105,7 @@ public final class UpdateInstaller {
                 }
                 if (code != 200) throw new IOException("Download failed");
                 try (InputStream input = connection.getInputStream(); FileOutputStream output = new FileOutputStream(target)) {
-                    byte[] buffer = new byte[16384];
-                    long total = 0;
-                    int count;
-                    while ((count = input.read(buffer)) != -1) {
-                        total += count;
-                        if (total > MAX_BYTES) throw new IOException("APK is too large");
-                        output.write(buffer, 0, count);
-                    }
+                    UpdateStream.copy(input, output, expected);
                 }
                 return;
             } finally {

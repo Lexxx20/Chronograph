@@ -57,7 +57,7 @@
       requireValid(v && text(v.caption) && typeof v.source==='string' &&
         ((v.rights==='CC0' && /^https:\/\/www\.metmuseum\.org\/art\/collection\/search\/[0-9]+$/.test(v.source)) ||
          (v.rights==='Public Domain' && v.source==='https://www.naturalearthdata.com/about/terms-of-use/')));
-      requireValid((split ? validHash(v.data) : typeof v.data==='string' && v.data.length<700000 && /^UklGR[A-Za-z0-9+/]+={0,2}$/.test(v.data) &&
+      requireValid((split && !(localSlots?.has(i) && !validHash(v.data)) ? validHash(v.data) : typeof v.data==='string' && v.data.length<700000 && /^UklGR[A-Za-z0-9+/]+={0,2}$/.test(v.data) &&
         v.data.slice(11,16)==='XRUJQ') && (i%2 ? text(v.question) &&
           e.questions.some(q=>(typeof q==='string'?q:q[0])===v.question) : v.question===null));
       requireValid([e.id,e.title,e.epoch,e.region,e.fact].every(text) && link(e.source) &&
@@ -107,7 +107,7 @@
     requireValid(result.byteLength<=maxBytes);
     return result.buffer;
   }
-  async function storage(value,images) {
+  async function storage(value,images,rolling) {
     const db=await new Promise((resolve,reject)=>{
       const req=indexedDB.open('chronograph-content',1);
       req.onupgradeneeded=()=>req.result.createObjectStore('packs');
@@ -129,7 +129,7 @@
             for (const [id,asset] of images)
               if (!asset.stored) store.put(asset.bytes,id);
           };
-        } else if (images) {
+        } else if (images && !rolling) {
           const cursor=store.openCursor();
           cursor.onsuccess=()=>{
             const entry=cursor.result;
@@ -193,6 +193,7 @@
   // modifying the arrays used by the current round.
   async function separate(pack,images) {
     const convert=async day=>{
+      if(validHash(day.visual.data))return day;
       const bytes=Uint8Array.from(atob(day.visual.data),c=>c.charCodeAt(0)).buffer;
       const id=await hash(bytes);
       if (!images.has(id)) images.set(id,{bytes});
@@ -232,12 +233,63 @@
     for (const day of days) day.visual.data=encodeImage(images.get(day.visual.data).bytes);
     return validate(pack);
   }
+  // Read only the requested picture, including pictures saved by previous clients.
+  function onePicture(id,bytes) {
+    return new Promise((resolve,reject)=>{
+      const req=indexedDB.open('chronograph-content',1);
+      req.onupgradeneeded=()=>req.result.createObjectStore('packs');
+      req.onerror=req.onblocked=()=>reject(Error('Storage unavailable'));
+      req.onsuccess=()=>{
+        const db=req.result;
+        const tx=db.transaction('packs',bytes?'readwrite':'readonly');
+        const store=tx.objectStore('packs');
+        const op=bytes?store.put(bytes,id):store.get(id);
+        tx.oncomplete=()=>resolve(op.result);
+        tx.onabort=()=>reject(Error('Storage error'));
+        db.close();
+      };
+    });
+  }
+  function rollingArtwork(root) {
+    const loading=new Map(), ready=new Map();
+    const local=id=>window.monthArt[id] || ready.get(id);
+    async function read(id) {
+      let bytes=await onePicture(id).catch(()=>null);
+      if(!(bytes instanceof ArrayBuffer) || bytes.byteLength>imageLimit || await hash(bytes)!==id){
+        bytes=await download(root+id+'.webp',imageLimit);
+        requireValid(await hash(bytes)===id);
+        await onePicture(id,bytes).catch(()=>{});
+      }
+      const data=encodeImage(bytes);
+      ready.set(id,data);
+      if(ready.size>36)ready.delete(ready.keys().next().value);
+      return data;
+    }
+    function load(id){
+      if(!validHash(id)) return Promise.reject(Error('Invalid artwork'));
+      if(local(id))return Promise.resolve(local(id));
+      if(!loading.has(id)) loading.set(id,read(id).finally(()=>loading.delete(id)));
+      return loading.get(id);
+    }
+    let generation=0;
+    async function warm(days){
+      const token=++generation;
+      for(const day of days.slice(0,30)){
+        if(token!==generation || navigator.onLine===false)break;
+        const id=day?.visual?.data;
+        if(validHash(id))await load(id).catch(()=>{});
+      }
+    }
+    return {load,warm,local};
+  }
   window.validateWeekly=weekly;
   window.createQuizFeed=(root,prepare,status,manifestName='latest.json')=>{
+    const rolling=!!window.monthArt;
+    if(rolling)window.quizArt=rollingArtwork(root);
     let version=0,busy=false,lastCheck=0;
     async function update(m,split) {
       const images=new Map();
-      const saved=version ? await storage(undefined,images) : null;
+      const saved=version ? await storage(undefined,images,rolling) : null;
       let base=saved;
       if (!saved || split!==!!saved.split) {
         const source=saved && !saved.split ? await verified(saved) : bundled();
@@ -260,7 +312,12 @@
       }
       if (!cached.bytes) cached.bytes=await download(root+m.sha256+'.json',maxBytes);
       data=data || await verified(cached);
-      if (split) await hydrate(data,images,root);
+      if (split && rolling) {
+        for(const day of data.archive.concat(data.editions)){
+          const id=day.visual.data;
+          if(!images.has(id))images.set(id,{stored:true});
+        }
+      } else if (split) await hydrate(data,images,root);
       else images.clear();
       const pins=[];
       const install=prepare(data,false,pins);
@@ -268,14 +325,18 @@
         cached.pins=new TextEncoder().encode(JSON.stringify(pins)).buffer;
         cached.pinHash=await hash(cached.pins);
       }
+      if(rolling)for(const [,day] of pins){
+        const id=day.visual.data;
+        if(validHash(id)&&!images.has(id))images.set(id,{stored:true});
+      }
       return {cached,images,install};
     }
     const restore=(async()=>{
       const images=new Map();
-      const cached=await storage(undefined,images);
+      const cached=await storage(undefined,images,rolling);
       if (!cached) return;
       const data=await verified(cached);
-      if (cached.split) await hydrate(data,images);
+      if (cached.split && !rolling) await hydrate(data,images);
       if(cached.pins && cached.manifestName===manifestName){
         requireValid(await hash(cached.pins)===cached.pinHash);
         const localSlots=new Set();
@@ -284,7 +345,7 @@
           data.editions[slot]=day;
           localSlots.add(slot+data.archive.length);
         }
-        validate(data,false,localSlots);
+        validate(data,rolling && cached.split,localSlots);
       }
       prepare(data,cached.manifestName===manifestName)();
       version=cached.version;

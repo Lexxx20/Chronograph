@@ -49,6 +49,7 @@ def check(work, tools, platform, java_bin):
         folder.mkdir()
     assets = work / 'assets'
     shutil.copytree(root / 'web', assets)
+    run('node', root / 'scripts/pack-calendar.cjs', assets)
     main = work / 'MainActivity.java'
     manifest = work / 'AndroidManifest.xml'
     shutil.copyfile(package / main.name, main)

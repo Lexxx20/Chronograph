@@ -643,6 +643,7 @@ function showRelease(release) {
   updateReleasePage.href=repositoryUrl+'/releases/tag/'+release.tag_name;
   updateReleasePage.hidden=false;
   updateInstall.dataset.tag=release.tag_name;
+  updateInstall.dataset.size=String(release.assets?.find(a=>a.name==='chronograph.apk')?.size || 0);
   updateInstall.hidden=false;
   updateInstall.disabled=false;
   openUpdateDialog();
@@ -709,7 +710,7 @@ updateInstall.addEventListener('click',()=>{
   }
   updateInstall.disabled=true;
   updateStatus.textContent='Скачиваем и проверяем APK…';
-  window.ChronographAndroid.installRelease(updateInstall.dataset.tag);
+  window.ChronographAndroid.installRelease(updateInstall.dataset.tag,Number(updateInstall.dataset.size));
 });
 window.reportInstallStatus=(message,retry)=>{
   updateStatus.textContent=message;
@@ -734,10 +735,35 @@ artViewer.addEventListener('click',event=>{if (event.target===artViewer) artView
 artViewer.addEventListener('close',()=>{enlarged.removeAttribute('src'); enlarged.classList.remove('detail');});
 enlarged.addEventListener('click',()=>enlarged.classList.toggle('detail'));
 
+function artAttributes(visual) {
+  const id=visual.data;
+  if(!window.monthArt || !/^[a-f0-9]{64}$/.test(id))return 'src="data:image/webp;base64,'+id+'"';
+  const data=window.quizArt.local(id);
+  return data?'src="data:image/webp;base64,'+data+'"':'data-picture="'+id+'"';
+}
+function fillPictures() {
+  for(const img of app.querySelectorAll('img[data-picture]:not([data-loading])')){
+    img.dataset.loading='1';
+    const box=img.closest('figure,.issue-illustration');
+    if(box)box.hidden=true;
+    window.quizArt.load(img.dataset.picture).then(data=>{
+      if(!img.isConnected)return;
+      img.src='data:image/webp;base64,'+data;
+      delete img.dataset.picture;
+      if(box)box.hidden=false;
+    }).catch(()=>{delete img.dataset.loading;});
+  }
+}
+function warmCalendar(){
+  if(!window.quizArt)return;
+  const start=Math.max(0,dayNumber()-firstDailyDay);
+  window.quizArt.warm(themedEditions.slice(start,start+30));
+  fillPictures();
+}
 function illustration(visual,reveal) {
   const author=visual.rights==='CC0'?'Метрополитен-музей · CC0':'Карта «Хронографа» · Natural Earth · Public Domain';
   return `<figure class="historical-art">
-    <button type="button" class="view-art" aria-label="Увеличить иллюстрацию"><img alt="" src="data:image/webp;base64,${visual.data}"></button>
+    <button type="button" class="view-art" aria-label="Увеличить иллюстрацию"><img alt="" ${artAttributes(visual)}></button>
     ${reveal ? `<figcaption>${visual.caption}<br><a class="source" href="${visual.source}">${author} ↗</a></figcaption>` : ''}
   </figure>`;
 }
@@ -831,7 +857,7 @@ function dailyCover(daily) {
       visual.source !== 'https://www.metmuseum.org/art/collection/search/'+object ||
       !visual.data || !/^[A-Za-z0-9+/]+=*$/.test(visual.data))
     return epochArt(daily.epoch,' issue-illustration');
-  return `<span aria-hidden="true" class="issue-illustration museum-cover"><img alt="" src="data:image/webp;base64,${visual.data}"></span>`;
+  return `<span aria-hidden="true" class="issue-illustration museum-cover"><img alt="" ${artAttributes(visual)}></span>`;
 }
 
 function dailyCard(daily) {
@@ -1684,6 +1710,7 @@ function prepareFeed({rows,archive,editions,weekly},restoring=false,pins=[]) {
       editionBank=index;
       themedEditions=days;
       lastDailyDay=firstDailyDay+days.length-1;
+      if (window.quizArt) warmCalendar();
       pendingFeed=null;
     };
     if (!session && (['home','archive','progress','mistakes','favorites'].includes(renderedPage) ||
@@ -2013,10 +2040,18 @@ function refreshDailyTheme() {
   const day = dayNumber(now);
   if (day !== displayedDay) {
     displayedDay = day;
+    warmCalendar();
     if (['','#home','#archive'].includes(location.hash)) render();
   }
   updateIssueCountdown(now);
   weeklyQuiz.tick(now);
+}
+if(window.quizArt){
+  new MutationObserver(records=>{
+    if(records.some(r=>Array.from(r.addedNodes).some(n=>n.nodeType===1)))fillPictures();
+  }).observe(app,{childList:true,subtree:true});
+  window.addEventListener('online',warmCalendar);
+  warmCalendar();
 }
 window.setInterval(refreshDailyTheme,1000);
 document.addEventListener('visibilitychange', () => {

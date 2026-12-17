@@ -48,6 +48,8 @@ if (!$SigningFile -and !$env:CHRONOGRAPH_SIGNING_P12_B64) {
     throw 'Отсутствует секрет CHRONOGRAPH_SIGNING_P12_B64.'
 }
 Copy-Item "$root/web/*" $assets.FullName -Force
+node "$root/scripts/pack-calendar.cjs" $assets.FullName
+if ($LASTEXITCODE -ne 0) { throw 'Не удалось подготовить календарь.' }
 $js = (Get-Content -Raw "$assets/app.js").Replace('__RELEASE_REPOSITORY__',$Repository).Replace('__APP_VERSION__',$version)
 $js -replace "(?m)^if \('serviceWorker'[^\r\n]*[\r\n]+","" | Set-Content -Encoding utf8NoBOM "$assets/app.js"
 (Get-Content -Raw "$assets/style.css") -replace '(?m)^@import[^\r\n]*[\r\n]+','' | Set-Content -Encoding utf8NoBOM "$assets/style.css"
@@ -81,4 +83,6 @@ $badging = Invoke-BuildTool $aapt2 @('dump','badging',$out)
 if ($badging[0] -notlike "package: name='ru.chronograph.quiz' versionCode='$versionCode' versionName='$version'*") {
     throw 'Пакет или номер версии APK отличаются от ожидаемых.'
 }
+# Clients through 1.2.53 cannot download larger updates.
+if ((Get-Item $out).Length -gt 16MB) { throw 'Этот APK не смогут загрузить версии до 1.2.53 включительно.' }
 Get-FileHash -Algorithm SHA256 $out
