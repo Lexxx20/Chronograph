@@ -98,6 +98,16 @@ for (const day of secondHalf) {
   const {date,title,questions,reserve,fact,source}=day;
   editions.push({id:'day-'+date,date,title,epoch,region,questions,reserve,fact,source});
 }
+// Exchange the two requested slots after the seasonal rotation, without shifting any other day.
+const decemberSlot = (Date.parse('2026-12-18')-start)/86400000;
+const aprilSlot = (Date.parse('2027-04-24')-start)/86400000;
+if (!allowIncomplete || editions[aprilSlot]?.id==='inca-empire') {
+  const spain=editions[decemberSlot], incas=editions[aprilSlot];
+  assert.equal(spain.id,'spain-golden-age');
+  assert.equal(incas.id,'inca-empire');
+  editions[decemberSlot]={...incas,date:'2026-12-18'};
+  editions[aprilSlot]={...spain,date:'2027-04-24'};
+}
 const all = archive.concat(editions);
 // The archive starts on December 2 and is already played. Check upcoming issues only.
 const ancientEgypt = new Set(["egyptian-pyramids","egyptian-afterlife","alexandrian-science","egypt-pharaohs","egypt-building"]);

@@ -193,16 +193,16 @@
       "sha256": "e59a9fde727219d568defa39265b16a42d9868f4ecb3fd428ff786b6007a708f"
     },
     "spain-golden-age": {
-      "id": "437526",
-      "source": "https://www.metmuseum.org/art/collection/search/437526",
-      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/437526/2167175/main-image",
-      "title": "Peter Paul Rubens - A Forest at Dawn with a Deer Hunt",
-      "originalSha256": "a43e99740ac7e3e8f93b50def204d62c3f8a460c7252e283d27ceff6741641b3",
+      "id": "437869",
+      "source": "https://www.metmuseum.org/art/collection/search/437869",
+      "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/437869/1763004/main-image",
+      "title": "Velázquez - Juan de Pareja (ca. 1608–1670)",
+      "originalSha256": "7f9f0ea667da92f6563d415148df907c4cf030faa66067208fa6c21e05bff30d",
       "rights": "CC0",
-      "checked": "2026-12-13",
-      "caption": "Питер Пауль Рубенс. Охота на оленей на рассвете, около 1635 года",
-      "question": null,
-      "sha256": "ebe9e7e94476477167cfd24c69751bc8cef22cff841701aae0cd43bcb7524e46"
+      "checked": "2026-12-17",
+      "caption": "Диего Веласкес. Портрет Хуана де Парехи, 1650 год.",
+      "question": "edition:spain-golden-age-6",
+      "sha256": "ac13ba2682f9eed7d64010a304a21ba4e43581cc66e492ebde352e43b7601ff1"
     },
     "siberia": {
       "source": "https://www.naturalearthdata.com/about/terms-of-use/",
@@ -1725,7 +1725,7 @@
       "rights": "CC0",
       "checked": "2026-12-15",
       "caption": "Полосатая туника инков из Перу. XV или начало XVI века.",
-      "question": "postclassic:post-america-inka-storehouse-supply",
+      "question": null,
       "sha256": "6eef40d7cc73df0cb1603cd3059c8c25fdd19f74401c7c7b3c3aabc0a539b93c"
     },
     "ashoka-edicts": {
