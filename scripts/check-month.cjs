@@ -27,7 +27,7 @@ assert.equal(await p.evaluate(()=>{
   updateDialog.close();
   return url;
 }), 'https://github.com/Lexxx20/Chronograph/releases/tag/v1.2.64');
-assert.equal(await p.locator('#update-install').count(),0);
+assert(await p.locator('#update-install').isHidden());
 console.log('First',hits,await p.evaluate(()=>[Object.keys(monthArt).length,themedEditions.length,weeklyIssues.length]));
 assert.deepEqual(hits.slice().sort(),['calendar.json','ui-v2.json']);
 await time(plus(1));

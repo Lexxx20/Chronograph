@@ -14,10 +14,15 @@
   <button type="button" aria-label="Закрыть">×</button><div><img alt="Иллюстрация к выпуску"></div>
 </dialog>
 <dialog class="feedback-dialog" id="update-dialog" aria-labelledby="update-title">
-  <h2 id="update-title">Обновление</h2>
+  <h2 id="update-title" tabindex="-1" autofocus>Обновление</h2>
   <p id="update-notes" hidden></p>
   <p id="update-status" role="status" aria-live="polite"></p>
-  <div class="actions"><button type="button" class="secondary" id="update-close">Закрыть</button><a id="update-release-page" rel="noopener noreferrer" hidden>Открыть GitHub ↗</a></div>
+  <progress id="update-progress" max="100" aria-label="Загрузка обновления" hidden></progress>
+  <a id="update-release-page" rel="noopener noreferrer" hidden>Открыть страницу выпуска</a>
+  <div class="actions">
+    <button type="button" class="secondary" id="update-close">Закрыть</button>
+    <a id="update-install" hidden>Скачать обновление</a>
+  </div>
 </dialog>
 <dialog class="feedback-dialog" id="feedback-dialog" aria-labelledby="feedback-title">
   <form id="feedback-form">

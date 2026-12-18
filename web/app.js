@@ -676,18 +676,74 @@ function openUpdateDialog() {
   else updateDialog.setAttribute('open','');
 }
 
+const updateInstall=document.querySelector('#update-install');
+const updateProgress=document.querySelector('#update-progress');
+let offeredTag='',downloading=false;
+
+function resetUpdateOffer(){
+  if (downloading) window.ChronographAndroid?.cancelUpdate?.();
+  offeredTag='';
+  downloading=false;
+  updateInstall.hidden=updateProgress.hidden=true;
+  updateInstall.removeAttribute('href');
+}
+updateDialog.addEventListener('cancel',resetUpdateOffer);
+updateDialog.addEventListener('close',()=>{if(!updateDialog.open)resetUpdateOffer()});
+
 function showRelease(release) {
+  resetUpdateOffer();
   updateTitle.textContent='Доступна версия '+release.tag_name.replace(/^v/,'');
   updateNotes.textContent=conciseUpdateNotes(release.body);
   updateNotes.hidden=!updateNotes.textContent;
-  updateStatus.textContent='На телефоне '+appVersion+'. Страница выпуска откроется в браузере.';
   updateClose.textContent='Позже';
   updateReleasePage.href=repositoryUrl+'/releases/tag/'+release.tag_name;
   updateReleasePage.hidden=false;
+  const apk=release.assets?.find(a=>a.name==='chronograph.apk');
+  // Android independently checks the latest release, file and installed app.
+  if (isAndroidApp && isNewRelease(release) && window.ChronographAndroid?.cancelUpdate &&
+      /^sha256:[a-f0-9]{64}$/.test(apk?.digest) && Number.isSafeInteger(apk.size) && apk.size>0) {
+    offeredTag=release.tag_name;
+    updateStatus.textContent='Размер файла — '+(apk.size/1000000).toLocaleString('ru-RU',{maximumFractionDigits:1})+
+      ' МБ. Установку нужно будет подтвердить в Android.';
+    updateInstall.href='/update/'+offeredTag;
+    updateInstall.textContent='Скачать обновление';
+    updateInstall.hidden=false;
+  } else updateStatus.textContent='Откройте страницу выпуска, чтобы скачать обновление.';
   openUpdateDialog();
 }
 
+window.reportAppUpdate=(tag,state)=>{
+  if (!offeredTag || tag!==offeredTag || !updateDialog.hasAttribute('open')) return;
+  const progress=/^progress-(100|[0-9]{1,2})$/.exec(state);
+  const messages={
+    checking:'Проверяем версию на GitHub…',
+    verifying:'Проверяем подпись и целостность файла…',
+    permission:'Android запросит разрешение на установку из этого источника. Решение за вами.',
+    confirm:'Подтвердите установку в Android.',
+    declined:'Разрешение не получено. Установка не началась.',
+    stopped:'Установка не завершена. Если Android показал предупреждение, остановитесь.',
+    cancelled:'Загрузка отменена.',
+    unavailable:'Не удалось открыть установщик Android.',
+    space:'Недостаточно места для обновления. Освободите место и попробуйте снова.',
+    network:'Загрузка прервалась. Проверьте соединение и попробуйте ещё раз.',
+    invalid:'Не удалось подтвердить версию или подлинность файла. Установка отменена.',
+    done:'Обновление установлено.'
+  };
+  if (!progress && !Object.hasOwn(messages,state)) return;
+  downloading=!!progress || state==='checking' || state==='verifying';
+  const handingOff=state==='permission'||state==='confirm';
+  const retry=['network','space','cancelled','declined','unavailable'].includes(state);
+  updateStatus.textContent=progress?'Загружено '+progress[1]+' %':messages[state];
+  updateProgress.hidden=!progress;
+  if (progress) updateProgress.value=Number(progress[1]);
+  updateClose.textContent=downloading?'Отменить':'Закрыть';
+  updateInstall.hidden=!retry;
+  if (retry) updateInstall.textContent='Скачать ещё раз';
+  updateReleasePage.hidden=downloading || handingOff || state==='invalid' || state==='stopped' || state==='done';
+};
+
 async function checkUpdate() {
+  resetUpdateOffer();
   const requestId=++manualUpdateCheck;
   pendingUpdate=null;
   updateTitle.textContent='Обновление';
@@ -740,6 +796,7 @@ async function checkUpdateOnEntry() {
 }
 
 updateClose.addEventListener('click',()=>{
+  resetUpdateOffer();
   if (typeof updateDialog.close==='function') updateDialog.close();
   else updateDialog.removeAttribute('open');
   app.querySelector('[data-action=update]')?.focus();
@@ -1785,7 +1842,7 @@ function showSettings() {
   app.innerHTML = `<div class="quiz settings"><h1>Настройки</h1>
   <section class="panel"><h2>Оформление</h2><button class="secondary" data-action="theme" type="button"></button></section>
   <section class="panel">${referenceSettings()}</section>
-  ${isAndroidApp ? `<section class="panel"><h2>Версия ${appVersion}</h2><p class="sub">Когда выйдет новая версия, здесь появится ссылка на GitHub.</p><button class="primary" data-action="update" type="button">Проверить обновления</button></section>` : `<section class="panel"><h2>Установка на телефон</h2><p class="sub">На iPhone откройте приложение в Safari, нажмите «Поделиться» и выберите «На экран Домой». На Android в меню Chrome выберите «Установить приложение» или «Добавить на главный экран».</p><button class="secondary" data-action="install">Установить приложение</button><p class="meta" id="install-status" aria-live="polite"></p> <a class="secondary" href="${updateUrl}">Скачать APK</a></section>`}
+  ${isAndroidApp ? `<section class="panel"><h2>Версия ${appVersion}</h2><p class="sub">Новую версию можно скачать здесь. Установку подтверждаете вы.</p><button class="primary" data-action="update" type="button">Проверить обновления</button></section>` : `<section class="panel"><h2>Установка на телефон</h2><p class="sub">На iPhone откройте приложение в Safari, нажмите «Поделиться» и выберите «На экран Домой». На Android в меню Chrome выберите «Установить приложение» или «Добавить на главный экран».</p><button class="secondary" data-action="install">Установить приложение</button><p class="meta" id="install-status" aria-live="polite"></p> <a class="secondary" href="${updateUrl}">Скачать APK</a></section>`}
   <section class="panel"><a class="source" href="#help">Справка</a></section></div>`;
   applyTheme();
 }

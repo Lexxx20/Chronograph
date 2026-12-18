@@ -75,8 +75,9 @@ jobs:
           code=$((major*1000000+minor*1000+patch))
           "$CHRONOGRAPH_BUILD_TOOLS/aapt2" dump badging "$apk" > "$RUNNER_TEMP/badging"
           grep -F "package: name='ru.chronograph.quiz' versionCode='$code' versionName='$version'" "$RUNNER_TEMP/badging"
-          test "$(grep -c '^uses-permission:' "$RUNNER_TEMP/badging")" = 1
+          test "$(grep -c '^uses-permission:' "$RUNNER_TEMP/badging")" = 2
           grep -Fx "uses-permission: name='android.permission.INTERNET'" "$RUNNER_TEMP/badging"
+          grep -Fx "uses-permission: name='android.permission.REQUEST_INSTALL_PACKAGES'" "$RUNNER_TEMP/badging"
           sha256sum "$apk"
       - name: Опубликовать GitHub Release
         env:

@@ -16,6 +16,10 @@
     port=event.ports[0];
     port.onmessage=({data})=>{
       if(typeof data!=='string')return;
+      if(data.startsWith('update:')){
+        const [,tag,state]=data.split(':');
+        return window.reportAppUpdate?.(tag,state);
+      }
       if(data==='feedback:unavailable')return window.feedbackMailUnavailable?.();
       const end=data.indexOf(':',8);
       if(end<0)return;
@@ -30,6 +34,7 @@
     // A mail draft requires a live connection at the time of the user's tap.
     composeFeedback:(title,body)=>!!port && send({action:'feedback',title,body}),
     setDarkTheme:dark=>send({action:'theme',dark}),
+    cancelUpdate:()=>!!port && send({action:'cancelUpdate'}),
     checkLatestRelease:id=>send({action:'release',id}),
     exportResultImage:(png,copy)=>png.length<=2000000 && send({action:'image',png,copy})
   });

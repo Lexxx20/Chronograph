@@ -51,6 +51,7 @@ public final class MainActivity extends Activity {
     private static final Uri APP_ORIGIN = Uri.parse("https://" + HOST);
     private WebMessagePort channel;
     private boolean checkingRelease;
+    private AppUpdate update;
     private WebView web;
     private FrameLayout root;
     private ProfileTransfer profile;
@@ -92,6 +93,7 @@ public final class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient() {
             @Override
             public void onPageStarted(WebView view, String url, android.graphics.Bitmap favicon) {
+                if (update != null) update.finish("cancelled");
                 closeChannel();
             }
 
@@ -112,13 +114,13 @@ public final class MainActivity extends Activity {
 
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                return !request.isForMainFrame() || handleNavigation(request.getUrl());
+                return !request.isForMainFrame() || handleNavigation(request.getUrl(), request.hasGesture());
             }
 
             @Override
             @SuppressWarnings("deprecation")
             public boolean shouldOverrideUrlLoading(WebView view, String url) {
-                return handleNavigation(Uri.parse(url));
+                return handleNavigation(Uri.parse(url), false);
             }
 
             @Override
@@ -169,6 +171,9 @@ public final class MainActivity extends Activity {
                         composeFeedback(request.getString("title"), request.getString("body"));
                     break;
                 case "theme": applyTheme(request.getBoolean("dark")); break;
+                case "cancelUpdate":
+                    if (update != null && request.length() == 1) update.stopDownload();
+                    break;
                 case "release": checkRelease(request.getInt("id")); break;
                 case "image": exportImage(request.getString("png"), request.getBoolean("copy")); break;
                 case "export": profile.exportProfile(request.getString("text")); break;
@@ -256,7 +261,7 @@ public final class MainActivity extends Activity {
         }
     }
 
-    private static String readLatestRelease() throws IOException {
+    static String readLatestRelease() throws IOException {
         HttpsURLConnection connection = (HttpsURLConnection) new URL(RELEASE_API).openConnection();
         connection.setInstanceFollowRedirects(false);
         connection.setConnectTimeout(5000);
@@ -295,7 +300,14 @@ public final class MainActivity extends Activity {
     }
 
     @Override
+    protected void onStop() {
+        if (update != null) update.stopDownload();
+        super.onStop();
+    }
+
+    @Override
     protected void onDestroy() {
+        if (update != null) update.finish("cancelled");
         closeChannel();
         profile.detach(this);
         super.onDestroy();
@@ -304,14 +316,48 @@ public final class MainActivity extends Activity {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        profile.result(requestCode, resultCode, data);
+        if (update == null || !update.result(requestCode, resultCode)) profile.result(requestCode, resultCode, data);
     }
 
     private static boolean isStart(Uri uri) {
         return START.equals(uri.buildUpon().fragment(null).build().toString());
     }
 
-    private boolean handleNavigation(Uri uri) {
+    void updateStatus(String tag, String state) {
+        if (channel != null && onAppPage()) channel.postMessage(new WebMessage("update:" + tag + ":" + state));
+    }
+
+    void updateFinished(AppUpdate task, String tag, String state) {
+        if (task != update) return;
+        update = null;
+        updateStatus(tag, state);
+    }
+
+    private void beginUpdate(String tag) {
+        if (update != null || !onAppPage() || channel == null) return;
+        update = new AppUpdate(this, "__RELEASE_REPOSITORY__", tag);
+        update.start();
+    }
+
+    private boolean handleNavigation(Uri uri, boolean gesture) {
+        // Only a main-frame tap on this local route may request an update.
+        // Never allow a script message to supply an APK URL or open the installer.
+        String prefix = "https://" + HOST + "/update/";
+        if (uri.toString().startsWith(prefix)) {
+            String tag = uri.toString().substring(prefix.length());
+            if (ReleaseDownload.versionCode(tag) == 0 || !onAppPage() || !hasWindowFocus() || update != null) return true;
+            if (gesture) {
+                beginUpdate(tag);
+            } else if (Build.VERSION.SDK_INT < 24) {
+                // Android 6 does not provide hasGesture on this callback.
+                new android.app.AlertDialog.Builder(this)
+                        .setMessage("Скачать обновление «Хронографа» " + tag.substring(1) + "?")
+                        .setPositiveButton("Скачать", (dialog, which) -> beginUpdate(tag))
+                        .setNegativeButton("Отмена", (dialog, which) -> updateStatus(tag, "cancelled"))
+                        .setOnCancelListener(dialog -> updateStatus(tag, "cancelled")).show();
+            } else updateStatus(tag, "cancelled");
+            return true;
+        }
         if (isLocal(uri)) return !isStart(uri);
         if (uri.getEncodedUserInfo() != null || uri.getPort() != -1) return true;
         String host = uri.getHost();
