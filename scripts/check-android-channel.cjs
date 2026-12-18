@@ -18,10 +18,12 @@ const assert=require('node:assert/strict');
     });
     await page.goto(origin+'/index.html');
     await page.waitForSelector('#app button');
-    await page.evaluate(()=>{
+    const current=await page.evaluate(()=>appVersion);
+    const next='v'+current.replace(/\d+$/,n=>String(Number(n)+1));
+    await page.evaluate(tag=>{
       const pair=new MessageChannel();
       window.calls=[];
-      window.nextRelease={tag_name:'v1.2.64',body:'<script>blocked</script>',html_url:'https://example.invalid/',
+      window.nextRelease={tag_name:tag,body:'<script>blocked</script>',html_url:'https://example.invalid/',
         assets:[{name:'chronograph.apk',state:'uploaded',size:1024}]};
       pair.port1.onmessage=({data})=>{
         const msg=JSON.parse(data);
@@ -34,17 +36,17 @@ const assert=require('node:assert/strict');
         if(msg.action==='import')pair.port1.postMessage('profile:imported:'+copyText);
       };
       window.dispatchEvent(new MessageEvent('message',{data:'chronograph-v1',ports:[pair.port2]}));
-    });
+    },next);
     await page.waitForSelector('#update-dialog[open]');
     assert.equal(await page.locator('#update-release-page').getAttribute('href'),
-      'https://github.com/Lexxx20/Chronograph/releases/tag/v1.2.64');
+      'https://github.com/Lexxx20/Chronograph/releases/tag/'+next);
     assert.equal(await page.locator('#update-dialog script,#update-install').count(),0);
     assert(await page.evaluate(()=>calls.some(c=>c.action==='theme') && !ChronographAndroid.installRelease));
     await page.click('#update-close');
     for(const [delta,text] of [
       [{tag_name:'v1.2.55'},'более ранняя версия 1.2.55'],
-      [{tag_name:'v1.2.63'},'последняя версия'],
-      [{tag_name:'v1.2.64',draft:true},'Не удалось проверить'],
+      [{tag_name:'v'+current},'последняя версия'],
+      [{tag_name:next,draft:true},'Не удалось проверить'],
       [{draft:false,assets:[]},'Не удалось проверить']
     ]){
       await page.evaluate(async props=>{Object.assign(nextRelease,props);await checkUpdate()},delta);

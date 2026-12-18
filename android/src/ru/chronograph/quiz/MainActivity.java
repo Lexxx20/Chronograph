@@ -293,7 +293,8 @@ public final class MainActivity extends Activity {
         boolean githubPage = "github.com".equals(host) && path != null
                 && ("/__RELEASE_REPOSITORY__/releases/latest".equals(path)
                     || path.matches("/__RELEASE_REPOSITORY__/releases/tag/v[0-9]+\\.[0-9]+\\.[0-9]+"));
-        if ("https".equals(uri.getScheme()) && (wiki || githubPage || illustrationSource)) {
+        if ("https".equals(uri.getScheme()) && (wiki || githubPage || illustrationSource
+                || CollectionSources.allows(uri.toString()))) {
             try {
                 startActivity(new Intent(Intent.ACTION_VIEW, uri));
             } catch (ActivityNotFoundException ignored) {

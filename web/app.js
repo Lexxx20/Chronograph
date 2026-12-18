@@ -1639,6 +1639,7 @@ function showProgress() {
     <div>Текущая серия<strong>${numDays(stats.current)}</strong><span>Рекорд · ${numDays(stats.best)}</span></div>
   </div>
   </section>${studyLinks()}
+  ${window.historyCollections?.shelf(progress,description)||''}
   <details class="panel" id="profile-transfer"><summary>Перенос профиля</summary>
     <p class="meta">В файл войдут результаты, избранное, ошибки и настройки. Храните копию в надёжном месте.</p>
     <div class="actions"><button type="button" class="secondary" data-export>Сохранить в файл</button>
@@ -1871,6 +1872,13 @@ function toggleTopic(key) {
 app.addEventListener('click', async event => {
   const button = event.target.closest('button');
   if (!button) return;
+  if (button.dataset.collection!==undefined && renderedPage==='progress') {
+    window.historyCollections?.select(button,config=>{
+      Object.assign(settings,config);
+      go('setup');
+    });
+    return;
+  }
   if (button.dataset.period) {
     weeklyTab=button.dataset.period==='week';
     home();
