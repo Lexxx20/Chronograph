@@ -99,7 +99,10 @@ def check(work, tools, platform, java_bin):
     sources = [main] + sorted(p for p in package.glob('*.java') if p.name != main.name)
     build = [javac, '-encoding', 'UTF-8', '--release', '8']
     run(*build, '-classpath', platform, '-d', classes, *sources)
-    run(*build, '-classpath', classes, '-d', tests, root/'scripts/ProfileDocumentCheck.java')
+    run(*build, '-classpath', os.pathsep.join(map(str, [classes, platform])), '-d', tests,
+        root/'scripts/ProfileDocumentCheck.java', root/'scripts/ContentRequestCheck.java')
+    run(java, '-cp', os.pathsep.join(map(str, [classes, tests])),
+        'ru.chronograph.quiz.ContentRequestCheck', 'example/Chronograph', assets/'app.js')
     run(java, '-ea', '-cp', os.pathsep.join(map(str, [classes, tests])),
         'ru.chronograph.quiz.ProfileDocumentCheck')
 

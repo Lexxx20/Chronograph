@@ -348,7 +348,25 @@ const dayMs = 86400000;
 const firstThematicDay = Date.UTC(2026,11,12)/dayMs;
 const thematicArchive = window.thematicArchive || [];
 const firstDailyDay = firstThematicDay-thematicArchive.length;
-const makeEditions = (items,editionBank)=>items.map((edition,index)=>{
+// 1.2.55 shipped Spain on Dec 18. Keep both quizzes available to people who
+// already finished that edition, without touching saved answers or signed bytes.
+function preservePlayedSpain(days) {
+  const dec=Date.UTC(2026,11,18)/dayMs-firstDailyDay;
+  const apr=Date.UTC(2027,3,24)/dayMs-firstDailyDay;
+  const incas=days[dec],spain=days[apr];
+  if (incas?.id!=='inca-empire' || spain?.id!=='spain-golden-age' ||
+      incas.date!=='2026-12-18' || spain.date!=='2027-04-24' ||
+      !dailyResult(incas.day,spain) || dailyResult(incas.day,incas) || dailyResult(spain.day,spain)) return days;
+  const move=(issue,slot,question)=>{
+    const visual={...issue.visual,question};
+    const rawEdition={...issue.rawEdition,date:slot.date,visual};
+    return {...issue,day:slot.day,date:slot.date,visual,rawEdition};
+  };
+  days[dec]=move(spain,incas,null);
+  days[apr]=move(incas,spain,incas.fixed[1].identity);
+  return days;
+}
+const makeEditions = (items,editionBank)=>preservePlayedSpain(items.map((edition,index)=>{
   const load = item=>{
     if (typeof item==='string') return editionBank.get(item);
     const [identity,difficulty,prompt,options,clue,explanation,source] = item;
@@ -359,7 +377,7 @@ const makeEditions = (items,editionBank)=>items.map((edition,index)=>{
   const reserve = edition.reserve.map(load);
   return {...edition,rawEdition:edition,day:firstDailyDay+index,fixed,reserve,questions:fixed.concat(reserve),
     url:edition.source};
-});
+}));
 let editionBank = new Map(epochBank.map(question=>[question.identity,question]));
 let themedEditions = makeEditions(thematicArchive.concat(window.thematicEditions || []),editionBank);
 let lastDailyDay = firstDailyDay+themedEditions.length-1;
@@ -368,8 +386,7 @@ function challenge(day = dayNumber()) {
   return themedEditions[day-firstDailyDay] ?? null;
 }
 
-function dailyResult(day) {
-  const edition = challenge(day);
+function dailyResult(day,edition=challenge(day)) {
   if (!edition) return undefined;
   return progress.find(record=>{
     if (!record.dailyEdition || record.dailyDay!==day || record.dailyTitle!==edition.title ||

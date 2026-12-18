@@ -99,6 +99,33 @@ async function test(){
     await page.waitForFunction(()=>challenge().id==='replacement');
     assert.equal(await page.evaluate(()=>challenge(dayNumber()-2).title),day(11).title);
     assert.equal(await history(),before);
+    // Simulate an existing 1.2.55 result after the Spain / Inca calendar swap.
+    const legacy=await page.evaluate(()=>{
+      const dec=Date.UTC(2026,11,18)/dayMs,apr=Date.UTC(2027,3,24)/dayMs;
+      const spain=challenge(apr);
+      if (challenge(dec).id!=='inca-empire' || spain.id!=='spain-golden-age') throw Error('Unexpected slots');
+      const record={dailyEdition:true,dailyDay:dec,editionId:spain.id,dailyTitle:spain.title,score:10,
+        review:spain.fixed.map(q=>({identity:q.identity,correct:q.options[0],selected:q.options[0]}))};
+      localStorage.setItem(key,JSON.stringify([...progress,record]));
+      return record;
+    });
+    const checkLegacy=async()=>{
+      const actual=await page.evaluate(()=>{
+        const dec=Date.UTC(2026,11,18)/dayMs,apr=Date.UTC(2027,3,24)/dayMs;
+        return [dailyResult(dec),challenge(apr).id,challenge(dec).visual.question,
+          challenge(apr).fixed.some(q=>q.identity===challenge(apr).visual.question)];
+      });
+      assert.deepEqual(actual,[legacy,'inca-empire',null,true]);
+    };
+    await page.reload();
+    await checkLegacy();
+    offline=false;
+    await send();
+    await checkLegacy();
+    offline=true;
+    await page.reload();
+    await page.waitForFunction(()=>challenge().id==='replacement');
+    await checkLegacy();
     assert.deepEqual(errors,[]);
     console.log('Calendar OK: deferred switch, moves, replacement, rename, Moscow midnight, offline, history, invalid feeds');
   } finally {await browser.close()}

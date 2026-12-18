@@ -36,6 +36,16 @@ public final class MainActivity extends Activity {
     private static final String START = "https://" + HOST + "/index.html";
     private static final String CONTENT_ROOT =
             "https://raw.githubusercontent.com/__RELEASE_REPOSITORY__/quiz-content/v1/";
+
+    // Keep the WebView rule executable on the JVM without starting an Activity.
+    static final class ContentRequest {
+        static boolean allows(String method, String url) {
+            return "GET".equals(method) && url.startsWith(CONTENT_ROOT)
+                    && url.substring(CONTENT_ROOT.length()).matches(
+                            "(?:latest|calendar|ui|ui-v2)[.]json|[a-f0-9]{64}[.](?:json|webp)");
+        }
+    }
+
     private static final String RELEASE_API =
             "https://api.github.com/repos/__RELEASE_REPOSITORY__/releases/latest";
     private static final Uri APP_ORIGIN = Uri.parse("https://" + HOST);
@@ -116,8 +126,7 @@ public final class MainActivity extends Activity {
                 Uri uri = request.getUrl();
                 String method = request.getMethod();
                 if (request.isForMainFrame() && !isStart(uri)) return denied();
-                if ("GET".equals(method) && uri.toString().startsWith(CONTENT_ROOT)
-                        && uri.toString().substring(CONTENT_ROOT.length()).matches("(?:latest|calendar|ui)[.]json|[a-f0-9]{64}[.](?:json|webp)")) {
+                if (ContentRequest.allows(method, uri.toString())) {
                     return null;
                 }
                 String file = uri.getLastPathSegment();
