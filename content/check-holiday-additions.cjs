@@ -6,8 +6,10 @@ require('../web/thematic-editions.js');
 const all=window.thematicArchive.concat(window.thematicEditions);
 const day=iso=>all[(Date.parse(iso)-Date.UTC(2026,11,2))/86400000];
 assert.equal(new Set(all.map(d=>d.id)).size,all.length);
+assert.equal(Object.keys(slots).length,38);
+assert.equal(all.length,433);
 for(const [i,[key,[old,,,label]]] of Object.entries(slots).entries()){
-  const entry=day('2027-'+key), moved=day('2028-01-'+String(i+1).padStart(2,'0'));
+  const entry=day('2027-'+key), moved=day(new Date(Date.UTC(2028,0,1+i)).toISOString().slice(0,10));
   assert.equal(entry.id,'holiday-'+key);
   assert.equal(entry.subtitle,label);
   assert.equal(moved.id,old);
