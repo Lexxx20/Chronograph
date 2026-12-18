@@ -2655,6 +2655,36 @@
       "rights": "Project original",
       "source": "v1.2.53:web/march.svg",
       "sha256": "734c242f313b3c4cfdac89e82c3647b8f9f3953f74ba97160f49fdda489db514"
+    },
+    "venice.jpg": {
+      "rights": "Project original",
+      "source": "v1.2.57:web/venice.jpg",
+      "sha256": "f16b61a2d0537b0b2bbcce9299d08fbc20e3dbd81f5842ca27d39f1242281cde"
+    },
+    "neva.jpg": {
+      "rights": "Project original",
+      "source": "v1.2.57:web/neva.jpg",
+      "sha256": "b1e4a074a01bf4f89ac9968beebbb884ab3afdf0c8d72db9becc53e53052eb28"
+    },
+    "borodino.jpg": {
+      "rights": "Project original",
+      "source": "v1.2.57:web/borodino.jpg",
+      "sha256": "3264669232f16cc15dac56ee5880e7928bf2934ce04868cbde5d132002a38aeb"
+    },
+    "moscow.jpg": {
+      "rights": "Project original",
+      "source": "v1.2.57:web/moscow.jpg",
+      "sha256": "d72db6d3c72ec28ec90fcf7856e3c52acf4f3186f576db042b94ba21a023bf56"
+    },
+    "halloween.jpg": {
+      "rights": "Project original",
+      "source": "v1.2.57:web/halloween.jpg",
+      "sha256": "35fe8645e62969aac22a904400a6e71623fe4f1544203758272cf39bc9b1ef56"
+    },
+    "marigolds.jpg": {
+      "rights": "Project original",
+      "source": "v1.2.57:web/marigolds.jpg",
+      "sha256": "b542907db45046a2c1cd7526c8bc8e3d95d2562f69bce8b17dfccaabdc10ced4"
     }
   }
 }

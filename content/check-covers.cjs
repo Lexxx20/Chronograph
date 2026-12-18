@@ -23,14 +23,15 @@ const {chromium}=require('playwright');
       if(img.width*2!==img.height*3)throw Error('Invalid epoch sheet');
       const epochs=['all','early','classic','postclassic','modern','late'];
       const seen=new Set(), festive=new Set();
-      const expected={christmas:'christmas.svg','day-2027-12-25':'christmas.svg',women:'march.svg','rus-victories':'victories.svg','day-2027-11-04':'unity.svg'};
+      const expected={'holiday-02-09':'venice.jpg','holiday-05-27':'neva.jpg','holiday-09-08':'borodino.jpg','holiday-09-11':'moscow.jpg','holiday-10-31':'halloween.jpg','holiday-11-02':'marigolds.jpg',christmas:'christmas.svg','day-2027-12-25':'christmas.svg',women:'march.svg','rus-victories':'victories.svg','day-2027-11-04':'unity.svg'};
       async function check(root,d){
         const art=root.querySelector('.issue-illustration');
         if(Object.hasOwn(expected,d.id)){
           const photo=art.querySelector('img');
           if(!art.classList.contains('holiday-cover') || photo.getAttribute('src')!==expected[d.id])throw Error(d.id);
           await photo.decode();
-          if(photo.naturalWidth!==960 || photo.naturalHeight!==320 || art.clientHeight<60)throw Error('Missing cover '+d.id);
+          const width=expected[d.id].endsWith(".jpg")?864:960;
+          if(photo.naturalWidth!==width || photo.naturalHeight!==width/3 || art.clientHeight<60)throw Error('Missing cover '+d.id);
           festive.add(d.id);
           return;
         }

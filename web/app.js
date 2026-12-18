@@ -854,6 +854,12 @@ function newYearCover() {
 
 // Match the issue itself, including archived quizzes and rescheduled dates.
 const holidayCovers = new Map([
+  ['holiday-02-09','venice.jpg'],
+  ['holiday-05-27','neva.jpg'],
+  ['holiday-09-08','borodino.jpg'],
+  ['holiday-09-11','moscow.jpg'],
+  ['holiday-10-31','halloween.jpg'],
+  ['holiday-11-02','marigolds.jpg'],
   ['christmas','christmas.svg'],
   ['day-2027-12-25','christmas.svg'],
   ['women','march.svg'],

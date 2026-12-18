@@ -28,7 +28,7 @@ function artwork(days,verifyOnly=false){
     const record=catalog.interface[name];
     assert.ok(record,'Unverified image '+name);
     if (record.rights==='Project original') {
-      const origin=['unity.svg','victories.svg'].includes(name)?'v1.2.56':['christmas.svg','march.svg'].includes(name)?'v1.2.53':'v1.2.41';
+      const origin=["venice.jpg", "neva.jpg", "borodino.jpg", "moscow.jpg", "halloween.jpg", "marigolds.jpg"].includes(name)?'v1.2.57':['unity.svg','victories.svg'].includes(name)?'v1.2.56':['christmas.svg','march.svg'].includes(name)?'v1.2.53':'v1.2.41';
       assert.equal(record.source,origin+':web/'+name);
     } else (record.tiles || [record]).forEach(inspectSource);
     assert.equal(checksum(fs.readFileSync(path.join(web,name))),record.sha256,name);
