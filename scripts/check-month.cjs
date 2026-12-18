@@ -19,7 +19,7 @@ const time=day=>p.clock.setFixedTime(new Date(day+'T08:00:00Z'));
 const pics=()=>hits.filter(n=>n.endsWith('.webp'));
 await time(plus(0));
 await p.goto('https://appassets.androidplatform.net/index.html');
-await p.waitForFunction(()=>feedStatus==='У вас последняя версия вопросов.',null,{timeout:12000});
+await p.waitForFunction(()=>['У вас последняя версия вопросов.','Вопросы обновлены.'].includes(feedStatus),null,{timeout:12000});
 assert.equal(await p.evaluate(()=>Object.keys(monthArt).length),30);
 assert.equal(await p.evaluate(()=>{
   showRelease({tag_name:'v1.2.64',body:''});
@@ -29,7 +29,7 @@ assert.equal(await p.evaluate(()=>{
 }), 'https://github.com/Lexxx20/Chronograph/releases/tag/v1.2.64');
 assert.equal(await p.locator('#update-install').count(),0);
 console.log('First',hits,await p.evaluate(()=>[Object.keys(monthArt).length,themedEditions.length,weeklyIssues.length]));
-assert.deepEqual(hits.filter(n=>n!=='ui.json'),['calendar.json']);
+assert.deepEqual(hits.slice().sort(),['calendar.json','ui-v2.json']);
 await time(plus(1));
 await p.evaluate(()=>refreshDailyTheme());await p.waitForTimeout(800);
 console.log('Day two',pics());assert.equal(pics().length,1);

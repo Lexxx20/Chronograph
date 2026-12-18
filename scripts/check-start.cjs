@@ -41,6 +41,7 @@ try {
     }
   }
   run('scripts/ui-config.cjs', 'verify', 'content/ui.json');
+  run('scripts/ui-config.cjs', 'verify', 'content/ui-v2.json');
   run('content/check-h2-draft.cjs');
   run('content/check-art.cjs');
   run('content/check-classic-play.cjs', '--daily');

@@ -50,13 +50,15 @@ jobs:
           ref=refs/heads/quiz-content
           git fetch --depth=1 origin "$ref"
           base=$(git rev-parse FETCH_HEAD)
-          if git cat-file -e "$base:v1/ui.json"; then
-            git show "$base:v1/ui.json" > "$RUNNER_TEMP/old-ui.json"
-          fi
-          node scripts/ui-config.cjs verify content/ui.json "$RUNNER_TEMP/old-ui.json"
           export GIT_INDEX_FILE="$RUNNER_TEMP/ui-index"
           git read-tree "$base"
-          git update-index --add --cacheinfo "100644,$(git hash-object -w content/ui.json),v1/ui.json"
+          for file in ui.json ui-v2.json; do
+            if git cat-file -e "$base:v1/$file"; then
+              git show "$base:v1/$file" > "$RUNNER_TEMP/old-$file"
+            fi
+            node scripts/ui-config.cjs verify "content/$file" "$RUNNER_TEMP/old-$file"
+            git update-index --add --cacheinfo "100644,$(git hash-object -w "content/$file"),v1/$file"
+          done
           git diff --cached --quiet "$base" && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -131,9 +133,12 @@ jobs:
           fi
           node content/build-feed.cjs "$RUNNER_TEMP/feed/v1" "$GITHUB_RUN_ID" "${legacy[@]}" "${bases[@]}" --calendar-bases "${calendar_bases[@]}"
           node scripts/verify-calendar.cjs "$RUNNER_TEMP/feed/v1/calendar.json" "$RUNNER_TEMP/legacy/calendar.json"
-          if [[ -f "$RUNNER_TEMP/legacy/ui.json" ]]; then
-            cp "$RUNNER_TEMP/legacy/ui.json" "$RUNNER_TEMP/feed/v1/ui.json"
-          fi
+          for file in ui.json ui-v2.json; do
+            if [[ -f "$RUNNER_TEMP/legacy/$file" ]]; then
+              node scripts/ui-config.cjs verify "$RUNNER_TEMP/legacy/$file"
+              cp "$RUNNER_TEMP/legacy/$file" "$RUNNER_TEMP/feed/v1/$file"
+            fi
+          done
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           export GIT_INDEX_FILE="$RUNNER_TEMP/content-index"

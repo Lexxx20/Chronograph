@@ -17,6 +17,14 @@ async function main(){
   }else if(action==='verify'){
     if(Buffer.byteLength(input)>16384)throw Error('Too large');
     const current=await verify(input);
+    // Keep old clients on schema 1 and check the editor's JSON against the signed copy.
+    const name=path.basename(file);
+    if(name==='ui.json' || name==='ui-v2.json'){
+      const v2=name==='ui-v2.json';
+      if(current.schema!==(v2?2:1))throw Error('Incorrect UI schema for '+name);
+      const source=path.join(path.dirname(file),v2?'ui-settings-v2.json':'ui-settings.json');
+      if(fs.existsSync(source))require('node:assert/strict').deepEqual(current,JSON.parse(fs.readFileSync(source)));
+    }
     if(target && fs.existsSync(target)){
       const previous=await verify(fs.readFileSync(target,'utf8'));
       if(current.revision<previous.revision || (current.revision===previous.revision &&

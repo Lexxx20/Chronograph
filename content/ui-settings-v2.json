@@ -1,0 +1,22 @@
+{
+  "schema": 2,
+  "revision": 2,
+  "layout": {
+    "home": "day",
+    "profile": "awards",
+    "score": "segments",
+    "density": "standard",
+    "heading": "serif",
+    "corners": "round"
+  },
+  "holidays": {
+    "year-end": "winter",
+    "new-year": "winter",
+    "christmas": "star",
+    "women": "spring",
+    "rus-victories": "laurel",
+    "day-2027-11-04": "unity",
+    "day-2027-12-25": "star",
+    "day-2027-12-31": "winter"
+  }
+}

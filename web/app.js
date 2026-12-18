@@ -2114,7 +2114,7 @@ checkUpdateOnEntry();
 
 function synchronize(){
   checkFeed();
-  window.chronographUI?.sync('https://raw.githubusercontent.com/'+feedRepository+'/quiz-content/v1/ui.json');
+  window.chronographUI?.sync('https://raw.githubusercontent.com/'+feedRepository+'/quiz-content/v1/ui-v2.json');
 }
 window.chronographUI?.ready.then(()=>{
   if(!session && !renderedPage.startsWith('weekly')){

@@ -14,7 +14,7 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM || (fs.
 try{
  const p=await browser.newPage({viewport:{width:360,height:800},serviceWorkers:'block'});
  const errors=[];p.on('pageerror',e=>errors.push(e.message));
- const url='https://raw.githubusercontent.com/Lexxx20/Chronograph/quiz-content/v1/ui.json';
+ const url='https://raw.githubusercontent.com/Lexxx20/Chronograph/quiz-content/v1/ui-v2.json';
  const config={schema:2,holidays:{women:'winter'},revision:2,intro:'Зимний выпуск',fact:'Факт дня',layout:{profile:'history',home:'week',score:'continuous',heading:'sans',density:'compact',corners:'soft'},light:{'result-bg':'#502151','result-ink':'#ffffff','result-fill':'#ffffff','result-track':'#916092'},dark:{'result-bg':'#ffeabe','result-ink':'#222222'}};
  let body=sign(config),calls=0;
  await p.route("**/*",route=>{
