@@ -72,7 +72,16 @@ const {chromium}=require('playwright');
   const sources=fs.readFileSync(path.resolve(__dirname,'../android/src/ru/chronograph/quiz/CollectionSources.java'),'utf8');
   // Two cards about Napoleon cite the same article.
   assert.equal(links.size,35);
-  assert.deepEqual(links,new Set([...sources.matchAll(/case "([^"]+)":/g)].map(m=>m[1])));
+  const approved=new Set([...sources.matchAll(/case "([^"]+)":/g)].map(m=>m[1]));
+  const topics=new Set(['Розеттский_камень','Плиний_Старший','Хедебю','Хатшепсут',
+    'Токугава_Иэясу','Чёрная_Борода','Порт-Ройал','Месть_королевы_Анны']);
+  for (const url of links) {
+    if (approved.has(url)) continue;
+    assert.ok(url.startsWith('https://ru.wikipedia.org/wiki/'));
+    assert.ok(topics.delete(decodeURIComponent(url.split('/wiki/')[1])));
+  }
+  assert.equal(topics.size,0);
+  assert.equal([...links].filter(url=>approved.has(url)).length,27);
   assert.deepEqual(errors,[]);
   console.log('Twelve valid free presets, 36 cards, zero score, exclusions, reload, layouts OK');
  }finally{await browser.close()}

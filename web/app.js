@@ -772,9 +772,13 @@ function warmCalendar(){
 }
 function illustration(visual,reveal) {
   const author=visual.rights==='CC0'?'Метрополитен-музей · CC0':'Карта «Хронографа» · Natural Earth · Public Domain';
+  const object=visual.source?.match(/\/search\/(\d+)$/)?.[1];
+  const credit=visual.source==='https://www.naturalearthdata.com/about/terms-of-use/' ?
+    `<a class="source" href="${visual.source}" rel="noopener noreferrer">${author} ↗</a>` :
+    author+(object ? ' · № '+object : '');
   return `<figure class="historical-art">
     <button type="button" class="view-art" aria-label="Увеличить иллюстрацию"><img alt="" ${artAttributes(visual)}></button>
-    ${reveal ? `<figcaption>${visual.caption}<br><a class="source" href="${visual.source}">${author} ↗</a></figcaption>` : ''}
+    ${reveal ? `<figcaption>${visual.caption}<br>${credit}</figcaption>` : ''}
   </figure>`;
 }
 const lastAvailableDay = ()=>Math.min(dayNumber(),lastDailyDay);
@@ -786,6 +790,10 @@ let focusCalendar = false;
 
 // Only approved, non-question illustrations, tied to the exact issue and museum record.
 const coverObjects = new Map([
+  ['holiday-02-06','49254'],
+  ['holiday-02-14','436322'],
+  ['holiday-03-14','200941'],
+  ['holiday-07-08','453209'],
   ['roman-arena','358362'],
   ['venice-republic','437853'],
   ['maya-cities','286467'],
@@ -1145,7 +1153,7 @@ function showHelp() {
         <dd>В наших квизах эта эпоха охватывает XIX век, время технических открытий. Железные дороги изменили повседневные поездки, телеграф ускорил распространение новостей, а новые научные теории меняли представления людей о мире.</dd>
       </dl>
       <p>Американский историк Джерри Бентли предложил делить всемирную историю на эпохи по тому, как менялись связи между обществами. Мы взяли из его статьи границы Классического периода, а два следующих отрезка, с 500 по 1500 год, объединили в один.</p>
-      <p><a class="source" href="https://doi.org/10.1086/ahr/101.3.749">Читать статью Джерри Бентли</a></p>
+      <p class="meta">Джерри Бентли, «Cross-Cultural Interaction and Periodization in World History», 1996. DOI 10.1086/ahr/101.3.749</p>
       <h3>Почему мы остановились на 1900 годе</h3>
       <p>О XX веке многие знают по семейным рассказам. Одни и те же события помнят по-разному, и разговор о них легко переходит к сегодняшней политике. Пока мы доходим до конца XIX века и ставим точку. Может быть, однажды наше путешествие по историческим эпохам приведёт нас и в XX век.</p>
     </section>
@@ -1158,7 +1166,7 @@ function showHelp() {
       <h2>Узнать больше</h2>
       <dl>
         <dt>Хроника</dt><dd>Пояснения можно читать без интернета, и этот режим включён по умолчанию.</dd>
-        <dt>Читальный зал</dt><dd>К пояснению добавляется ссылка на источник или поиск в Википедии. Чтобы открыть ссылку, понадобится интернет.</dd>
+        <dt>Читальный зал</dt><dd>Под пояснением можно открыть источник, статью по теме или поиск в Википедии. Чтобы открыть ссылку, понадобится интернет.</dd>
       </dl>
       <p>После ответа откройте «Узнать больше». Подсказка при этом не расходуется. Режим, выбранный в настройках, действует и в «Квизе Дня».</p>
     </section>
@@ -1194,7 +1202,7 @@ function setReferenceMode(mode) {
   });
 }
 
-function answerReference(question) {
+function answerReference(question,topic) {
   const {event}=question;
   const note=window.referenceNotes.find(([pattern])=>pattern.test(event.title));
   const eventNote=window.eventReferences.get(event.title);
@@ -1202,11 +1210,9 @@ function answerReference(question) {
   let link='';
   if (referenceMode==='reading-room') {
     const source=question.source ? [question.source,'Источник'] : note?.[2] ? note.slice(2) : eventNote?.slice(1) || window.referenceSources.find(([pattern])=>pattern.test(event.title))?.slice(1);
-    if (source) link='<a class="source" href="'+source[0]+'">Подробнее · '+source[1]+'</a>';
-    else {
-      const term=event.title.slice(0,110)+(event.year ? ' '+event.year : '');
-      link='<a class="source" href="https://ru.wikipedia.org/wiki/Special:Search?search='+encodeURIComponent(term)+'">Найти материалы в Википедии</a>';
-    }
+    const subject=topic || question.subject || (question.epoch && question.prompt.match(/«([^»]+)»/u)?.[1]) ||
+      (question.epoch && question.options?.[0]) || event.title;
+    link=window.readingLinks.section(source?.[0] || '',subject,source?.[1] || 'Источник','',topic || question.prompt);
   }
   if (!text && !link) return '';
   return `<details class="answer-reference"><summary>${text ? 'Узнать больше' : 'Источники по теме'}</summary>${text ? '<p>'+text+'</p>' : ''}${link}</details>`;
@@ -1268,7 +1274,7 @@ function showStudy(favorites) {
     favorites ? items.reverse().map(({question:q,edition})=>`<section class="panel">
       <p class="meta">${edition?.title || epochNames[q.epoch]}</p><h2>${q.prompt}</h2>
       ${q.subject?'<p>'+q.subject+'</p>':''}<p><strong>${q.options[0]}</strong></p>
-      ${answerReference(q)}${studyActions(q,edition,'Избранное')}</section>`).join('') :
+      ${answerReference(q,edition?.title)}${studyActions(q,edition,'Избранное')}</section>`).join('') :
     `<section class="panel"><p>Осталось вопросов: ${items.length}. После верного ответа вопрос исчезнет из списка.</p>
       <button class="primary" data-action="practice">Повторить · ${Math.min(10,items.length)}</button></section>`}
     <a class="secondary" href="#home">К квизам</a></div>`;
@@ -1530,7 +1536,7 @@ function round() {
       return `<button class="answer ${cls}" data-answer="${i}" ${answered || s.hidden.includes(choice) ? 'disabled' : ''}><b>${'АБВГ'[i]}</b><span>${choice}</span>${cls==='good' ? '<span class="answer-mark" aria-hidden="true">✓</span>' : cls==='bad' ? '<span class="answer-mark" aria-hidden="true">×</span>' : ''}</button>`;
     }).join('')}</div>
     <p class="feedback ${answered ? (correct ? 'feedback-correct' : 'feedback-wrong') : ''}" role="status">${answered ? (correct ? '<strong>Верно!</strong>' : '<strong>Неверно. Правильный ответ — '+'АБВГ'[q.choices.indexOf(q.options[0])]+'.</strong>') : ''}</p>
-    ${answered ? answerReference(q) : ""}
+    ${answered ? answerReference(q,s.daily?.title) : ""}
     <div class="actions round-controls">${answered ? `<button class="primary" data-action="next">${s.index===s.questions.length-1?'Показать результат':'Следующий вопрос'}</button>` : `<div class="hint-tools">
       <p class="meta">Подсказки на раунд · Осталось ${hintsLeft} из ${hintActions.length-Number(!!s.settings.practice)}</p>
       <div class="hint-buttons">
@@ -1593,7 +1599,7 @@ function mistakeList(review,edition = null) {
     const editionQuestion = original?.questions.find(q=>q.identity===m.identity && q.options[0]===m.correct);
     const question = editionQuestion ?? (!edition ? editionBank.get(m.identity) ??
       bank.find(q=>q.identity===m.identity) : undefined);
-    return `<li><strong>${editionQuestion?.prompt ?? m.prompt}</strong>${m.subject ? '<br>'+m.subject : ''}<br>Ваш ответ — ${m.selected}. Верный — ${m.correct}.${question ? answerReference(question) : ''}${question ? studyActions({...question,prompt:editionQuestion?.prompt || m.prompt || question.prompt,subject:m.subject,options:[m.correct]},original,m.mode || 'Разбор',m.choices || question.options,review.indexOf(m)+1) : ''}</li>`;
+    return `<li><strong>${editionQuestion?.prompt ?? m.prompt}</strong>${m.subject ? '<br>'+m.subject : ''}<br>Ваш ответ — ${m.selected}. Верный — ${m.correct}.${question ? answerReference(question,original?.title) : ''}${question ? studyActions({...question,prompt:editionQuestion?.prompt || m.prompt || question.prompt,subject:m.subject,options:[m.correct]},original,m.mode || 'Разбор',m.choices || question.options,review.indexOf(m)+1) : ''}</li>`;
   }).join('')}</ol>`;
 }
 
@@ -1631,7 +1637,7 @@ function dailySummary(r) {
     <section class="panel issue-fact" aria-labelledby="fact-title">
       <h2 id="fact-title">Факт на тему дня</h2><p>${daily.fact}</p>
       ${daily.visual?.question===null ? illustration(daily.visual,true) : ''}
-      ${referenceMode==='reading-room' ? `<a class="source" href="${daily.url}">Источник ↗</a>` : ''}
+      ${referenceMode==='reading-room' ? window.readingLinks.section(daily.url,daily.title) : ''}
     </section>
     ${weeklyQuiz.card()}
     ${r.unsaved ? '<p role="status">Браузер заблокировал сохранение прогресса.</p>':''}
@@ -1682,6 +1688,7 @@ function showProgress() {
   </section>${studyLinks()}
   ${window.historyCollections?.shelf(progress,description)||''}
   <details class="panel" id="profile-transfer"><summary>Перенос профиля</summary>
+    ${isAndroidApp ? '<p class="meta">Автоматическое резервное копирование отключено. Перед удалением приложения или сменой телефона сохраните профиль в файл.</p>' : ''}
     <p class="meta">В файл войдут результаты, избранное, ошибки и настройки. Храните копию в надёжном месте.</p>
     <div class="actions"><button type="button" class="secondary" data-export>Сохранить в файл</button>
     <button type="button" class="secondary" data-import>Загрузить из файла</button></div>

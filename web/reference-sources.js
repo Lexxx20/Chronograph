@@ -554,3 +554,217 @@ window.eventReferences = new Map([
   ["В ходе операции «Багратион» советские войска вытеснили немецкие войска из Белоруссии",["В Белоруссии Красная армия разгромила основные силы немецкой группы армий «Центр». Территория СССР была освобождена на значительном участке, а наступление вышло к территории Польши.","https://history.army.mil/portals/143/Images/Publications/catalog/70-89-1.pdf#page=274","Центр военной истории армии США"]],
   ["Томас Стэмфорд Раффлз возглавил британскую администрацию Явы",["На Яве Раффлз пытался заменить часть прежних поборов платежами за пользование землёй. Он распространял систему поэтапно, опираясь на опыт отдельных районов, например Бантена.","https://tile.loc.gov/storage-services/master/gdc/gdcebookspublic/20/19/66/76/67/2019667667/2019667667.pdf#page=122","Библиотека Конгресса"]]
 ]);
+
+// Reader links are local. Never probe external sites from the phone or pass through an unchecked feed URL.
+
+window.readingLinks = (() => {
+  const wiki='https://ru.wikipedia.org/wiki/';
+  // Exact articles checked over Russian access networks. Preserve the editorial citation separately.
+  const cited=new Set([
+    "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Antony*.html#27",
+    "https://mathshistory.st-andrews.ac.uk/Biographies/Eratosthenes/",
+    "https://www.smithsonianmag.com/smart-news/fast-food-joint-pompeii-served-snails-fish-and-wine-new-finds-suggest-180976651/",
+    "https://tavolamediterranea.com/2025/04/27/how-was-the-panis-quadratus-of-pompeii-really-made/",
+    "https://en.wikipedia.org/wiki/Christina,_Queen_of_Sweden",
+    "https://en.wikipedia.org/wiki/Defenestrations_of_Prague",
+    "https://www.nationalgallery.org.uk/paintings/gerard-ter-borch-the-ratification-of-the-treaty-of-munster",
+    "https://en.wikipedia.org/wiki/Leif_Erikson",
+    "https://www.vikingeskibsmuseet.dk/en/visit-the-museum/exhibitions/the-five-viking-ships/skuldelev-2",
+    "https://en.wikipedia.org/wiki/Joan_of_England,_Queen_of_Sicily",
+    "https://en.wikipedia.org/wiki/War_of_Saint_Sabas",
+    "https://en.wikipedia.org/wiki/Peter_Bartholomew",
+    "https://en.wikipedia.org/wiki/Armada_Portrait",
+    "https://en.wikipedia.org/wiki/Spanish_Armada",
+    "https://en.wikipedia.org/wiki/Spanish_Armada_in_Ireland",
+    "https://en.wikipedia.org/wiki/Robert_the_Bruce",
+    "https://en.wikipedia.org/wiki/Edinburgh_Castle",
+    "https://en.wikipedia.org/wiki/Stone_of_Scone",
+    "https://en.wikipedia.org/wiki/Wyatt_Earp",
+    "https://en.wikipedia.org/wiki/Tombstone,_Arizona",
+    "https://en.wikipedia.org/wiki/Colt_Single_Action_Army",
+    "https://en.wikipedia.org/wiki/Thebes,_Egypt",
+    "https://en.wikipedia.org/wiki/Hatshepsut",
+    "https://en.wikipedia.org/wiki/Napoleon",
+    "https://en.wikipedia.org/wiki/Arc_de_Triomphe",
+    "https://en.wikipedia.org/wiki/Great_Fire_of_Meireki",
+    "https://en.wikipedia.org/wiki/Katana"
+  ]);
+  const articles=new Set([
+    "Арифметика_(Магницкий)",
+    "Артаксерксово_действо",
+    "Багратион,_Пётр_Иванович",
+    "Байкал_(паром-ледокол)",
+    "Битва_на_реке_Сити",
+    "Болдинская_осень",
+    "Военная_реформа_Александра_II",
+    "Вольное_экономическое_общество",
+    "Восстание_Пугачёва",
+    "Восстание_декабристов",
+    "Гальванопластика",
+    "Гангутское_сражение",
+    "Гендемианский_мирный_договор",
+    "Государственный_совет_Российской_империи",
+    "Гражданский_шрифт",
+    "Гусли",
+    "Долблёнка",
+    "Евгений_Онегин",
+    "Заповедные_лета",
+    "Земская_реформа_Ивана_IV",
+    "Иван_Петрович_Кулибин",
+    "История_шахмат_в_России",
+    "Итальянский_поход_Суворова",
+    "Кавказская_война",
+    "Капитанская_дочка",
+    "Кардисский_мир",
+    "Кондиции",
+    "Корабль_дураков_(картина_Босха)",
+    "Кулибин,_Иван_Петрович",
+    "Ледовое_побоище",
+    "Медный_бунт",
+    "Министерская_реформа",
+    "Недоросль",
+    "Николаевская_железная_дорога",
+    "Никонов,_Ефим_Прокопьевич",
+    "Оборона_Севастополя_(1854—1855)",
+    "Онфим",
+    "Оптический_телеграф",
+    "Органический_статут_Царства_Польского",
+    "Отечественная_война_1812_года",
+    "Первая_русская_антарктическая_экспедиция",
+    "Первое_русское_кругосветное_плавание",
+    "Пиковая_дама_(повесть)",
+    "Подушная_подать",
+    "Полтавская_битва",
+    "Пржевальский,_Николай_Михайлович",
+    "Пушкин,_Александр_Сергеевич",
+    "Ревизор_(комедия)",
+    "Рекрутская_повинность",
+    "Ремезов,_Семён_Ульянович",
+    "Рождественский_вертеп",
+    "Руслан_и_Людмила",
+    "Русская_Правда",
+    "Русско-шведская_война_(1808—1809)",
+    "Самолёт_Можайского",
+    "Свияжск",
+    "Святейший_правительствующий_синод",
+    "Соловецкое_восстание",
+    "Соляной_бунт",
+    "Староладожский_канал",
+    "Трубецкая,_Екатерина_Ивановна",
+    "Царскосельская_железная_дорога",
+    "Чесменское_сражение",
+    "Штурм_Измаила",
+    "Якоби,_Борис_Семёнович"
+  ]);
+  const related=new Map([
+    ["https://www.britishmuseum.org/collection/object/Y_EA24", "Розеттский_камень"],
+    ["https://www.perseus.tufts.edu/hopper/text?doc=Plin.+Ep.+6.16", "Плиний_Старший"],
+    ["https://whc.unesco.org/en/list/1553/", "Хедебю"],
+    ["https://www.britannica.com/biography/Hatshepsut", "Хатшепсут"],
+    ["https://www.britannica.com/biography/Tokugawa-Ieyasu", "Токугава_Иэясу"],
+    ["https://www.britannica.com/biography/Blackbeard", "Чёрная_Борода"],
+    ["https://www.britannica.com/place/Port-Royal-Jamaica", "Порт-Ройал"],
+    ["https://www.qaronline.org/history/ships-journey", "Месть_королевы_Анны"]
+  ]);
+  const translations=new Map([
+    ["Phonograph", "Фонограф"],
+    ["California_Gold_Rush", "Калифорнийская_золотая_лихорадка"],
+    ["Ludwig_van_Beethoven", "Бетховен,_Людвиг_ван"],
+    ["Battle_of_Borodino", "Бородинское_сражение"],
+    ["Valentine's_Day", "День_святого_Валентина"],
+    ["Flag_of_the_United_States", "Флаг_США"],
+    ["Gregorian_calendar", "Григорианский_календарь"],
+    ["Medieval_university", "Средневековый_университет"],
+    ["Siege_of_Sevastopol_(1854–1855)", "Оборона_Севастополя_(1854—1855)"],
+    ["The_Garden_of_Earthly_Delights", "Сад_земных_наслаждений"],
+    ["Carnival_of_Venice", "Венецианский_карнавал"],
+    ["University_of_Bologna", "Болонский_университет"],
+    ["Symphony_No._9_(Beethoven)", "Симфония_№_9_(Бетховен)"],
+    ["Christianization_of_Kievan_Rus'", "Крещение_Руси"],
+    ["Battle_of_Poltava", "Полтавская_битва"],
+    ["Science_and_technology_of_the_Han_dynasty", "Империя_Хань"],
+    ["History_of_rail_transport_in_Japan", "Железнодорожный_транспорт_в_Японии"],
+    ["French_invasion_of_Russia", "Отечественная_война_1812_года"],
+    ["Calendar_(New_Style)_Act_1750", "Григорианский_календарь"],
+    ["Lübeck_law", "Любекское_право"],
+    ["Montgolfier_brothers", "Братья_Монгольфье"],
+    ["Swedish_calendar", "Шведский_календарь"],
+    ["St._Bartholomew's_Day_massacre", "Варфоломеевская_ночь"],
+    ["Scottish_clan", "Кланы_Шотландии"],
+    ["Massacre_of_Glencoe", "Резня_в_Гленко"],
+    ["Julian_calendar", "Юлианский_календарь"],
+    ["A_Christmas_Carol", "Рождественская_песнь_в_прозе"]
+  ]);
+  const topics=new Set([...articles,...related.values(),...translations.values(),
+    "Крестовые_походы",
+    "Реформация",
+    "Железнодорожный_транспорт",
+    "Якобиты",
+    "Новый_год",
+    "Пирамида_Хеопса",
+    "Шотландия",
+    "Московский_Кремль",
+    "День_Победы",
+    "Великая_французская_революция",
+    "Куликовская_битва",
+    "Пугачёвское_восстание",
+    "Наполеон_I",
+    "Древний_Египет",
+    "Спарта",
+    "Ганзейский_союз",
+    "Тридцатилетняя_война",
+    "Крымская_война",
+    "Смутное_время",
+    "Викинги",
+    "Полинезия",
+    "Речь_Посполитая",
+    "Колизей",
+    "Средние_века",
+    "Пётр_Великий",
+    "Пётр_I",
+    "Инки",
+    "Александрия",
+    "Помпеи",
+    "Римская_империя",
+    "Восстание_Спартака"
+  ]);
+  const anchor=(url,label)=>'<a class="source" rel="noopener noreferrer" href="'+url+'">'+label+' ↗</a>';
+  const escape=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  function slug(url,base) {
+    if (!url.startsWith(base)) return '';
+    try {return decodeURIComponent(url.slice(base.length));} catch {return '';}
+  }
+  // The citation remains readable offline even when a publisher refuses access.
+  const publishers=new Map([
+    ['britannica.com','Британская энциклопедия'],['metmuseum.org','Метрополитен-музей'],
+    ['whc.unesco.org','Центр всемирного наследия ЮНЕСКО'],['prlib.ru','Президентская библиотека'],
+    ['worldhistory.org','Энциклопедия всемирной истории'],['en.wikipedia.org','Английская Википедия'],
+    ['iranicaonline.org','Энциклопедия «Ираника»'],['cambridge.org','Издательство Кембриджского университета']
+  ]);
+  function section(url,subject,label='Источник',suffix='',context='') {
+    if (typeof url!=='string') url='';
+    const article=slug(url,wiki);
+    if (articles.has(article) || cited.has(url)) {
+      return anchor(article ? wiki+article : url,escape(label)+suffix);
+    }
+    const term=String(subject||'').trim().replace(/\s+/g,' ').replace(/[.?!]+$/,'');
+    const page=related.get(url) || translations.get(slug(url,'https://en.wikipedia.org/wiki/')) ||
+      term.replace(/ /g,'_');
+    const host=url.match(/^https:\/\/(?:www\.)?([a-z0-9.-]+)\//i)?.[1];
+    const publisher=label==='Источник' && !suffix && publishers.get(host);
+    const credit=publisher ? '<span class="meta">Источник · '+publisher+'</span><br>' : '';
+    if (topics.has(page)) return credit+anchor(wiki+page,'По теме'+suffix+' в Википедии');
+    if (!term) return credit;
+    // Search only by quiz text, with no background requests or profile information.
+    const names=String(context||term).slice(1).match(/[А-ЯЁ][а-яё]{2,}/gu);
+    const keywords=names?.length && (term.length>50 || /^(Чтобы|В |На |По |Из |Для |Это |При |С |Под )/u.test(term))
+      ? names.slice(0,4).join(' ') : term;
+    const query=Array.from(keywords).slice(0,110).join('');
+    return credit+anchor(wiki+'Special:Search?search='+encodeURIComponent(query),'Поиск'+suffix+' в Википедии');
+  }
+  function card(url,label,title) {
+    return (cited.has(url)?'':'<span class="meta">'+escape(label)+'</span><br>')+
+      section(url,title,label);
+  }
+  return {section,card};
+})();

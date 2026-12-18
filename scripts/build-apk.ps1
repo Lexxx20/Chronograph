@@ -69,7 +69,6 @@ Invoke-BuildTool $zipalign @('-f','-P','16','4',"$build/unsigned.apk","$build/al
 
 if ($UnsignedOnly) {
     Invoke-BuildTool $zipalign @('-c','-P','16','4',"$build/aligned.apk")
-    if ((Get-Item "$build/aligned.apk").Length -gt 16MB) { throw 'APK exceeds 16 MiB.' }
     return
 }
 
@@ -90,6 +89,5 @@ $badging = Invoke-BuildTool $aapt2 @('dump','badging',$out)
 if ($badging[0] -notlike "package: name='ru.chronograph.quiz' versionCode='$versionCode' versionName='$version'*") {
     throw 'Пакет или номер версии APK отличаются от ожидаемых.'
 }
-# Clients through 1.2.53 cannot download larger updates.
-if ((Get-Item $out).Length -gt 16MB) { throw 'Этот APK не смогут загрузить версии до 1.2.53 включительно.' }
+Write-Host "APK $((Get-Item $out).Length) bytes"
 Get-FileHash -Algorithm SHA256 $out

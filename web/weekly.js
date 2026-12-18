@@ -112,7 +112,8 @@ const weeklyQuiz = (() => {
     const q=pairs[i];
     const answered=run.answers.length>i;
     const fact=p=>`<p>${p.fact}</p>`+(referenceMode==='reading-room'?
-      myth?`<a class="source" href="${p.url}">Источник ↗</a>`:p.options.map((o,j)=>o.url?`<a class="source" href="${o.url}">Источник ${'АБ'[j]} ↗</a>`:'').join(' '):'');
+      myth ? window.readingLinks.section(p.url,p.claim) :
+        p.options.map((o,j)=>window.readingLinks.section(o.url,o.title,'Источник',' '+'АБ'[j])).join(' · '):'');
     const body=q ? `<div class="week-line"><b>${myth?'Вопрос':'Пара'} ${i+1} из 10</b><span>Верно · ${score}</span></div>
       <div class="week-track">${pairs.map((p,j)=>`<i class="${j<run.answers.length?run.answers[j]===p.correct?'right':'wrong':j===i?'active':''}"></i>`).join('')}</div>
       ${myth?`<h2 class="myth-claim">${q.claim}</h2>`:''}

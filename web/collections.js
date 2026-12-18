@@ -67,7 +67,7 @@ function face(i,n){
       <rect x="11" y="11" width="298" height="156" opacity=".6"/><circle cx="160" cy="89" r="68" opacity=".4"/>
       <path d="M33 89H72M248 89H287M52 82L59 89L52 96L45 89ZM267 82L274 89L267 96L260 89Z"/>${drawing}
     </g></svg><p class="meta">${date}</p><h3>${title}</h3><p>${fact}</p>
-    <a class="source" href="${url}" rel="noopener noreferrer">${source}</a></article>`;
+    ${window.readingLinks.card(url,source,title)}</article>`;
 }
 function shelf(rounds,label){
   const unlocked=conditions.map(c=>rounds.some(r=>earned(r,c)));

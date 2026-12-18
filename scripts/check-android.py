@@ -19,7 +19,28 @@ def run(*args):
     subprocess.run(args, check=True)
 
 
-def check_manifest(manifest):
+def check_backup_rules(resources):
+    legacy = {'root', 'file', 'database', 'sharedpref', 'external'}
+    modern = legacy | {'device_root', 'device_file', 'device_database', 'device_sharedpref'}
+
+    def exclusions(node, domains):
+        if (len(node) != len(domains) or {e.get('domain') for e in node} != domains or
+                any(e.tag != 'exclude' or e.get('path') != '.' for e in node)):
+            raise ValueError(f'Incomplete backup exclusions for {node.tag}')
+
+    full = ET.parse(resources / 'xml/backup_rules.xml').getroot()
+    if full.tag != 'full-backup-content':
+        raise ValueError('Missing legacy backup rules')
+    exclusions(full, legacy)
+    rules = ET.parse(resources / 'xml/data_extraction_rules.xml').getroot()
+    if (rules.tag != 'data-extraction-rules' or
+            sorted(section.tag for section in rules) != ['cloud-backup', 'device-transfer']):
+        raise ValueError('Expected cloud backup and device transfer rules')
+    for section in rules:
+        exclusions(section, modern)
+
+
+def check_manifest(manifest, resources):
     document = ET.parse(manifest)
     a = '{http://schemas.android.com/apk/res/android}'
     app = document.find('application')
@@ -27,6 +48,10 @@ def check_manifest(manifest):
         raise ValueError('Cleartext HTTP must stay disabled')
     if app.get(a+'debuggable', 'false') != 'false':
         raise ValueError('Debug build flag in release manifest')
+    if (app.get(a+'allowBackup') != 'false' or app.get(a+'fullBackupContent') != '@xml/backup_rules'
+            or app.get(a+'dataExtractionRules') != '@xml/data_extraction_rules' or a+'backupAgent' in app.attrib):
+        raise ValueError('Automatic backup and migration must remain disabled')
+    check_backup_rules(resources)
     permissions = [p.get(a+'name') for p in document.getroot() if p.tag.startswith('uses-permission')]
     if permissions != ['android.permission.INTERNET']:
         raise ValueError(f'Unexpected permission list: {permissions}')
@@ -39,7 +64,7 @@ def check_manifest(manifest):
         launcher = component.tag == 'activity' and name == '.MainActivity'
         if component.get(a+'exported') != ('true' if launcher else 'false'):
             raise ValueError(f'Unexpected component exposure: {name}')
-    print('Manifest cleartext, debug and component flags OK')
+    print('Manifest, backup and migration exclusions, cleartext, debug and component flags OK')
 
 
 def check(work, tools, platform, java_bin):
@@ -70,7 +95,7 @@ def check(work, tools, platform, java_bin):
         text = re.sub(r"(?m)^(?:if \('serviceWorker'|@import)[^\r\n]*[\r\n]+", "", text)
         path.write_text(text, encoding='utf-8')
 
-    check_manifest(manifest)
+    check_manifest(manifest, android / 'res')
     sources = [main] + sorted(p for p in package.glob('*.java') if p.name != main.name)
     build = [javac, '-encoding', 'UTF-8', '--release', '8']
     run(*build, '-classpath', platform, '-d', classes, *sources)
@@ -110,8 +135,15 @@ def check(work, tools, platform, java_bin):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--manifest-only', action='store_true', help='Check Android policy without the SDK')
     for name in ('--tools', '--platform', '--java-bin'):
-        parser.add_argument(name, required=True, type=Path)
+        parser.add_argument(name, type=Path)
     args = parser.parse_args()
+    if args.manifest_only:
+        android = Path(__file__).resolve().parents[1] / 'android'
+        check_manifest(android / 'AndroidManifest.xml', android / 'res')
+        raise SystemExit(0)
+    if not (args.tools and args.platform and args.java_bin):
+        parser.error('Full build requires --tools, --platform and --java-bin')
     with tempfile.TemporaryDirectory(prefix='chronograph-') as tmp:
         check(Path(tmp), args.tools.resolve(), args.platform.resolve(), args.java_bin.resolve())
