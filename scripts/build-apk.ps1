@@ -5,7 +5,8 @@ param(
     [string] $BuildTools,
     [string] $PlatformJar,
     [string] $JavaBin,
-    [string] $SigningFile
+    [string] $SigningFile,
+    [switch] $UnsignedOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -18,7 +19,7 @@ if ($versionCode -le 1001000) { throw 'Первая версия GitHub долж
 if ($Repository -cnotmatch '^[A-Za-z0-9-]+/[A-Za-z0-9_.-]+$') {
     throw 'Укажите репозиторий в формате owner/Chronograph.'
 }
-if (!$env:CHRONOGRAPH_APK_SIGNING) { throw 'Отсутствует секрет CHRONOGRAPH_APK_SIGNING.' }
+if (!$UnsignedOnly -and !$env:CHRONOGRAPH_APK_SIGNING) { throw 'Отсутствует секрет CHRONOGRAPH_APK_SIGNING.' }
 
 $root = (Resolve-Path "$PSScriptRoot/..").Path
 node "$root/content/check-art.cjs"
@@ -44,7 +45,7 @@ function Invoke-BuildTool([string] $Program, [string[]] $ToolArgs) {
     if ($LASTEXITCODE -ne 0) { throw "$Program exited with code $LASTEXITCODE" }
 }
 
-if (!$SigningFile -and !$env:CHRONOGRAPH_SIGNING_P12_B64) {
+if (!$UnsignedOnly -and !$SigningFile -and !$env:CHRONOGRAPH_SIGNING_P12_B64) {
     throw 'Отсутствует секрет CHRONOGRAPH_SIGNING_P12_B64.'
 }
 Copy-Item "$root/web/*" $assets.FullName -Force
@@ -65,6 +66,12 @@ Invoke-BuildTool $jar @('--create','--file',"$build/classes.jar",'-C',$classes.F
 Invoke-BuildTool $java @('-cp',"$BuildTools/lib/d8.jar",'com.android.tools.r8.D8','--min-api','23','--lib',$PlatformJar,'--output',$dex.FullName,"$build/classes.jar")
 Invoke-BuildTool $jar @('--update','--file',"$build/unsigned.apk",'-C',$dex.FullName,'classes.dex')
 Invoke-BuildTool $zipalign @('-f','-P','16','4',"$build/unsigned.apk","$build/aligned.apk")
+
+if ($UnsignedOnly) {
+    Invoke-BuildTool $zipalign @('-c','-P','16','4',"$build/aligned.apk")
+    if ((Get-Item "$build/aligned.apk").Length -gt 16MB) { throw 'APK exceeds 16 MiB.' }
+    return
+}
 
 $temporaryKey = !$SigningFile
 if ($temporaryKey) { $SigningFile = Join-Path ([IO.Path]::GetTempPath()) ([Guid]::NewGuid().ToString() + '.p12') }

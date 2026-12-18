@@ -59,7 +59,7 @@ function mockRelease(pack, ...bases) {
   });
   const {version, sha256} = pack;
   const split = {format:1, version, sha256:pack.splitHash, patches};
-  files.set('latest.json', bytes({format:1, version, sha256, split}));
+  files.set('latest.json', require('./feed-test-key.cjs').signed({split:{...split,version:50139926792+version}}));
   files.set(pack.splitHash + '.json', bytes(pack.split));
   files.set(sha256 + '.json', bytes(pack.full));
   return patches.map(p => p.sha256 + '.json');
@@ -71,7 +71,7 @@ async function serve(route) {
     return route.fulfill({contentType:'text/html', body:'<!doctype html><meta charset="utf-8"><script src="/content-feed.js"></script>'});
   }
   if (url === origin + '/content-feed.js') {
-    return route.fulfill({contentType:'text/javascript', body:web('content-feed.js')});
+    return route.fulfill({contentType:'text/javascript', body:require('./feed-test-key.cjs').client(web('content-feed.js'))});
   }
   if (!url.startsWith(root)) return route.abort();
   const name = url.slice(root.length);
@@ -151,6 +151,19 @@ async function run(browser) {
   offline = true;
   await check(page, 'Первый запуск без сети', bundled, 0, failed);
   offline = false;
+  for (const [label,edit] of [
+    ['Замена версии',m=>m.split.version++],
+    ['Замена хеша',m=>m.split.sha256='a'.repeat(64)],
+    ['Замена патча',m=>m.split.patches=[]],
+    ['Замена подписи',m=>m.signature='A'.repeat(86)+'=='],
+    ['Удаление подписи',m=>delete m.signature]
+  ]) {
+    mockRelease(text,bundled);
+    const m=JSON.parse(files.get('latest.json'));
+    edit(m);
+    files.set('latest.json',bytes(m));
+    await check(page,label,bundled,0,failed);
+  }
   const [first] = mockRelease(text, bundled);
   await check(page, 'Текстовый патч поверх встроенной базы', text, 1, updated, first);
   await check(page, 'Повторная проверка без скачивания', text, 1, unchanged);
@@ -212,8 +225,8 @@ async function run(browser) {
   const migration = await browser.newContext();
   await migration.route('**/*', serve);
   page = await open(migration, added);
-  const [migrate] = mockRelease(skipped, added);
-  await check(page, 'Миграция из старого кеша без загрузки иллюстраций', skipped, 2, updated, migrate);
+  mockRelease(skipped, added);
+  await check(page, 'Неподписанный кеш пропущен', skipped, 1, updated, skipped.splitHash+'.json', image(skipped));
   await page.close();
   page = await open(migration);
   offline = true;
@@ -224,7 +237,9 @@ async function run(browser) {
     multi, image(next), image(later), image(last));
   mockRelease(revised);
   files.set('latest.json', bytes({format:1, version:revised.version, sha256:revised.sha256}));
-  await check(page, 'Совместимость с манифестом без split', revised, 3, updated, revised.sha256 + '.json');
+  await check(page, 'Неподписанный манифест отклонён', last, 2, failed);
+  mockRelease(revised);
+  await check(page, 'Исправленная версия', revised, 3, updated, revised.splitHash+'.json',image(revised,0));
   const withWeeks=fixture(8,6);
   const issue=require('./build-weekly.cjs');
   function setWeeks(pack,weekly) {
@@ -249,6 +264,24 @@ async function run(browser) {
   offline=true;
   page=await open(migration);
   await check(page,'Недельный календарь без сети после перезапуска',amended,1,failed);
+  await page.evaluate(()=>new Promise((resolve,reject)=>{
+    const db=indexedDB.open('chronograph-content',1);
+    db.onsuccess=()=>{
+      const tx=db.result.transaction('packs','readwrite'), store=tx.objectStore('packs');
+      const get=store.get('current');
+      get.onsuccess=()=>{
+        const record=get.result;
+        record.proof.split.version++;
+        store.put(record,'current');
+      };
+      tx.oncomplete=()=>{db.result.close();resolve()};
+      tx.onabort=reject;
+    };
+    db.onerror=reject;
+  }));
+  await page.close();
+  page=await open(migration);
+  await check(page,'Подменённый кеш не применён',bundled,0,failed);
   await migration.close();
 }
 

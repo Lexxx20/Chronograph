@@ -29,9 +29,11 @@ async function test(){
     page.setDefaultTimeout(8000);
     const errors=[];
     page.on('pageerror',err=>errors.push(err.message));
-    let version=0,offline=false;
+    let version=50139926792,offline=false;
     await page.route('**/*',route=>{
       const u=new URL(route.request().url()),name=path.basename(u.pathname);
+      if(u.hostname==='localhost' && name==='content-feed.js')
+        return route.fulfill({contentType:'text/javascript',body:require('./feed-test-key.cjs').client(require('fs').readFileSync(path.join(__dirname,'../web/content-feed.js'),'utf8'))});
       if(u.hostname==='localhost')return route.fulfill({path:path.join(__dirname,'../web',u.pathname==='/'?'index.html':u.pathname)});
       if(!offline && u.hostname==='raw.githubusercontent.com' && files.has(name))
         return route.fulfill({body:files.get(name),headers:{'access-control-allow-origin':'*'}});
@@ -42,7 +44,7 @@ async function test(){
       if(change) change(data);
       const bytes=Buffer.from(JSON.stringify(data)),sha256=hash(bytes);
       files.set(sha256+'.json',bytes);
-      files.set('calendar.json',Buffer.from(JSON.stringify({split:{format:1,version:++version,sha256,patches:[]}})));
+      files.set('calendar.json',require('./feed-test-key.cjs').signed({split:{format:1,version:++version,sha256,patches:[]}}));
       const status=await page.evaluate(async()=>{await checkFeed(true);return feedStatus});
       assert.equal(status,!accept?'Обновить вопросы не удалось. Сохранены прежние вопросы.':'Вопросы обновлены.',String(change));
       files.delete(sha256+'.json');

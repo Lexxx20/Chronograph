@@ -6,7 +6,6 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
-import android.webkit.JavascriptInterface;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -42,7 +41,6 @@ public final class ProfileTransfer {
         }
     }
 
-    @JavascriptInterface
     public void exportProfile(String text) {
         byte[] bytes;
         try {
@@ -54,7 +52,6 @@ public final class ProfileTransfer {
         ui.post(() -> begin(EXPORT, bytes));
     }
 
-    @JavascriptInterface
     public void importProfile() {
         ui.post(() -> begin(IMPORT, null));
     }

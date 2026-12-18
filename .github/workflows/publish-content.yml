@@ -2,24 +2,28 @@ name: Обновить вопросы без APK
 on:
   workflow_dispatch:
     inputs:
+      calendar_proof:
+        description: Подписанный calendar.json для обновления вопросов
+        type: string
+        required: false
       ui_only:
         description: Обновить только оформление
         type: boolean
         default: false
 permissions:
-  contents: write
+  contents: read
 concurrency: quiz-content
 jobs:
   verify-ui:
     permissions:
       contents: read
     if: github.ref == 'refs/heads/main' && inputs.ui_only
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version: 22
       - run: |
@@ -29,12 +33,16 @@ jobs:
           "$RUNNER_TEMP/test-ui/node_modules/.bin/playwright" install chromium
           node content/check-ui.cjs
   ui:
+    permissions:
+      contents: write
     needs: verify-ui
     if: github.ref == 'refs/heads/main' && inputs.ui_only
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version: 22
       - run: |
@@ -53,12 +61,24 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           commit=$(git commit-tree "$(git write-tree)" -p "$base" -m "Оформление из $GITHUB_SHA")
-          git push origin "$commit:$ref"
+          echo "COMMIT=$commit" >> "$GITHUB_ENV"
+      - name: Отправить подтверждённый коммит без перезаписи истории
+        if: env.COMMIT != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ $COMMIT =~ ^[0-9a-f]{40}$ ]]
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin "$COMMIT:refs/heads/quiz-content"
   publish:
+    permissions:
+      contents: write
     if: github.ref == 'refs/heads/main' && !inputs.ui_only
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
       - name: Проверить банк и календарь
         run: |
           set -euo pipefail
@@ -73,7 +93,9 @@ jobs:
           node content/check-feed-build.cjs
           node content/check-random-play.cjs
           node content/audit-bank.cjs
-      - name: Опубликовать вопросы и иллюстрации
+      - name: Проверить подпись, опубликовать вопросы и иллюстрации
+        env:
+          CALENDAR_PROOF: ${{ inputs.calendar_proof }}
         run: |
           set -euo pipefail
           ref=refs/heads/quiz-content
@@ -108,6 +130,7 @@ jobs:
             done
           fi
           node content/build-feed.cjs "$RUNNER_TEMP/feed/v1" "$GITHUB_RUN_ID" "${legacy[@]}" "${bases[@]}" --calendar-bases "${calendar_bases[@]}"
+          node scripts/verify-calendar.cjs "$RUNNER_TEMP/feed/v1/calendar.json" "$RUNNER_TEMP/legacy/calendar.json"
           if [[ -f "$RUNNER_TEMP/legacy/ui.json" ]]; then
             cp "$RUNNER_TEMP/legacy/ui.json" "$RUNNER_TEMP/feed/v1/ui.json"
           fi
@@ -120,4 +143,12 @@ jobs:
           git read-tree --empty
           git add -f -- v1
           commit=$(git commit-tree "$(git write-tree)" "${parents[@]}" -m "Вопросы из $GITHUB_SHA")
-          git push origin "$commit:$ref"
+          echo "COMMIT=$commit" >> "$GITHUB_ENV"
+      - name: Отправить подтверждённый коммит без перезаписи истории
+        if: env.COMMIT != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ $COMMIT =~ ^[0-9a-f]{40}$ ]]
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin "$COMMIT:refs/heads/quiz-content"

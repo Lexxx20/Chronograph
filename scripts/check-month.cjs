@@ -21,15 +21,15 @@ await time(plus(0));
 await p.goto('https://appassets.androidplatform.net/index.html');
 await p.waitForFunction(()=>feedStatus==='Вопросы обновлены.',null,{timeout:12000});
 assert.equal(await p.evaluate(()=>Object.keys(monthArt).length),30);
-await p.evaluate(()=>{
-  window.ChronographAndroid={installRelease:(...args)=>window.installArgs=args};
-  showRelease({tag_name:'v1.2.55',body:'',assets:[{name:'chronograph.apk',size:33454748}]});
-  document.querySelector('#update-install').click();
+assert.equal(await p.evaluate(()=>{
+  showRelease({tag_name:'v1.2.64',body:''});
+  const url=updateReleasePage.href;
   updateDialog.close();
-});
-assert.deepEqual(await p.evaluate(()=>window.installArgs),['v1.2.55',33454748]);
+  return url;
+}), 'https://github.com/Lexxx20/Chronograph/releases/tag/v1.2.64');
+assert.equal(await p.locator('#update-install').count(),0);
 console.log('First',hits,await p.evaluate(()=>[Object.keys(monthArt).length,themedEditions.length,weeklyIssues.length]));
-assert.deepEqual(hits,['calendar.json']);
+assert.deepEqual(hits.filter(n=>n!=='ui.json'),['calendar.json']);
 await time(plus(1));
 await p.evaluate(()=>refreshDailyTheme());await p.waitForTimeout(800);
 console.log('Day two',pics());assert.equal(pics().length,1);

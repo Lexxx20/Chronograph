@@ -1,0 +1,110 @@
+name: Закрытая сборка для владельца
+on:
+  push:
+    branches: ['security/android-review-63']
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'Lexxx20/Chronograph' && contains(github.event.head_commit.message, '[private-apk]')
+    timeout-minutes: 20
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Проверить выпуски квиза дня и запасные вопросы
+        run: |
+          node content/build-weekly.cjs
+          node content/build-thematic-editions.cjs
+          node content/check-h2-draft.cjs
+          git diff --exit-code -- web/weekly-data.js
+          git diff --exit-code -- web/thematic-editions.js
+          node content/check-classic-play.cjs --daily
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Установить компоненты Android SDK
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --proto =https --proto-redir =https --retry 3 -fsSLO https://dl.google.com/android/repository/platform-35_r02.zip
+          curl --proto =https --proto-redir =https --retry 3 -fsSLO https://dl.google.com/android/repository/build-tools_r35_linux.zip
+          printf '%s\n' \
+            '0988cacad01b38a18a47bac14a0695f246bc76c1b06c0eeb8eb0dc825ab0c8e0  platform-35_r02.zip' \
+            'bd3a4966912eb8b30ed0d00b0cda6b6543b949d5ffe00bea54c04c81e1561d88  build-tools_r35_linux.zip' | sha256sum -c
+          unzip -q platform-35_r02.zip -d chronograph-platform
+          unzip -q build-tools_r35_linux.zip -d chronograph-build-tools
+          platform=$(find "$RUNNER_TEMP/chronograph-platform" -type f -name android.jar -print -quit)
+          aapt2=$(find "$RUNNER_TEMP/chronograph-build-tools" -type f -name aapt2 -print -quit)
+          test -n "$platform" && test -n "$aapt2"
+          printf 'CHRONOGRAPH_PLATFORM_JAR=%s\nCHRONOGRAPH_BUILD_TOOLS=%s\n' "$platform" "$(dirname "$aapt2")" >> "$GITHUB_ENV"
+      - name: Собрать и проверить без доступа к ключу подписи
+        shell: pwsh
+        run: |
+          ./scripts/build-apk.ps1 -UnsignedOnly -VersionTag 'v1.2.63' -Repository $env:GITHUB_REPOSITORY -BuildTools $env:CHRONOGRAPH_BUILD_TOOLS -PlatformJar $env:CHRONOGRAPH_PLATFORM_JAR
+      - name: Подписать штатным ключом и сверить сертификат
+        env:
+          CHRONOGRAPH_SIGNING_P12_B64: ${{ secrets.CHRONOGRAPH_SIGNING_P12_B64 }}
+          CHRONOGRAPH_APK_SIGNING: ${{ secrets.CHRONOGRAPH_APK_SIGNING }}
+        run: |
+          set -euo pipefail
+          umask 077
+          key=$(mktemp "$RUNNER_TEMP/chronograph-XXXXXX.p12")
+          trap 'rm -f -- "$key"' EXIT
+          printf '%s' "$CHRONOGRAPH_SIGNING_P12_B64" | base64 --decode > "$key"
+          unset CHRONOGRAPH_SIGNING_P12_B64
+          apk=dist/chronograph.apk
+          signer="$CHRONOGRAPH_BUILD_TOOLS/lib/apksigner.jar"
+          java -jar "$signer" sign --ks "$key" --ks-key-alias chronograph --ks-pass env:CHRONOGRAPH_APK_SIGNING --v4-signing-enabled false --out "$apk" build/aligned.apk
+          unset CHRONOGRAPH_APK_SIGNING
+          java -jar "$signer" verify --print-certs "$apk" | grep -Fx 'Signer #1 certificate SHA-256 digest: 9cde4f68e3bd3e14a17fbbeb0aabd5671099f9d25cda392049f8450006b26d84'
+          "$CHRONOGRAPH_BUILD_TOOLS/zipalign" -c -P 16 4 "$apk"
+          test "$(stat -c %s "$apk")" -le 16777216
+          version=1.2.63
+          IFS=. read -r major minor patch <<< "$version"
+          code=$((major*1000000+minor*1000+patch))
+          "$CHRONOGRAPH_BUILD_TOOLS/aapt2" dump badging "$apk" > "$RUNNER_TEMP/badging"
+          grep -F "package: name='ru.chronograph.quiz' versionCode='$code' versionName='$version'" "$RUNNER_TEMP/badging"
+          test "$(grep -c '^uses-permission:' "$RUNNER_TEMP/badging")" = 1
+          grep -Fx "uses-permission: name='android.permission.INTERNET'" "$RUNNER_TEMP/badging"
+          sha256sum "$apk"
+      - name: Зашифровать единственную передаваемую копию
+        run: |
+          set -euo pipefail
+          umask 077
+          cat > "$RUNNER_TEMP/delivery.crt" <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIELzCCApegAwIBAgIUZlDMz1dFaN0ZR7LH0QxWh4PXbXowDQYJKoZIhvcNAQEL
+          BQAwJzElMCMGA1UEAwwcQ2hyb25vZ3JhcGggcHJpdmF0ZSBkZWxpdmVyeTAeFw0y
+          NjEyMTgwNTQwNDVaFw0yNjEyMjUwNTQwNDVaMCcxJTAjBgNVBAMMHENocm9ub2dy
+          YXBoIHByaXZhdGUgZGVsaXZlcnkwggGiMA0GCSqGSIb3DQEBAQUAA4IBjwAwggGK
+          AoIBgQCPsKZjhmofeiBcjWxx+kYaDbWDVrO9x5TwnsM7LYB2DMSavp8t0TgSPbvD
+          4Y7H5vycrx0JLuDoOdLds0kT494DYncjTNwBMLsN6sEGW0b1FzhRCctMayhnt82u
+          wzYKod4ShczUNRvfpHupzgLJh0JdEpUfqees05rmPtk3lQsTcMCA9SPo77c4R5YH
+          2SQKs21+vHYni4YaHYZ8BPZ9pNTMdnP712p9VMDel+xiRc+aIofdalz6DLA1vRER
+          aBrxP2+9+RptL4MU2fitoEmbFnkKA+I1aPB8+5U9nw31Cr10ti4c3Lp8zotD+p8S
+          IqT+9VJ4LxLF5POfqhpK9ZvoScffH56zLSp1ucMMnETCipwI25x66lTRCcsEY9hI
+          ZssiYUCOC+GhOeIypW+P2LBiam5C4uYb/J8Mi1EZi3oNbm16vqpb7HmwXQHueaoC
+          IVyLACDmKazgE1ZyTMT9Q3/DjCIckRxC6lF1nYVbm7jdJPhLLoaJZUbqetw4kEQK
+          gdt1bKECAwEAAaNTMFEwHQYDVR0OBBYEFAOrpicW+uQ51i2ggbxKsAIL6wIXMB8G
+          A1UdIwQYMBaAFAOrpicW+uQ51i2ggbxKsAIL6wIXMA8GA1UdEwEB/wQFMAMBAf8w
+          DQYJKoZIhvcNAQELBQADggGBADSSvUgfQkjw82OWCnvtKdhh5L2bh0RlMlsHXwEY
+          3oRlzGcbyE7Au+02MpT5loxoKoQJN0/I1D8wI5YQtPf8iHXf9Ha0fTQj+UFYpYcn
+          ieUEJ1S+OzPqs/2MVuPpDmLpcdzCb9VhWe0QlTSfJevCs6hp4QARJE2SwKIeCeRv
+          HXykQFyKbS6IXbjplWvN09YFF/G6sBDeRwWXyGRpYPHw/zHBeAvrBaUH6C6RmbdW
+          BUFRQKY14nLCPjyEp6zswnaunC69mxLMgwIhPZrkhzjgqYXyz7E7jHQ7aR9EnzU4
+          W35r9eSXkWkj3+HhzoVywfrOZD6LloplqNDOqAQgkfsmRYKXXfVY7jGOU3HRCS0w
+          vsOAKiaqhIdyYslnWQBmKzK/TtY4KrUfZo/NTyf/C5M+U9ugPBIGHWQWtSDoSyS+
+          N5KFYnkIDWge8c8IXveGhdFuCamLh8/BO9azoQQsWfJ5CBqC8PzVF456ov8UcKI4
+          oVAmKOJXzcQPTK/eZJjiTgHB5g==
+          -----END CERTIFICATE-----
+          CERT
+          openssl cms -encrypt -binary -aes-256-gcm -in dist/chronograph.apk -out "$RUNNER_TEMP/chronograph.cms" -outform DER "$RUNNER_TEMP/delivery.crt"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: owner-encrypted
+          path: ${{ runner.temp }}/chronograph.cms
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1

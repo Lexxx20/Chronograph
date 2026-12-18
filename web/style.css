@@ -24,7 +24,7 @@
 .rank strong,.rank .meta{display:block}
 
 .nav-tool{border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font-weight:650;font-size:.875rem;align-self:center;padding:5px 8px;white-space:nowrap}
-.nav-tool[hidden],#update-install[hidden]{display:none}
+.nav-tool[hidden],#update-release-page[hidden]{display:none}
 .hint-tools{display:grid;gap:8px;width:100%}.hint-buttons{display:flex;flex-wrap:wrap;gap:7px}.hint-buttons button{padding:7px 10px}.secondary:disabled{opacity:.48}
 .hint-note{margin:0;padding:10px 12px;border-left:3px solid var(--green);background:var(--cream)}
 @media(max-width:730px){.bar{height:auto;min-height:65px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}.bar nav{order:3;width:100%;gap:7px 12px;flex-wrap:wrap}}
@@ -458,3 +458,9 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 :root[data-heading=sans] :is(h1,h2,h3){font-family:system-ui,sans-serif}
 :root[data-corners=soft] :is(.panel,.daily-result,.score-stats div){border-radius:6px}
 :is(#intro-title,.edition-archive h1,#fact-title,.help h1){overflow-wrap:anywhere}
+
+#update-dialog .actions{display:flex;flex-wrap:wrap;align-items:center}
+#update-release-page{background:var(--green);color:var(--paper);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:10px 15px;min-height:44px;font-weight:650;font-size:1rem}
+#update-release-page:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#update-release-page[hidden]{display:none}
+@media(max-width:370px){#update-dialog .actions>*{width:100%}#update-release-page{order:-1}}

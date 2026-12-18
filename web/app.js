@@ -565,9 +565,8 @@ applyTheme();
 
 const updateDialog=document.querySelector('#update-dialog');
 const updateStatus=document.querySelector('#update-status');
-const updateInstall=document.querySelector('#update-install');
 const versionCode = version => {
-  const match=/^v?(\d+)\.(\d+)\.(\d+)$/.exec(version);
+  const match=/^v?(0|[1-9]\d{0,2})\.(0|[1-9]\d{0,2})\.(0|[1-9]\d{0,2})$/.exec(version);
   return match ? Number(match[1])*1000000+Number(match[2])*1000+Number(match[3]) : 0;
 };
 const updateTitle=document.querySelector('#update-title');
@@ -608,7 +607,14 @@ function latestRelease() {
         if (!response.ok) throw new Error('Release check failed');
         return response.json();
       });
-    releaseRequest=Promise.race([check,deadline]).finally(()=>{
+    releaseRequest=Promise.race([check,deadline]).then(release=>{
+      if(typeof release?.tag_name!=='string' || !release.tag_name.startsWith('v') ||
+          !versionCode(release.tag_name) || release.draft || release.prerelease ||
+          !Array.isArray(release.assets) || !release.assets.some(a=>a?.name==='chronograph.apk' &&
+            a.state==='uploaded' && Number.isSafeInteger(a.size) && a.size>0))
+        throw Error('Incomplete release');
+      return release;
+    }).finally(()=>{
       clearTimeout(timeout);
       completeNativeRelease=undefined;
       releaseRequest=null;
@@ -618,8 +624,7 @@ function latestRelease() {
 }
 
 function isNewRelease(release) {
-  return versionCode(release.tag_name)>versionCode(appVersion) &&
-    Array.isArray(release.assets) && release.assets.some(asset=>asset.name==='chronograph.apk');
+  return versionCode(release.tag_name)>versionCode(appVersion);
 }
 
 function conciseUpdateNotes(body) {
@@ -639,14 +644,10 @@ function showRelease(release) {
   updateTitle.textContent='Доступна версия '+release.tag_name.replace(/^v/,'');
   updateNotes.textContent=conciseUpdateNotes(release.body);
   updateNotes.hidden=!updateNotes.textContent;
-  updateStatus.textContent='';
+  updateStatus.textContent='На телефоне '+appVersion+'. Страница выпуска откроется в браузере.';
   updateClose.textContent='Позже';
   updateReleasePage.href=repositoryUrl+'/releases/tag/'+release.tag_name;
   updateReleasePage.hidden=false;
-  updateInstall.dataset.tag=release.tag_name;
-  updateInstall.dataset.size=String(release.assets?.find(a=>a.name==='chronograph.apk')?.size || 0);
-  updateInstall.hidden=false;
-  updateInstall.disabled=false;
   openUpdateDialog();
 }
 
@@ -657,21 +658,24 @@ async function checkUpdate() {
   updateNotes.hidden=true;
   updateClose.textContent='Закрыть';
   updateReleasePage.href=updateUrl;
-  updateReleasePage.hidden=false;
+  updateReleasePage.hidden=true;
   updateStatus.textContent='Проверяем обновления…';
-  updateInstall.hidden=true;
   openUpdateDialog();
   try {
     const release=await latestRelease();
     if (requestId!==manualUpdateCheck || !updateDialog.hasAttribute('open')) return;
     if (isNewRelease(release)) showRelease(release);
     else {
-      updateStatus.textContent='У вас последняя версия.';
+      const published=release.tag_name.slice(1);
+      updateStatus.textContent=published===appVersion
+        ? 'У вас последняя версия — '+appVersion+'.'
+        : 'На телефоне '+appVersion+'. На GitHub опубликована более ранняя версия '+published+'.';
       updateReleasePage.hidden=true;
     }
   } catch {
     if (requestId===manualUpdateCheck && updateDialog.hasAttribute('open')) {
-      updateStatus.textContent='Не удалось проверить обновления. Можно скачать APK со страницы выпуска.';
+      updateReleasePage.hidden=false;
+      updateStatus.textContent='Не удалось проверить обновления. Попробуйте ещё раз или откройте GitHub в браузере.';
     }
   }
 }
@@ -704,20 +708,6 @@ updateClose.addEventListener('click',()=>{
   else updateDialog.removeAttribute('open');
   app.querySelector('[data-action=update]')?.focus();
 });
-updateInstall.addEventListener('click',()=>{
-  if (typeof window.ChronographAndroid?.installRelease!=='function') {
-    updateReleasePage.click();
-    return;
-  }
-  updateInstall.disabled=true;
-  updateStatus.textContent='Скачиваем и проверяем APK…';
-  window.ChronographAndroid.installRelease(updateInstall.dataset.tag,Number(updateInstall.dataset.size));
-});
-window.reportInstallStatus=(message,retry)=>{
-  updateStatus.textContent=message;
-  updateInstall.disabled=!retry;
-};
-
 function levelMeter(xp) {
   const value=xp===MAX_LEVEL*XP_PER_LEVEL ? XP_PER_LEVEL : xp%XP_PER_LEVEL;
   return `<div class="xp-line"><div class="meter" role="progressbar" aria-label="Опыт" aria-valuenow="${value}" aria-valuemax="${XP_PER_LEVEL}"><span style="width:${value*100/XP_PER_LEVEL}%"></span></div><span class="meta">${value} / ${XP_PER_LEVEL} опыта</span></div>`;
@@ -1729,7 +1719,7 @@ function showSettings() {
   app.innerHTML = `<div class="quiz settings"><h1>Настройки</h1>
   <section class="panel"><h2>Оформление</h2><button class="secondary" data-action="theme" type="button"></button></section>
   <section class="panel">${referenceSettings()}</section>
-  ${isAndroidApp ? `<section class="panel"><h2>Версия ${appVersion}</h2><p class="sub">Обновление можно установить поверх текущей версии.</p><button class="primary" data-action="update" type="button">Проверить обновления</button></section>` : `<section class="panel"><h2>Установка на телефон</h2><p class="sub">На iPhone откройте приложение в Safari, нажмите «Поделиться» и выберите «На экран Домой». На Android в меню Chrome выберите «Установить приложение» или «Добавить на главный экран».</p><button class="secondary" data-action="install">Установить приложение</button><p class="meta" id="install-status" aria-live="polite"></p> <a class="secondary" href="${updateUrl}">Скачать APK</a></section>`}
+  ${isAndroidApp ? `<section class="panel"><h2>Версия ${appVersion}</h2><p class="sub">Когда выйдет новая версия, здесь появится ссылка на GitHub.</p><button class="primary" data-action="update" type="button">Проверить обновления</button></section>` : `<section class="panel"><h2>Установка на телефон</h2><p class="sub">На iPhone откройте приложение в Safari, нажмите «Поделиться» и выберите «На экран Домой». На Android в меню Chrome выберите «Установить приложение» или «Добавить на главный экран».</p><button class="secondary" data-action="install">Установить приложение</button><p class="meta" id="install-status" aria-live="polite"></p> <a class="secondary" href="${updateUrl}">Скачать APK</a></section>`}
   <section class="panel"><a class="source" href="#help">Справка</a></section></div>`;
   applyTheme();
 }

@@ -150,7 +150,25 @@
     } finally {db.close();}
   }
   const parse=bytes=>JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
-  if (typeof module!=='undefined') {module.exports=validate;module.exports.weekly=weekly;module.exports.applyPatch=applyPatch;return;}
+  const calendarKey='MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEp0iazyOIwN6ex2hsoTla2IAIMVMtdpv9Q2ualMhODJ9324tJku1+wURm6zS4IYEBEALbDXcMnZz5Qz5RlTzU6A==';
+  const signedText=split=>'chronograph-calendar-v1\n'+JSON.stringify(split);
+  // The existing public feed predates signatures. Verify the detached signature
+  // over the entire original split descriptor, including all patch digests.
+  const baselineVersion=50139926792;
+  const baselineSignature='Dg9z0dP6jDoqhAq6dkmJzC9PXDttIG632sVPsWPHwRQApqxO34hwo8STGZ8ad9jqLX/8MjB+k+Dx+EhIhqD2xg==';
+  async function authenticate(proof) {
+    const m=proof.split;
+    manifest(m);
+    requireValid(m.version>=baselineVersion && typeof proof.signature==='string' &&
+      /^[A-Za-z0-9+/]{86}==$/.test(proof.signature));
+    const decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+    const key=await crypto.subtle.importKey('spki',decode(calendarKey),
+      {name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+    requireValid(await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,
+      decode(proof.signature),new TextEncoder().encode(signedText(m))));
+    return m;
+  }
+  if (typeof module!=='undefined') {module.exports=validate;module.exports.calendarKey=calendarKey;module.exports.signedText=signedText;module.exports.weekly=weekly;module.exports.applyPatch=applyPatch;return;}
   async function download(url,limit) {
     const controller=new AbortController();
     const timer=setTimeout(()=>controller.abort(),30000);
@@ -204,7 +222,8 @@
     return new TextEncoder().encode(JSON.stringify({...pack,archive,editions})).buffer;
   }
   async function verified(m) {
-    manifest(m);
+    const signed=await authenticate(m.proof);
+    requireValid(m.split===true && signed.version===m.version && signed.sha256===m.sha256);
     requireValid(m.bytes.byteLength<=maxBytes && await hash(m.bytes)===m.sha256);
     return validate(parse(m.bytes),m.split===true);
   }
@@ -287,17 +306,15 @@
     const rolling=!!window.monthArt;
     if(rolling)window.quizArt=rollingArtwork(root);
     let version=0,busy=false,lastCheck=0;
-    async function update(m,split) {
+    async function update(m,proof) {
       const images=new Map();
       const saved=version ? await storage(undefined,images,rolling) : null;
       let base=saved;
-      if (!saved || split!==!!saved.split) {
-        const source=saved && !saved.split ? await verified(saved) : bundled();
-        const bytes=split ? await separate(source,images) :
-          new TextEncoder().encode(JSON.stringify(source)).buffer;
+      if (!saved) {
+        const bytes=await separate(bundled(),images);
         base={bytes,sha256:await hash(bytes)};
       }
-      const cached={format:1,version:m.version,sha256:m.sha256,split,manifestName};
+      const cached={format:1,version:m.version,sha256:m.sha256,split:true,manifestName,proof};
       let data;
       if (base.sha256===m.sha256 && await hash(base.bytes)===m.sha256) cached.bytes=base.bytes;
       const patch=Array.isArray(m.patches) && m.patches.find(p=>p?.from===base.sha256);
@@ -312,13 +329,12 @@
       }
       if (!cached.bytes) cached.bytes=await download(root+m.sha256+'.json',maxBytes);
       data=data || await verified(cached);
-      if (split && rolling) {
+      if (rolling) {
         for(const day of data.archive.concat(data.editions)){
           const id=day.visual.data;
           if(!images.has(id))images.set(id,{stored:true});
         }
-      } else if (split) await hydrate(data,images,root);
-      else images.clear();
+      } else await hydrate(data,images,root);
       const pins=[];
       const install=prepare(data,false,pins);
       if (pins.length) {
@@ -359,10 +375,11 @@
         await restore;
         status('Проверяем обновления…');
         const latest=parse(await download(root+manifestName,2048));
-        const m=latest.split || latest;
-        manifest(m);
+        if(latest?.split?.version===baselineVersion && !('signature' in latest))
+          latest.signature=baselineSignature;
+        const m=await authenticate(latest);
         if (m.version<=version) return status('У вас последняя версия вопросов.');
-        const {cached,images,install}=await update(m,!!latest.split);
+        const {cached,images,install}=await update(m,latest);
         await storage(cached,images);
         install();
         version=m.version;

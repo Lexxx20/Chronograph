@@ -5,3 +5,6 @@
 *.keystore
 *.apk
 signing-password.xml
+*.pem
+*.key
+*.cms

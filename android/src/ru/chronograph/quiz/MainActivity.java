@@ -10,7 +10,8 @@ import android.os.Build;
 import android.os.Bundle;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
-import android.webkit.JavascriptInterface;
+import android.webkit.WebMessage;
+import android.webkit.WebMessagePort;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -27,6 +28,7 @@ import java.net.URL;
 import java.util.Collections;
 import javax.net.ssl.HttpsURLConnection;
 import org.json.JSONObject;
+import org.json.JSONException;
 
 public final class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
@@ -36,11 +38,11 @@ public final class MainActivity extends Activity {
             "https://raw.githubusercontent.com/__RELEASE_REPOSITORY__/quiz-content/v1/";
     private static final String RELEASE_API =
             "https://api.github.com/repos/__RELEASE_REPOSITORY__/releases/latest";
-    private static final String RELEASE_DOWNLOADS =
-            "https://github.com/__RELEASE_REPOSITORY__/releases/download/";
+    private static final Uri APP_ORIGIN = Uri.parse("https://" + HOST);
+    private WebMessagePort channel;
+    private boolean checkingRelease;
     private WebView web;
     private FrameLayout root;
-    private UpdateInstaller updater;
     private ProfileTransfer profile;
 
     @Override
@@ -66,23 +68,41 @@ public final class MainActivity extends Activity {
         settings.setDomStorageEnabled(true);
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
-        updater = new UpdateInstaller(this, RELEASE_DOWNLOADS, (message, retry) ->
-                web.evaluateJavascript("window.reportInstallStatus(" + JSONObject.quote(message) + "," + retry + ")", null));
-        web.addJavascriptInterface(new AndroidControls(), "ChronographAndroid");
+        settings.setAllowFileAccessFromFileURLs(false);
+        settings.setAllowUniversalAccessFromFileURLs(false);
+        settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        settings.setJavaScriptCanOpenWindowsAutomatically(false);
+        settings.setSupportMultipleWindows(false);
+        android.webkit.CookieManager.getInstance().setAcceptThirdPartyCookies(web, false);
+        if (Build.VERSION.SDK_INT >= 26) settings.setSafeBrowsingEnabled(true);
         Object retained = getLastNonConfigurationInstance();
         profile = retained instanceof ProfileTransfer ? (ProfileTransfer) retained : new ProfileTransfer();
         profile.attach(this);
-        web.addJavascriptInterface(profile, "ChronographProfile");
         web.setWebChromeClient(new WebChromeClient());
         web.setWebViewClient(new WebViewClient() {
             @Override
+            public void onPageStarted(WebView view, String url, android.graphics.Bitmap favicon) {
+                closeChannel();
+            }
+
+            @Override
             public void onPageFinished(WebView view, String url) {
-                if (onAppPage()) profile.pageReady(MainActivity.this);
+                if (!onAppPage() || !isStart(Uri.parse(url)) || channel != null) return;
+                // The platform transfers the port exclusively to the main document at APP_ORIGIN.
+                WebMessagePort[] pair = view.createWebMessageChannel();
+                channel = pair[0];
+                channel.setWebMessageCallback(new WebMessagePort.WebMessageCallback() {
+                    @Override public void onMessage(WebMessagePort sender, WebMessage message) {
+                        if (channel == pair[0] && onAppPage()) receive(message.getData());
+                    }
+                });
+                view.postWebMessage(new WebMessage("chronograph-v1", new WebMessagePort[]{pair[1]}), APP_ORIGIN);
+                profile.pageReady(MainActivity.this);
             }
 
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                return handleNavigation(request.getUrl());
+                return !request.isForMainFrame() || handleNavigation(request.getUrl());
             }
 
             @Override
@@ -95,9 +115,7 @@ public final class MainActivity extends Activity {
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 Uri uri = request.getUrl();
                 String method = request.getMethod();
-                if (RELEASE_API.equals(uri.toString()) && ("GET".equals(method) || "OPTIONS".equals(method))) {
-                    return null;
-                }
+                if (request.isForMainFrame() && !isStart(uri)) return denied();
                 if ("GET".equals(method) && uri.toString().startsWith(CONTENT_ROOT)
                         && uri.toString().substring(CONTENT_ROOT.length()).matches("(?:latest|calendar|ui)[.]json|[a-f0-9]{64}[.](?:json|webp)")) {
                     return null;
@@ -106,7 +124,7 @@ public final class MainActivity extends Activity {
                     return null;
                 }
                 String file = uri.getLastPathSegment();
-                if (isLocal(uri) && file != null && uri.getPathSegments().size() == 1
+                if ("GET".equals(method) && isLocal(uri) && uri.getQuery() == null && file != null && uri.getPathSegments().size() == 1
                         && file.matches("[a-z0-9.-]+") && !file.equals(".") && !file.equals("..")) {
                     String mime = mimeType(file);
                     try {
@@ -116,8 +134,7 @@ public final class MainActivity extends Activity {
                         // Return an empty response for unknown paths.
                     }
                 }
-                return new WebResourceResponse("text/plain", "UTF-8", 404, "Not Found",
-                        Collections.emptyMap(), new ByteArrayInputStream(new byte[0]));
+                return denied();
             }
         });
         root.addView(web, new FrameLayout.LayoutParams(-1, -1));
@@ -125,65 +142,87 @@ public final class MainActivity extends Activity {
         if (state == null || web.restoreState(state) == null) web.loadUrl(START);
     }
 
-    public final class AndroidControls {
-        @JavascriptInterface
-        public void checkLatestRelease(int requestId) {
-            new Thread(() -> {
-                String release = null;
-                try {
-                    release = readLatestRelease();
-                } catch (IOException ignored) {
-                    // The dialog also offers the release page when the API is unavailable.
-                }
-                String payload = release == null ? "null" : JSONObject.quote(release);
-                runOnUiThread(() -> {
-                    if (!isDestroyed()) {
-                        web.evaluateJavascript("window.reportLatestRelease(" + requestId + "," + payload + ")", null);
-                    }
-                });
-            }, "chronograph-release-check").start();
-        }
+    private static WebResourceResponse denied() {
+        return new WebResourceResponse("text/plain", "UTF-8", 404, "Not Found",
+                Collections.emptyMap(), new ByteArrayInputStream(new byte[0]));
+    }
 
-        @JavascriptInterface
-        public boolean exportResultImage(String png, boolean copy) {
-            try {
-                Uri image = ResultImageProvider.save(MainActivity.this, png);
-                runOnUiThread(() -> {
-                    try {
-                        ResultImageProvider.send(MainActivity.this, image, copy);
-                        if (copy && Build.VERSION.SDK_INT < 33) {
-                            Toast.makeText(MainActivity.this, "Карточка скопирована", Toast.LENGTH_SHORT).show();
-                        }
-                    } catch (RuntimeException error) {
-                        Toast.makeText(MainActivity.this, "Не удалось передать карточку", Toast.LENGTH_SHORT).show();
-                    }
-                });
-                return true;
-            } catch (IOException | IllegalArgumentException error) {
-                return false;
+    private void closeChannel() {
+        if (channel != null) channel.close();
+        channel = null;
+    }
+
+    private void receive(String data) {
+        if (data == null || data.length() > 8 * 1024 * 1024 + 128) return;
+        try {
+            JSONObject request = new JSONObject(data);
+            switch (request.getString("action")) {
+                case "theme": applyTheme(request.getBoolean("dark")); break;
+                case "release": checkRelease(request.getInt("id")); break;
+                case "image": exportImage(request.getString("png"), request.getBoolean("copy")); break;
+                case "export": profile.exportProfile(request.getString("text")); break;
+                case "import": profile.importProfile(); break;
+                default: break;
             }
+        } catch (JSONException ignored) {
+            // Unknown messages have no effect.
         }
+    }
 
-        @JavascriptInterface
-        public void installRelease(String tag, long size) {
-            runOnUiThread(() -> updater.download(tag, size));
-        }
-
-        @JavascriptInterface
-        public void setDarkTheme(boolean dark) {
+    private void checkRelease(int id) {
+        if (checkingRelease || id <= 0) return;
+        checkingRelease = true;
+        WebMessagePort target = channel;
+        new Thread(() -> {
+            String result = null;
+            try {
+                result = readLatestRelease();
+            } catch (IOException ignored) {
+                // A failed check must not imply the latest version is installed.
+            }
+            final String payload = result;
             runOnUiThread(() -> {
-                int background = dark ? Color.rgb(22, 33, 30) : Color.rgb(246, 243, 235);
-                root.setBackgroundColor(background);
-                web.setBackgroundColor(background);
-                if (Build.VERSION.SDK_INT >= 30) {
-                    WindowInsetsController controller = root.getWindowInsetsController();
-                    if (controller != null) {
-                        int flags = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
-                                | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
-                        controller.setSystemBarsAppearance(dark ? 0 : flags, flags);
-                    }
+                checkingRelease = false;
+                if (target == channel && onAppPage()) {
+                    target.postMessage(new WebMessage("release:" + id + ":" + (payload == null ? "" : payload)));
                 }
             });
+        }, "chronograph-release-check").start();
+    }
+
+    private void exportImage(String png, boolean copy) {
+        WebMessagePort target = channel;
+        new Thread(() -> {
+            Uri image = null;
+            try {
+                image = ResultImageProvider.save(this, png);
+            } catch (IOException | RuntimeException ignored) {}
+            final Uri result = image;
+            runOnUiThread(() -> {
+                if (target != channel || !onAppPage()) return;
+                try {
+                    if (result == null) throw new IllegalArgumentException();
+                    ResultImageProvider.send(this, result, copy);
+                    if (copy && Build.VERSION.SDK_INT < 33)
+                        Toast.makeText(this, "Карточка скопирована", Toast.LENGTH_SHORT).show();
+                } catch (RuntimeException error) {
+                    Toast.makeText(this, "Не удалось передать карточку", Toast.LENGTH_SHORT).show();
+                }
+            });
+        }, "chronograph-image").start();
+    }
+
+    private void applyTheme(boolean dark) {
+        int background = dark ? Color.rgb(22, 33, 30) : Color.rgb(246, 243, 235);
+        root.setBackgroundColor(background);
+        web.setBackgroundColor(background);
+        if (Build.VERSION.SDK_INT >= 30) {
+            WindowInsetsController controller = root.getWindowInsetsController();
+            if (controller != null) {
+                int flags = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                        | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+                controller.setSystemBarsAppearance(dark ? 0 : flags, flags);
+            }
         }
     }
 
@@ -217,9 +256,7 @@ public final class MainActivity extends Activity {
     }
 
     void reportProfile(String status, String text) {
-        String quoted = JSONObject.quote(text).replace("\u2028", "\\u2028").replace("\u2029", "\\u2029");
-        web.evaluateJavascript("window.profileTransferResult && window.profileTransferResult("
-                + JSONObject.quote(status) + "," + quoted + ")", null);
+        if (channel != null && onAppPage()) channel.postMessage(new WebMessage("profile:" + status + ":" + text));
     }
 
     @Override
@@ -229,6 +266,7 @@ public final class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        closeChannel();
         profile.detach(this);
         super.onDestroy();
     }
@@ -236,12 +274,16 @@ public final class MainActivity extends Activity {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == UpdateInstaller.SETTINGS_REQUEST) updater.afterPermission();
-        else profile.result(requestCode, resultCode, data);
+        profile.result(requestCode, resultCode, data);
+    }
+
+    private static boolean isStart(Uri uri) {
+        return START.equals(uri.buildUpon().fragment(null).build().toString());
     }
 
     private boolean handleNavigation(Uri uri) {
-        if (isLocal(uri)) return false;
+        if (isLocal(uri)) return !isStart(uri);
+        if (uri.getEncodedUserInfo() != null || uri.getPort() != -1) return true;
         String host = uri.getHost();
         String path = uri.getPath();
         boolean wiki = "ru.wikipedia.org".equals(host) && path != null && path.startsWith("/wiki/");
@@ -262,7 +304,7 @@ public final class MainActivity extends Activity {
     }
 
     private static boolean isLocal(Uri uri) {
-        return "https".equals(uri.getScheme()) && HOST.equals(uri.getHost());
+        return "https".equals(uri.getScheme()) && HOST.equals(uri.getEncodedAuthority());
     }
 
     private static String mimeType(String name) {

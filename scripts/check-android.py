@@ -27,6 +27,11 @@ def check_manifest(manifest):
         raise ValueError('Cleartext HTTP must stay disabled')
     if app.get(a+'debuggable', 'false') != 'false':
         raise ValueError('Debug build flag in release manifest')
+    permissions = [p.get(a+'name') for p in document.getroot() if p.tag.startswith('uses-permission')]
+    if permissions != ['android.permission.INTERNET']:
+        raise ValueError(f'Unexpected permission list: {permissions}')
+    if [p.get(a+'name') for p in app.findall('provider')] != ['.ResultImageProvider']:
+        raise ValueError('Unexpected provider')
     for component in app:
         if component.tag not in {'provider', 'receiver', 'activity', 'activity-alias', 'service'}:
             continue
@@ -87,10 +92,14 @@ def check(work, tools, platform, java_bin):
         if apk.testzip() is not None:
             raise ValueError('APK checksum error')
         bytecode = apk.read('classes.dex')
-        for symbol in [b'ChronographProfile', b'ProfileDocument;', b'ProfileTransfer;',
-                       b'exportProfile', b'importProfile', b'profileTransferResult']:
+        for symbol in [b'chronograph-v1', b'ProfileDocument;', b'ProfileTransfer;',
+                       b'exportProfile', b'importProfile', b'profile:']:
             if symbol not in bytecode:
                 raise ValueError('Missing DEX symbol: ' + symbol.decode())
+        for symbol in [b'addJavascriptInterface', b'UpdateInstaller', b'REQUEST_INSTALL_PACKAGES',
+                       b'android.intent.action.INSTALL_PACKAGE', b'application/vnd.android.package-archive']:
+            if symbol in bytecode:
+                raise ValueError('Unexpected DEX symbol: ' + symbol.decode())
         if b'ProfileDocumentCheck' in bytecode or b'__RELEASE_REPOSITORY__' in bytecode:
             raise ValueError('Unexpected test code or placeholder in APK')
         for src in assets.rglob('*'):
