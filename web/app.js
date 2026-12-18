@@ -851,6 +851,16 @@ function dailyCover(daily) {
   return `<span aria-hidden="true" class="issue-illustration museum-cover"><img alt="" ${artAttributes(visual)}></span>`;
 }
 
+const calendarOccasions=new Map([
+  ['defenders','День защитника Отечества'],['women','8 Марта'],['april-jokes','День смеха'],
+  ['early-flight','День космонавтики'],['rus-victories','День Победы'],
+  ['summer-papyri','День защиты детей'],['medieval-0612','День России'],
+  ['new-year','Новый год']
+]);
+function occasion(daily){
+  const label=daily.id.startsWith('holiday-')?daily.subtitle:calendarOccasions.get(daily.id);
+  return label ? `<p class="issue-kicker occasion">${label}</p>`:'';
+}
 function dailyCard(daily) {
   if (!daily) return `<section class="panel issue-empty"><h2 id="daily-title">Сегодня без выпуска</h2>
     <p>Сегодня выпуск ещё не опубликован. В архиве можно выбрать любой вышедший квиз.</p>
@@ -859,8 +869,9 @@ function dailyCard(daily) {
   return `<section class="panel issue-card" aria-labelledby="daily-title">
     <div class="issue-body">
       ${completed ? `<p class="issue-status done">✓ Пройден · ${completed.score}/10</p>` : ''}
+      ${occasion(daily)}
       <h2 id="daily-title">${daily.title}</h2>
-      ${daily.subtitle ? `<p class="issue-subtitle">${daily.subtitle}</p>` : ''}
+      ${daily.subtitle && !daily.id.startsWith('holiday-') ? `<p class="issue-subtitle">${daily.subtitle}</p>` : ''}
       <p class="meta">${dailyScope(daily)}</p>
       ${dailyCover(daily)}
       <button class="primary issue-action" data-play-day="${daily.day}">${completed?'Пройти ещё раз':'Играть'}<span aria-hidden="true">→</span></button>
@@ -928,7 +939,7 @@ function calendar(today) {
     ${hasWeekly?'<p class="meta double-legend">В этот день выходят два квиза</p>':''}
     ${daily ? `<div class="calendar-selection">
       <div><p class="meta">Квиз дня · ${shortDailyDate(daily.day)} · ${completed ? completed.score+'/10' : 'Не пройден'}</p>
-      <strong>${daily.title}</strong>${completed ? `<a class="source calendar-review" href="#daily-review-${daily.day}">Разбор ответов</a>` : ''}</div>
+      ${occasion(daily)}<strong>${daily.title}</strong>${completed ? `<a class="source calendar-review" href="#daily-review-${daily.day}">Разбор ответов</a>` : ''}</div>
       <button class="secondary" data-play-day="${daily.day}">${completed?'Повторить':'Играть'}</button>
     </div>${weeklyQuiz.card(daily.day)}` : ''}
   </section>`;

@@ -464,3 +464,5 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 #update-release-page:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 #update-release-page[hidden]{display:none}
 @media(max-width:370px){#update-dialog .actions>*{width:100%}#update-release-page{order:-1}}
+
+.issue-body .occasion,.calendar-selection .occasion{margin:0 0 6px;line-height:1.35;overflow-wrap:anywhere}
