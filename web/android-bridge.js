@@ -16,6 +16,7 @@
     port=event.ports[0];
     port.onmessage=({data})=>{
       if(typeof data!=='string')return;
+      if(data==='feedback:unavailable')return window.feedbackMailUnavailable?.();
       const end=data.indexOf(':',8);
       if(end<0)return;
       const field=data.slice(8,end), value=data.slice(end+1);
@@ -26,6 +27,8 @@
     waiting.length=0;
   });
   window.ChronographAndroid=Object.freeze({
+    // A mail draft requires a live connection at the time of the user's tap.
+    composeFeedback:(title,body)=>!!port && send({action:'feedback',title,body}),
     setDarkTheme:dark=>send({action:'theme',dark}),
     checkLatestRelease:id=>send({action:'release',id}),
     exportResultImage:(png,copy)=>png.length<=2000000 && send({action:'image',png,copy})

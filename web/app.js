@@ -466,7 +466,7 @@ const repositoryUrl = 'https://github.com/__RELEASE_REPOSITORY__';
 const appVersion = '__APP_VERSION__';
 const updateUrl = repositoryUrl + '/releases/latest';
 
-const feedbackEndpoint = 'https://chronograph-feedback.cloudflare-chronograph.workers.dev/feedback';
+const feedbackAddress = 'lexxx20@ya.ru';
 
 const feedbackDialog = document.querySelector('#feedback-dialog');
 const feedbackForm = document.querySelector('#feedback-form');
@@ -474,12 +474,13 @@ const feedbackLaunch = document.querySelector('#feedback-launch');
 
 function openFeedback() {
   if (feedbackDialog.hasAttribute('open')) return;
+  resetFeedbackStatus();
   if (typeof feedbackDialog.showModal === 'function') feedbackDialog.showModal();
   else feedbackDialog.setAttribute('open', '');
   feedbackForm.querySelector('input[name="kind"]:checked').focus();
 }
 feedbackLaunch.addEventListener('click',()=>{
-  if (feedbackForm.dataset.question) {
+  if ('question' in feedbackForm.dataset) {
     feedbackForm.reset();
     feedbackStatus.textContent='';
     delete feedbackForm.dataset.question;
@@ -495,10 +496,10 @@ document.querySelector('#feedback-close').addEventListener('click', () => {
 
 const feedbackStatus = document.querySelector('#feedback-status');
 const feedbackSend = feedbackForm.querySelector('button[type="submit"]');
-feedbackForm.addEventListener('submit', async event => {
+feedbackForm.addEventListener('submit', event => {
   event.preventDefault();
   if (feedbackSend.disabled) return;
-  const {kind, subject, details} = feedbackForm.elements;
+  const {subject, details} = feedbackForm.elements;
   for (const field of [subject,details]) {
     if (!field.value.trim()) {
       field.value = '';
@@ -506,36 +507,54 @@ feedbackForm.addEventListener('submit', async event => {
       return;
     }
   }
-  feedbackSend.disabled = true;
-  feedbackStatus.textContent = 'Отправляем…';
-  const controller = new AbortController();
-  const timeout = setTimeout(()=>controller.abort(),15000);
+  const {title,body}=feedbackLetter();
+  resetFeedbackStatus();
   try {
-    const response = await fetch(feedbackEndpoint,{
-      signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({
-        kind:kind.value,
-        subject:subject.value.trim(),
-        details:details.value.trim(),
-        version:appVersion.startsWith('__')?'веб':appVersion
-      })
-    });
-    if (response.status === 429) {
-      feedbackStatus.textContent = 'Слишком много сообщений. Попробуйте чуть позже.';
-      return;
+    if (isAndroidApp || window.ChronographAndroid?.composeFeedback) {
+      if (!window.ChronographAndroid?.composeFeedback?.(title,body)) showMailFallback();
+    } else {
+      location.href='mailto:'+feedbackAddress+'?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(body);
+      showMailFallback('Если почта не открылась, скопируйте письмо.');
     }
-    if (!response.ok) throw new Error('Feedback delivery failed');
-    const {number} = await response.json();
-    if (!Number.isInteger(number)) throw new Error('Issue number missing');
-    feedbackForm.reset();
-    feedbackStatus.textContent = 'Спасибо! Отзыв отправлен. Запись №'+number+'.';
+  } catch { showMailFallback(); }
+});
+const feedbackFallback=document.querySelector('#feedback-fallback');
+const feedbackText=document.querySelector('#feedback-letter');
+function resetFeedbackStatus(){
+  feedbackStatus.textContent='';
+  feedbackFallback.hidden=true;
+  feedbackText.hidden=true;
+  feedbackText.value='';
+}
+feedbackForm.addEventListener('input',resetFeedbackStatus);
+function feedbackLetter(){
+  const {kind,subject,details}=feedbackForm.elements;
+  const type=kind.value==='idea'?'Предложение':'Ошибка';
+  const version=appVersion.startsWith('__')?'веб':appVersion;
+  const title='Хронограф · '+type+' · '+subject.value.trim().replace(/[\r\n\u0000]/g,' ');
+  const label=feedbackForm.dataset.question;
+  const text=details.value.trim();
+  const reference=label && !text.split('\n').includes(label) ? label+'\n' : '';
+  const body=reference+text+'\n\nХронограф · '+version;
+  return {title,body};
+}
+function showMailFallback(message='Не удалось открыть почту. Можно скопировать письмо.'){
+  feedbackFallback.hidden=false;
+  feedbackStatus.textContent=message;
+}
+window.feedbackMailUnavailable=()=>{if(feedbackDialog.open)showMailFallback()};
+document.querySelector('#feedback-copy').addEventListener('click',async()=>{
+  const {title,body}=feedbackLetter();
+  const text='Кому: '+feedbackAddress+'\nТема: '+title+'\n\n'+body;
+  try {
+    await navigator.clipboard.writeText(text);
+    feedbackStatus.textContent='Письмо скопировано.';
   } catch {
-    feedbackStatus.textContent = 'Не удалось подтвердить отправку. Текст остался в форме.';
-  } finally {
-    clearTimeout(timeout);
-    feedbackSend.disabled = false;
+    feedbackText.value=text;
+    feedbackText.hidden=false;
+    feedbackText.focus();
+    feedbackText.select();
+    feedbackStatus.textContent='Скопируйте выделенный текст.';
   }
 });
 const isAndroidApp = location.hostname === 'appassets.androidplatform.net';
@@ -1228,8 +1247,8 @@ function studyLinks() {
     <a class="secondary" href="#favorites">Избранное · ${studyItems(study.favorites).length}</a></div>`;
 }
 let questionActions = [];
-function studyActions(q,edition,mode,choices=q.choices || q.options) {
-  const i=questionActions.push({q,edition,mode,choices})-1;
+function studyActions(q,edition,mode,choices=q.choices || q.options,number) {
+  const i=questionActions.push({q,edition,mode,choices,number})-1;
   const saved=study.favorites.has(studyKey(q,edition));
   return `<div class="study-actions"><button type="button" class="secondary" data-save="${i}" aria-pressed="${saved}">${saved?'★ В избранном':'☆ В избранное'}</button>
     <button type="button" class="secondary" data-report="${i}">Сообщить об ошибке</button></div>`;
@@ -1252,21 +1271,22 @@ function practice() {
   if (!picked.length) return showStudy(false);
   start(null,{practice:true},picked);
 }
-function reportQuestion({q,edition,mode,choices}) {
+function reportQuestion({q,edition,mode,choices,number}) {
   if (feedbackSend.disabled || feedbackDialog.open) return;
   const fields=feedbackForm.elements;
   const origin=edition ? shortDailyDate(edition.day)+' · '+edition.title : mode;
   fields.kind.value='bug';
-  fields.subject.value=('Ошибка в вопросе. '+q.prompt).slice(0,80);
-  const context=[origin,'Код: '+q.identity,q.prompt,q.subject,'Верный по ключу: '+q.options[0],
+  fields.subject.value=('Ошибка в вопросе'+(number?' №'+number:'')+'. '+q.prompt).slice(0,80);
+  const context=[origin,number && 'Вопрос №'+number,'Код: '+q.identity,q.prompt,q.subject,'Верный по ключу: '+q.options[0],
     ...choices.map((v,i)=>'АБВГ'[i]+'. '+v)].filter(Boolean).join('\n');
   fields.details.value='Мой комментарий: \n\n'+context.slice(0,515);
   feedbackStatus.textContent='';
-  feedbackForm.dataset.question="true";
+  feedbackForm.dataset.question=number?'Вопрос №'+number:'';
   openFeedback();
   fields.details.focus();
   const caret=fields.details.value.indexOf('\n');
   fields.details.setSelectionRange(caret,caret);
+  fields.details.scrollTop=0;
 }
 
 let weeklyTab = false, featuredWeek;
@@ -1512,7 +1532,7 @@ function round() {
       </div>
       ${s.questionHint==='clue' ? '<p class="hint-note">'+q.clue+'</p>' : ''}
       </div>`}</div>
-    ${answered?studyActions(q,s.daily || q.studyEdition,s.settings.practice?'Работа над ошибками':s.settings.experiment?'Случайная тема':'Свободный режим'):''}
+    ${answered?studyActions(q,s.daily || q.studyEdition,s.settings.practice?'Работа над ошибками':s.settings.experiment?'Случайная тема':'Свободный режим',q.choices,s.index+1):''}
     ${s.storageFailed?'<p role="status">Изменения доступны только до закрытия приложения.</p>':''}
   </section></div>`;
 }
@@ -1565,7 +1585,7 @@ function mistakeList(review,edition = null) {
     const editionQuestion = original?.questions.find(q=>q.identity===m.identity && q.options[0]===m.correct);
     const question = editionQuestion ?? (!edition ? editionBank.get(m.identity) ??
       bank.find(q=>q.identity===m.identity) : undefined);
-    return `<li><strong>${editionQuestion?.prompt ?? m.prompt}</strong>${m.subject ? '<br>'+m.subject : ''}<br>Ваш ответ — ${m.selected}. Верный — ${m.correct}.${question ? answerReference(question) : ''}${question ? studyActions({...question,prompt:editionQuestion?.prompt || m.prompt || question.prompt,subject:m.subject,options:[m.correct]},original,m.mode || 'Разбор',m.choices || question.options) : ''}</li>`;
+    return `<li><strong>${editionQuestion?.prompt ?? m.prompt}</strong>${m.subject ? '<br>'+m.subject : ''}<br>Ваш ответ — ${m.selected}. Верный — ${m.correct}.${question ? answerReference(question) : ''}${question ? studyActions({...question,prompt:editionQuestion?.prompt || m.prompt || question.prompt,subject:m.subject,options:[m.correct]},original,m.mode || 'Разбор',m.choices || question.options,review.indexOf(m)+1) : ''}</li>`;
   }).join('')}</ol>`;
 }
 

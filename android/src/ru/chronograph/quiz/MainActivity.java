@@ -32,7 +32,7 @@ import org.json.JSONException;
 
 public final class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
-    private static final String FEEDBACK = "https://chronograph-feedback.cloudflare-chronograph.workers.dev/feedback";
+    private static final String FEEDBACK_EMAIL = "lexxx20@ya.ru";
     private static final String START = "https://" + HOST + "/index.html";
     private static final String CONTENT_ROOT =
             "https://raw.githubusercontent.com/__RELEASE_REPOSITORY__/quiz-content/v1/";
@@ -120,9 +120,6 @@ public final class MainActivity extends Activity {
                         && uri.toString().substring(CONTENT_ROOT.length()).matches("(?:latest|calendar|ui)[.]json|[a-f0-9]{64}[.](?:json|webp)")) {
                     return null;
                 }
-                if (FEEDBACK.equals(uri.toString()) && ("POST".equals(method) || "OPTIONS".equals(method))) {
-                    return null;
-                }
                 String file = uri.getLastPathSegment();
                 if ("GET".equals(method) && isLocal(uri) && uri.getQuery() == null && file != null && uri.getPathSegments().size() == 1
                         && file.matches("[a-z0-9.-]+") && !file.equals(".") && !file.equals("..")) {
@@ -157,6 +154,11 @@ public final class MainActivity extends Activity {
         try {
             JSONObject request = new JSONObject(data);
             switch (request.getString("action")) {
+                case "feedback":
+                    if (request.length() == 3 && request.opt("title") instanceof String
+                            && request.opt("body") instanceof String)
+                        composeFeedback(request.getString("title"), request.getString("body"));
+                    break;
                 case "theme": applyTheme(request.getBoolean("dark")); break;
                 case "release": checkRelease(request.getInt("id")); break;
                 case "image": exportImage(request.getString("png"), request.getBoolean("copy")); break;
@@ -166,6 +168,25 @@ public final class MainActivity extends Activity {
             }
         } catch (JSONException ignored) {
             // Unknown messages have no effect.
+        }
+    }
+
+    private void composeFeedback(String title, String body) {
+        if (isDestroyed() || isFinishing() || !onAppPage()) return;
+        try {
+            if (!title.startsWith("Хронограф · ") || title.length() > 140 || title.contains("\n")
+                    || title.contains("\r") || title.indexOf(0) >= 0 || body.indexOf(0) >= 0
+                    || body.trim().isEmpty() || body.length() > 750) throw new IllegalArgumentException();
+            // The recipient is fixed here. Only the mail app can send the draft.
+            Uri mail = Uri.parse("mailto:" + FEEDBACK_EMAIL
+                    + "?subject=" + Uri.encode(title) + "&body=" + Uri.encode(body));
+            Intent draft = new Intent(Intent.ACTION_SENDTO, mail);
+            draft.putExtra(Intent.EXTRA_EMAIL, new String[]{FEEDBACK_EMAIL});
+            draft.putExtra(Intent.EXTRA_SUBJECT, title);
+            draft.putExtra(Intent.EXTRA_TEXT, body);
+            startActivity(draft);
+        } catch (RuntimeException unavailable) {
+            if (channel != null && onAppPage()) channel.postMessage(new WebMessage("feedback:unavailable"));
         }
     }
 

@@ -9,43 +9,31 @@ async function checkFeedbackForm(p){
   await p.locator('#feedback-launch').click();
   await p.locator('#feedback-subject').fill('Сбой');
   await p.locator('#feedback-details').fill('Пропала сеть');
-  const results=await p.evaluate(async()=>{
-    const send=feedbackForm.querySelector('button[type="submit"]');
-    const original=window.fetch;
-    const runs=[];
-    try{
-      for(const fixture of [null,429,502,{}, {number:17}]){
-        let attempts=0, release;
-        window.fetch=(_url,options)=>{
-          attempts++;
-          if(options.credentials!=='omit'||options.referrerPolicy!=='no-referrer'||options.redirect!=='error')
-            throw Error('Unexpected privacy settings');
-          return new Promise((resolve,reject)=>{
-            release=()=>fixture===null?reject(Error('offline')):resolve(
-              new Response(JSON.stringify(fixture),{status:typeof fixture==='number'?fixture:201}));
-          });
-        };
-        feedbackForm.requestSubmit();
-        if(!send.disabled||!release)throw Error('Missing send lock');
-        feedbackForm.requestSubmit();
-        release();
-        await new Promise(resolve=>setTimeout(resolve,0));
-        runs.push({attempts,disabled:send.disabled,status:feedbackStatus.textContent,
-          title:feedbackForm.elements.subject.value,details:feedbackForm.elements.details.value});
-      }
-    }finally{window.fetch=original}
-    return runs;
+  await p.evaluate(()=>{
+    window.drafts=[];
+    window.ChronographAndroid={composeFeedback(...args){window.drafts.push(args);return true}};
+    Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{window.copied=text}}});
   });
-  assert.equal(results.length,5);
-  results.forEach(({attempts,disabled,status,title,details},i)=>{
-    assert.equal(attempts,1);
-    assert.equal(disabled,false);
-    assert.equal(title,i===4?'':'Сбой');
-    assert.equal(details,i===4?'':'Пропала сеть');
-    assert.match(status,i===4?/№17/:i===1?/Слишком много/:/Не удалось/);
-  });
+  const send=p.locator('#feedback-form button[type=submit]');
+  await send.click();
+  const result=await p.evaluate(()=>window.drafts);
+  assert.deepEqual(result,[['Хронограф · Ошибка · Сбой','Пропала сеть\n\nХронограф · веб']]);
+  assert.equal(await p.locator('#feedback-details').inputValue(),'Пропала сеть');
+  assert.equal(await p.locator('#feedback-status').textContent(),'');
+  await p.evaluate(()=>window.feedbackMailUnavailable());
+  await p.locator('#feedback-copy').click();
+  assert.match(await p.evaluate(()=>window.copied),/lexxx20@ya\.ru[\s\S]*Пропала сеть/);
+  assert.equal(await p.locator('#feedback-letter').isVisible(),false);
+  await p.evaluate(()=>{navigator.clipboard.writeText=async()=>{throw Error()};});
+  await p.locator('#feedback-copy').click();
+  assert.equal(await p.locator('#feedback-letter').inputValue(),await p.evaluate(()=>window.copied));
   await p.locator('#feedback-close').click();
-  console.log('Feedback form offline, quota, upstream error, missing receipt and retry: 5 OK');
+  await p.evaluate(()=>reportQuestion({q:{identity:'demo-17',prompt:'Где?',options:['А','Б']},choices:['Б','А'],mode:'Свободный режим',number:4}));
+  await send.click();
+  assert.match(await p.evaluate(()=>window.drafts[1][1]),/Вопрос №4\nКод: demo-17/);
+  await p.locator('#feedback-close').click();
+  await p.evaluate(()=>delete window.ChronographAndroid);
+  console.log('Email draft, no receipt, clipboard, manual copy and question number OK');
 }
 async function browserChecks(){
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium'});
