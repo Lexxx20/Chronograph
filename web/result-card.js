@@ -11,12 +11,12 @@ function resultStats(score,hints) {
   ).join('')+'</dl>';
 }
 
-function resultCard({title,date,score,hints=0}) {
+function resultCard({title,date,score,hints=0,daily=false}) {
   const canvas=document.createElement('canvas');
   canvas.width=1080;
   const ctx=canvas.getContext('2d');
   // Resolve the current theme on export, even if the result was opened earlier.
-  const css=getComputedStyle(document.documentElement);
+  const css=getComputedStyle((daily && document.querySelector(".daily-summary .score-card")) || document.documentElement);
   const color=name=>css.getPropertyValue('--'+name).trim();
   const titleFont=document.documentElement.dataset.heading==='sans'?'bold 53px system-ui,sans-serif':'bold 53px Georgia, serif';
   ctx.font=titleFont;

@@ -13,9 +13,27 @@
     return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]+.05;
   }
   const pairs=[['result-bg','result-ink'],['error-bg','error-ink'],['hint-bg','hint-ink']];
+  // Keep the theme with the issue when browsing the archive or moving a date.
+  const defaults={
+    "year-end": "winter",
+    "new-year": "winter",
+    "christmas": "star",
+    "women": "spring",
+    "rus-victories": "laurel",
+    "day-2027-11-04": "unity",
+    "day-2027-12-25": "star",
+    "day-2027-12-31": "winter"
+  };
+  const styles=['winter','star','spring','laurel','unity'];
   function validate(c){
-    keys(c,['schema','revision','from','until','light','dark','layout','intro','archive','fact','help']);
-    requireUI(c.schema===1 && Number.isSafeInteger(c.revision) && c.revision>0);
+    keys(c,['schema','revision','from','until','light','dark','layout','intro','archive','fact','help','holidays']);
+    if('holidays' in c){
+      const h=c.holidays;
+      requireUI(c.schema===2 && h && typeof h==='object' && !Array.isArray(h) && Object.keys(h).length<=64);
+      for(const [id,style] of Object.entries(h))
+        requireUI(/^[a-z0-9][a-z0-9-]{0,62}$/.test(id) && styles.includes(style));
+    }
+    requireUI([1,2].includes(c.schema) && Number.isSafeInteger(c.revision) && c.revision>0);
     for(const k of ['from','until']) if(k in c)
       requireUI(typeof c[k]==='string' && /^\d{4}-\d\d-\d\d$/.test(c[k]) &&
         new Date(c[k]).toISOString().slice(0,10)===c[k]);
@@ -131,5 +149,9 @@
     }
     try{if(localStorage.getItem(marker))localStorage.removeItem(marker);}catch{}
   }
-  window.chronographUI={ready,sync,theme,begin,finish};
+  function holiday(id){
+    const map=active.holidays || defaults;
+    return Object.prototype.hasOwnProperty.call(map,id)?map[id]:'';
+  }
+  window.chronographUI={ready,sync,theme,begin,finish,holiday};
 })();

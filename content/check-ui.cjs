@@ -15,7 +15,7 @@ try{
  const p=await browser.newPage({viewport:{width:360,height:800},serviceWorkers:'block'});
  const errors=[];p.on('pageerror',e=>errors.push(e.message));
  const url='https://raw.githubusercontent.com/Lexxx20/Chronograph/quiz-content/v1/ui.json';
- const config={schema:1,revision:2,intro:'Зимний выпуск',fact:'Факт дня',layout:{profile:'history',home:'week',score:'continuous',heading:'sans',density:'compact',corners:'soft'},light:{'result-bg':'#502151','result-ink':'#ffffff','result-fill':'#ffffff','result-track':'#916092'},dark:{'result-bg':'#ffeabe','result-ink':'#222222'}};
+ const config={schema:2,holidays:{women:'winter'},revision:2,intro:'Зимний выпуск',fact:'Факт дня',layout:{profile:'history',home:'week',score:'continuous',heading:'sans',density:'compact',corners:'soft'},light:{'result-bg':'#502151','result-ink':'#ffffff','result-fill':'#ffffff','result-track':'#916092'},dark:{'result-bg':'#ffeabe','result-ink':'#222222'}};
  let body=sign(config),calls=0;
  await p.route("**/*",route=>{
    const u=new URL(route.request().url());
@@ -36,6 +36,8 @@ try{
  await p.evaluate(()=>{session=null;});
  assert.equal(await title(),'История каждый день');
  await p.evaluate(()=>render());assert.equal(await title(),config.intro);
+ assert.equal(await p.evaluate(()=>chronographUI.holiday('women')),'winter');
+ assert.equal(await p.evaluate(()=>chronographUI.holiday('year-end')),'');
  assert.equal(await p.locator('[data-period]').first().getAttribute('data-period'),'week');
  body=null;await reload();assert.equal(await title(),config.intro);
  await sync();await sync();assert.equal(calls,1);
@@ -55,7 +57,8 @@ try{
    await p.evaluate(t=>{savedTheme=t;applyTheme()},theme);
    assert.equal(await p.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--result-bg').trim()),config[theme]['result-bg']);
  }
- const reject=[sign({...config,revision:3}).replace('Зимний','Летний'),sign({...config,revision:3,js:'bad'}),sign({...config,revision:3,light:{'result-bg':'#ffffff','result-ink':'#ffffee'}}),sign({schema:2,revision:3}),sign({schema:1,revision:1}),'x'.repeat(17000),'{}',null];
+ const reject=[sign({...config,revision:3}).replace('Зимний','Летний'),sign({...config,revision:3,js:'bad'}),sign({...config,revision:3,light:{'result-bg':'#ffffff','result-ink':'#ffffee'}}),sign({schema:3,revision:3}),sign({schema:2,revision:3,holidays:{women:'url()'}}),
+ sign({schema:2,revision:3,holidays:{'bad"':'star'}}),sign({schema:1,revision:1}),'x'.repeat(17000),'{}',null];
  for(body of reject){await expire();await reload();await sync();await p.evaluate(()=>render());assert.equal(await title(),config.intro)}
  body=sign({schema:1,revision:3,from:'2026-12-28',until:'2026-12-29',intro:'Праздник'});
  await expire();await reload();await sync();await p.evaluate(()=>render());assert.equal(await title(),'История каждый день');

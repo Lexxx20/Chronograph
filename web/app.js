@@ -868,7 +868,7 @@ function dailyCard(daily) {
     <p>Сегодня выпуск ещё не опубликован. В архиве можно выбрать любой вышедший квиз.</p>
     <a class="secondary" href="#archive">Открыть архив</a></section>`;
   const completed = dailyResult(daily.day);
-  return `<section class="panel issue-card" aria-labelledby="daily-title">
+  return `<section class="panel issue-card" data-holiday="${window.chronographUI?.holiday(daily.id)||''}" aria-labelledby="daily-title">
     <div class="issue-body">
       ${completed ? `<p class="issue-status done">✓ Пройден · ${completed.score}/10</p>` : ''}
       ${occasion(daily)}
@@ -1585,10 +1585,10 @@ const resultShareControls = () => `<div class="result-share">
 
 function dailySummary(r) {
   const daily = challenge(r.dailyDay);
-  displayedResultCard = {title:daily.title,date:dailyDate(daily.day,{day:'numeric',month:'long',year:'numeric'}),score:r.score,hints:r.hints ?? 0};
+  displayedResultCard = {daily:true,title:daily.title,date:dailyDate(daily.day,{day:'numeric',month:'long',year:'numeric'}),score:r.score,hints:r.hints ?? 0};
   app.innerHTML = `<div class="quiz daily-summary edition-summary">
     <a class="daily-back" href="#archive" data-archive-day="${daily.day}">‹ К архиву</a>
-    <section class="panel score-card">
+    <section class="panel score-card" data-holiday="${window.chronographUI?.holiday(daily.id)||''}">
       ${dailyCover(daily)}
       <div class="issue-body">
         <p class="issue-kicker">Результат · ${shortDailyDate(daily.day)}</p>
