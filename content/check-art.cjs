@@ -2,6 +2,9 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
 const catalog=require('./illustrations.json');
 const extended=new Map(require('./H2-draft.json').filter(x=>x.questions).map(d=>['day-'+d.date,d]));
+const holidays=require('./holidays/art.json');
+const moved=Object.values(require('./holiday-additions.cjs').slots).map(row=>row[0]);
+const firstQuestion={'medieval-novgorod':2,'mogul-rulers':4,'day-2027-07-08':3};
 const web=path.resolve(__dirname,'../web');
 const checksum=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
 function inspectSource(a) {
@@ -32,13 +35,21 @@ function artwork(days,verifyOnly=false){
   }
   for(const [i,day] of days.entries()){
     const added=extended.get(day.id);
-    const item=added ? added.visual : catalog.days[day.id];
+    const special=holidays[day.id];
+    const record=special || (added ? added.visual : catalog.days[day.id]);
+    const item={...record};
+    if(special || (moved.includes(day.id) && day.date?.startsWith('2028-'))){
+      const n=special?.slot || firstQuestion[day.id];
+      const q=special?day.questions.find(row=>row[0]==='edition:'+day.id+'-'+n):day.questions[n-1];
+      if(i%2 && !item.question)assert.ok(q,day.id);
+      item.question=i%2 ? item.question || (typeof q==='string'?q:q[0]) : null;
+    }
     assert.ok(item,'Missing image rights for '+day.id);
     inspectSource(item);
     const {source,rights,question,caption}=item;
     assert.ok(caption.trim() && !caption.includes('<'));
     assert.ok(i%2 ? question && day.questions.some(q=>(typeof q==='string'?q:q[0])===question) : question===null,day.id);
-    const bytes=fs.readFileSync(path.join(__dirname,added?'h2-preview':'illustrations',(added?added.date:day.id)+'.webp'));
+    const bytes=fs.readFileSync(special?path.join(__dirname,'holidays',day.id.slice(8)+'.webp'):path.join(__dirname,added?'h2-preview':'illustrations',(added?added.date:day.id)+'.webp'));
     assert.equal(checksum(bytes),item.sha256,'Unverified replacement '+day.id);
     assert.equal(bytes.toString('ascii',8,12),'WEBP');
     const visual={source,rights,question,caption,data:bytes.toString('base64')};

@@ -272,17 +272,26 @@
   function rollingArtwork(root) {
     const loading=new Map(), ready=new Map();
     const local=id=>window.monthArt[id] || ready.get(id);
+    function remember(id,data){
+      ready.set(id,data);
+      if(ready.size>36)ready.delete(ready.keys().next().value);
+      return data;
+    }
     async function read(id) {
+      if(window.bundledPictures?.includes(id)){
+        const encoded=parse(await download('./'+id+'.json',4*Math.ceil(imageLimit/3)+2));
+        requireValid(typeof encoded==='string');
+        const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+        requireValid(bytes.byteLength<=imageLimit && await hash(bytes)===id);
+        return remember(id,encoded);
+      }
       let bytes=await onePicture(id).catch(()=>null);
       if(!(bytes instanceof ArrayBuffer) || bytes.byteLength>imageLimit || await hash(bytes)!==id){
         bytes=await download(root+id+'.webp',imageLimit);
         requireValid(await hash(bytes)===id);
         await onePicture(id,bytes).catch(()=>{});
       }
-      const data=encodeImage(bytes);
-      ready.set(id,data);
-      if(ready.size>36)ready.delete(ready.keys().next().value);
-      return data;
+      return remember(id,encodeImage(bytes));
     }
     function load(id){
       if(!validHash(id)) return Promise.reject(Error('Invalid artwork'));
@@ -305,6 +314,8 @@
   window.createQuizFeed=(root,prepare,status,manifestName='latest.json')=>{
     const rolling=!!window.monthArt;
     if(rolling)window.quizArt=rollingArtwork(root);
+    // The pinned 395-day calendar is already in the APK, plus ten holiday issues.
+    const includedVersion=manifestName==='calendar.json' ? baselineVersion : 0;
     let version=0,busy=false,lastCheck=0;
     async function update(m,proof) {
       const images=new Map();
@@ -350,7 +361,7 @@
     const restore=(async()=>{
       const images=new Map();
       const cached=await storage(undefined,images,rolling);
-      if (!cached) return;
+      if (!cached || cached.version<=includedVersion) return;
       const data=await verified(cached);
       if (cached.split && !rolling) await hydrate(data,images);
       if(cached.pins && cached.manifestName===manifestName){
@@ -378,7 +389,7 @@
         if(latest?.split?.version===baselineVersion && !('signature' in latest))
           latest.signature=baselineSignature;
         const m=await authenticate(latest);
-        if (m.version<=version) return status('У вас последняя версия вопросов.');
+        if (m.version<=Math.max(version,includedVersion)) return status('У вас последняя версия вопросов.');
         const {cached,images,install}=await update(m,latest);
         await storage(cached,images);
         install();

@@ -108,6 +108,7 @@ if (!allowIncomplete || editions[aprilSlot]?.id==='inca-empire') {
   editions[decemberSlot]={...incas,date:'2026-12-18'};
   editions[aprilSlot]={...spain,date:'2027-04-24'};
 }
+require('./holiday-additions.cjs').applyHolidays(editions,start);
 const all = archive.concat(editions);
 // The archive starts on December 2 and is already played. Check upcoming issues only.
 const ancientEgypt = new Set(["egyptian-pyramids","egyptian-afterlife","alexandrian-science","egypt-pharaohs","egypt-building"]);

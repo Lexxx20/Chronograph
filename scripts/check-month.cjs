@@ -19,7 +19,7 @@ const time=day=>p.clock.setFixedTime(new Date(day+'T08:00:00Z'));
 const pics=()=>hits.filter(n=>n.endsWith('.webp'));
 await time(plus(0));
 await p.goto('https://appassets.androidplatform.net/index.html');
-await p.waitForFunction(()=>feedStatus==='Вопросы обновлены.',null,{timeout:12000});
+await p.waitForFunction(()=>feedStatus==='У вас последняя версия вопросов.',null,{timeout:12000});
 assert.equal(await p.evaluate(()=>Object.keys(monthArt).length),30);
 assert.equal(await p.evaluate(()=>{
   showRelease({tag_name:'v1.2.64',body:''});
@@ -42,9 +42,11 @@ await p.evaluate(()=>{app.innerHTML=illustration(themedEditions[0].visual,true)}
 await p.waitForFunction(()=>document.querySelector('.view-art img')?.naturalWidth>0);
 assert.equal(pics().length,0);console.log('Offline archive OK');
 offline=false;hits.length=0;await time(plus(65));await p.evaluate(()=>refreshDailyTheme());
-await p.waitForFunction(()=>window.quizArt.local(challenge(dayNumber()+29).visual.data),null,{timeout:15000});
-assert.equal(pics().length,30);
-await p.reload();await p.waitForTimeout(1200);assert.equal(pics().length,30);
+await p.waitForFunction(()=>Array.from({length:30},(_,i)=>window.quizArt.local(challenge(dayNumber()+i).visual.data)).every(Boolean),null,{timeout:15000});
+const expected=await p.evaluate(()=>Array.from({length:30},(_,i)=>challenge(dayNumber()+i).visual.data)
+  .filter(id=>!window.bundledPictures.includes(id)&&!monthArt[id]).map(id=>id+'.webp'));
+assert.deepEqual(pics(),expected);
+await p.reload();await p.waitForTimeout(1200);assert.deepEqual(pics(),expected);
 console.log('30 subsequent images, no reload',errors);assert.deepEqual(errors,[]);
 }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

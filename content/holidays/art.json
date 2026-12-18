@@ -1,0 +1,122 @@
+{
+  "holiday-01-25": {
+    "id": "191256",
+    "source": "https://www.metmuseum.org/art/collection/search/191256",
+    "rights": "CC0",
+    "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/191256/2044693/main-image",
+    "title": "Inkstand",
+    "caption": "Чернильница на лапах трёх зверей. Северная Италия, около 1500 года.",
+    "originalSha256": "a9941b2df22c9a995eaabf95988b91a278b1f852acc4754e5b7c247489eecda9",
+    "slot": 0,
+    "checked": "2026-12-17",
+    "sha256": "eb9f8fd59db0eb42fa3e20b4595339e7742d918baa90110ac6bcae671eddd012"
+  },
+  "holiday-02-06": {
+    "id": "49254",
+    "source": "https://www.metmuseum.org/art/collection/search/49254",
+    "rights": "CC0",
+    "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/49254/154058/main-image",
+    "title": "清　羅聘　篠園飲酒圖　軸|Drinking in the Bamboo Garden on the Lantern Festival",
+    "caption": "Ло Пин. Праздник фонарей в бамбуковом саду. Китай, 1773 год.",
+    "originalSha256": "7346f6687df7ddaaccdafdb70cdb905201c45a367c6e5a25abe298e721d65b98",
+    "slot": 0,
+    "checked": "2026-12-17",
+    "sha256": "609a62b1e7187d7ef55b0f42f9f57b32732bfead62eea29e184b6b24a50a7d6a"
+  },
+  "holiday-02-14": {
+    "id": "436322",
+    "source": "https://www.metmuseum.org/art/collection/search/436322",
+    "rights": "CC0",
+    "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/436322/1661166/main-image",
+    "title": "The Love Letter",
+    "caption": "Жан Оноре Фрагонар. «Любовное письмо». Начало 1770-х годов.",
+    "originalSha256": "b321a4c4b203c3810552165acad535c9cbc75b86154dcd8b6fbdeda0bd983746",
+    "slot": 0,
+    "checked": "2026-12-17",
+    "sha256": "8f34b0e9a6a3a3ea031b2ffda3d7e9d857e8b6239219ff1299ab935e22d2d7a5"
+  },
+  "holiday-03-14": {
+    "id": "200941",
+    "source": "https://www.metmuseum.org/art/collection/search/200941",
+    "rights": "CC0",
+    "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/200941/405731/main-image",
+    "title": "Man and woman with sleigh",
+    "caption": "На санях катались и за пределами России. Немецкая фарфоровая группа, около 1765 года.",
+    "originalSha256": "e5fdaa18d91f4c33989100b6878c040fabd6af4d526ed7e8ae3d3a57d4df4132",
+    "slot": 0,
+    "checked": "2026-12-17",
+    "sha256": "e6991cfdaee5d9266a4af6b54a6a4ba371007352452a9ebbe77ab2565552b5b0"
+  },
+  "holiday-05-02": {
+    "id": "195380",
+    "source": "https://www.metmuseum.org/art/collection/search/195380",
+    "rights": "CC0",
+    "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/195380/474556/main-image",
+    "title": "Resurrection of Christ",
+    "caption": "«Воскресение Христово». Италия, конец XV или начало XVI века.",
+    "originalSha256": "ef1f64ebcb58ecc3ae56a8b62d77d506e195b242c10703c9d89356c437206648",
+    "slot": 1,
+    "checked": "2026-12-17",
+    "sha256": "cf928da0d36817157e77e4800aa45b19853ea7292f5e59a42ccda8896152e7af"
+  },
+  "holiday-05-24": {
+    "id": "186552",
+    "source": "https://www.metmuseum.org/art/collection/search/186552",
+    "rights": "CC0",
+    "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/186552/427377/main-image",
+    "title": "Gospels cover",
+    "caption": "Британская копия оклада Евангелия. Русский оригинал относится к XVIII веку.",
+    "originalSha256": "fdbea2c71c08beb92322eb07db838c673dbb02aae6d3f3ad90315022fee50350",
+    "slot": 1,
+    "checked": "2026-12-17",
+    "sha256": "af6de5c17f647b0408d6400ed957d1d6cd641c7d8bbb577043c5197f213e8dac"
+  },
+  "holiday-07-08": {
+    "id": "453209",
+    "source": "https://www.metmuseum.org/art/collection/search/453209",
+    "rights": "CC0",
+    "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/453209/897204/main-image",
+    "title": "Dish depicting a Wedding Procession",
+    "caption": "Свадебное шествие на блюде из Ирана. Первая четверть XIII века.",
+    "originalSha256": "8cf8bff1f0f8fde02c4cfdb093c77827bbf818b846d1f747c75e7a88e9a6b21f",
+    "slot": 0,
+    "checked": "2026-12-17",
+    "sha256": "a71fbe3eb47bc9d84bf2a31400e91819979ce5fe8212d320a048a8e0e2b08db6"
+  },
+  "holiday-08-22": {
+    "id": "407267",
+    "source": "https://www.metmuseum.org/art/collection/search/407267",
+    "rights": "CC0",
+    "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/407267/1411785/main-image",
+    "title": "Russia, from Flags of All Nations, Series 1 (N9) for Allen & Ginter Cigarettes Brands",
+    "caption": "Российский императорский штандарт на американской коллекционной карточке 1887 года.",
+    "originalSha256": "9399f0e138c1b5489c8d6c1a249116a5601e2e7d1b510b8e0b20ac325f196f12",
+    "slot": 1,
+    "checked": "2026-12-17",
+    "sha256": "b639667ac85a48ca419dc8219d1dba6cd9b39470ceda7c303283412f460fdf69"
+  },
+  "holiday-10-05": {
+    "id": "350804",
+    "source": "https://www.metmuseum.org/art/collection/search/350804",
+    "rights": "CC0",
+    "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/350804/768604/main-image",
+    "title": "The School Master",
+    "caption": "«Школьный учитель». Гравюра XVII века.",
+    "originalSha256": "045eb6447c20224f3d3bcd26f797095d8003d65700a1f934ab9040dcad0f88bd",
+    "slot": 9,
+    "checked": "2026-12-17",
+    "sha256": "8c8ecfc362ce2912eb47fd34207ba17fb29d0fd4f2120f122a5808e8f470f04b"
+  },
+  "holiday-12-12": {
+    "id": "55246",
+    "source": "https://www.metmuseum.org/art/collection/search/55246",
+    "rights": "CC0",
+    "image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/55246/147360/main-image",
+    "title": "Shinkokyo Oite Seiden Kempo Happu no zu|View of the Issuance of the State Constitution in the State Chamber of the New Imperial Palace",
+    "caption": "Провозглашение конституции в императорском дворце. Японская гравюра 1889 года.",
+    "originalSha256": "8b3b5e41fed9d96ec59c7703e4b98545db15ff7867e6442c0a21bd1c4cc3aa4d",
+    "slot": 10,
+    "checked": "2026-12-17",
+    "sha256": "df38e776ce071a02939c23d771a7af6cdc33ebd41dc1244f63d910d16605c3a1"
+  }
+}

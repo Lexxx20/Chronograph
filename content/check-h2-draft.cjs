@@ -11,7 +11,8 @@ const ids=new Set(),texts=new Set();
 require('../web/epoch-bank.js');
 const bank=new Map(window.epochRows.map(q=>[q[4],q]));
 const calendar=window.thematicArchive.concat(window.thematicEditions);
-const live=calendar.slice(215);
+const live=days.map(d=>calendar.find(issue=>issue.id==='day-'+d.date));
+const moved=Object.values(require('./holiday-additions.cjs').slots).map(row=>row[0]);
 assert.equal(live.length,days.length);
 for(const day of calendar.slice(0,215)){
   for(const q of day.questions.concat(day.reserve)){
@@ -24,7 +25,8 @@ for(const [i,d] of days.entries()){
   assert.equal(d.questions.length,10);
   const items=d.questions.concat(d.reserve);
   const expanded=live[i];
-  assert.equal(expanded.date,d.date);
+  const offset=moved.indexOf(expanded.id);
+  assert.equal(expanded.date,offset<0?d.date:new Date(Date.UTC(2028,0,1+offset)).toISOString().slice(0,10));
   assert.equal(expanded.title,d.title);
   const byId=(a,b)=>a[0].localeCompare(b[0]);
   assert.deepEqual(expanded.questions.concat(expanded.reserve).sort(byId),items.slice().sort(byId));

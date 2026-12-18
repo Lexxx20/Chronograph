@@ -30,6 +30,15 @@ function schedule(days,holidays) {
 }
 function previousCalendar(editions) {
   const days=editions.slice(0,slot('2027-07-05'));
+  // Older clients keep the original dates and the original question/fact placement.
+  const catalog=require('./illustrations.json').days;
+  for(const [key,[id]] of Object.entries(require('./holiday-additions.cjs').slots)){
+    const date='2027-'+key, pos=slot(date);
+    if(pos>=days.length || days[pos]?.id!=='holiday-'+key)continue;
+    const original=editions.find(d=>d.id===id);
+    assert.ok(original,id);
+    days[pos]={...original,date,visual:{...original.visual,question:catalog[id].question}};
+  }
   for(const {date,id} of require('./thematic-holidays.json')){
     assert.equal(days[slot(date)].id,id);
     days[slot(date)]=null;
