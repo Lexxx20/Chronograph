@@ -1,18 +1,20 @@
 'use strict';
 const assert=require('node:assert/strict');
-const {slots}=require('./holiday-additions.cjs');
+const {slots,holidayDate,finalDate}=require('./holiday-additions.cjs');
 global.window={};
 require('../web/thematic-editions.js');
 const all=window.thematicArchive.concat(window.thematicEditions);
 const day=iso=>all[(Date.parse(iso)-Date.UTC(2026,11,2))/86400000];
 assert.equal(new Set(all.map(d=>d.id)).size,all.length);
-assert.equal(Object.keys(slots).length,38);
-assert.equal(all.length,433);
+assert.equal(Object.keys(slots).length,56);
+assert.equal(all.length,451);
 for(const [i,[key,[old,,,label]]] of Object.entries(slots).entries()){
-  const entry=day('2027-'+key), moved=day(new Date(Date.UTC(2028,0,1+i)).toISOString().slice(0,10));
+  const entry=day(holidayDate(key)), moved=day(new Date(Date.UTC(2028,0,1+i)).toISOString().slice(0,10));
   assert.equal(entry.id,'holiday-'+key);
   assert.equal(entry.subtitle,label);
-  assert.equal(moved.id,old);
+  const later=Object.keys(slots).findLastIndex(k=>slots[k][0]===old);
+  assert.equal(day(finalDate(new Date(Date.UTC(2028,0,1+later)).toISOString().slice(0,10))).id,old);
+  if(later!==i)assert.equal(moved.id,'holiday-'+Object.keys(slots)[later]);
   assert.equal(entry.questions.length,10);
   assert.equal(entry.reserve.length,3);
   assert.equal(entry.visual.rights,'CC0');

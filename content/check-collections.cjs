@@ -17,9 +17,9 @@ const {chromium}=require('playwright');
   await page.goto('http://localhost/#progress');
   const panel=page.locator('.collections');
   const count=async()=>panel.locator(':scope > summary span').innerText();
-  assert.equal(await count(),'0 из 18');
+  assert.equal(await count(),'0 из 36');
 
-  for(let i=0;i<6;i++){
+  for(let i=0;i<12;i++){
     await panel.locator(':scope > summary').click();
     await panel.locator('.collection-row summary').nth(i).click();
     await panel.locator('[data-collection="'+i+'"]').click();
@@ -28,7 +28,7 @@ const {chromium}=require('playwright');
     assert.equal(await page.locator('[data-action=start]').isEnabled(),true,JSON.stringify(config));
     const eligible=await page.evaluate(c=>{
       const records=[{dailyDay:0},{editionId:'a'},{experiment:true},{practice:true},{dailyEdition:true},{weeklyDay:0},{topic:'all'},{region:'all'}];
-      return records.every(extra=>historyCollections.shelf([{...c,score:10,...extra}],description).includes('0 из 18'));
+      return records.every(extra=>historyCollections.shelf([{...c,score:10,...extra}],description).includes('0 из 36'));
     },config);
     assert.ok(eligible);
     await page.click('[data-action=start]');
@@ -45,14 +45,14 @@ const {chromium}=require('playwright');
     assert.equal(await page.evaluate(()=>progress.at(-1).score),0);
     await page.evaluate(()=>go('progress'));
     await page.waitForSelector('.collections');
-    assert.equal(await count(),(i+1)*3+' из 18');
+    assert.equal(await count(),(i+1)*3+' из 36');
 
   }
   await page.reload();
-  assert.equal(await count(),'18 из 18');
+  assert.equal(await count(),'36 из 36');
   await panel.locator(':scope > summary').click();
   const links=new Set();
-  for(let i=0;i<6;i++){
+  for(let i=0;i<12;i++){
     await panel.locator('.collection-row summary').nth(i).click();
     for(let n=0;n<3;n++){
       await panel.locator('[data-collection="'+i+'"][data-face="'+n+'"]').click();
@@ -70,9 +70,10 @@ const {chromium}=require('playwright');
     }
   }
   const sources=fs.readFileSync(path.resolve(__dirname,'../android/src/ru/chronograph/quiz/CollectionSources.java'),'utf8');
-  assert.equal(links.size,18);
+  // Two cards about Napoleon cite the same article.
+  assert.equal(links.size,35);
   assert.deepEqual(links,new Set([...sources.matchAll(/case "([^"]+)":/g)].map(m=>m[1])));
   assert.deepEqual(errors,[]);
-  console.log('Six valid free presets, 18 cards, zero score, exclusions, reload, layouts OK');
+  console.log('Twelve valid free presets, 36 cards, zero score, exclusions, reload, layouts OK');
  }finally{await browser.close()}
 })()

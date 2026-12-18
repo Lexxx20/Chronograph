@@ -25,8 +25,8 @@ for(const [i,d] of days.entries()){
   assert.equal(d.questions.length,10);
   const items=d.questions.concat(d.reserve);
   const expanded=live[i];
-  const offset=moved.indexOf(expanded.id);
-  assert.equal(expanded.date,offset<0?d.date:new Date(Date.UTC(2028,0,1+offset)).toISOString().slice(0,10));
+  const offset=moved.lastIndexOf(expanded.id);
+  assert.equal(expanded.date,offset<0?d.date:require('./holiday-additions.cjs').finalDate(new Date(Date.UTC(2028,0,1+offset)).toISOString().slice(0,10)));
   assert.equal(expanded.title,d.title);
   const byId=(a,b)=>a[0].localeCompare(b[0]);
   assert.deepEqual(expanded.questions.concat(expanded.reserve).sort(byId),items.slice().sort(byId));

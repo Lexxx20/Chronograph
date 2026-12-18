@@ -33,7 +33,7 @@ function previousCalendar(editions) {
   // Older clients keep the original dates and the original question/fact placement.
   const catalog=require('./illustrations.json').days;
   for(const [key,[id]] of Object.entries(require('./holiday-additions.cjs').slots)){
-    const date='2027-'+key, pos=slot(date);
+    const date=require('./holiday-additions.cjs').holidayDate(key), pos=slot(date);
     if(pos>=days.length || days[pos]?.id!=='holiday-'+key)continue;
     const original=editions.find(d=>d.id===id);
     assert.ok(original,id);

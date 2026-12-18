@@ -45,6 +45,14 @@ try {
   assert.equal(check([{...bank,id:'unknown'}, ...structuredClone(original)]).pending, 1);
   assert.equal(check([structuredClone(bank)]).missing, 3);
   assert.throws(()=>check([bank,bank]), /Duplicate editorial/);
+  const linked=records.map(s=>JSON.parse(s));
+  Object.assign(linked[1],{sourceRead:false,bankDigest:linked[0].digest,crossChecked:'2026-12-17'});
+  fs.writeFileSync(file,linked.map(r=>JSON.stringify(r)).join('\n')+'\n');
+  assert.equal(check(structuredClone(original)).sourceViaBank,1);
+  const updated=structuredClone(original);
+  updated[0].note='Уточнение';
+  assert.equal(check(updated).stale,2);
+  assert.equal(check(structuredClone(original.slice(1))).stale,1);
   fs.appendFileSync(file,records[0]+'\n');
   assert.throws(()=>check(original),/duplicate review/);
   console.log('Проверены изменения вариантов, источника, контекста дня, иллюстрации и повторные записи.');

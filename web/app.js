@@ -801,7 +801,7 @@ const coverObjects = new Map([
   ['indian-rail-and-rule','264521']
 ]);
 // Original illustration for the New Year issues. All geometry is local.
-const newYearIssues = new Set(['year-end','new-year','day-2027-12-31']);
+const newYearIssues = new Set(['holiday-2028-01-01','year-end','new-year','day-2027-12-31']);
 let winterScene;
 function newYearCover() {
   if (!winterScene) {
@@ -861,6 +861,7 @@ const holidayCovers = new Map([
   ['holiday-10-31','halloween.jpg'],
   ['holiday-11-02','marigolds.jpg'],
   ['christmas','christmas.svg'],
+  ['holiday-2028-01-07','christmas.svg'],
   ['day-2027-12-25','christmas.svg'],
   ['women','march.svg'],
   ['rus-victories','victories.svg'],
@@ -1459,8 +1460,9 @@ function updateSetup() {
   });
 }
 
-const experimentOptions = Object.entries(epochRegions).flatMap(([epoch,areas])=>
-  Object.keys(areas).filter(region=>region!=='all').flatMap(region=>
+// Eras without a regional selector still participate with their own topics.
+const experimentOptions = Object.keys(epochNames).filter(epoch=>epoch!=='all').flatMap(epoch=>
+  (epochRegions[epoch] ? Object.keys(epochRegions[epoch]).filter(region=>region!=='all') : ['all']).flatMap(region=>
     Object.keys(epochTopics[epoch] || topics).filter(topic=>topic!=='all')
       .map(topic=>({epoch,region,topic}))));
 
@@ -1473,7 +1475,7 @@ function chooseExperiment() {
 function showExperiment(withDraw = false) {
   app.innerHTML = `${modeTabs('experiment')}
     <section class="panel experiment-panel"><h2>Случайная тема</h2>
-      <p class="meta">Эпоха, регион и тема выпадут случайно.</p>
+      <p class="meta">Случайный выбор эпохи и темы.</p>
       <button class="primary" data-action="experiment">Выбрать наугад</button>
       ${experiment ? `<p class="experiment-selection" aria-live="polite">${description(experiment)}</p>
         <button class="secondary" data-action="play-experiment">Начать раунд</button>` :

@@ -17,7 +17,7 @@ const result=vm.runInContext(app.slice(0,app.indexOf('const MAX_LEVEL'))+
  const covered=new Set(experimentOptions.flatMap(epochCandidates));
  const free=new Set(epochCandidates({epoch:'all',region:'all',topic:'all'}));
  const omitted=epochBank.filter(q=>!covered.has(q));
- if(free.size!==epochBank.length || omitted.some(q=>q.epoch!=='early'))throw Error('Missing questions in pools');
+ if(free.size!==epochBank.length || omitted.length)throw Error('Missing questions in pools');
  let count=0;
  const day=dayNumber();
  for(let seed=1;seed<=5000;seed++){
@@ -45,3 +45,5 @@ const result=vm.runInContext(app.slice(0,app.indexOf('const MAX_LEVEL'))+
 console.log(result);
 assert.equal(result.rounds,35000);
 assert.equal(result.pools,result.choices);
+assert.equal(result.distinctQuestions,result.bank);
+assert.equal(result.randomCandidates,result.free);

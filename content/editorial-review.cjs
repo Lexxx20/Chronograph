@@ -43,6 +43,11 @@ function attach(rows, visuals, file = ledger) {
     records.set(key, r);
   }
   const stats = {reviewed:0, sourceRead:0, stale:0, pending:0, missing:0};
+  // Linked checks only remain valid while both the source row and daily context match.
+  const bankByDigest=new Map(rows.filter(q=>!q.date).map(q=>{
+    const key=keyOf(q), digest=versions.get(key), record=records.get(key);
+    return [digest,{q,valid:record?.sourceRead && record.digest===digest}];
+  }));
   for (const q of rows) {
     const key = keyOf(q), r = records.get(key);
     delete q.review;
@@ -52,6 +57,18 @@ function attach(rows, visuals, file = ledger) {
     records.delete(key);
     if (r.digest !== q.digest) { stats.stale++; q.needsReview=true; continue; }
     q.review = {reviewed:r.reviewed, sourceRead:r.sourceRead, comment:r.comment};
+    if (!r.sourceRead && r.bankDigest && r.crossChecked) {
+      const match=bankByDigest.get(r.bankDigest);
+      if (!match?.valid || !q.date || match.q.id!==q.id || match.q.note!==q.note ||
+          match.q.source!==q.source || match.q.options[0]!==q.options[0]) {
+        delete q.review;
+        q.needsReview=true;
+        stats.stale++;
+        continue;
+      }
+      q.review.sourceViaBank=r.bankDigest;
+      stats.sourceViaBank=(stats.sourceViaBank||0)+1;
+    }
     stats.reviewed++;
     if (r.sourceRead) stats.sourceRead++;
   }

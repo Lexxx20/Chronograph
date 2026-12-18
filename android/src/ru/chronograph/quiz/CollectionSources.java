@@ -24,6 +24,23 @@ final class CollectionSources {
             case "https://en.wikipedia.org/wiki/Armada_Portrait":
             case "https://en.wikipedia.org/wiki/Spanish_Armada":
             case "https://en.wikipedia.org/wiki/Spanish_Armada_in_Ireland":
+            case "https://en.wikipedia.org/wiki/Robert_the_Bruce":
+            case "https://en.wikipedia.org/wiki/Edinburgh_Castle":
+            case "https://en.wikipedia.org/wiki/Stone_of_Scone":
+            case "https://en.wikipedia.org/wiki/Wyatt_Earp":
+            case "https://en.wikipedia.org/wiki/Tombstone,_Arizona":
+            case "https://en.wikipedia.org/wiki/Colt_Single_Action_Army":
+            case "https://www.britannica.com/biography/Hatshepsut":
+            case "https://en.wikipedia.org/wiki/Thebes,_Egypt":
+            case "https://en.wikipedia.org/wiki/Hatshepsut":
+            case "https://en.wikipedia.org/wiki/Napoleon":
+            case "https://en.wikipedia.org/wiki/Arc_de_Triomphe":
+            case "https://www.britannica.com/biography/Tokugawa-Ieyasu":
+            case "https://en.wikipedia.org/wiki/Great_Fire_of_Meireki":
+            case "https://en.wikipedia.org/wiki/Katana":
+            case "https://www.britannica.com/biography/Blackbeard":
+            case "https://www.britannica.com/place/Port-Royal-Jamaica":
+            case "https://www.qaronline.org/history/ships-journey":
                 return true;
             default:
                 return false;

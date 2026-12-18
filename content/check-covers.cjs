@@ -23,7 +23,7 @@ const {chromium}=require('playwright');
       if(img.width*2!==img.height*3)throw Error('Invalid epoch sheet');
       const epochs=['all','early','classic','postclassic','modern','late'];
       const seen=new Set(), festive=new Set();
-      const expected={'holiday-02-09':'venice.jpg','holiday-05-27':'neva.jpg','holiday-09-08':'borodino.jpg','holiday-09-11':'moscow.jpg','holiday-10-31':'halloween.jpg','holiday-11-02':'marigolds.jpg',christmas:'christmas.svg','day-2027-12-25':'christmas.svg',women:'march.svg','rus-victories':'victories.svg','day-2027-11-04':'unity.svg'};
+      const expected={'holiday-2028-01-07':'christmas.svg','holiday-02-09':'venice.jpg','holiday-05-27':'neva.jpg','holiday-09-08':'borodino.jpg','holiday-09-11':'moscow.jpg','holiday-10-31':'halloween.jpg','holiday-11-02':'marigolds.jpg',christmas:'christmas.svg','day-2027-12-25':'christmas.svg',women:'march.svg','rus-victories':'victories.svg','day-2027-11-04':'unity.svg'};
       async function check(root,d){
         const art=root.querySelector('.issue-illustration');
         if(Object.hasOwn(expected,d.id)){

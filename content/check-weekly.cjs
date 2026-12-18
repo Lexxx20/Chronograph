@@ -62,13 +62,13 @@ console.log('Reviewed',audited.size);
 const original=require('./weekly.json');
 assert.deepEqual(issues.slice(0,original.length),original);
 const extension=issues.slice(original.length);
-assert.equal(extension.length,26);
+assert.equal(extension.length,26+require('./weekly-2028.json').length);
 for(const [i,issue] of extension.entries()){
   assert.equal(issue.date,new Date(Date.UTC(2027,6,4+i*7)).toISOString().slice(0,10));
   assert.equal(issue.kind,i%2?'earlier':'myth');
 }
 const day=date=>Date.parse(date+'T00:00:00Z')/86400000;
-const last=day('2027-12-26');
+const last=day(issues.at(-1).date);
 const saved=new Map();
 const runtime={
   window:{weeklyIssues:original,validateWeekly:validate},

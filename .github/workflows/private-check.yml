@@ -42,7 +42,7 @@ jobs:
       - name: Собрать и проверить без доступа к ключу подписи
         shell: pwsh
         run: |
-          ./scripts/build-apk.ps1 -UnsignedOnly -VersionTag 'v1.2.71' -Repository $env:GITHUB_REPOSITORY -BuildTools $env:CHRONOGRAPH_BUILD_TOOLS -PlatformJar $env:CHRONOGRAPH_PLATFORM_JAR
+          ./scripts/build-apk.ps1 -UnsignedOnly -VersionTag 'v1.2.75' -Repository $env:GITHUB_REPOSITORY -BuildTools $env:CHRONOGRAPH_BUILD_TOOLS -PlatformJar $env:CHRONOGRAPH_PLATFORM_JAR
       - name: Подписать штатным ключом и сверить сертификат
         env:
           CHRONOGRAPH_SIGNING_P12_B64: ${{ secrets.CHRONOGRAPH_SIGNING_P12_B64 }}
@@ -61,7 +61,7 @@ jobs:
           java -jar "$signer" verify --print-certs "$apk" | grep -Fx 'Signer #1 certificate SHA-256 digest: 9cde4f68e3bd3e14a17fbbeb0aabd5671099f9d25cda392049f8450006b26d84'
           "$CHRONOGRAPH_BUILD_TOOLS/zipalign" -c -P 16 4 "$apk"
           test "$(stat -c %s "$apk")" -le 16777216
-          version=1.2.71
+          version=1.2.75
           IFS=. read -r major minor patch <<< "$version"
           code=$((major*1000000+minor*1000+patch))
           "$CHRONOGRAPH_BUILD_TOOLS/aapt2" dump badging "$apk" > "$RUNNER_TEMP/badging"
@@ -75,29 +75,29 @@ jobs:
           umask 077
           cat > "$RUNNER_TEMP/delivery.crt" <<'CERT'
           -----BEGIN CERTIFICATE-----
-          MIIELzCCApegAwIBAgIUJ5RWPQA1rdb+i/fX+HfGoOa8F1QwDQYJKoZIhvcNAQEL
+          MIIELzCCApegAwIBAgIUBmblqr8vSj5hjRiYvVJE9XyAoRowDQYJKoZIhvcNAQEL
           BQAwJzElMCMGA1UEAwwcQ2hyb25vZ3JhcGggcHJpdmF0ZSBkZWxpdmVyeTAeFw0y
-          NjEyMTgwNzM1NDlaFw0yNjEyMjUwNzM1NDlaMCcxJTAjBgNVBAMMHENocm9ub2dy
+          NjEyMTgwNzQ0NTdaFw0yNjEyMjUwNzQ0NTdaMCcxJTAjBgNVBAMMHENocm9ub2dy
           YXBoIHByaXZhdGUgZGVsaXZlcnkwggGiMA0GCSqGSIb3DQEBAQUAA4IBjwAwggGK
-          AoIBgQDCe3yNDUN1mWmGA75NAq7NcyK5l9f+zdZoRP+OEcKNi+kY6s7W9y1mziOl
-          ZWkl9/oRFymzK42/0bpNeQbKOUBiVZ0yDNe+zr8yt6FJTUEJTHxfD60yBGYp0mUT
-          ub+TAaDZswTzfvNrxfuGYI4uP2P+RAR7+KKAv9edKIPQlhOFtjbK1DsvYZAihzLm
-          9tUnB+ApUodKkeksBob7gfWo76vjBtxkzoIFNoMYbB0R/0CE+hkuaQsqEcVXo8bg
-          V8XqZtI23c8ye0ozw/3kGeb6gweFpdAFlaBHArf0OK5lGDjW8JCok5+CB09Vchc3
-          NxOxZIf1VNDQLL47VHQRxlaOawQg9GUICENEixv6aGC/KHz9FOGi38cKheCxsCHk
-          Ug9sk2WV0urcArMNLgx8sl4ZfP1iBdxzMBnaCrYEeO2lbVwiXv7+mxN48wysNzxw
-          povjU22qKtc6vvw0vAMvCq7FAOeKSn8oBH+4yxtrH9EGSYsllVaLX2B/gxy2ibuD
-          ZL3iZVkCAwEAAaNTMFEwHQYDVR0OBBYEFLcQ2l8PpjnKNhs/xRatuiakfAt6MB8G
-          A1UdIwQYMBaAFLcQ2l8PpjnKNhs/xRatuiakfAt6MA8GA1UdEwEB/wQFMAMBAf8w
-          DQYJKoZIhvcNAQELBQADggGBAG9v44PCsbRqcw76BojwF2bvVbWVZwX2YLxCaKk5
-          wqqKI6n/7HsqHrl2jBGxHDOVu2EnIZaU6XZ/rd+1WwJNXVQ33MuFr6O15MvU3BXy
-          fgdAjOqoeYHTIYkMjxwABZGuLz02EmNFVW+P8cDaKPPQKh3ibFRsfDhsXFZYYekR
-          biRyEAvSopmkFY2pKVKI6O/OL9D8LdHtn0zdwPXFt6uAuC1q5q7trcRllLmPTq9W
-          NlSHo8xur2fdKm3g1P77UeozhiOqXWfdJjn2yjJyWvbx0d/hcK61jm97liIwJDvL
-          62/RrL/3m+lqd5gU4s4vUojKeBRxHG08o2a0cQeO01qdn0+d42iXcSdMs12dJ9Hp
-          aeo5QQAWKWsPenc2SaDyMYthUjEJbNCAKEYuweXJKvx5Y7ekam0QuiCpFIPsr3JD
-          VJ4oedvU4ldjfBITFoRLQToVaoB+goPPNmA/LnAeIZVm2zNphareWZ6X3kzfPtfP
-          1VECTBbaMrfk0ERoXFISbyYNxA==
+          AoIBgQDUba59Cu0H/1Z347SD5Txv2wAi+EMj4hwXMiJ3+9e0oggxUhnTjqaF4RWH
+          SmdbxZZfaJN5YLqCejHbNGNmC3kVvBFv4IA0L3KG7y6UIlPdoHOipndzcrY17B15
+          lKHMA4PYSn7p6NPXWiDbHJ0eg7NgvHI8kcMjv3UpUqBQPVD7L4jvBXY/yiJGfEcP
+          d7+3HxcsSzo/oLbtmZb9IG2toc7B0mAu5cqmSOrpUIDFnNXFdriFo68d1yjjk8Ou
+          odF5dcsNpEdZCjbOjJd9XiOOCPsfeGXTZ67zt4RhbcPg8hj/k6ea74JBK6mz1yGF
+          K/diBLezlJZMNCbFsrAE/rwMkisuEvDseW5qsh9gqWGGI6eFaZrq0gPscT/an9Ru
+          cLi6GvDaTjLdPqiKNfOfo2UwBfK9uwWKWS9QKu5FKC4eMe69ao27L+OybHoC7/Kp
+          yKaRVHrBugCdtCls6wpVYTOOBfgDTjLLaiiSeVeNnZ76HrWELALkK3bbz8qUW/v3
+          4kikMCUCAwEAAaNTMFEwHQYDVR0OBBYEFFTGOSYHL5r3gRhVfuSNQuOckXepMB8G
+          A1UdIwQYMBaAFFTGOSYHL5r3gRhVfuSNQuOckXepMA8GA1UdEwEB/wQFMAMBAf8w
+          DQYJKoZIhvcNAQELBQADggGBAIrbRsPWbAQ19DWjzIiQDUayR6eBM9aTybiJkY8J
+          sDVglHL3CxFlNBvQWDThppapxHj50kmkXDeFIImqSxvKCC+ydEK8COs6HQ9GBhuE
+          EGVC9no/J1K3WTBxD4Gv0Rppb3RSd0ZIQnv3w3olKdJGo6YWRysBTH5RpjmnGrb3
+          nxNNVQiOZX/ED7ZenIzUNaYu3vWW8uPGRD/5ocxAF81nnYrVMMMfy4fwCh9valWC
+          KwasYbHCf/Q1TH/e8mjrMuge6ZQKTlBNqJYgG+gxv7MVsJv6Vq8aq6CaQiGtXE3s
+          7jKBkvj3JApu9iaJySJLYiOF6gePVa4MxSkLrLycS9xTXbYxhtpKm3iPV6wGlXj1
+          tchFXymNW6fA/M/Wa1lFIxWu376B3kSSSQ1G5dFr6m8ZZ9/XZa4RvL2YTWFREOEQ
+          0A7TrSK9uTiPxgoOlOhCHwxy5OqSEYHZpiWPI3q/jUXhoe0ajORLGWF0MpAKBzcX
+          EPFJKD/Ok3HY0/qL0qk56JjclA==
           -----END CERTIFICATE-----
           CERT
           openssl cms -encrypt -binary -aes-256-gcm -in dist/chronograph.apk -out "$RUNNER_TEMP/chronograph.cms" -outform DER "$RUNNER_TEMP/delivery.crt"
