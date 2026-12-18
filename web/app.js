@@ -837,7 +837,9 @@ function newYearCover() {
 const holidayCovers = new Map([
   ['christmas','christmas.svg'],
   ['day-2027-12-25','christmas.svg'],
-  ['women','march.svg']
+  ['women','march.svg'],
+  ['rus-victories','victories.svg'],
+  ['day-2027-11-04','unity.svg']
 ]);
 function dailyCover(daily) {
   if (newYearIssues.has(daily.id)) return newYearCover();

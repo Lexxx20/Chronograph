@@ -23,7 +23,7 @@ const {chromium}=require('playwright');
       if(img.width*2!==img.height*3)throw Error('Invalid epoch sheet');
       const epochs=['all','early','classic','postclassic','modern','late'];
       const seen=new Set(), festive=new Set();
-      const expected={christmas:'christmas.svg','day-2027-12-25':'christmas.svg',women:'march.svg'};
+      const expected={christmas:'christmas.svg','day-2027-12-25':'christmas.svg',women:'march.svg','rus-victories':'victories.svg','day-2027-11-04':'unity.svg'};
       async function check(root,d){
         const art=root.querySelector('.issue-illustration');
         if(Object.hasOwn(expected,d.id)){
@@ -69,7 +69,7 @@ const {chromium}=require('playwright');
         dailySummary({dailyDay:d.day,score:10,hints:0});
         await check(app,d);
       }
-      if(festive.size!==3)throw Error('Incomplete holiday schedule');
+      if(festive.size!==Object.keys(expected).length)throw Error('Incomplete holiday schedule');
       if(seen.size!==coverObjects.size)throw Error('Missing museum cover in calendar');
       return themedEditions.length;
     });

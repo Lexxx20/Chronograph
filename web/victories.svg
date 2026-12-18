@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="320" viewBox="0 0 960 320">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#193739"/><stop offset="1" stop-color="#a69160"/></linearGradient>
+<radialGradient id="bronze" cx=".35" cy=".2"><stop stop-color="#ffe39d"/><stop offset=".48" stop-color="#c88a50"/><stop offset="1" stop-color="#68422c"/></radialGradient>
+<g id="banner"><path fill="#8a3430" stroke="#e2bb79" stroke-width="3" d="M0 0c-100-12-126 70-258 16l75 65-74 47C-141 186-95 87 0 112Z"/><path fill="#592624" d="M-62 7q-20 66 8 102l-60 17q-26-52-4-95"/><path stroke="#deb677" stroke-width="3" fill="none" d="M0 9c-100-11-126 70-224 29m14 99c80 15 115-48 210-34"/><path stroke="#362c23" stroke-width="10" d="M0-17v340"/><path stroke="#f8d18c" stroke-width="3" d="M-4-17v340"/><path fill="url(#bronze)" d="M0-48l12 24L0-10l-12-14Z"/></g>
+<g id="leaves" fill="#d9be81"><path fill="none" stroke="#d9be81" stroke-width="3" d="M0 0q-115-23-117-153"/><path d="M-25-7q-46-27-78-7 32 16 78 7m-40-29q-38-37-74-29 28 24 74 29m-36-46q-11-40-54-56 13 36 54 56m-14-49q-29-29-4-70 20 38 4 70m12 49q-9-47 27-66 4 34-27 66m31 46q-24-36 6-74 13 45-6 74m44 26q-30-29-18-65 25 23 18 65"/></g>
+</defs>
+<rect width="960" height="320" fill="url(#sky)"/><circle cx="480" cy="168" r="139" fill="#f9d597"/>
+<path d="M0 220Q140 140 360 200T700 190T960 160V320H0" fill="#47534a"/><path fill="#1e3534" d="M0 225Q120 174 290 240T680 225T960 208V320H0"/>
+<use href="#banner" transform="translate(313 56) rotate(-13)"/><use href="#banner" transform="translate(647 56) scale(-1 1) rotate(-13)"/>
+<circle cx="480" cy="184" r="117" fill="#492d26" stroke="url(#bronze)" stroke-width="14"/><circle cx="480" cy="184" r="103" stroke="#e4b46e" stroke-dasharray="2 12" stroke-linecap="round" stroke-width="5" fill="#1e3534"/>
+<path fill="url(#bronze)" d="M480 90l15 69 47-37-35 47 67 15-67 15 35 47-47-37-15 69-15-69-47 37 35-47-67-15 67-15-35-47 47 37Z"/><circle cx="480" cy="184" r="39" fill="url(#bronze)" stroke="#452918" stroke-width="5"/>
+<use href="#leaves" transform="translate(445 310) rotate(-9)"/><use href="#leaves" transform="translate(515 310) scale(-1 1) rotate(-9)"/>
+</svg>

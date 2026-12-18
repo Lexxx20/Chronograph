@@ -2641,6 +2641,16 @@
       "source": "v1.2.53:web/christmas.svg",
       "sha256": "1aace2a268c904465528978f30d5f7ebe425c1b136be034b8b8cebc4ec02a045"
     },
+    "unity.svg": {
+      "rights": "Project original",
+      "source": "v1.2.56:web/unity.svg",
+      "sha256": "af3bf2dc65a26726d92926705dabc4fa650412585fabd5ec29baafd51cfd65ea"
+    },
+    "victories.svg": {
+      "rights": "Project original",
+      "source": "v1.2.56:web/victories.svg",
+      "sha256": "84e3fb06cfcc0620ee0a79b2bd81b5ea05c9aceea2e67a5a2f60282a45e6966a"
+    },
     "march.svg": {
       "rights": "Project original",
       "source": "v1.2.53:web/march.svg",

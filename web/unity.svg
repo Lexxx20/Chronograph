@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="320" viewBox="0 0 960 320">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#293451"/><stop offset=".68" stop-color="#db8e66"/><stop offset="1" stop-color="#ffdea1"/></linearGradient>
+<pattern id="brick" width="36" height="18" patternUnits="userSpaceOnUse"><path d="M0 0h36M0 9h36M10 0v9m18 0v9" stroke="#fdd296" opacity=".22" fill="none"/></pattern>
+<pattern id="wall" width="38" height="130" patternUnits="userSpaceOnUse" y="208"><path fill="#71383a" d="M0 130V27h5V1l14 8 14-8v26h5v103"/><path fill="url(#brick)" d="M0 130V27h5V1l14 8 14-8v26h5v103"/><path stroke="#e39256" d="M0 31h38M0 35h38M6 4v22"/><path fill="#241f35" d="M16 15h6v10h-6z"/></pattern>
+<g id="tower"><path fill="#75393c" d="M-55 0H55v-130H-55z"/><path fill="url(#brick)" d="M-55 0H55v-130H-55z"/><path fill="#432939" d="M3 0H55v-130H3z"/><path fill="#26263b" d="M-67-126L0-215l67 89Z"/><path fill="#54516a" d="M-67-126L0-215v89Z"/><path stroke="#f9ca7d" stroke-width="3" d="M-61-125H61m-116 13H55M0-215v-28"/><path fill="#a43f38" d="M0-243l43 5-43 9"/><path fill="#261f30" d="M-35-100h9v23h-9zm61 0h9v23h-9zM-22 0v-35q0-42 44 0V0"/></g>
+<g id="dome"><path fill="#243049" d="M-28 0v-86h56V0M-22-86Q-53-116 0-146Q53-116 22-86"/><path fill="#f3bf70" d="M-22-86Q-53-116 0-146Q-29-112-12-86"/><path stroke="#f3bf70" stroke-width="3" d="M0-144v-25m-8 8H8M-30-85H30"/><path stroke="#ffca78" stroke-width="5" d="M-16-71v22M0-71v22M16-71v22"/></g>
+</defs>
+<rect width="960" height="320" fill="url(#sky)"/><circle cx="480" cy="170" r="115" fill="#ffdd91"/>
+<path stroke="#ffe0a2" stroke-width="3" opacity=".55" d="M0 78h280m-88 8h140M640 86h320m-200-8h160M0 155h360m270-15h330"/>
+<path fill="#47405b" d="M0 185l100 15 57-30 98 44 74-56 60 30 55-16 82 14 112-66 44 54 84-10 73 31 121-37v162H0"/>
+<use href="#dome" x="416" y="248"/><use href="#dome" transform="translate(480 239) scale(1.35)"/><use href="#dome" x="544" y="248"/>
+<rect y="208" width="960" height="112" fill="url(#wall)"/><use href="#tower" x="166" y="320"/><use href="#tower" x="794" y="320"/>
+<path fill="#211f32" d="M0 288q205 32 460 14t500-14v32H0"/><path fill="none" stroke="#2b2740" stroke-width="4" d="M285 90q14-3 19 9 2-14 17-17m324-21q13-4 18 7 3-10 15-12m-72 60q11-3 15 6 3-11 13-12"/>
+</svg>
