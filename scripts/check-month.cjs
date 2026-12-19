@@ -31,11 +31,19 @@ assert(await p.locator('#update-install').isHidden());
 console.log('First',hits,await p.evaluate(()=>[Object.keys(monthArt).length,themedEditions.length,weeklyIssues.length]));
 assert.deepEqual(hits.slice().sort(),['calendar.json','ui-v2.json']);
 await time(plus(1));
-await p.evaluate(()=>refreshDailyTheme());await p.waitForTimeout(800);
-console.log('Day two',pics());assert.equal(pics().length,1);
+await p.evaluate(()=>refreshDailyTheme());
+// A holiday illustration entering the 30-day window can already be in the APK.
+const next=await p.evaluate(()=>{
+  const id=challenge(dayNumber()+29).visual.data;
+  return {id,bundled:window.bundledPictures.includes(id)||!!monthArt[id]};
+});
+await p.waitForFunction(id=>!!window.quizArt.local(id),next.id,{timeout:8000});
+const expectedDayTwo=next.bundled?[]:[next.id+'.webp'];
+console.log('Day two',pics(),next.bundled?'local':'network');
+assert.deepEqual(pics(),expectedDayTwo);
 await p.evaluate(()=>{app.innerHTML=illustration(themedEditions[0].visual,true)});
 await p.waitForFunction(()=>document.querySelector('.view-art img')?.naturalWidth>0);
-assert.equal(pics().length,2);
+assert.equal(pics().length,expectedDayTwo.length+1);
 hits.length=0;offline=true;await p.reload();
 await p.waitForFunction(()=>feedStatus.includes('не удалось'),null,{timeout:8000});
 await p.evaluate(()=>{app.innerHTML=illustration(themedEditions[0].visual,true)});
