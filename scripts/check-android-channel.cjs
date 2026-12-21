@@ -39,18 +39,24 @@ const assert=require('node:assert/strict');
     },next);
     await page.waitForSelector('#update-dialog[open]');
     assert.equal(await page.locator('#update-release-page').getAttribute('href'),
-      'https://github.com/Lexxx20/Chronograph/releases/tag/'+next);
+      'https://github.com/Lexxx20/Chronograph/releases/download/'+next+'/chronograph.apk');
+    assert.match(await page.locator('#update-release-page').innerText(),/Скачать обновление/);
     assert.equal(await page.locator('#update-dialog script,#update-install').count(),0);
     assert(await page.evaluate(()=>calls.some(c=>c.action==='theme') && !ChronographAndroid.installRelease));
     await page.click('#update-close');
     for(const [delta,text] of [
       [{tag_name:'v1.2.55'},'более ранняя версия 1.2.55'],
       [{tag_name:'v'+current},'последняя версия'],
+      [{tag_name:next+'/invalid'},'Не удалось проверить'],
       [{tag_name:next,draft:true},'Не удалось проверить'],
       [{draft:false,assets:[]},'Не удалось проверить']
     ]){
       await page.evaluate(async props=>{Object.assign(nextRelease,props);await checkUpdate()},delta);
       assert((await page.locator('#update-status').innerText()).includes(text));
+      if(text==='Не удалось проверить'){
+        assert.equal(await page.locator('#update-release-page').getAttribute('href'),'https://github.com/Lexxx20/Chronograph/releases/latest');
+        assert.match(await page.locator('#update-release-page').innerText(),/GitHub/);
+      }
       await page.click('#update-close');
     }
     await page.evaluate(()=>exportResultCard({title:'Итоги',date:'18 декабря',score:8},'copy'));

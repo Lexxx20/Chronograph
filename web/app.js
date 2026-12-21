@@ -708,9 +708,10 @@ function showRelease(release) {
   updateTitle.textContent='Доступна версия '+release.tag_name.replace(/^v/,'');
   updateNotes.textContent=conciseUpdateNotes(release.body);
   updateNotes.hidden=!updateNotes.textContent;
-  updateStatus.textContent='На телефоне '+appVersion+'. Страница выпуска откроется в браузере.';
+  updateStatus.textContent='На телефоне '+appVersion+'. Скачайте APK с GitHub, откройте файл и подтвердите обновление в Android.';
   updateClose.textContent='Позже';
-  updateReleasePage.href=repositoryUrl+'/releases/tag/'+release.tag_name;
+  updateReleasePage.textContent='Скачать обновление ↗';
+  updateReleasePage.href=repositoryUrl+'/releases/download/'+release.tag_name+'/chronograph.apk';
   updateReleasePage.hidden=false;
   openUpdateDialog();
 }
@@ -721,6 +722,7 @@ async function checkUpdate() {
   updateTitle.textContent='Обновление';
   updateNotes.hidden=true;
   updateClose.textContent='Закрыть';
+  updateReleasePage.textContent='Открыть GitHub ↗';
   updateReleasePage.href=updateUrl;
   updateReleasePage.hidden=true;
   updateStatus.textContent='Проверяем обновления…';
@@ -2150,7 +2152,7 @@ function showSettings() {
   app.innerHTML = `<div class="quiz settings"><h1>Настройки</h1>
   <section class="panel"><h2>Оформление</h2><button class="secondary" data-action="theme" type="button"></button></section>
   <section class="panel">${referenceSettings()}</section>
-  ${isAndroidApp ? `<section class="panel"><h2>Версия ${appVersion}</h2><p class="sub">Когда выйдет новая версия, здесь появится ссылка на GitHub.</p><button class="primary" data-action="update" type="button">Проверить обновления</button></section>` : `<section class="panel"><h2>Установка на телефон</h2><p class="sub">На iPhone откройте приложение в Safari, нажмите «Поделиться» и выберите «На экран Домой». На Android в меню Chrome выберите «Установить приложение» или «Добавить на главный экран».</p><button class="secondary" data-action="install">Установить приложение</button><p class="meta" id="install-status" aria-live="polite"></p> <a class="secondary" href="${updateUrl}">Скачать APK</a></section>`}
+  ${isAndroidApp ? `<section class="panel"><h2>Версия ${appVersion}</h2><p class="sub">Когда выйдет новая версия, её можно будет скачать с GitHub через браузер.</p><button class="primary" data-action="update" type="button">Проверить обновления</button></section>` : `<section class="panel"><h2>Установка на телефон</h2><p class="sub">На iPhone откройте приложение в Safari, нажмите «Поделиться» и выберите «На экран Домой». На Android в меню Chrome выберите «Установить приложение» или «Добавить на главный экран».</p><button class="secondary" data-action="install">Установить приложение</button><p class="meta" id="install-status" aria-live="polite"></p> <a class="secondary" href="${updateUrl}">Скачать APK</a></section>`}
   <section class="panel"><a class="source" href="#help">Справка</a></section></div>`;
   applyTheme();
 }

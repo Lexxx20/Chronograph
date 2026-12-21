@@ -26,7 +26,7 @@ assert.equal(await p.evaluate(()=>{
   const url=updateReleasePage.href;
   updateDialog.close();
   return url;
-}), 'https://github.com/Lexxx20/Chronograph/releases/tag/v1.2.64');
+}), 'https://github.com/Lexxx20/Chronograph/releases/download/v1.2.64/chronograph.apk');
 assert(await p.locator('#update-install').isHidden());
 console.log('First',hits,await p.evaluate(()=>[Object.keys(monthArt).length,themedEditions.length,weeklyIssues.length]));
 assert.deepEqual(hits.slice().sort(),['calendar.json','ui-v2.json']);

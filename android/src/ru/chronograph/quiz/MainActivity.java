@@ -112,13 +112,13 @@ public final class MainActivity extends Activity {
 
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                return !request.isForMainFrame() || handleNavigation(request.getUrl());
+                return !request.isForMainFrame() || handleNavigation(request.getUrl(), request.hasGesture());
             }
 
             @Override
             @SuppressWarnings("deprecation")
             public boolean shouldOverrideUrlLoading(WebView view, String url) {
-                return handleNavigation(Uri.parse(url));
+                return handleNavigation(Uri.parse(url), false);
             }
 
             @Override
@@ -311,7 +311,15 @@ public final class MainActivity extends Activity {
         return START.equals(uri.buildUpon().fragment(null).build().toString());
     }
 
-    private boolean handleNavigation(Uri uri) {
+    private boolean handleNavigation(Uri uri, boolean userGesture) {
+        if (uri.toString().matches("https://github[.]com/__RELEASE_REPOSITORY__/releases/download/v[0-9]{1,3}[.][0-9]{1,3}[.][0-9]{1,3}/chronograph[.]apk")) {
+            // Android 6 only supplies a URL, without a gesture flag.
+            if (android.os.Build.VERSION.SDK_INT < 24) {
+                uri = Uri.parse("https://github.com/__RELEASE_REPOSITORY__/releases/tag/" + uri.getPathSegments().get(4));
+            } else if (userGesture) {
+                return openExternal(uri);
+            } else return true;
+        }
         if (isLocal(uri)) return !isStart(uri);
         if (uri.getEncodedUserInfo() != null || uri.getPort() != -1) return true;
         String host = uri.getHost();
@@ -325,11 +333,16 @@ public final class MainActivity extends Activity {
                     || path.matches("/__RELEASE_REPOSITORY__/releases/tag/v[0-9]+\\.[0-9]+\\.[0-9]+"));
         if ("https".equals(uri.getScheme()) && (wiki || githubPage || illustrationSource
                 || CollectionSources.allows(uri.toString()))) {
-            try {
-                startActivity(new Intent(Intent.ACTION_VIEW, uri));
-            } catch (ActivityNotFoundException ignored) {
-                Toast.makeText(this, "Для открытия ссылки нужен браузер", Toast.LENGTH_SHORT).show();
-            }
+            return openExternal(uri);
+        }
+        return true;
+    }
+
+    private boolean openExternal(Uri uri) {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, uri));
+        } catch (ActivityNotFoundException ignored) {
+            Toast.makeText(this, "Для открытия ссылки нужен браузер", Toast.LENGTH_SHORT).show();
         }
         return true;
     }
