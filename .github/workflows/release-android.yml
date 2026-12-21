@@ -70,6 +70,11 @@ jobs:
           java -jar "$signer" verify --print-certs "$apk" | grep -Fx 'Signer #1 certificate SHA-256 digest: 9cde4f68e3bd3e14a17fbbeb0aabd5671099f9d25cda392049f8450006b26d84'
           "$CHRONOGRAPH_BUILD_TOOLS/zipalign" -c -P 16 4 "$apk"
           stat -c "APK %s bytes" "$apk"
+          # The installed 1.2.6–1.2.53 downloaders reject anything over 16 MiB.
+          if (( $(stat -c %s "$apk") > 16777216 )); then
+            echo "::error::Подписанный APK слишком велик для прямого обновления с 1.2.6–1.2.53"
+            exit 1
+          fi
           version=${GITHUB_REF_NAME#v}
           IFS=. read -r major minor patch <<< "$version"
           code=$((major*1000000+minor*1000+patch))

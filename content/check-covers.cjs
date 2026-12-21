@@ -21,18 +21,27 @@ const {chromium}=require('playwright');
       img.src='epoch-art.jpg';
       await img.decode();
       if(img.width*2!==img.height*3)throw Error('Invalid epoch sheet');
-      for(const [id,name] of Object.entries({'inca-empire':'andes','brazil-empire':'rio','spartan-life':'hellas','maya-tikal':'maya'})){
+      for(const [id,name] of Object.entries({'inca-empire':'andes','brazil-empire':'rio','spartan-life':'hellas','maya-tikal':'maya',
+        'viking-world':'nordic','summer-papyri':'papyrus','summer-india-craft':'india',
+        'holiday-03-27':'stage','day-2027-08-10':'japan'})){
         if(panoramaIds.get(id)!==name)throw Error('Incorrect regional art for '+id);
+      }
+      const individual={'swahili-ports': 'kilwa', 'medieval-0609': 'swahili', 'ethiopian-churches': 'lalibela', 'mogul-rulers': 'agra', 'holiday-02-26': 'goldrush', 'holiday-05-11': 'sheriff', 'holiday-07-24': 'plains', 'holiday-10-06': 'freedom', 'us-civil-war': 'union', 'crimean-war': 'hospital', 'indian-rebellion': 'sepoys', 'holiday-2028-02-23': 'sevastopol', 'republic-power': 'senate', 'rome-augustus': 'augustus', 'holiday-07-14': 'bastille', 'holiday-08-22': 'flags'};
+      for(const [id,name] of Object.entries(individual)){
+        if(panoramaIds.get(id)!==name || [...panoramaIds.values()].filter(x=>x===name).length!==1)
+          throw Error('Expected exclusive cover for '+id);
       }
       const seen=new Set(), festive=new Set();
       for (const [date,object] of Object.entries({'02-06':'49254','02-14':'436322','03-14':'200941','07-08':'453209'})) {
         if (coverObjects.get('holiday-'+date)!==object) throw Error('Missing museum cover for '+date);
       }
-      const expected={'holiday-2028-01-07':'christmas.svg','holiday-02-09':'venice.jpg','holiday-05-27':'neva.jpg','holiday-09-08':'borodino.jpg','holiday-09-11':'moscow.jpg','holiday-10-31':'halloween.jpg','holiday-11-02':'marigolds.jpg',christmas:'christmas.svg','day-2027-12-25':'christmas.svg',women:'march.svg','rus-victories':'victories.svg','day-2027-11-04':'unity.svg'};
+      const expected={defenders:'borodino.jpg','summer-route-38':'borodino.jpg','holiday-2028-01-07':'christmas.svg','holiday-02-09':'venice.jpg','holiday-05-27':'neva.jpg','holiday-09-08':'borodino.jpg','holiday-09-11':'moscow.jpg','holiday-10-31':'halloween.jpg','holiday-11-02':'marigolds.jpg',christmas:'christmas.svg','day-2027-12-25':'christmas.svg',women:'march.svg','rus-victories':'victories.svg','day-2027-11-04':'unity.svg'};
       async function check(root,d){
         const art=root.querySelector('.issue-illustration');
         if(getComputedStyle(art.querySelector('img')).objectFit!=='contain' ||
            Math.abs(art.clientHeight-art.clientWidth*213/864)>1)throw Error('Cropped cover: '+d.id);
+        if(d.id==='summer-route-38' && (occasion(d) || root.querySelector('.issue-card[data-holiday]:not([data-holiday=""])')))throw Error('Unexpected holiday label');
+        if(d.id==='defenders' && !occasion(d).includes('День защитника Отечества'))throw Error('Missing February occasion');
         if(Object.hasOwn(expected,d.id)){
           const photo=art.querySelector('img');
           if(!art.classList.contains('holiday-cover') || photo.getAttribute('src')!==expected[d.id])throw Error(d.id);
