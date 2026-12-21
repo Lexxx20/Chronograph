@@ -87,7 +87,7 @@
 .epoch-option small{color:var(--muted)}
 .epoch-option[aria-pressed=true]{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
 .epoch-art{display:block;width:100%;height:64px;overflow:hidden;position:relative;container-type:size}
-.epoch-art::before{content:'';position:absolute;top:50%;left:50%;width:300%;width:max(300%,300cqh);aspect-ratio:3/2;background:url('epoch-art.png') center/100% 100% no-repeat;transform:translate(var(--epoch-x,-16.666667%),var(--epoch-y,-25%))}
+.epoch-art::before{content:'';position:absolute;top:50%;left:50%;width:300%;width:max(300%,300cqh);aspect-ratio:3/2;background:url('epoch-art.jpg') center/100% 100% no-repeat;transform:translate(var(--epoch-x,-16.666667%),var(--epoch-y,-25%))}
 .epoch-art[data-art-epoch=early]{--epoch-x:-50%}
 .epoch-art[data-art-epoch=classic]{--epoch-x:-83.333333%}
 .epoch-art[data-art-epoch=postclassic]{--epoch-y:-75%}
@@ -442,7 +442,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .xp-line .meta{font-size:.77rem}
 
 .museum-cover{position:relative;overflow:hidden}
-.museum-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.museum-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 #profile-transfer summary {cursor:pointer;font-weight:600}
 #profile-transfer .actions,.transfer .actions {display:flex;flex-wrap:wrap;gap:8px}
 #profile-transfer button,.transfer button {flex:1 1 144px;min-height:44px}
@@ -606,3 +606,79 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .journal-progress .award:focus{outline:2px solid var(--green);outline-offset:1px}
 .journal-progress :is(summary,h2,.award){scroll-margin-top:16px}
 .journal-progress .collections summary,.journal-progress .stats>div,.journal-progress .study-links a{overflow-wrap:anywhere}
+
+/* Keep the swipe targets in place. Allow unusually large text to grow naturally. */
+.edition-home .issue-body{position:relative;container-type:inline-size}
+.issue-copy{min-height:7.25rem;display:flex;flex-direction:column;justify-content:center;overflow-wrap:anywhere}
+.issue-copy .meta,.issue-copy .issue-subtitle{line-height:1.28;font-size:.84rem}
+.issue-copy .issue-subtitle{margin-bottom:3px}
+.issue-copy .occasion{font-size:.7rem;letter-spacing:.025em;margin-bottom:3px}
+.issue-card .long-title{font-size:clamp(1.13rem,5vw,1.36rem)}
+.issue-card .issue-copy:has(.occasion,.issue-subtitle) h2{font-size:1.18rem}
+.issue-card[data-holiday]:not([data-holiday=""]) .issue-body::before{position:absolute;right:12px;top:10px;width:24px;margin:0}
+.issue-card[data-holiday]:not([data-holiday=""]) .occasion{padding-right:26px}
+.issue-actions{display:flex;gap:8px;margin-top:12px;min-height:max(48px,3.1rem)}
+.issue-actions>*{flex:1;min-width:0}
+.issue-actions .issue-action{margin:0;padding:4px 12px;font-size:.95rem;line-height:1.2}
+.issue-actions .issue-status{display:grid;align-content:center;text-align:center;padding:2px;line-height:1.22}
+.edition-home .issue-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+.edition-home .issue-links>*{padding:6px 3px;font-size:.9rem}
+.edition-home .issue-links button:disabled{color:var(--muted);background:transparent}
+.issue-slide .week-clock{flex-direction:column;align-items:start}
+.issue-slide .week-tags{letter-spacing:.025em}
+.issue-slide .week-action{width:100%;text-align:center}
+.daily-calendar .calendar-days{grid-template-rows:auto repeat(6,minmax(40px,auto))}
+.daily-calendar .calendar-selection{align-items:start;grid-template-columns:minmax(0,1fr) 6.6rem}
+.calendar-selection button{padding-inline:3px}
+@container (max-width:18rem){
+ .issue-copy{min-height:8rem}
+ .issue-card .long-title{font-size:1.12rem}
+ .issue-actions .issue-action{padding:4px 6px;font-size:.87rem}
+ .issue-actions .issue-status{font-size:.75rem}
+}
+@container (max-width:14rem){
+ .issue-copy{min-height:11rem}
+ .issue-actions{min-height:4rem}
+}
+.issue-date>div{container-type:inline-size}
+.issue-date strong{display:block;line-height:1.2}
+@container(max-width:10rem){
+ .issue-date strong{min-height:2.4em;display:grid;align-content:center}
+}
+.issue-slide .week-card,.experiment-panel,.daily-calendar{container-type:inline-size}
+.issue-slide .week-tags{line-height:1.35}
+.issue-slide .week-action{line-height:1.35}
+.experiment-selection{min-height:4.2em;line-height:1.4;overflow-wrap:anywhere}
+@container(max-width:17rem){
+ .issue-slide .week-tags{min-height:2.7em}
+ .issue-slide .week-card strong{min-height:2.4em}
+ .issue-slide .week-action{min-height:calc(2.7em + 20px);display:flex;align-items:center;justify-content:center}
+ .daily-calendar .calendar-key{min-height:3.3em}
+ .daily-calendar .double-legend{flex-wrap:wrap}
+}
+@container(min-width:28rem){
+ .experiment-selection{min-height:2.8em}
+}
+
+.calendar-key{margin-top:10px;font-size:.875rem;min-height:1.5em}
+.calendar-key .meta{margin:0}
+.filter-dialog .filter-option{font-weight:600}
+.filter-option>span:last-child{flex:0 0 1.1em}
+@container(max-width:21rem){
+ .experiment-selection{min-height:5.6em}
+}
+@container(max-width:15rem){
+ .calendar-completed{min-height:3em}
+}
+
+
+/* One stable frame for every date. Keep the whole artwork visible. */
+.issue-card .issue-illustration,.edition-summary .issue-illustration{
+  height:auto;min-height:0;flex:none;aspect-ratio:864/213
+}
+.panorama{position:relative;overflow:hidden}
+.panorama img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.museum-cover img{z-index:1;object-fit:contain}
+.museum-cover .cover-backdrop{z-index:0;object-fit:cover;filter:blur(9px);transform:scale(1.12);opacity:.7}
+.museum-cover[hidden]{display:block;background:center/contain no-repeat url('cover-library.jpg')}
+.setup-filters .epoch-art[data-art-epoch=classic]::before{top:0;--epoch-y:0%}

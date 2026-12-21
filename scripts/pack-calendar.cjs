@@ -9,14 +9,16 @@ const today=process.argv[3] || new Date(Date.now()+3*3600000).toISOString().slic
 const start=(Date.parse(today)-Date.parse('2026-12-02'))/86400000;
 if(!Number.isInteger(start))throw Error('Invalid day');
 const art={};
-// New holiday pictures are absent from the live feed. Package them separately
-// for on-demand loading, unless already in the initial 30-day window.
+// Only omit out-of-window holiday extras already verified in quiz-content.
+// Unpublished art stays bundled until its exact hash is available in the feed.
+const published=new Set(require('../content/holidays/published-art.json').sha256);
 const holidays=new Set(Object.values(require('../content/holidays/art.json')).map(x=>x.sha256));
-const extras=[];
+const extras=[], deferred=new Set();
 let i=0;
 const result=source.replace(/"data":\s*"(UklGR[A-Za-z0-9+/]+=*)"/g,(_,data)=>{
   const id=crypto.createHash('sha256').update(Buffer.from(data,'base64')).digest('hex');
   if(i>=start && i<start+30) art[id]=data;
+  else if(holidays.has(id) && published.has(id)) deferred.add(id);
   else if(holidays.has(id)){
     fs.writeFileSync(path.join(path.dirname(file),id+'.json'),JSON.stringify(data));
     extras.push(id);
@@ -25,7 +27,7 @@ const result=source.replace(/"data":\s*"(UklGR[A-Za-z0-9+/]+=*)"/g,(_,data)=>{
   return '"data": "'+id+'"';
 });
 if(!i || i!==(source.match(/"visual":/g)||[]).length)throw Error('Incomplete artwork index');
-if(extras.length+Object.keys(art).filter(id=>holidays.has(id)).length!==holidays.size)
+if([...holidays].some(id=>!art[id] && !extras.includes(id) && !deferred.has(id)))
   throw Error('Incomplete holiday artwork');
 fs.writeFileSync(file,result+'\nwindow.bundledPictures='+JSON.stringify(extras)+';'+'\nwindow.monthArt='+JSON.stringify(art)+';\n');
 console.log(today,i,'days,',Object.keys(art).length,'offline pictures');

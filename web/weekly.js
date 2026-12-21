@@ -71,19 +71,19 @@ const weeklyQuiz = (() => {
       (day-start)%7===0 && (day-start)/7<=window.weeklyIssues.length;
   }
 
-  function card(archiveDay) {
+  function card(archiveDay,homeSlide=false) {
     const archived=archiveDay!==undefined;
     if (archived && !available(archiveDay)) return '';
     const week=archived ? archiveDay : weekOf(dayNumber());
     if (week<start) return '';
     const {index,first,answers,issue}=readWeek(week);
     const label=index===10 ? 'Открыть результат' : answers.length ? 'Продолжить' : 'Начать квиз';
-    return `<a href="#weekly${archived?'-'+week:''}" class="week-card" ${archived?'':'data-week="'+week+'"'}>
+    return `<a href="#weekly${archived?'-'+week:''}" class="week-card" ${archived&&!homeSlide?'':'data-week="'+(homeSlide?weekOf(dayNumber()):week)+'"'}>
       <span class="week-art"></span>
       <span class="week-tags">Квиз недели · ${issue.repeat?'Повтор':first===null?(issue.kind==='myth'?'10 утверждений':'10 пар событий'):'✓ '+first+' из 10'}</span>
       <strong>${title(issue)}</strong>
       <span class="week-action">${label} <span aria-hidden="true">→</span></span>
-      ${archived?'':countdown(week)}
+      ${homeSlide?countdown(weekOf(dayNumber())):archived?'':countdown(week)}
     </a>`;
   }
 
@@ -158,6 +158,20 @@ const weeklyQuiz = (() => {
           run.first=score+Number(run.answers[i]===q.correct);
           const previousCount=progress.length;
           run.xp=creditWeek(week,run.first,title(run.issue));
+          // The history and the weekly checkpoint use two different keys.
+          // A failed history write must not consume the first attempt.
+          const credited=progress.find(r=>r.weeklyDay===week);
+          if (!credited) {
+            run.answers.pop();
+            run.first=null;
+            delete run.xp;
+            save();
+            unsaved=true;
+            show(archiveDay);
+            return;
+          }
+          // If the app stopped after the history write, its first score wins.
+          run.first=credited.score;
           if (progress.length>previousCount) {
             const notice={};
             attachRewards(notice);

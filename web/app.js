@@ -853,6 +853,16 @@ function artAttributes(visual) {
   const data=window.quizArt.local(id);
   return data?'src="data:image/webp;base64,'+data+'"':'data-picture="'+id+'"';
 }
+// Extend the colours to the sides of narrower originals without cropping the artwork.
+app.addEventListener('load',event=>{
+  const img=event.target;
+  if(!img.matches('.museum-cover > img:first-child') || img.nextElementSibling)return;
+  const background=new Image();
+  background.alt='';
+  background.className='cover-backdrop';
+  background.src=img.src;
+  img.after(background);
+},true);
 function fillPictures() {
   for(const img of app.querySelectorAll('img[data-picture]:not([data-loading])')){
     img.dataset.loading='1';
@@ -967,6 +977,8 @@ const holidayCovers = new Map([
   ['holiday-02-09','venice.jpg'],
   ['holiday-05-27','neva.jpg'],
   ['holiday-09-08','borodino.jpg'],
+  ['defenders','borodino.jpg'],
+  ['summer-route-38','borodino.jpg'],
   ['holiday-09-11','moscow.jpg'],
   ['holiday-10-31','halloween.jpg'],
   ['holiday-11-02','marigolds.jpg'],
@@ -977,6 +989,89 @@ const holidayCovers = new Map([
   ['rus-victories','victories.svg'],
   ['day-2027-11-04','unity.svg']
 ]);
+// Stable issue IDs survive calendar moves. Never derive file paths from feed text.
+const panoramaIds = new Map([
+  ['harbour', ['rome-carthage', 'phoenician-sea', 'summer-rome-harbor']],
+  ['pompeii', ['pompeii-city']],
+  ['byzantium', ['byzantium-emperors', 'byzantine-neighbours']],
+  ['crusades', ['jerusalem-crusades']],
+  ['persia', ['sasanian-court', 'achaemenid-court', 'summer-persia-silver', 'day-2027-07-23', 'day-2027-08-12', 'day-2027-10-11', 'day-2027-12-10', 'day-2027-09-21']],
+  ['legion', ['britain-rome']],
+  ['aztec', ['tenochtitlan', 'aztec-neighbours', 'day-2027-10-18']],
+  ['oaxaca', ['zapotec-monte-alban', 'oaxaca-war', 'day-2027-08-29']],
+  ['indus', ['indus-cities']],
+  ['angkor', ['angkor-khmer']],
+  ['korea', ['korea-dynasties', 'day-2027-11-28', 'day-2027-07-31']],
+  ['pueblo', ['pueblo-homes']],
+  ['nubia', ['nubian-kingdoms']],
+  ['zimbabwe', ['great-zimbabwe-trade', 'day-2027-08-06']],
+  ['benin', ['medieval-0519', 'day-2027-08-16']],
+  ['nordic', ['old-prussians', 'medieval-0603', 'viking-world', 'viking-north-atlantic']],
+  ['highlands', ['patrick-ireland', 'holiday-11-12', 'culloden', 'holiday-01-18', 'holiday-04-04', 'holiday-08-30']],
+  ['kremlin', ['russia-time-troubles', 'day-2027-07-17', 'day-2027-08-26', 'day-2027-09-15', 'day-2027-10-25', 'day-2027-11-14', 'day-2027-12-04', 'day-2027-12-24']],
+  ['cannons', ['pugachev-uprising', 'holiday-07-10', 'holiday-12-24']],
+  ['manuscript', ['holiday-05-02']],
+  ['boulevard', ['unifying-italy', 'day-2027-08-28', 'day-2027-10-07', 'day-2027-10-27', 'day-2027-11-16', 'day-2027-12-06', 'day-2027-12-26']],
+  ['balloon', ['early-flight', 'summer-route-14', 'day-2027-08-17']],
+  ['printing', ['reformation-europe', 'early-printing', 'holiday-04-23', 'day-2027-09-01', 'holiday-10-05', 'summer-route-32', 'day-2027-10-05']],
+  ['stage', ['holiday-03-26', 'april-jokes', 'russian-art', 'holiday-03-27', 'summer-route-23']],
+  ['telescope', ['early-modern-astronomy', 'science-societies', 'day-2027-09-26', 'day-2027-10-16', 'day-2027-12-18']],
+  ['crafts', ['summer-route-20', 'summer-route-56', 'day-2027-08-07', 'day-2027-08-27', 'day-2027-09-16', 'day-2027-11-18', 'southeast-ports', 'day-2027-10-29']],
+  ['letters', ['holiday-07-20', 'holiday-12-12', 'holiday-2028-02-14']],
+  ['papyrus', ['holiday-02-21', 'summer-scrolls', 'day-2027-10-31', 'summer-papyri']],
+  ['naturalist', ['holiday-10-04', 'earth-life-science']],
+  ['square', ['spain-golden-age', 'holiday-10-01']],
+  ['crown', ['parliament-against-charles', 'medici-paris', 'tudor-court', 'charlemagne', 'french-revolution', 'britain-stuart', 'lublin-union', 'summer-route-26', 'holiday-06-17', 'day-2027-07-22', 'day-2027-09-06', 'day-2027-09-17', 'holiday-11-05', 'day-2027-12-15', 'day-2027-07-28', 'day-2027-11-05', 'day-2027-11-25', 'day-2027-07-08']],
+  ['compass', ['siberia', 'polynesia', 'napoleonic-europe', 'germany-unification', 'russian-explorers', 'habsburg-ottoman', 'balkan-states', 'mexico-republic', 'russia-caucasus', 'summer-route-47', 'day-2027-07-11', 'day-2027-08-03', 'day-2027-08-23', 'day-2027-09-02', 'holiday-09-27', 'day-2027-09-29', 'day-2027-10-22', 'day-2027-12-11', 'russia-frontiers']],
+  ['studio', ['bosch', 'impressionist-art', 'bruegel', 'medieval-0531', 'durer']],
+  ['court', ['abbasid-baghdad', 'ottoman-rise', 'geniza-merchants', 'mamluk-sultans', 'medieval-0606', 'medieval-0624', 'medieval-0630', 'day-2027-07-15', 'day-2027-08-04', 'day-2027-08-24', 'day-2027-09-13', 'day-2027-10-03', 'day-2027-10-23', 'day-2027-12-02', 'day-2027-12-22', 'mamluk-cairo', 'day-2027-11-12']],
+  ['bronze', ['qin-empire', 'han-confucian', 'han-tombs', 'bronze-age-china', 'summer-han-craft', 'summer-china-throne', 'day-2027-07-05', 'day-2027-07-25', 'day-2027-08-14', 'day-2027-09-03', 'day-2027-09-23', 'day-2027-10-13', 'day-2027-11-22', 'day-2027-12-12', 'day-2027-11-02', 'han-inventions']],
+  ['clay', ['assyrian-palaces', 'bronze-east', 'day-2027-11-20']],
+  ['andes', ['inca-empire', 'spanish-american-independence', 'andin-coasts', 'spanish-conquest', 'day-2027-09-28', 'day-2027-11-01', 'day-2027-12-17', 'spain-america']],
+  ['maya', ['maya-tikal', 'maya-copan', 'summer-maya-food', 'medieval-0525', 'summer-maya-sign', 'day-2027-07-30', 'day-2027-09-18', 'day-2027-10-08', 'day-2027-11-07', 'day-2027-11-17', 'day-2027-11-27', 'day-2027-12-27', 'day-2027-07-20', 'day-2027-08-09', 'day-2027-09-08']],
+  ['mexico', ['teotihuacan-city', 'teotihuacan-contact', 'day-2027-08-19', 'day-2027-10-28', 'day-2027-12-07']],
+  ['rio', ['brazil-empire', 'summer-route-53']],
+  ['maize', ['new-world-table', 'medieval-0618', 'holiday-11-25', 'day-2027-07-10']],
+  ['river', ['mississippian-mounds', 'new-france', 'holiday-12-19']],
+  ['china', ['song-city-life', 'medieval-0615', 'tang-world', 'day-2027-09-19', 'day-2027-10-06']],
+  ['japan', ['meiji-transformation', 'tokugawa-edo', 'samurai-shoguns', 'meiji-life', 'medieval-0528', 'summer-route-50', 'day-2027-09-09', 'day-2027-10-09', 'day-2027-12-05', 'day-2027-12-08', 'day-2027-12-28', 'day-2027-08-30', 'day-2027-08-10']],
+  ['india', ['gupta-india', 'early-buddhist-art', 'india-maurya', 'india-west', 'india-learning', 'ashoka-edicts', 'summer-route-35', 'day-2027-07-13', 'day-2027-08-02', 'day-2027-10-21', 'day-2027-11-10', 'day-2027-11-15', 'day-2027-11-30', 'day-2027-12-20', 'day-2027-08-22', 'summer-india-stone', 'day-2027-09-11', 'day-2027-10-01', 'summer-india-craft']],
+  ['caravan', ['silk-road-caravans', 'iran-caravan-cities', 'roman-arabia', 'summer-caravan', 'summer-silk', 'day-2027-07-18', 'day-2027-07-21', 'day-2027-08-15']],
+  ['ur', ['mesopotamia-cuneiform', 'babylon-sumer', 'summer-water', 'day-2027-12-30']],
+  ['sahel', ['sahel-empires', 'day-2027-07-27', 'day-2027-09-05', 'day-2027-09-25', 'day-2027-11-24', 'empire-of-mali', 'day-2027-07-07', 'day-2027-12-14', 'day-2027-10-15']],
+  ['hellas', ['spartan-life', 'alexander-campaign', 'hellenistic-heirs', 'delphi-olympia', 'athenian-democracy', 'greco-persian-wars', 'summer-olympus', 'day-2027-07-16', 'day-2027-08-25', 'day-2027-09-14', 'day-2027-10-24', 'day-2027-12-03', 'day-2027-10-04']],
+  ['rome', ['rome-frontier', 'summer-roman-home', 'summer-roman-last', 'day-2027-08-05', 'day-2027-11-13', 'day-2027-12-23']],
+  ['rus', ['rus-start', 'holiday-04-18', 'holiday-05-24', 'day-2027-07-12', 'holiday-07-28', 'day-2027-08-01', 'holiday-09-21', 'day-2027-09-30', 'day-2027-10-20', 'day-2027-11-29', 'day-2027-12-19', 'medieval-novgorod']],
+  ['neva', ['decembrists', 'alexander-reforms', 'catherine-court', 'catherine-diplomacy', 'day-2027-07-06', 'day-2027-07-26', 'day-2027-09-04', 'day-2027-09-24', 'day-2027-10-14', 'day-2027-11-03', 'day-2027-11-23', 'holiday-12-14']],
+  ['colonies', ['franklin-workshop', 'american-revolution', 'summer-route-41', 'holiday-06-14', 'holiday-07-04', 'day-2027-09-12', 'day-2027-07-14']],
+  ['industry', ['industry-world-fairs', 'photography-cinema', 'electric-city', 'may-day', 'summer-route-29', 'summer-route-44', 'day-2027-07-19', 'day-2027-08-08', 'day-2027-08-13', 'day-2027-08-20', 'day-2027-09-22', 'day-2027-11-21', 'holiday-12-07', 'communications-century', 'summer-route-59', 'day-2027-10-12', 'day-2027-07-24']],
+  ['nile', ['egypt-ptolemies', 'egyptian-pyramids', 'egyptian-afterlife', 'egypt-pharaohs', 'alexandrian-science', 'egypt-building', 'summer-egypt-museum', 'day-2027-07-09', 'day-2027-07-29', 'day-2027-08-18', 'day-2027-09-07', 'day-2027-10-17', 'day-2027-11-06', 'day-2027-11-26', 'day-2027-12-16', 'day-2027-09-27']],
+  ['town', ['hastings', 'holiday-01-25', 'medieval-towns', 'iberian-kingdoms', 'hundred-years-war', 'medieval-0513', 'medieval-0516', 'medieval-0621', 'day-2027-08-11', 'day-2027-08-21', 'day-2027-08-31', 'day-2027-09-10', 'day-2027-10-10', 'day-2027-10-30', 'day-2027-11-09', 'day-2027-11-19', 'day-2027-12-09', 'day-2027-12-29', 'holiday-2028-01-25', 'medieval-0627', 'hansa', 'day-2027-09-20']],
+  ['sail', ['peter-reforms', 'taino-caribbean', 'medieval-0522', 'holiday-06-08', 'holiday-07-07', 'holiday-08-09', 'holiday-09-19', 'day-2027-10-02', 'holiday-10-12', 'day-2027-10-19', 'day-2027-11-08', 'day-2027-11-11', 'day-2027-12-01', 'day-2027-12-21', 'crimean-shores']],
+  ['rail', ['railways-century', 'day-2027-12-13']],
+  ['steppe', ['mongol-khans', 'attila-huns', 'huns-steppe', 'day-2027-10-26']],
+  ['kilwa', ['swahili-ports']],
+  ['swahili', ['medieval-0609']],
+  ['lalibela', ['ethiopian-churches']],
+  ['agra', ['mogul-rulers']],
+  ['goldrush', ['holiday-02-26']],
+  ['sheriff', ['holiday-05-11']],
+  ['plains', ['holiday-07-24']],
+  ['freedom', ['holiday-10-06']],
+  ['union', ['us-civil-war']],
+  ['hospital', ['crimean-war']],
+  ['sepoys', ['indian-rebellion']],
+  ['sevastopol', ['holiday-2028-02-23']],
+  ['senate', ['republic-power']],
+  ['augustus', ['rome-augustus']],
+  ['bastille', ['holiday-07-14']],
+  ['flags', ['holiday-08-22']]
+].flatMap(([name,ids])=>ids.map(id=>[id,name])));
+function panorama(daily){
+  const name=panoramaIds.get(daily.id) || 'library';
+  return `<span aria-hidden="true" class="issue-illustration panorama"><img alt="" src="cover-${name}.jpg"></span>`;
+}
+
 function dailyCover(daily) {
   if (newYearIssues.has(daily.id)) return newYearCover();
   const holiday=holidayCovers.get(daily.id);
@@ -985,7 +1080,7 @@ function dailyCover(daily) {
   if (!object || visual?.question !== null || visual.rights !== 'CC0' ||
       visual.source !== 'https://www.metmuseum.org/art/collection/search/'+object ||
       !visual.data || !/^[A-Za-z0-9+/]+=*$/.test(visual.data))
-    return epochArt(daily.epoch,' issue-illustration');
+    return panorama(daily);
   return `<span aria-hidden="true" class="issue-illustration museum-cover"><img alt="" ${artAttributes(visual)}></span>`;
 }
 
@@ -1012,14 +1107,17 @@ function dailyCard(daily) {
   const completed = dailyResult(daily.day);
   return `<section class="panel issue-card" data-holiday="${window.chronographUI?.holiday(daily.id)||''}" aria-labelledby="daily-title">
     <div class="issue-body">
-      ${completed ? `<p class="issue-status done">✓ ${Number.isInteger(completed.reviewScore)?'':'Пройден · '}${attemptScore(completed)}</p>` : ''}
-      ${occasion(daily)}
-      <h2 id="daily-title">${daily.title}</h2>
-      ${daily.subtitle && !daily.id.startsWith('holiday-') ? `<p class="issue-subtitle">${daily.subtitle}</p>` : ''}
-      <p class="meta">${dailyScope(daily)}</p>
+      <div class="issue-copy">
+        ${occasion(daily)}
+        <h2 id="daily-title" class="${daily.title.length>38?'long-title':''}">${daily.title}</h2>
+        ${daily.subtitle && !daily.id.startsWith('holiday-') ? `<p class="issue-subtitle">${daily.subtitle}</p>` : ''}
+        <p class="meta">${dailyScope(daily)}</p>
+      </div>
       ${dailyCover(daily)}
-      <button class="primary issue-action" data-play-day="${daily.day}">${completed?'Пройти ещё раз':'Играть'}<span aria-hidden="true">→</span></button>
-      ${completed ? `<a class="source" href="#daily-review-${daily.day}">Открыть результат</a>` : ''}
+      <div class="issue-actions">
+        <button class="primary issue-action" data-play-day="${daily.day}">${completed?'Повторить':'Играть'}<span aria-hidden="true">→</span></button>
+        ${completed ? `<a class="secondary issue-status done" href="#daily-review-${daily.day}" aria-label="Открыть результат. ${attemptScore(completed)}">${Number.isInteger(completed.reviewScore)?`Первая · ${completed.score}/10<br>Последняя · ${completed.reviewScore}/10`:`✓ Результат<br>${completed.score}/10`}</a>` : ''}
+      </div>
     </div>
   </section>`;
 }
@@ -1087,10 +1185,10 @@ function calendar(today) {
       ${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(label=>`<span class="calendar-weekday">${label}</span>`).join('')}
       ${'<span aria-hidden="true"></span>'.repeat(offset)}${dates}
     </div>
-    ${hasWeekly?`<p class="meta double-legend">Два квиза${hasPartial?'<span class="calendar-partial" aria-hidden="true"></span>Пройден один':''}</p>`:''}
-    ${selectedCount!==undefined?`<p class="meta calendar-completed" role="status">${shortDailyDate(calendarDay)} · Пройдено ${selectedCount} из 2</p>`:''}
+    <div class="calendar-key">${hasWeekly?`<p class="meta double-legend">Два квиза${hasPartial?'<span class="calendar-partial" aria-hidden="true"></span>Пройден один':''}</p>`:'<p class="meta">Только ежедневные квизы</p>'}</div>
+    <p class="meta calendar-completed" role="status">${shortDailyDate(calendarDay)} · ${selectedCount!==undefined?'Пройдено '+selectedCount+' из 2':completed?'Пройден':'Не пройден'}</p>
     ${daily ? `<div class="calendar-selection">
-      <div><p class="meta">Квиз дня · ${selectedCount===undefined?shortDailyDate(daily.day)+' · ':''}${completed ? attemptScore(completed) : 'Не пройден'}</p>
+      <div><p class="meta">Квиз дня${completed ? ' · '+attemptScore(completed) : ''}</p>
       ${occasion(daily)}<strong>${daily.title}</strong>${completed ? `<a class="source calendar-review" href="#daily-review-${daily.day}">Разбор ответов</a>` : ''}</div>
       <button class="secondary" data-play-day="${daily.day}">${completed?'Повторить':'Играть'}</button>
     </div>${weeklyQuiz.card(daily.day)}` : ''}
@@ -1463,6 +1561,7 @@ function enableIssueSwipe(view) {
     preview.style.left=dx>0?'-100%':'100%';
     preview.innerHTML=issueSlide(Number(button.dataset.issueDay),today,!!week,
       week===weeklyQuiz.weekOf(today)?undefined:week);
+    for(const clock of preview.querySelectorAll('[role=timer]')) clock.textContent=slide.querySelector('[role=timer]')?.textContent || '';
     preview.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
     preview.querySelector('[data-week]')?.removeAttribute('data-week');
     slide.append(preview);
@@ -1523,7 +1622,7 @@ function enableIssueSwipe(view) {
   },{passive:false});
 }
 function issueSlide(day,today,showWeek,week) {
-  if(showWeek) return dateNavigation(week ?? weeklyQuiz.weekOf(today),today,true)+weeklyQuiz.card(week);
+  if(showWeek) return dateNavigation(week ?? weeklyQuiz.weekOf(today),today,true)+weeklyQuiz.card(week,true);
   return `${dateNavigation(day,today)}
     <div class="featured-issue">
       ${dailyCard(challenge(day))}
@@ -1557,8 +1656,7 @@ function home() {
     ${issueSlide(day,today,showWeek,featuredWeek)}
     </div></div>
     <div class="issue-links"><a class="secondary" href="#archive">Архив квизов</a>
-      ${showWeek && featuredWeek!==undefined ? '<button class="secondary" data-action="this-week">К текущей неделе</button>' : ''}
-      ${!showWeek && day!==today ? '<button class="secondary" data-action="today">К сегодняшнему</button>' : ''}</div>
+      <button class="secondary" data-action="${showWeek?'this-week':'today'}" ${(showWeek?featuredWeek===undefined:day===today)?'disabled':''}>${showWeek?'Эта неделя':'Сегодня'}</button></div>
     <details class="issue-about"><summary>О квизе дня</summary>
       <p>Один выпуск «Квиза Дня» расскажет, как викинги пересекали океан, а другой приведёт в мастерскую Бенджамина Франклина. В каждом выпуске десять вопросов на одну историческую тему. После квиза откроется исторический факт по теме дня, который вам захочется пересказать.</p>
     </details>
@@ -1954,7 +2052,7 @@ function revealProfileSection(id,index) {
 }
 
 function historyRow(r) {
-  const mode=Number.isInteger(r.weeklyDay) ? 'Квиз недели' : r.dailyEdition ? 'Квиз дня' :
+  const mode=Number.isInteger(r.weeklyDay) ? 'Квиз недели' : (r.dailyEdition || Number.isInteger(r.dailyDay)) ? 'Квиз дня' :
     r.experiment ? 'Случайная тема' : 'Свободный режим';
   const canReview=r.dailyEdition && Number.isInteger(r.dailyDay) && r.dailyDay<=dayNumber() && dailyResult(r.dailyDay)===r;
   const text=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;');
@@ -1977,7 +2075,24 @@ function loadHistoryPage() {
   first.scrollIntoView({block:'nearest'});
 }
 
+// Versions 1.2.1–3 and 1.2.4 wrote identical records but used different
+// level formulas. Only the player can confirm which applied before the update.
+function earlyLevelRecovery() {
+  const old=progress.filter(r=>r.xp===undefined);
+  if(damagedHistory!==null || !old.length || old.length>=LEGACY_MAX_LEVEL ||
+     !old.every(r=>typeof r.century==='string' && typeof r.slice==='string' &&
+       typeof r.topic==='string' && !('epoch' in r || 'review' in r || 'dailyQuestions' in r)))return null;
+  let left=LEGACY_MAX_LEVEL;
+  const restored=progress.map(r=>{
+    if(r.xp!==undefined)return r;
+    const levels=Math.min(left,1+r.score);
+    left-=levels;
+    return {...r,xp:levels*XP_PER_LEVEL};
+  });
+  return totalXP(restored)>totalXP(progress)?restored:null;
+}
 function showProgress() {
+  const restored=earlyLevelRecovery();
   const stats = streak(progress);
   const best = Math.max(0,...progress.map(r=>r.score));
   const average = progress.length ? (progress.reduce((sum,r)=>sum+r.score,0)/progress.length)
@@ -2008,6 +2123,12 @@ function showProgress() {
     <button type="button" class="secondary" data-import>Загрузить из файла</button></div>
     <input type="file" accept=".json,application/json" hidden>
     <p class="meta" role="status" id="transfer-status"></p>
+    ${restored?`<details><summary>Восстановить уровень из 1.2.1–1.2.3</summary>
+      <p>Только для прямого перехода с первых трёх версий. В них каждый верный ответ давал целый уровень. После пересчёта у вас будет уровень ${playerLevel(restored)}. Сначала сохраните копию профиля.</p>
+      <label><input type="checkbox" data-early-confirm> До обновления у меня была версия 1.2.1, 1.2.2 или 1.2.3</label>
+      <button type="button" class="secondary" data-early-restore>Восстановить уровень</button>
+      <p role="status" data-early-status></p>
+    </details>`:''}
   </details>
   <section class="panel" id="profile-awards"><h2 tabindex="-1">Достижения</h2><p class="meta">Получено ${awardCount} из ${badges.length}</p>
   ${badgeGroups.map(([group,items])=>`<details class="award-group">
@@ -2241,10 +2362,12 @@ filterChoices.addEventListener('click',event=>{
   filterChoices.querySelector('[data-value="'+value+'"]')?.focus({preventScroll:true});
 });
 function renderFilterOptions() {
+  const offset=filterChoices.scrollTop;
   filterChoices.innerHTML=Object.entries(filterOptions(filterName)).map(([value,label])=>{
     const checked=[].concat(filterDraft).includes(value);
-    return `<button type="button" class="filter-option" data-value="${value}" aria-pressed="${checked}"><span>${label}</span>${checked?'<span aria-hidden="true">✓</span>':''}</button>`;
+    return `<button type="button" class="filter-option" data-value="${value}" aria-pressed="${checked}"><span>${label}</span><span aria-hidden="true">${checked?'✓':''}</span></button>`;
   }).join('');
+  filterChoices.scrollTop=offset;
 }
 function openFilter(name) {
   filterName=name;
@@ -2264,6 +2387,28 @@ function toggleTopic(key) {
 app.addEventListener('click', async event => {
   const button = event.target.closest('button');
   if (!button) return;
+  if(button.hasAttribute('data-early-restore')){
+    const status=app.querySelector('[data-early-status]');
+    if(!app.querySelector('[data-early-confirm]').checked){
+      status.textContent='Подтвердите прежнюю версию приложения.';
+      return;
+    }
+    const restored=earlyLevelRecovery();
+    if(!restored)return;
+    const previous=progress;
+    try{
+      progress=restored;
+      saveRounds();
+    }catch{
+      progress=previous;
+      status.textContent='Не удалось сохранить уровень. Попробуйте ещё раз.';
+      return;
+    }
+    showProgress();
+    app.querySelector('#profile-transfer').open=true;
+    app.querySelector('#transfer-status').textContent='Уровень восстановлен · '+playerLevel(progress);
+    return;
+  }
   if (button.hasAttribute('data-profile-awards')) {revealProfileSection('awards');return;}
   if (button.hasAttribute('data-history-more')) {loadHistoryPage();return;}
   if (button.hasAttribute('data-history-toggle')) {

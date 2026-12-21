@@ -18,17 +18,30 @@ const {chromium}=require('playwright');
     assert.equal(await page.locator('#daily-title').innerText(),'Как железные дороги изменили XIX век');
     const count=await page.evaluate(async()=>{
       const img=new Image();
-      img.src='epoch-art.png';
+      img.src='epoch-art.jpg';
       await img.decode();
       if(img.width*2!==img.height*3)throw Error('Invalid epoch sheet');
-      const epochs=['all','early','classic','postclassic','modern','late'];
+      for(const [id,name] of Object.entries({'inca-empire':'andes','brazil-empire':'rio','spartan-life':'hellas','maya-tikal':'maya',
+        'viking-world':'nordic','summer-papyri':'papyrus','summer-india-craft':'india',
+        'holiday-03-27':'stage','day-2027-08-10':'japan'})){
+        if(panoramaIds.get(id)!==name)throw Error('Incorrect regional art for '+id);
+      }
+      const individual={'swahili-ports': 'kilwa', 'medieval-0609': 'swahili', 'ethiopian-churches': 'lalibela', 'mogul-rulers': 'agra', 'holiday-02-26': 'goldrush', 'holiday-05-11': 'sheriff', 'holiday-07-24': 'plains', 'holiday-10-06': 'freedom', 'us-civil-war': 'union', 'crimean-war': 'hospital', 'indian-rebellion': 'sepoys', 'holiday-2028-02-23': 'sevastopol', 'republic-power': 'senate', 'rome-augustus': 'augustus', 'holiday-07-14': 'bastille', 'holiday-08-22': 'flags'};
+      for(const [id,name] of Object.entries(individual)){
+        if(panoramaIds.get(id)!==name || [...panoramaIds.values()].filter(x=>x===name).length!==1)
+          throw Error('Expected exclusive cover for '+id);
+      }
       const seen=new Set(), festive=new Set();
       for (const [date,object] of Object.entries({'02-06':'49254','02-14':'436322','03-14':'200941','07-08':'453209'})) {
         if (coverObjects.get('holiday-'+date)!==object) throw Error('Missing museum cover for '+date);
       }
-      const expected={'holiday-2028-01-07':'christmas.svg','holiday-02-09':'venice.jpg','holiday-05-27':'neva.jpg','holiday-09-08':'borodino.jpg','holiday-09-11':'moscow.jpg','holiday-10-31':'halloween.jpg','holiday-11-02':'marigolds.jpg',christmas:'christmas.svg','day-2027-12-25':'christmas.svg',women:'march.svg','rus-victories':'victories.svg','day-2027-11-04':'unity.svg'};
+      const expected={defenders:'borodino.jpg','summer-route-38':'borodino.jpg','holiday-2028-01-07':'christmas.svg','holiday-02-09':'venice.jpg','holiday-05-27':'neva.jpg','holiday-09-08':'borodino.jpg','holiday-09-11':'moscow.jpg','holiday-10-31':'halloween.jpg','holiday-11-02':'marigolds.jpg',christmas:'christmas.svg','day-2027-12-25':'christmas.svg',women:'march.svg','rus-victories':'victories.svg','day-2027-11-04':'unity.svg'};
       async function check(root,d){
         const art=root.querySelector('.issue-illustration');
+        if(getComputedStyle(art.querySelector('img')).objectFit!=='contain' ||
+           Math.abs(art.clientHeight-art.clientWidth*213/864)>1)throw Error('Cropped cover: '+d.id);
+        if(d.id==='summer-route-38' && (occasion(d) || root.querySelector('.issue-card[data-holiday]:not([data-holiday=""])')))throw Error('Unexpected holiday label');
+        if(d.id==='defenders' && !occasion(d).includes('День защитника Отечества'))throw Error('Missing February occasion');
         if(Object.hasOwn(expected,d.id)){
           const photo=art.querySelector('img');
           if(!art.classList.contains('holiday-cover') || photo.getAttribute('src')!==expected[d.id])throw Error(d.id);
@@ -55,19 +68,17 @@ const {chromium}=require('playwright');
           seen.add(d.id);
           return;
         }
-        const i=epochs.indexOf(d.epoch);
-        if(i<0||art.dataset.artEpoch!==d.epoch)throw Error(d.id);
-        const css=getComputedStyle(art,'::before');
-        const m=new DOMMatrix(css.transform);
-        const rect=art.getBoundingClientRect();
-        const size=parseFloat(css.width)/3;
-        if(!css.backgroundImage.includes('epoch-art.png')||rect.height<60||
-           size+0.1<Math.max(rect.width,rect.height)||
-           Math.abs(m.m41/size+i%3+0.5)>0.001||Math.abs(m.m42/size+Math.floor(i/3)+0.5)>0.001)
-          throw Error('Wrong cover: '+[d.id,rect.width,rect.height,size,m.m41,m.m42,i]);
+        const photo=art.querySelector('img');
+        if(!photo || !art.classList.contains('panorama'))throw Error(d.id);
+        if(d.day<=Date.parse('2028-02-25')/dayMs && !panoramaIds.has(d.id))throw Error('Missing thematic cover: '+d.id);
+        const expectedPhoto='cover-'+(panoramaIds.get(d.id)||'library')+'.jpg';
+        if(photo.getAttribute('src')!==expectedPhoto)throw Error(d.id);
+        await photo.decode();
+        if(photo.naturalWidth!==864 || !photo.naturalHeight || art.clientHeight<60)throw Error(d.id);
       }
       await check(app,challenge());
-      for(const d of themedEditions){
+      for(let day=firstDailyDay;day<=lastDailyDay;day++){
+        const d=challenge(day);
         app.innerHTML=`<div class="edition-home">${dailyCard(d)}</div>`;
         await check(app,d);
         dailySummary({dailyDay:d.day,score:10,hints:0});
@@ -75,14 +86,15 @@ const {chromium}=require('playwright');
       }
       if(festive.size!==Object.keys(expected).length)throw Error('Incomplete holiday schedule');
       if(seen.size!==coverObjects.size)throw Error('Missing museum cover in calendar');
-      return themedEditions.length;
+      return lastDailyDay-firstDailyDay+1;
     });
     for(const [width,height] of [[320,680],[360,960],[768,1024],[390,844]]){
       await page.setViewportSize({width,height});
       await page.reload();
       const art=page.locator('.issue-illustration');
-      assert.equal(await art.getAttribute('data-art-epoch'),'late');
-      assert(await art.evaluate(e=>parseFloat(getComputedStyle(e,'::before').width)/3>=e.clientHeight-1));
+      assert.equal(await art.locator('img').getAttribute('src'),'cover-rail.jpg');
+      await page.evaluate(()=>{featuredDay=Date.parse('2026-12-21')/dayMs;home()});
+      assert.equal(await art.locator('img').getAttribute('src'),'cover-hellas.jpg');
     }
     if(process.env.COVER_SCREENSHOT)await page.locator('.issue-card').screenshot({path:process.env.COVER_SCREENSHOT});
     assert.deepEqual(errors,[]);
