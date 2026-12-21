@@ -6,9 +6,13 @@ const resultIcons = [
 ];
 
 function resultStats(score,hints) {
-  return '<dl class="score-stats">'+['Ошибок','Подсказок'].map((label,i)=>
-    `<div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${resultIcons[i]}"/></svg>${label}</dt><dd>${i?hints:10-score}</dd></div>`
-  ).join('')+'</dl>';
+  const count=10-score;
+  return '<dl class="score-stats">'+['Ошибок','Подсказок'].map((label,i)=>{
+    const icon=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${resultIcons[i]}"/></svg>`;
+    const action=!i && count ? `<button type="button" data-action="review-errors" aria-controls="daily-errors"
+      aria-label="Разобрать ${count} ${count===1?'ошибку':count<5?'ошибки':'ошибок'}">Ошибки →</button>` : '';
+    return `<div><dt>${action || icon+label}</dt><dd>${i?hints:count}</dd></div>`;
+  }).join('')+'</dl>';
 }
 
 function resultCard({title,date,score,hints=0,daily=false}) {

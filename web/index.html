@@ -35,6 +35,7 @@
     <input required maxlength="80" id="feedback-subject" name="subject" placeholder="Например, не открывается квиз дня">
     <label for="feedback-details">Что произошло?</label>
     <textarea required maxlength="600" rows="4" id="feedback-details" name="details" placeholder="Что вы сделали и что увидели?"></textarea>
+    <details id="question-context" hidden><summary></summary><p></p></details>
     <p class="meta">После нажатия «Отправить» откроется почтовое приложение с готовым письмом. Подтвердите отправку там. Автор увидит ваш адрес и версию «Хронографа».</p>
     <div id="feedback-fallback" hidden>
       <button id="feedback-copy" class="secondary" type="button">Скопировать письмо</button>
@@ -46,12 +47,13 @@
 </dialog>
 <dialog class="feedback-dialog exit-dialog" id="exit-dialog" aria-labelledby="exit-title" aria-describedby="exit-description">
   <h2 id="exit-title">Выйти из раунда?</h2>
-  <p id="exit-description">Ответы этого раунда пропадут. Результаты завершённых раундов сохранятся.</p>
+  <p id="exit-description">Раунд не зачтётся. Ошибки и избранное сохранятся.</p>
   <div class="actions"><button type="button" class="secondary" id="exit-confirm">Выйти</button><button type="button" class="primary" id="exit-cancel" autofocus>Продолжить раунд</button></div>
 </dialog>
 <dialog class="feedback-dialog filter-dialog" id="filter-dialog" aria-labelledby="filter-title">
   <h2 id="filter-title"></h2>
   <div id="filter-choices" class="filter-options"></div>
-  <div class="actions"><button type="button" class="secondary" id="filter-close">Отмена</button></div>
+  <div class="actions"><button type="button" class="secondary" id="filter-close">Отмена</button>
+    <button type="button" class="primary" id="filter-apply">Применить</button></div>
 </dialog>
 </body></html>
