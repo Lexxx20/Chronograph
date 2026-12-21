@@ -46,11 +46,11 @@ class Publish(unittest.TestCase):
             elif key == 'releases/123':
                 self.reads += 1
                 asset = dict(id=45 if fault == 'race' and self.reads > 1 else 44,
-                             name='chronograph.apk', state='uploaded', digest='sha256:'+sha, size=len(apk))
+                             name='chronograph.apk', state='uploaded', digest='sha256:'+sha, size=len(apk) + int(fault == 'size'))
                 result = dict(tag_name=env['TAG'], target_commitish=commit, html_url='test', prerelease=False,
                               draft=not self.writes and fault!='public', assets=[asset]*(2 if fault=='extra' else 1))
             elif key == 'releases/assets/44':
-                return b'changed' if fault=='bytes' else apk
+                return b'X' + apk[1:] if fault=='bytes' else apk
             else:
                 self.fail(key)
             return json.dumps(result).encode()
@@ -62,8 +62,22 @@ class Publish(unittest.TestCase):
         self.execute()
         self.assertEqual(len(self.writes),1)
 
+    def test_large_apk(self):
+        data = bytes(24 * 1024 * 1024)
+        digest = hashlib.sha256(data).hexdigest()
+        with patch.dict(globals(), apk=data, sha=digest, env=dict(env, EXPECTED=digest)):
+            self.execute()
+            self.assertEqual(len(self.writes), 1)
+
+    def test_private_size_checks(self):
+        for name in ('private-check.yml', 'private-86.yml'):
+            with self.subTest(workflow=name):
+                source = (root / '.github/workflows' / name).read_text()
+                checks = source.split('stat -c "APK %s bytes" "$apk"', 1)[1].split('version=${TAG#v}', 1)[0]
+                self.assertEqual(checks.strip(), 'test -s "$apk"')
+
     def test_refuse(self):
-        for fault in ('main','rules','tags','heads','rerun','expired','public','extra','bytes','race'):
+        for fault in ('main','rules','tags','heads','rerun','expired','public','extra','bytes','race','size'):
             with self.subTest(fault=fault):
                 with self.assertRaises(SystemExit):
                     self.execute(fault)

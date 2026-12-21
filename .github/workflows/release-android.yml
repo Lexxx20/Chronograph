@@ -77,16 +77,17 @@ jobs:
               check(len(info['assets']) == 1, 'Unexpected attachments')
               asset = info['assets'][0]
               check(asset['name'] == 'chronograph.apk' and asset['state'] == 'uploaded'
-                    and asset['digest'] == 'sha256:' + digest and 0 < asset['size'] <= 16777216, 'Wrong APK')
-              return asset['id']
-          asset_id = verify(get(path))
+                    and asset['digest'] == 'sha256:' + digest and asset['size'] > 0, 'Wrong APK')
+              return asset['id'], asset['size']
+          asset_id, size = verify(get(path))
           apk = api('releases/assets/' + str(asset_id), '-H', 'Accept: application/octet-stream')
-          check(hashlib.sha256(apk).hexdigest() == digest, 'Downloaded APK differs from approved APK')
+          check(len(apk) == size and hashlib.sha256(apk).hexdigest() == digest, 'Downloaded APK differs from approved APK')
           check(get('git/ref/heads/main')['object']['sha'] == commit, 'Main moved')
           check(get('git/ref/tags/' + tag)['object'] == ref, 'Tag changed')
-          check(verify(get(path)) == asset_id, 'Draft changed')
+          check(verify(get(path)) == (asset_id, size), 'Draft changed')
           result = json.loads(api(path, '-X', 'PATCH', '-F', 'draft=false', '-f', 'make_latest=true'))
           check(not result['draft'] and result['tag_name'] == tag and len(result['assets']) == 1
-                and result['assets'][0]['id'] == asset_id and result['assets'][0]['digest'] == 'sha256:' + digest,
+                and result['assets'][0]['size'] == size and result['assets'][0]['id'] == asset_id
+                and result['assets'][0]['digest'] == 'sha256:' + digest,
                 'Inspect published release immediately')
           print(result['html_url'], digest)

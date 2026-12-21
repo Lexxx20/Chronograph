@@ -180,8 +180,7 @@ jobs:
           java -jar "$signer" verify --print-certs "$apk" | grep -Fx 'Signer #1 certificate SHA-256 digest: 9cde4f68e3bd3e14a17fbbeb0aabd5671099f9d25cda392049f8450006b26d84'
           "$CHRONOGRAPH_BUILD_TOOLS/zipalign" -c -P 16 4 "$apk"
           stat -c "APK %s bytes" "$apk"
-          # Private device check only. No distribution to legacy in-app downloaders.
-          test "$(stat -c %s "$apk")" -le 23068672
+          test -s "$apk"
           version=${TAG#v}
           IFS=. read -r major minor patch <<< "$version"
           code=$((major*1000000+minor*1000+patch))
