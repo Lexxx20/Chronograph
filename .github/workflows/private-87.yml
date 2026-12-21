@@ -160,7 +160,7 @@ jobs:
           grep -F "package: name='ru.chronograph.quiz' versionCode='1002087' versionName='1.2.87'" "$RUNNER_TEMP/unsigned-info"
           test "$(grep -c '^uses-permission:' "$RUNNER_TEMP/unsigned-info")" = 1
           grep -Fx "uses-permission: name='android.permission.INTERNET'" "$RUNNER_TEMP/unsigned-info"
-          test "$(unzip -Z1 build/aligned.apk | grep -c '^assets/cover-.*[.]jpg$')" = 60
+          test "$(unzip -Z1 build/aligned.apk | grep -c '^assets/cover-.*[.]jpg$')" = 76
       - name: Подписать штатным ключом и сверить сертификат
         id: signed
         env:
