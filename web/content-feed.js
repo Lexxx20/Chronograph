@@ -378,7 +378,7 @@
       version=cached.version;
       status('Загружены сохранённые вопросы.');
     })().catch(()=>status('Используются вопросы из приложения.'));
-    return async function check(manual=false) {
+    async function check(manual=false) {
       if (busy || (!manual && Date.now()-lastCheck<3600000)) return;
       busy=true;
       lastCheck=Date.now();
@@ -397,6 +397,10 @@
         status('Вопросы обновлены.');
       } catch {status('Обновить вопросы не удалось. Сохранены прежние вопросы.');}
       finally {busy=false;}
-    };
+    }
+    // Resume an interrupted round against its local pack, even offline.
+    // This promise does not trigger a network check.
+    check.restore=restore;
+    return check;
   };
 })();

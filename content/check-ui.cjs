@@ -30,6 +30,13 @@ try{
  const reload=async()=>{await p.reload();await p.evaluate(()=>chronographUI.ready)};
  const title=()=>p.locator('#intro-title').textContent();
  await p.evaluate(()=>localStorage.setItem('test-progress','keep'));
+ const modes=p.locator('.mode-tabs');
+ const position=await modes.boundingBox();
+ for(const mode of ['setup','experiment','home']){
+   await modes.locator(`[href="#${mode}"]`).click();
+   await modes.locator(`[href="#${mode}"][aria-current="page"]`).waitFor();
+   assert.deepEqual(await modes.boundingBox(),position);
+ }
  await p.evaluate(()=>{session={};});
  await sync();
  assert.equal(await p.evaluate(()=>document.documentElement.dataset.score||''),'');
@@ -66,5 +73,17 @@ try{
  await p.evaluate(()=>localStorage.setItem('chronograph-ui-v1-starting','3'));await reload();assert.equal(await title(),config.intro);
  body=sign({schema:1,revision:4});await sync();await reload();assert.equal(await title(),'История каждый день');
  assert.equal(await p.evaluate(()=>localStorage.getItem('test-progress')),'keep');
- assert.deepEqual(errors,[]);console.log('Pass: offline, layouts, themes, invalid payloads, Moscow dates, fallback, rollback');
+ // The archived myth round uses one neutral highlight even after a wrong guess.
+ const mythWeek=Date.UTC(2026,11,20)/86400000;
+ await p.evaluate(week=>location.hash='weekly-'+week,mythWeek);
+ for(const correct of await p.evaluate(()=>weeklyIssues[0].items.slice(0,2).map(q=>q.correct))){
+   await p.locator('.myth-choice:enabled').first().waitFor();
+   assert.equal(await p.locator('.myth-answer').count(),0);
+   await p.locator('.myth-choice').first().click();
+   assert.equal(await p.locator('.myth-answer').getAttribute('data-choice'),String(correct));
+   assert.equal(await p.locator('.myth-choice.right,.myth-choice.wrong').count(),0);
+   assert.deepEqual(await p.locator('.myth-choice b').allTextContents(),['А','Б']);
+   await p.locator('[data-week-next]').click();
+ }
+ assert.deepEqual(errors,[]);console.log('Pass: modes, myth choices, offline, layouts, themes, invalid payloads, Moscow dates, fallback, rollback');
 }finally{await browser.close()}})()

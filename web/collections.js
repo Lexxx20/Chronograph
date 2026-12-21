@@ -89,5 +89,13 @@ function select(button,preset){
   for(const tab of row.querySelectorAll('[data-face]'))tab.setAttribute('aria-pressed',String(tab===button));
   row.querySelector('.collection-face').innerHTML=face(i,Number(button.dataset.face));
 }
-return {shelf,select};
+function matching(settings,rounds=[]) {
+  const index=conditions.findIndex(c=>earned({...settings,score:0},c));
+  if(index>=0 && !rounds.some(r=>earned(r,conditions[index])))return data[index][0];
+}
+function unlockedBy(round,previous) {
+  const name=matching(round,previous);
+  return name ? {name,index:data.findIndex(row=>row[0]===name)} : null;
+}
+return {shelf,select,matching,unlockedBy};
 })();

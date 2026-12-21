@@ -488,6 +488,29 @@ const feedbackAddress = 'lexxx20@ya.ru';
 const feedbackDialog = document.querySelector('#feedback-dialog');
 const feedbackForm = document.querySelector('#feedback-form');
 const feedbackLaunch = document.querySelector('#feedback-launch');
+const questionContext = document.querySelector('#question-context');
+// Comments stay in this document's memory. Never include them in a profile.
+const feedbackDrafts = new Map();
+let feedbackKey, feedbackSource, feedbackContext='';
+
+function prepareFeedback(id,subject='',context='',number) {
+  const {kind,subject:heading,details}=feedbackForm.elements;
+  const draft=feedbackDrafts.get(id);
+  feedbackKey=id;
+  feedbackSource=document.activeElement;
+  kind.value=draft?.kind ?? 'bug';
+  heading.value=draft?.subject ?? subject;
+  details.value=draft?.details ?? '';
+  details.required=!context;
+  details.labels[0].textContent=context?'Комментарий к вопросу':'Что произошло?';
+  details.placeholder=context?'Что стоит исправить?':'Что вы сделали и что увидели?';
+  questionContext.hidden=!context;
+  questionContext.open=false;
+  questionContext.querySelector('summary').textContent=(number?'Вопрос №'+number:'Вопрос')+' · Что войдёт в письмо';
+  feedbackContext=context;
+  refreshFeedbackContext();
+  openFeedback();
+}
 
 function openFeedback() {
   if (feedbackDialog.hasAttribute('open')) return;
@@ -496,19 +519,12 @@ function openFeedback() {
   else feedbackDialog.setAttribute('open', '');
   feedbackForm.querySelector('input[name="kind"]:checked').focus();
 }
-feedbackLaunch.addEventListener('click',()=>{
-  if ('question' in feedbackForm.dataset) {
-    feedbackForm.reset();
-    feedbackStatus.textContent='';
-    delete feedbackForm.dataset.question;
-  }
-  openFeedback();
-});
+feedbackLaunch.addEventListener('click',()=>prepareFeedback('general'));
 
 document.querySelector('#feedback-close').addEventListener('click', () => {
   if (typeof feedbackDialog.close === 'function') feedbackDialog.close();
   else feedbackDialog.removeAttribute('open');
-  feedbackLaunch.focus();
+  if(feedbackSource?.isConnected) feedbackSource.focus({preventScroll:true});
 });
 
 const feedbackStatus = document.querySelector('#feedback-status');
@@ -518,7 +534,7 @@ feedbackForm.addEventListener('submit', event => {
   if (feedbackSend.disabled) return;
   const {subject, details} = feedbackForm.elements;
   for (const field of [subject,details]) {
-    if (!field.value.trim()) {
+    if (field.required && !field.value.trim()) {
       field.value = '';
       field.reportValidity();
       return;
@@ -543,16 +559,28 @@ function resetFeedbackStatus(){
   feedbackText.hidden=true;
   feedbackText.value='';
 }
-feedbackForm.addEventListener('input',resetFeedbackStatus);
+feedbackForm.addEventListener('input',()=>{
+  resetFeedbackStatus();
+  refreshFeedbackContext();
+  const {kind,subject,details}=feedbackForm.elements;
+  feedbackDrafts.set(feedbackKey,{kind:kind.value,subject:subject.value,details:details.value});
+});
+function refreshFeedbackContext(){
+  const space=750-feedbackForm.elements.details.value.trim().length-feedbackFooter().length-2;
+  questionContext.querySelector('p').textContent=feedbackContext.length<=space ? feedbackContext :
+    feedbackContext.slice(0,space-1).replace(/[\uD800-\uDBFF]$/,'')+'…';
+}
+function feedbackFooter(){
+  return '\n\nХронограф · '+(appVersion.startsWith('__')?'веб':appVersion);
+}
 function feedbackLetter(){
   const {kind,subject,details}=feedbackForm.elements;
   const type=kind.value==='idea'?'Предложение':'Ошибка';
-  const version=appVersion.startsWith('__')?'веб':appVersion;
   const title='Хронограф · '+type+' · '+subject.value.trim().replace(/[\r\n\u0000]/g,' ');
-  const label=feedbackForm.dataset.question;
   const text=details.value.trim();
-  const reference=label && !text.split('\n').includes(label) ? label+'\n' : '';
-  const body=reference+text+'\n\nХронограф · '+version;
+  // Preserve the full comment and version within the Android mail limit.
+  const reference=questionContext.querySelector('p').textContent;
+  const body=[text,reference].filter(Boolean).join('\n\n')+feedbackFooter();
   return {title,body};
 }
 function showMailFallback(message='Не удалось открыть почту. Можно скопировать письмо.'){
@@ -971,6 +999,12 @@ function occasion(daily){
   const label=daily.id.startsWith('holiday-')?daily.subtitle:calendarOccasions.get(daily.id);
   return label ? `<p class="issue-kicker occasion">${label}</p>`:'';
 }
+function attemptScore(r) {
+  return Number.isInteger(r.reviewScore)
+    ? `Первая попытка · ${r.score}/10 · Последняя · ${r.reviewScore}/10`
+    : `${r.score}/10`;
+}
+
 function dailyCard(daily) {
   if (!daily) return `<section class="panel issue-empty"><h2 id="daily-title">Сегодня без выпуска</h2>
     <p>Сегодня выпуск ещё не опубликован. В архиве можно выбрать любой вышедший квиз.</p>
@@ -978,7 +1012,7 @@ function dailyCard(daily) {
   const completed = dailyResult(daily.day);
   return `<section class="panel issue-card" data-holiday="${window.chronographUI?.holiday(daily.id)||''}" aria-labelledby="daily-title">
     <div class="issue-body">
-      ${completed ? `<p class="issue-status done">✓ Пройден · ${completed.score}/10</p>` : ''}
+      ${completed ? `<p class="issue-status done">✓ ${Number.isInteger(completed.reviewScore)?'':'Пройден · '}${attemptScore(completed)}</p>` : ''}
       ${occasion(daily)}
       <h2 id="daily-title">${daily.title}</h2>
       ${daily.subtitle && !daily.id.startsWith('holiday-') ? `<p class="issue-subtitle">${daily.subtitle}</p>` : ''}
@@ -1005,7 +1039,7 @@ function dateNavigation(day,today,weekly=false) {
 }
 
 function modeTabs(active) {
-  const modes = [['home',weeklyTab?'Квиз недели':'Квиз Дня'],['setup','Свободный режим'],['experiment','Случайная тема']];
+  const modes = [['home','Выпуски'],['setup','Свободный режим'],['experiment','Случайная тема']];
   return `<nav class="mode-tabs" aria-label="Режимы квиза">${modes.map(([page,label])=>
     `<a href="#${page}" ${page===active ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav>`;
 }
@@ -1025,15 +1059,22 @@ function calendar(today) {
   const last = Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,1)/dayMs-1;
   const daily = calendarDay >= start && calendarDay <= last ? challenge(calendarDay) : null;
   const completed = daily && dailyResult(daily.day);
-  let hasWeekly=false;
+  let hasWeekly=false, hasPartial=false, selectedCount;
   const dates = Array.from({length:last-start+1},(_,i)=>{
     const day = start+i;
     if (day<lower || day>today) return `<span class="calendar-date unavailable">${i+1}</span>`;
     const score = dailyResult(day);
     const weekly=weeklyQuiz.available(day,today);
+    const weekScore=weekly ? weeklyQuiz.firstScore(day) : null;
+    const count=Number(!!score)+Number(weekScore!==null);
+    const partial=weekly && count===1;
+    if (weekly && day===calendarDay) selectedCount=count;
     hasWeekly ||= weekly;
+    hasPartial ||= partial;
+    const dayLabel=score ? 'пройден, '+attemptScore(score) : 'не пройден';
+    const weekLabel=weekScore===null ? 'не пройден' : 'пройден, '+weekScore+' из 10';
     return `<button class="calendar-date${weekly?' double-issue':''}" data-calendar-day="${day}" aria-pressed="${day===calendarDay}"
-      aria-label="${shortDailyDate(day)}${weekly?', квиз дня и квиз недели':''}${score ? ', пройден' : ', не пройден'}">${i+1}${score ? '<span aria-hidden="true">✓</span>' : ''}</button>`;
+      aria-label="${shortDailyDate(day)}, квиз дня ${dayLabel}${weekly?', квиз недели '+weekLabel:''}">${i+1}${partial ? '<span aria-hidden="true" class="calendar-partial"></span>' : count ? '<span aria-hidden="true">✓</span>' : ''}</button>`;
   }).join('');
   return `<section class="panel daily-calendar" aria-labelledby="calendar-title">
     <div class="calendar-heading"><h2 id="calendar-title">Календарь</h2></div>
@@ -1046,9 +1087,10 @@ function calendar(today) {
       ${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(label=>`<span class="calendar-weekday">${label}</span>`).join('')}
       ${'<span aria-hidden="true"></span>'.repeat(offset)}${dates}
     </div>
-    ${hasWeekly?'<p class="meta double-legend">В этот день выходят два квиза</p>':''}
+    ${hasWeekly?`<p class="meta double-legend">Два квиза${hasPartial?'<span class="calendar-partial" aria-hidden="true"></span>Пройден один':''}</p>`:''}
+    ${selectedCount!==undefined?`<p class="meta calendar-completed" role="status">${shortDailyDate(calendarDay)} · Пройдено ${selectedCount} из 2</p>`:''}
     ${daily ? `<div class="calendar-selection">
-      <div><p class="meta">Квиз дня · ${shortDailyDate(daily.day)} · ${completed ? completed.score+'/10' : 'Не пройден'}</p>
+      <div><p class="meta">Квиз дня · ${selectedCount===undefined?shortDailyDate(daily.day)+' · ':''}${completed ? attemptScore(completed) : 'Не пройден'}</p>
       ${occasion(daily)}<strong>${daily.title}</strong>${completed ? `<a class="source calendar-review" href="#daily-review-${daily.day}">Разбор ответов</a>` : ''}</div>
       <button class="secondary" data-play-day="${daily.day}">${completed?'Повторить':'Играть'}</button>
     </div>${weeklyQuiz.card(daily.day)}` : ''}
@@ -1172,6 +1214,30 @@ function badgeStats(rounds) {
 }
 const badges = badgeGroups.flatMap(([,items])=>items);
 const earned = (stats = badgeStats(progress)) => badges.filter(b=>b[3](stats)).length;
+
+// Keep presentation-only details out of the portable profile.
+function attachRewards(r) {
+  if (r.unsaved || !progress.length) return;
+  const previous=progress.slice(0,-1);
+  const before=badgeStats(previous), after=badgeStats(progress);
+  r.newAwards=badges.flatMap((badge,i)=>!badge[3](before) && badge[3](after) ? [i] : []);
+  r.newSeries=window.historyCollections?.unlockedBy(progress.at(-1),previous);
+}
+function rewardNotice(r) {
+  if (!r || r.unsaved) return '';
+  const {newSeries:series,newAwards:awards=[]}=r;
+  const count=awards.length;
+  if (!series && !count) return '';
+  const prize=(section,index,icon,title,name)=>
+    `<button type="button" class="prize" data-prize="${section}" data-index="${index}">
+      <span class="prize-icon" aria-hidden="true">${icon}</span>
+      <span><small>${title}</small><strong>${name}</strong></span><span aria-hidden="true">→</span>
+    </button>`;
+  return `<div class="prizes" aria-label="Получено за раунд">
+    ${series?prize('collections',series.index,'▤','Открыты 3 карточки',series.name):''}
+    ${count?prize('awards',awards[0],badges[awards[0]][0],count===1?'Новое достижение':'Новые достижения · '+count,badges[awards[0]][1]+(count>1?' и ещё '+(count-1):'')):''}
+  </div>`;
+}
 const scoreMessages = [
   ['У каждого историка был первый раунд','Начните с разбора одного вопроса. В следующем раунде он уже не застанет вас врасплох.'],
   ['Ну ничего, ещё наверстаете','Первый верный ответ уже есть. От него и оттолкнёмся.'],
@@ -1190,7 +1256,9 @@ const selectedLabels = (selection, names) => [].concat(selection).map(key=>names
 const setupTopics = s => epochTopics[s.epoch] || topics;
 const setupRegions = s => s.epoch ? {all:regions.all,...epochRegions[s.epoch]} : regionOptions(s);
 const hasRegionFilter = s => !s.epoch || Object.hasOwn(epochRegions,s.epoch);
-const description = s => [period(s),hasRegionFilter(s) ? selectedLabels(s.region,setupRegions(s)) : '',
+const egyptOnly = s => s.epoch==='early' && s.region==='egypt';
+const regionLabel = s => egyptOnly(s) ? 'Только Египет' : hasRegionFilter(s) ? selectedLabels(s.region,setupRegions(s)) : '';
+const description = s => [period(s),regionLabel(s),
   selectedLabels(s.topic,setupTopics(s))].filter(Boolean).join(' · ');
 const centuryOptions = {...centuries,all:'Все века'};
 const filterLabels = {century:'Век',region:'Регион'};
@@ -1207,9 +1275,10 @@ function showHelp() {
     <section class="panel">
       <h2>Как выбрать раунд</h2>
       <p>Новый выпуск «Квиза Дня» выходит в полночь по Москве. Чтобы начать квиз, нажмите «Играть». Если пропустили день, откройте нужную дату в архиве.</p>
-      <p>После раунда откроется исторический факт по теме дня. Первый результат сохранится на вашем устройстве.</p>
+      <p>После десятого ответа результат сохраняется на устройстве. Нажмите «Показать результат», чтобы прочитать факт дня. В статистику идёт первая попытка, а разбор показывает последнюю.</p>
       <p>По воскресеньям в 00:00 по Москве форматы чередуются. В «Что было раньше?» выберите более раннее событие. В «Правда или миф?» решите, верно ли утверждение. В календаре воскресенья с двумя выпусками отмечены точкой.</p>
       <p>В «Свободном режиме» вы сами выбираете эпоху, темы и регионы, где доступен этот фильтр. В режиме «Случайная тема» эпоха, регион и тема выпадут случайно.</p>
+      <p>Чтобы открыть карточки, выберите серию в разделе «Коллекции» в профиле. Пройдите свободный раунд с предложенными настройками. Все три карточки серии откроются при любом счёте.</p>
     </section>
     <section class="panel help-periods" aria-labelledby="help-periods-title">
       <h2 id="help-periods-title">Почему мы так назвали эпохи</h2>
@@ -1362,16 +1431,12 @@ function reportQuestion({q,edition,mode,choices,number}) {
   if (feedbackSend.disabled || feedbackDialog.open) return;
   const fields=feedbackForm.elements;
   const origin=edition ? shortDailyDate(edition.day)+' · '+edition.title : mode;
-  fields.kind.value='bug';
-  fields.subject.value=('Ошибка в вопросе'+(number?' №'+number:'')+'. '+q.prompt).slice(0,80);
-  const context=[origin,number && 'Вопрос №'+number,'Код: '+q.identity,q.prompt,q.subject,'Верный по ключу: '+q.options[0],
+  const subject=('Ошибка в вопросе'+(number?' №'+number:'')+'. '+q.prompt).slice(0,80);
+  const context=[number && 'Вопрос №'+number,'Код: '+q.identity,origin,q.prompt,q.subject,'Верный по ключу: '+q.options[0],
     ...choices.map((v,i)=>'АБВГ'[i]+'. '+v)].filter(Boolean).join('\n');
-  fields.details.value='Мой комментарий: \n\n'+context.slice(0,515);
-  feedbackStatus.textContent='';
-  feedbackForm.dataset.question=number?'Вопрос №'+number:'';
-  openFeedback();
+  prepareFeedback(JSON.stringify([edition?.id || mode,q.identity,number]),subject,context,number);
   fields.details.focus();
-  const caret=fields.details.value.indexOf('\n');
+  const caret=fields.details.value.length;
   fields.details.setSelectionRange(caret,caret);
   fields.details.scrollTop=0;
 }
@@ -1460,7 +1525,7 @@ function enableIssueSwipe(view) {
 function issueSlide(day,today,showWeek,week) {
   if(showWeek) return dateNavigation(week ?? weeklyQuiz.weekOf(today),today,true)+weeklyQuiz.card(week);
   return `${dateNavigation(day,today)}
-    <div class="featured-issue"><p class="issue-kicker">${day===today?'Квиз Дня':'Из архива'}</p>
+    <div class="featured-issue">
       ${dailyCard(challenge(day))}
     </div>
     ${challenge(today+1) ? `<section class="panel issue-countdown" aria-labelledby="countdown-title">
@@ -1478,10 +1543,11 @@ function home() {
   if (!weeklyQuiz.available(featuredWeek,today)) featuredWeek=undefined;
   const weeklyCard = weeklyQuiz.card(featuredWeek);
   const showWeek = weeklyTab && weeklyCard;
-  app.innerHTML = `<div class="edition-home">
+  app.innerHTML = `${modeTabs('home')}
+  <div class="edition-home">
     <section class="issue-intro" aria-labelledby="intro-title">
       <div class="intro-heading"><h1 id="intro-title">История каждый день</h1><a class="secondary intro-help" href="#help" aria-label="Справка: как играть">?</a></div>
-      <p>Один выпуск «Квиза Дня» расскажет, как викинги пересекали океан, а другой приведёт в мастерскую Бенджамина Франклина. В каждом выпуске десять вопросов на одну историческую тему. После квиза откроется исторический факт по теме дня, который вам захочется пересказать.</p>
+      <p>${showWeek?'Каждое воскресенье выходит новый квиз из десяти вопросов.':'Десять вопросов и факт, который вам захочется пересказать.'}</p>
     </section>
     ${weeklyCard ? `<div class="issue-switch" role="group" aria-label="Выбор квиза">
       <button data-period="day" aria-pressed="${!showWeek}">Квиз дня</button>
@@ -1493,7 +1559,9 @@ function home() {
     <div class="issue-links"><a class="secondary" href="#archive">Архив квизов</a>
       ${showWeek && featuredWeek!==undefined ? '<button class="secondary" data-action="this-week">К текущей неделе</button>' : ''}
       ${!showWeek && day!==today ? '<button class="secondary" data-action="today">К сегодняшнему</button>' : ''}</div>
-    ${modeTabs('home')}
+    <details class="issue-about"><summary>О квизе дня</summary>
+      <p>Один выпуск «Квиза Дня» расскажет, как викинги пересекали океан, а другой приведёт в мастерскую Бенджамина Франклина. В каждом выпуске десять вопросов на одну историческую тему. После квиза откроется исторический факт по теме дня, который вам захочется пересказать.</p>
+    </details>
   </div>`;
   enableIssueSwipe(app.querySelector(".issue-viewport"));
   updateIssueCountdown(now);
@@ -1511,30 +1579,45 @@ function showArchive() {
   </div>`;
 }
 
-function showSetup() {
+function showSetup(message='') {
   const cards = settings.epoch ? `<fieldset><legend>Эпоха</legend><div class="epoch-options">${Object.entries(epochNames).map(([key,label])=>
     `<button type="button" class="epoch-option" data-epoch="${key}" aria-pressed="${settings.epoch===key}">
-    ${epochArt(key)}<strong>${label}</strong>
+    ${epochArt(key)}<strong>${label.replace('Постклассический','Постклас&shy;сический')}</strong>
     ${epochDates[key] ? '<small>'+epochDates[key]+'</small>' : ''}</button>`).join('')}</div></fieldset>` : '';
   app.innerHTML = `${modeTabs('setup')}
-  <div class="layout"><section class="panel"><h2>Свободный выбор</h2>
+  <div class="layout setup-layout">
+  <section class="panel setup-filters" aria-label="Настройки раунда">
+  ${egyptOnly(settings) ? `<div class="preset-region"><strong>Только Египет</strong><button class="secondary" data-action="clear-egypt">Снять фильтр</button>
+    ${window.historyCollections?.matching?.({...settings,topic:'build'},progress) ? '<p class="meta">Для коллекции «Древний Египет» оставьте этот фильтр и тему «Строительство и технологии».</p>' : ''}</div>` : ''}
   ${cards}<div class="form-grid">${settings.epoch ? '' : filterButton('century')}${hasRegionFilter(settings) ? filterButton('region') : ''}</div>
   <fieldset><legend>Тематика</legend><p class="meta topic-instructions">Отметьте одну или несколько тем.</p><div class="topics">${Object.entries(setupTopics(settings)).map(([k,t]) => `<button class="topic" data-topic="${k}" aria-pressed="${topicSelected(k)}"><img alt="" src="${topicImages[k] || k}.jpg"><span>${t}</span><span class="topic-check" aria-hidden="true">✓</span></button>`).join('')}</div></fieldset>
-  <div class="actions"><button class="primary" data-action="start" type="button">Начать раунд</button><p class="meta" id="availability" aria-live="polite"></p></div></section>
+  </section>
+  <section class="panel setup-launch" aria-label="Ваша подборка">
+    <div role="status"><strong id="setup-selection"></strong><p id="availability" class="meta"></p></div>
+    <div class="setup-actions"><button class="secondary" data-action="reset-setup" type="button">Сбросить</button>
+      <button class="primary" data-action="start" type="button">Начать раунд</button></div>
+  </section>
   </div>`;
-  updateSetup();
+  updateSetup(message);
 }
 
-function updateSetup() {
+function updateSetup(message='') {
   const plan=planRound(settings,()=>0.5);
   for (const name of Object.keys(filterLabels)) {
     const label = app.querySelector('#value-'+name);
     if (label) label.textContent = selectedLabels(settings[name],filterOptions(name));
   }
   app.querySelector('[data-action="start"]').disabled = !plan.picked;
-  app.querySelector('#availability').textContent = plan.picked ?
-    '5 простых · 3 средних · 2 сложных' :
-    settings.epoch ? 'В этой подборке не хватает свежих вопросов нужной сложности.' : bankExhausted;
+  const many = selection => Array.isArray(selection) && selection.length>1;
+  const region = many(settings.region) ? settings.region.length+(settings.region.length<5?' региона':' регионов') : regionLabel(settings);
+  const topic = many(settings.topic) ? settings.topic.length+(settings.topic.length<5?' темы':' тем') : selectedLabels(settings.topic,setupTopics(settings));
+  app.querySelector('#setup-selection').textContent = [period(settings),region,topic].filter(Boolean).join(' · ');
+  const collection=window.historyCollections?.matching?.(settings,progress);
+  const limited = settings.region!=='all' || settings.topic!=='all' || (settings.epoch ? settings.epoch!=='all' : settings.century!=='all');
+  app.querySelector('[data-action="reset-setup"]').disabled = !limited;
+  app.querySelector('#availability').textContent = !plan.picked ?
+    limited ? 'Не хватает свежих вопросов. Сбросьте фильтры или выберите другую эпоху.' : bankExhausted :
+    collection ? 'Коллекция «'+collection+'»' : message || '5 простых · 3 средних · 2 сложных';
   app.querySelectorAll('[data-topic]').forEach(button => {
     button.setAttribute('aria-pressed',String(topicSelected(button.dataset.topic)));
   });
@@ -1575,12 +1658,102 @@ function start(daily = null, config = settings, retry = null) {
   go('round');
 }
 
+function reviewEntry(s,q,selected) {
+  return {prompt:q.prompt,subject:q.subject,correct:q.options[0],selected,identity:q.identity,
+    choices:q.choices,editionId:(s.daily || q.studyEdition)?.id,
+    mode:s.settings.practice?'Работа над ошибками':s.settings.experiment?'Случайная тема':'Свободный режим'};
+}
+
+// One transient checkpoint outside the transferable profile. Android may
+// recreate the WebView from index.html, while browser tabs play independently.
+const draftKey='chronograph-round-draft-v1';
+const draftStore=()=>isAndroidApp ? localStorage : sessionStorage;
+function discardRound() {
+  try {draftStore().removeItem(draftKey);} catch {}
+}
+function checkpoint(s) {
+  if (s.settings.practice || result?.unsaved && s.finished) {discardRound();return;}
+  try {
+    draftStore().setItem(draftKey,JSON.stringify({
+      localPack:usingLocalPack, count:progress.length,day:s.daily?.day,edition:s.daily?.id,startedDay:s.startedDay,
+      origin:s.origin,config:s.settings,filters:settings,index:s.index,initial:s.initialQuestions,
+      questions:s.questions.map(q=>[q.identity,q.prompt,q.options,q.choices]),
+      answers:s.review.map(a=>a.selected),hidden:s.hidden,hint:s.questionHint,used:[...s.usedHints]
+    }));
+  } catch {discardRound();s.draftFailed=true;}
+}
+
+function readDraft() {
+  if (location.hash && !['#round','#result'].includes(location.hash)) return;
+  try {return JSON.parse(draftStore().getItem(draftKey));} catch {}
+}
+function restoreRound(d) {
+  try {
+    if (!d || d.count!==progress.length || !Number.isInteger(d.startedDay) || d.startedDay>dayNumber() ||
+        !Number.isInteger(d.index) || d.index<0 || d.index>=10 || ![d.index,d.index+1].includes(d.answers.length) ||
+        d.questions.length!==10 || d.initial.length!==10 || !d.used.every(a=>hintActions.includes(a)) ||
+        (d.hint!==null && !d.used.includes(d.hint))) return;
+    if (d.answers.length===10 && (d.startedDay!==dayNumber() || !location.hash)) return discardRound();
+    const daily=d.day===undefined ? null : challenge(d.day);
+    if (d.day!==undefined && (!daily || daily.id!==d.edition || d.day>d.startedDay)) return;
+    const configOf=c=>{
+      const {epoch,region,topic}=c;
+      const valid=(v,labels)=>[].concat(v).every(k=>typeof k==='string' && Object.hasOwn(labels,k));
+      if (typeof epoch!=='string' || !Object.hasOwn(epochNames,epoch) ||
+          (!valid(region,setupRegions(c)) && !egyptOnly(c)) || !valid(topic,setupTopics(c))) throw Error('filters');
+      return {epoch,region,topic};
+    };
+    const filters=configOf(d.filters);
+    const config=d.config.experiment===true ? {...configOf(d.config),experiment:true} : {...settings,...filters};
+    const candidates=daily ? daily.questions : epochCandidates(config);
+    const lookup=new Map(candidates.map(q=>[q.identity,q]));
+    // Rehydrate from the trusted bank only. A changed question must never
+    // silently turn an old answer into a different answer.
+    const questions=d.questions.map(([id,prompt,options,choices])=>{
+      const q=lookup.get(id);
+      if (!q || q.prompt!==prompt || JSON.stringify(q.options)!==JSON.stringify(options) ||
+          choices.length!==4 || new Set(choices).size!==4 || !choices.every(v=>q.options.includes(v))) throw Error('question');
+      return {...q,choices};
+    });
+    const q=questions[d.index];
+    if (!d.hidden.every(v=>q.options.slice(1).includes(v)) ||
+        !d.answers.every((v,i)=>questions[i].options.includes(v)) ||
+        !d.initial.every(id=>lookup.has(id))) return;
+    const s={daily,settings:config,candidates,priority:()=>0,questions,initialQuestions:d.initial,
+      startedDay:d.startedDay,origin:['home','archive','experiment','setup'].includes(d.origin)?d.origin:'home',
+      seen:new Set([...d.initial,...questions.map(questionIdentity)]),index:d.index,
+      selected:d.answers[d.index]??null,hidden:d.hidden,questionHint:d.hint,usedHints:new Set(d.used),
+      dateShown:questions.some(q=>q.dateQuestion)||d.initial.some(id=>lookup.get(id).dateQuestion)};
+    s.review=d.answers.map((v,i)=>reviewEntry(s,questions[i],v));
+    s.score=s.review.filter(a=>a.correct===a.selected).length;
+    if (s.review.length===10) {
+      // The record is already committed. Never call finish() on reload.
+      const saved=daily ? dailyResult(d.day) : progress.at(-1);
+      if (!saved || (!daily && (saved.dailyEdition || saved.weeklyDay!==undefined)) ||
+          (saved.reviewScore??saved.score)!==s.score) return;
+      s.finished=true;
+      result={...latestAttempt(saved),review:s.review,level:playerLevel(progress),gain:0,badges:0};
+      if (!Number.isInteger(result.firstScore) && saved===progress.at(-1)) {
+        result.gain=saved.xp;
+        attachRewards(result);
+        result.badges=result.newAwards.length;
+      }
+    }
+    Object.assign(settings,filters);
+    if (config.experiment) experiment=experimentOptions.find(o=>o.epoch===config.epoch && o.region===config.region && o.topic===config.topic);
+    if (s.finished && location.hash==='#result') return;
+    history.replaceState(history.state,'','#round');
+    session=s;
+  } catch {discardRound();}
+}
+
 function canUseHint(session,action) {
   return session.selected===null && session.questionHint===null && !session.usedHints.has(action);
 }
 
 function round() {
   const s = session;
+  checkpoint(s);
   const q = s.questions[s.index];
   questionActions=[];
   if (!s.settings.practice) rememberQuestion(q);
@@ -1610,9 +1783,12 @@ function round() {
       return `<button class="answer ${cls}" data-answer="${i}" ${answered || s.hidden.includes(choice) ? 'disabled' : ''}><b>${'АБВГ'[i]}</b><span>${choice}</span>${cls==='good' ? '<span class="answer-mark" aria-hidden="true">✓</span>' : cls==='bad' ? '<span class="answer-mark" aria-hidden="true">×</span>' : ''}</button>`;
     }).join('')}</div>
     <p class="feedback ${answered ? (correct ? 'feedback-correct' : 'feedback-wrong') : ''}" role="status">${answered ? (correct ? '<strong>Верно!</strong>' : '<strong>Неверно. Правильный ответ — '+'АБВГ'[q.choices.indexOf(q.options[0])]+'.</strong>') : ''}</p>
+    ${s.finished && !s.settings.practice && !result.unsaved ? '<p class="meta round-saved" role="status">Результат сохранён</p>' : ''}
     ${answered ? answerReference(q,s.daily?.title) : ""}
     <div class="actions round-controls">${answered ? `<button class="primary" data-action="next">${s.index===s.questions.length-1?'Показать результат':'Следующий вопрос'}</button>` : `<div class="hint-tools">
-      <p class="meta">Подсказки на раунд · Осталось ${hintsLeft} из ${hintActions.length-Number(!!s.settings.practice)}</p>
+      <p class="meta" role="status">${s.questionHint
+        ? 'Подсказка уже взята.'+(s.index<s.questions.length-1 && hintsLeft?' На следующие вопросы осталось '+hintsLeft+'.':'')
+        : hintsLeft ? 'Подсказки на раунд · Осталось '+hintsLeft+' из '+(hintActions.length-Number(!!s.settings.practice)) : 'Все подсказки использованы.'}</p>
       <div class="hint-buttons">
         <button class="secondary" data-action="hint" ${canUseHint(s,'hint')?'':'disabled'}>50/50</button>
         <button class="secondary" data-action="clue" ${canUseHint(s,'clue')?'':'disabled'}>Историческая справка</button>
@@ -1621,16 +1797,18 @@ function round() {
       ${s.questionHint==='clue' ? '<p class="hint-note">'+q.clue+'</p>' : ''}
       </div>`}</div>
     ${answered?studyActions(q,s.daily || q.studyEdition,s.settings.practice?'Работа над ошибками':s.settings.experiment?'Случайная тема':'Свободный режим',q.choices,s.index+1):''}
-    ${s.storageFailed?'<p role="status">Изменения доступны только до закрытия приложения.</p>':''}
+    ${s.storageFailed || s.finished && result.unsaved?'<p role="status">Изменения доступны только до закрытия приложения.</p>':s.draftFailed && !s.finished?'<p role="status">Не удалось сохранить место в раунде.</p>':''}
   </section></div>`;
 }
 
+// Commit on the last answer. The next button only opens this result, so the
+// player can still read the final explanation or leave without losing credit.
 function finish() {
   const s = session;
+  if (s.finished) return;
+  s.finished=true;
   if (s.settings.practice) {
     result={practice:true,score:s.score,review:s.review,unsaved:s.storageFailed};
-    session=null;
-    go('result');
     return;
   }
   const previousLevel = playerLevel(progress);
@@ -1653,16 +1831,18 @@ function finish() {
   else {
     result.gain=0;
     result.badges=0;
+    result.firstScore=previous.score;
     previous.dailyQuestions = s.initialQuestions;
     previous.review = review;
     previous.reviewScore = s.score;
     previous.reviewHints = s.usedHints.size;
   }
+  // Give the permanent record priority when storage space is tight.
+  discardRound();
   try {saveRounds();} catch {result.unsaved = true;}
   result.level = playerLevel(progress);
   result.promoted = titleIndex(result.level) > titleIndex(previousLevel);
-  session = null;
-  go('result');
+  if (!previous) attachRewards(result);
 }
 
 function mistakeList(review,edition = null) {
@@ -1677,10 +1857,16 @@ function mistakeList(review,edition = null) {
   }).join('')}</ol>`;
 }
 
+function latestAttempt(completed) {
+  return Number.isInteger(completed.reviewScore)
+    ? {...completed,firstScore:completed.score,score:completed.reviewScore,hints:completed.reviewHints ?? completed.hints}
+    : completed;
+}
+
 function dailyReview(day) {
   const completed = dailyResult(day);
   if (!completed) {showArchive(); return;}
-  dailySummary({...completed,score:completed.reviewScore ?? completed.score,hints:completed.reviewHints ?? completed.hints});
+  dailySummary(latestAttempt(completed));
 }
 
 let displayedResultCard;
@@ -1699,13 +1885,15 @@ function dailySummary(r) {
     <section class="panel score-card" data-holiday="${window.chronographUI?.holiday(daily.id)||''}">
       ${dailyCover(daily)}
       <div class="issue-body">
-        <p class="issue-kicker">Результат · ${shortDailyDate(daily.day)}</p>
+        <p class="issue-kicker">${Number.isInteger(r.firstScore)?'Последняя попытка':'Результат'} · ${shortDailyDate(daily.day)}</p>
         <h1>${daily.title}</h1>
+        ${Number.isInteger(r.firstScore)?`<p class="meta">В зачёт идёт первая попытка · ${r.firstScore}/10</p>`:''}
         <div class="daily-result"><strong>${r.score} / 10</strong><span>верных ответов</span>
           <span class="score-track" aria-hidden="true">${Array.from({length:10},(_,i)=>`<i class="${i<r.score?'correct':''}"></i>`).join('')}</span>
         </div>
         ${r.gain ? `<p class="meta">+${r.gain} опыта</p>` : ''}
         ${resultStats(r.score,r.hints ?? 0)}
+        ${r===result ? rewardNotice(r) : ''}
       </div>
     </section>
     <section class="panel issue-fact" aria-labelledby="fact-title">
@@ -1718,7 +1906,7 @@ function dailySummary(r) {
     <div class="issue-links">
       <button class="secondary" data-play-day="${daily.day}">Повторить квиз дня</button>
     </div>${resultShareControls()}
-    ${r.score<10 ? `<details class="panel"><summary>Разбор ошибок</summary>${mistakeList(r.review,daily)}</details>` : ''}
+    ${r.score<10 ? `<details class="panel" id="daily-errors"><summary>${Number.isInteger(r.firstScore)?'Ошибки последней попытки':'Разбор ошибок'}</summary>${mistakeList(r.review,daily)}</details>` : ''}
   </div>`;
   weeklyQuiz.tick(new Date());
 }
@@ -1737,12 +1925,56 @@ function summary() {
   if (r.dailyEdition) {dailySummary(r); return;}
   displayedResultCard = {title:description(r),date:r.date,score:r.score,hints:r.hints};
   const [headline,praise]=scoreMessages[r.score];
-  app.innerHTML = `<div class="quiz"><p class="meta">${r.dailyTitle || description(r)}</p><h1>${headline}</h1><p class="sub">${praise}</p>
+  app.innerHTML = `<div class="quiz free-summary"><p class="meta">${r.dailyTitle || description(r)}</p><h1>${headline}</h1><p class="sub">${praise}</p>
   <section class="panel"><h2>${r.score} из 10</h2><p><strong>Уровень ${r.level} / ${MAX_LEVEL}</strong> ${r.gain ? `· +${r.gain} опыта` : ''}</p>${levelMeter(totalXP(progress))}${displayTitle(r.level, r.promoted)}
   <div class="stats"><div><strong>${r.hints}</strong>Подсказок</div><div><strong>${streak(progress).current}</strong>Дней подряд</div><div><strong>${r.badges}</strong>Новых наград</div></div>
+  ${rewardNotice(r)}
   ${r.unsaved ? '<p role="status">Браузер заблокировал сохранение прогресса.</p>':''}
-  <div class="actions">${planRound(settings,()=>0.5).picked ? '<button class="primary" data-action="start">Сыграть ещё</button>' : ''}<a class="secondary" href="#setup">Настроить раунд</a></div>${resultShareControls()}</section>
+  <div class="actions">${r.experiment ? '<button class="primary" data-action="next-experiment">Другая случайная тема</button>' :
+    planRound(settings,()=>0.5).picked ? '<button class="primary" data-action="start">Сыграть ещё</button>' : ''}<a class="secondary" href="#setup">Настроить раунд</a></div>${resultShareControls()}</section>
   ${r.score < 10 ? `<section class="panel"><h2>Разбор ошибок</h2>${mistakeList(r.review)}</section>` : ''}</div>`;
+}
+
+let profileTarget;
+function revealProfileSection(id,index) {
+  if (renderedPage!=='progress') {
+    profileTarget={id,index};
+    go('progress');
+    return;
+  }
+  const collections=id==='collections';
+  const section=app.querySelector(collections ? '.collections' : '#profile-awards');
+  if (!section) return;
+  if (collections) section.open=true;
+  const item=section.querySelectorAll(collections ? '.collection-row' : '.award')[index];
+  if (item) item.closest('details').open=true;
+  const target=collections ? (item || section).querySelector('summary') : item || section.querySelector('h2');
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:item && !collections ? 'center' : 'start'});
+}
+
+function historyRow(r) {
+  const mode=Number.isInteger(r.weeklyDay) ? 'Квиз недели' : r.dailyEdition ? 'Квиз дня' :
+    r.experiment ? 'Случайная тема' : 'Свободный режим';
+  const canReview=r.dailyEdition && Number.isInteger(r.dailyDay) && r.dailyDay<=dayNumber() && dailyResult(r.dailyDay)===r;
+  const text=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;');
+  const row=`<span class="meta">${mode}${r.date?' · '+text(r.date):''}</span>
+    <strong>${text(r.dailyTitle || description(r))}</strong>
+    <span class="profile-scores">${attemptScore(r)}</span>`;
+  return canReview ? `<li><a href="#daily-review-${r.dailyDay}">${row}<span class="profile-open">Открыть результат →</span></a></li>` :
+    `<li>${row}</li>`;
+}
+
+function loadHistoryPage() {
+  const list=app.querySelector('#round-history');
+  const start=list.children.length;
+  const end=Math.min(start+10,progress.length);
+  list.insertAdjacentHTML('beforeend',progress.slice(progress.length-end,progress.length-start).reverse().map(historyRow).join(''));
+  app.querySelector('[data-history-more]').hidden=end===progress.length;
+  const first=list.children[start];
+  first.tabIndex=-1;
+  first.focus({preventScroll:true});
+  first.scrollIntoView({block:'nearest'});
 }
 
 function showProgress() {
@@ -1750,15 +1982,23 @@ function showProgress() {
   const best = Math.max(0,...progress.map(r=>r.score));
   const average = progress.length ? (progress.reduce((sum,r)=>sum+r.score,0)/progress.length)
     .toLocaleString('ru-RU',{maximumFractionDigits:1}) : '—';
-  const history = progress.slice(-10).reverse();
   const awards = badgeStats(progress);
-  app.innerHTML = `<div class="progress journal-progress"><div class="section-title"><h1>Профиль</h1></div><section class="panel"><h2>Уровень ${playerLevel(progress)} / ${MAX_LEVEL}</h2>${levelMeter(totalXP(progress))}${displayTitle(playerLevel(progress))}
+  const awardCount=earned(awards);
+  app.innerHTML = `<div class="progress journal-progress"><div class="section-title"><h1>Профиль</h1>
+    <button class="secondary" data-profile-awards aria-controls="profile-awards">Достижения · ${awardCount}/${badges.length} ↓</button></div>
+  <section class="panel"><h2>Уровень ${playerLevel(progress)} / ${MAX_LEVEL}</h2>${levelMeter(totalXP(progress))}${displayTitle(playerLevel(progress))}
   <div class="stats">
     <div>Завершено раундов<strong>${progress.length}</strong></div>
     <div>Средний балл<strong>${average}<small> из 10</small></strong></div>
     <div>Лучший результат<strong>${best}<small> из 10</small></strong></div>
     <div>Текущая серия<strong>${numDays(stats.current)}</strong><span>Рекорд · ${numDays(stats.best)}</span></div>
   </div>
+  </section>
+  <section class="panel profile-history"><h2>Последние раунды</h2>
+    ${progress.length ? `<ul class="history" id="round-history">${historyRow(progress[progress.length-1])}</ul>
+      ${progress.length>1 ? `<button data-history-more hidden>Показать ещё</button>
+      <button data-history-toggle aria-controls="round-history" aria-expanded="false">Все раунды · ${progress.length}</button>` : ''}` :
+      '<p class="meta">Здесь появятся результаты после первого раунда.</p>'}
   </section>${studyLinks()}
   ${window.historyCollections?.shelf(progress,description)||''}
   <details class="panel" id="profile-transfer"><summary>Перенос профиля</summary>
@@ -1768,17 +2008,20 @@ function showProgress() {
     <button type="button" class="secondary" data-import>Загрузить из файла</button></div>
     <input type="file" accept=".json,application/json" hidden>
     <p class="meta" role="status" id="transfer-status"></p>
-  </details><section class="panel"><h2>Достижения</h2><p class="meta">Получено ${earned(awards)} из ${badges.length}</p>
-  ${badgeGroups.map(([group,items])=>`<h3 class="award-group-title">${group}</h3><div class="awards">${items.map(([icon,name,rule,check])=>{
+  </details>
+  <section class="panel" id="profile-awards"><h2 tabindex="-1">Достижения</h2><p class="meta">Получено ${awardCount} из ${badges.length}</p>
+  ${badgeGroups.map(([group,items])=>`<details class="award-group">
+    <summary>${group} <span>${items.filter(item=>item[3](awards)).length} из ${items.length}</span></summary>
+    <div class="awards">${items.map(([icon,name,rule,check])=>{
     const unlocked = check(awards);
-    return `<article class="award ${unlocked ? '' : 'locked'}"><span class="symbol" aria-hidden="true">${icon}</span><strong>${name}</strong><p class="meta">${rule}</p><small>${unlocked ? 'Получена' : 'Не получена'}</small></article>`;
-  }).join('')}</div>`).join('')}</section>
-  <section class="panel"><h2>Последние раунды</h2>${history.length ? '<ul class="history">'+history.map(r=>'<li><strong>'+r.score+'/10</strong> · '+(r.dailyTitle || description(r))+' · '+r.date+'</li>').join('')+'</ul>' : '<p>Здесь появятся результаты после первого раунда.</p>'}</section>
+    return `<article tabindex="-1" class="award ${unlocked ? '' : 'locked'}"><span class="symbol" aria-hidden="true">${icon}</span><strong>${name}</strong><p class="meta">${rule}</p><small>${unlocked ? 'Получена' : 'Не получена'}</small></article>`;
+  }).join('')}</div></details>`).join('')}</section>
   </div>`;
   profileTransfer.mount();
 }
 
 let pendingFeed=null, feedStatus='Вопросы доступны без интернета.';
+let usingLocalPack=false;
 function prepareFeed({rows,archive,editions,weekly},restoring=false,pins=[]) {
   if (weekly && weekly.length<window.weeklyIssues.length) throw Error('Incomplete weekly schedule');
   const bank=makeBank(rows);
@@ -1825,6 +2068,7 @@ function prepareFeed({rows,archive,editions,weekly},restoring=false,pins=[]) {
       epochBank=bank;
       editionBank=index;
       themedEditions=days;
+      usingLocalPack=true;
       lastDailyDay=firstDailyDay+days.length-1;
       if (window.quizArt) warmCalendar();
       pendingFeed=null;
@@ -1855,8 +2099,7 @@ function render() {
   if (artViewer.open) artViewer.close();
   questionActions=[];
   let page = location.hash.slice(1) || 'home';
-  // A reload loses the transient round or result. The home screen must
-  // still receive the restored calendar and the Moscow midnight refresh.
+  // An expired or invalid checkpoint falls back to the current calendar.
   if ((page==='result' && !result) || (page==='round' && !session)) {
     page='home';
     history.replaceState(history.state,'','#home');
@@ -1896,6 +2139,10 @@ function render() {
   else home();
   window.chronographUI?.finish(app);
   window.scrollTo(0,0);
+  if (page==='progress' && profileTarget) {
+    revealProfileSection(profileTarget.id,profileTarget.index);
+    profileTarget=null;
+  }
   if (focusCalendar && page==='archive') {
     focusCalendar=false;
     app.querySelector('[data-calendar-day][aria-pressed=true]')?.focus({preventScroll:true});
@@ -1908,6 +2155,17 @@ const exitDialog = document.querySelector('#exit-dialog');
 let exitDestination = 'home';
 let exitToToday = false;
 function confirmExit(destination, toToday = false) {
+  if (session?.finished && !result.unsaved) {
+    discardRound();
+    session=null;
+    if (toToday) featuredDay=undefined;
+    go(destination);
+    return;
+  }
+  document.querySelector('#exit-description').textContent=session?.finished
+    ? 'Не удалось сохранить итог на устройстве. После закрытия приложения он пропадёт.'
+    : session?.settings.practice ? 'Вопросы, на которые вы уже ответили верно, останутся исправленными.'
+    : 'Раунд не зачтётся. Ошибки и избранное сохранятся.';
   exitToToday = toToday;
   exitDestination = destination;
   if (!exitDialog.open) exitDialog.showModal();
@@ -1915,6 +2173,7 @@ function confirmExit(destination, toToday = false) {
 document.querySelector('#exit-cancel').addEventListener('click',()=>exitDialog.close());
 document.querySelector('#exit-confirm').addEventListener('click',()=>{
   exitDialog.close();
+  discardRound();
   session = null;
   if (exitToToday) featuredDay=undefined;
   go(exitDestination);
@@ -1929,6 +2188,7 @@ document.addEventListener('click',event=>{
     focusCalendar=true;
   }
   if (link?.dataset.nav==='home') {
+    if (menu?.contains(link)) weeklyTab=false;
     if (location.hash==='#round' && session) {
       event.preventDefault();
       confirmExit('home', true);
@@ -1953,35 +2213,45 @@ document.addEventListener('keydown',event=>{
 const filterDialog = document.querySelector('#filter-dialog');
 const filterTitle = document.querySelector('#filter-title');
 const filterChoices = document.querySelector('#filter-choices');
-let filterName;
+let filterName, filterDraft;
+// Android's Back uses WebView.goBack(). Give the picker its own history
+// entry so Back can discard the draft without leaving the setup screen.
+window.addEventListener('popstate',()=>{
+  if (filterDialog.open && !history.state?.setupPicker) filterDialog.close();
+});
+filterDialog.addEventListener('close',()=>{
+  if (!filterDialog.open && history.state?.setupPicker) history.back();
+});
 document.querySelector('#filter-close').addEventListener('click',()=>filterDialog.close());
+document.querySelector('#filter-apply').addEventListener('click',()=>{
+  settings[filterName]=filterDraft;
+  filterDialog.close();
+  updateSetup();
+});
 filterChoices.addEventListener('click',event=>{
   const option = event.target.closest('button[data-value]');
   if (!option) return;
   const value = option.dataset.value;
   if (settings.epoch && filterName==='region' && value!=='all') {
-    const selected = settings.region==='all' ? [] : [].concat(settings.region);
+    const selected = filterDraft==='all' ? [] : [].concat(filterDraft);
     const next = selected.includes(value) ? selected.filter(key=>key!==value) : [...selected,value];
-    settings.region = next.length ? next : 'all';
-    renderFilterOptions();
-    filterChoices.querySelector('[data-value="'+value+'"]')?.focus();
-    updateSetup();
-    return;
-  }
-  settings[filterName] = value;
-  filterDialog.close();
-  updateSetup();
+    filterDraft = next.length ? next : 'all';
+  } else filterDraft = value;
+  renderFilterOptions();
+  filterChoices.querySelector('[data-value="'+value+'"]')?.focus({preventScroll:true});
 });
 function renderFilterOptions() {
   filterChoices.innerHTML=Object.entries(filterOptions(filterName)).map(([value,label])=>{
-    const checked=[].concat(settings[filterName]).includes(value);
+    const checked=[].concat(filterDraft).includes(value);
     return `<button type="button" class="filter-option" data-value="${value}" aria-pressed="${checked}"><span>${label}</span>${checked?'<span aria-hidden="true">✓</span>':''}</button>`;
   }).join('');
 }
 function openFilter(name) {
   filterName=name;
-  filterTitle.textContent=filterLabels[name];
+  filterDraft=settings[name];
+  filterTitle.textContent=settings.epoch && name==='region' ? 'Регионы' : filterLabels[name];
   renderFilterOptions();
+  if (!history.state?.setupPicker) history.pushState({setupPicker:true},'');
   filterDialog.showModal();
   filterChoices.querySelector('[aria-pressed="true"]')?.focus();
 }
@@ -1994,6 +2264,21 @@ function toggleTopic(key) {
 app.addEventListener('click', async event => {
   const button = event.target.closest('button');
   if (!button) return;
+  if (button.hasAttribute('data-profile-awards')) {revealProfileSection('awards');return;}
+  if (button.hasAttribute('data-history-more')) {loadHistoryPage();return;}
+  if (button.hasAttribute('data-history-toggle')) {
+    const expand=button.getAttribute('aria-expanded')==='false';
+    button.setAttribute('aria-expanded',String(expand));
+    button.textContent=expand ? 'Свернуть историю' : 'Все раунды · '+progress.length;
+    if (expand) loadHistoryPage();
+    else {
+      const list=app.querySelector('#round-history');
+      list.replaceChildren(list.firstElementChild);
+      app.querySelector('[data-history-more]').hidden=true;
+      list.scrollIntoView({block:'nearest'});
+    }
+    return;
+  }
   if (button.dataset.collection!==undefined && renderedPage==='progress') {
     window.historyCollections?.select(button,config=>{
       Object.assign(settings,config);
@@ -2010,6 +2295,17 @@ app.addEventListener('click', async event => {
   if (button.classList.contains('view-art')) {
     enlarged.src=button.querySelector('img').src;
     artViewer.showModal();
+    return;
+  }
+  if (button.dataset.prize) {
+    revealProfileSection(button.dataset.prize,Number(button.dataset.index));
+    return;
+  }
+  if (button.dataset.action==='review-errors') {
+    const errors=app.querySelector('#daily-errors');
+    errors.open=true;
+    errors.querySelector('summary').focus({preventScroll:true});
+    errors.scrollIntoView({block:'start'});
     return;
   }
   if (button.dataset.action==='practice') {practice();return;}
@@ -2032,10 +2328,24 @@ app.addEventListener('click', async event => {
   }
   if (button.dataset.referenceMode) {setReferenceMode(button.dataset.referenceMode); return;}
   if (button.dataset.topic) {toggleTopic(button.dataset.topic); return;}
+  if (button.dataset.action==='clear-egypt' || button.dataset.action==='reset-setup') {
+    const clearRegion=button.dataset.action==='clear-egypt';
+    const leavingEgypt=egyptOnly(settings) && window.historyCollections?.matching?.(settings,progress);
+    settings.region='all';
+    if (!clearRegion) {
+      settings.topic='all';
+      if (settings.epoch) settings.epoch='all';
+      else settings.century='all';
+    }
+    showSetup(leavingEgypt ? 'Раунд больше не откроет карточки «Древнего Египта».' : 'Фильтры сброшены.');
+    app.querySelector('[data-epoch][aria-pressed=true], [data-filter]')?.focus();
+    return;
+  }
   if (button.dataset.epoch) {
     if (settings.epoch!==button.dataset.epoch) {
+      const hadFilters=settings.region!=='all' || settings.topic!=='all';
       Object.assign(settings,{epoch:button.dataset.epoch,region:'all',topic:'all'});
-      showSetup();
+      showSetup(hadFilters ? 'При смене эпохи регион и тема сброшены.' : '');
       app.querySelector('[data-epoch][aria-pressed="true"]')?.focus();
     }
     return;
@@ -2099,6 +2409,15 @@ app.addEventListener('click', async event => {
     app.querySelector('[data-action="experiment"]')?.focus({preventScroll:true});
     return;
   }
+  if (button.dataset.action==='next-experiment') {
+    chooseExperiment();
+    if (experiment) start(null,{...experiment,experiment:true});
+    else {
+      button.disabled=true;
+      button.insertAdjacentHTML('afterend','<p class="meta" role="status">'+bankExhausted+'</p>');
+    }
+    return;
+  }
   if (button.dataset.action === 'play-experiment' && experiment) {
     start(null,{...experiment,experiment:true});
     return;
@@ -2116,8 +2435,8 @@ app.addEventListener('click', async event => {
     study.mistakes.delete(item);
     if (s.selected!==q.options[0]) study.mistakes.add(item);
     s.storageFailed=!saveShelf();
-    s.review.push({prompt:q.prompt,subject:q.subject,correct:q.options[0],selected:s.selected,identity:q.identity,
-      choices:q.choices,editionId:origin?.id,mode:s.settings.practice?'Работа над ошибками':s.settings.experiment?'Случайная тема':'Свободный режим'});
+    s.review.push(reviewEntry(s,q,s.selected));
+    if (s.index===s.questions.length-1) finish();
     round();
     const next = app.querySelector('[data-action="next"]');
     next.focus({preventScroll:true});
@@ -2141,7 +2460,7 @@ app.addEventListener('click', async event => {
     app.querySelector('.answer:not(:disabled)').focus({preventScroll:true});
   }
   if (button.dataset.action === 'next' && s.selected !== null) {
-    if (s.index === s.questions.length-1) {finish(); return;}
+    if (s.finished) {session=null;go('result');return;}
     s.index++; s.selected = null; s.hidden = []; s.questionHint = null; round();
     const question = app.querySelector('#question');
     question.tabIndex = -1;
@@ -2150,6 +2469,7 @@ app.addEventListener('click', async event => {
   if (button.dataset.action === 'exit') confirmExit(s.origin);
 });
 window.addEventListener('hashchange',()=>{
+  if (renderedPage==='result' && !session && location.hash!=='#result') discardRound();
   if (session && location.hash !== '#round') {
     const destination = location.hash.slice(1) || 'home';
     history.pushState(null,'','#round');
@@ -2183,18 +2503,31 @@ document.addEventListener('visibilitychange', () => {
   refreshDailyTheme();
   if (!document.hidden) {checkUpdateOnEntry(); if (autoFeed) synchronize();}
 });
-render();
-checkUpdateOnEntry();
-
 function synchronize(){
   checkFeed();
   window.chronographUI?.sync('https://raw.githubusercontent.com/'+feedRepository+'/quiz-content/v1/ui-v2.json');
 }
-window.chronographUI?.ready.then(()=>{
-  if(!session && !renderedPage.startsWith('weekly')){
-    window.chronographUI.begin(dayNumber());
-    window.chronographUI.finish(app);
-  }
-});
 const autoFeed=isAndroidApp || location.hostname.endsWith('.github.io');
-if (autoFeed) synchronize();
+async function openQuiz() {
+  const draft=readDraft();
+  if (draft?.localPack) {
+    // Normally the first screen needs no wait. A downloaded edition can
+    // however differ from the APK. Wait only for local, verified content.
+    const route=location.hash;
+    await Promise.race([checkFeed.restore,new Promise(resolve=>setTimeout(resolve,2000))]);
+    if (!session && location.hash===route) {
+      pendingFeed?.();
+      restoreRound(draft);
+    }
+  } else restoreRound(draft);
+  render();
+  checkUpdateOnEntry();
+  window.chronographUI?.ready.then(()=>{
+    if(!session && !renderedPage.startsWith('weekly')){
+      window.chronographUI.begin(dayNumber());
+      window.chronographUI.finish(app);
+    }
+  });
+  if (autoFeed) synchronize();
+}
+openQuiz();
