@@ -27,7 +27,15 @@ function artwork(days,verifyOnly=false){
     if (['icon-192.png','icon-512.png'].includes(name)) continue;
     const record=catalog.interface[name];
     assert.ok(record,'Unverified image '+name);
-    if (record.rights==='Project original') {
+    if (/^cover-[a-z]+[.]jpg$/.test(name)) {
+      assert.equal(record.rights,'Project original');
+      assert.equal(record.source,'Chronograph panoramas 2026-12-21');
+      assert.match(record.originalSha256,/^[a-f0-9]{64}$/);
+      assert.ok(record.row>=1 && record.row<=6);
+    } else if(name==='epoch-art.jpg'){
+      assert.equal(record.rights,'Project original');
+      assert.equal(record.source,catalog.interface['epoch-art.png'].source);
+    } else if (record.rights==='Project original') {
       const origin=["venice.jpg", "neva.jpg", "borodino.jpg", "moscow.jpg", "halloween.jpg", "marigolds.jpg"].includes(name)?'v1.2.57':['unity.svg','victories.svg'].includes(name)?'v1.2.56':['christmas.svg','march.svg'].includes(name)?'v1.2.53':'v1.2.41';
       assert.equal(record.source,origin+':web/'+name);
     } else (record.tiles || [record]).forEach(inspectSource);

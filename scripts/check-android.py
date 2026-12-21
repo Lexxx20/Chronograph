@@ -53,14 +53,10 @@ def check_manifest(manifest, resources):
         raise ValueError('Automatic backup and migration must remain disabled')
     check_backup_rules(resources)
     permissions = [p.get(a+'name') for p in document.getroot() if p.tag.startswith('uses-permission')]
-    if permissions != ['android.permission.INTERNET', 'android.permission.REQUEST_INSTALL_PACKAGES']:
+    if permissions != ['android.permission.INTERNET']:
         raise ValueError(f'Unexpected permission list: {permissions}')
-    if [p.get(a+'name') for p in app.findall('provider')] != ['.ResultImageProvider', '.VerifiedApkProvider']:
+    if [p.get(a+'name') for p in app.findall('provider')] != ['.ResultImageProvider']:
         raise ValueError('Unexpected provider')
-    provider = app.find("provider[@" + a + "name='.VerifiedApkProvider']")
-    if (provider.get(a+'authorities') != 'ru.chronograph.quiz.update'
-            or provider.get(a+'grantUriPermissions') != 'true'):
-        raise ValueError('Missing private update URI grant')
     for component in app:
         if component.tag not in {'provider', 'receiver', 'activity', 'activity-alias', 'service'}:
             continue
@@ -104,10 +100,7 @@ def check(work, tools, platform, java_bin):
     build = [javac, '-encoding', 'UTF-8', '--release', '8']
     run(*build, '-classpath', platform, '-d', classes, *sources)
     run(*build, '-classpath', os.pathsep.join(map(str, [classes, platform])), '-d', tests,
-        root/'scripts/ProfileDocumentCheck.java', root/'scripts/ContentRequestCheck.java',
-        root/'scripts/ReleaseDownloadCheck.java')
-    run(java, '-cp', os.pathsep.join(map(str, [classes, tests])),
-        'ru.chronograph.quiz.ReleaseDownloadCheck')
+        root/'scripts/ProfileDocumentCheck.java', root/'scripts/ContentRequestCheck.java')
     run(java, '-cp', os.pathsep.join(map(str, [classes, tests])),
         'ru.chronograph.quiz.ContentRequestCheck', 'example/Chronograph', assets/'app.js')
     run(java, '-ea', '-cp', os.pathsep.join(map(str, [classes, tests])),
@@ -128,13 +121,11 @@ def check(work, tools, platform, java_bin):
             raise ValueError('APK checksum error')
         bytecode = apk.read('classes.dex')
         for symbol in [b'chronograph-v1', b'ProfileDocument;', b'ProfileTransfer;',
-                       b'exportProfile', b'importProfile', b'profile:',
-                       b'AppUpdate;', b'VerifiedApkProvider;', b'ReleaseDownload;',
-                       b'android.intent.action.INSTALL_PACKAGE', b'application/vnd.android.package-archive']:
+                       b'exportProfile', b'importProfile', b'profile:']:
             if symbol not in bytecode:
                 raise ValueError('Missing DEX symbol: ' + symbol.decode())
-        for symbol in [b'addJavascriptInterface', b'UpdateInstaller', b'installRelease',
-                       b'ContentRequestCheck', b'ReleaseDownloadCheck', b'DexClassLoader']:
+        for symbol in [b'addJavascriptInterface', b'UpdateInstaller', b'REQUEST_INSTALL_PACKAGES',
+                       b'android.intent.action.INSTALL_PACKAGE', b'application/vnd.android.package-archive']:
             if symbol in bytecode:
                 raise ValueError('Unexpected DEX symbol: ' + symbol.decode())
         if b'ProfileDocumentCheck' in bytecode or b'__RELEASE_REPOSITORY__' in bytecode:

@@ -64,8 +64,7 @@ $androidSources = Get-ChildItem "$android/src/ru/chronograph/quiz/*.java" | Wher
 Invoke-BuildTool $javac (@('-encoding','UTF-8','--release','8','-classpath',$PlatformJar,'-d',$classes.FullName,"$build/MainActivity.java") + $androidSources.FullName)
 $tests = New-Item -ItemType Directory -Force "$build/tests"
 $sep = [IO.Path]::PathSeparator
-Invoke-BuildTool $javac @('-encoding','UTF-8','--release','8','-classpath',($classes.FullName + $sep + $PlatformJar),'-d',$tests.FullName,"$root/scripts/ContentRequestCheck.java","$root/scripts/ReleaseDownloadCheck.java")
-Invoke-BuildTool $java @('-cp',($classes.FullName + $sep + $tests.FullName),'ru.chronograph.quiz.ReleaseDownloadCheck')
+Invoke-BuildTool $javac @('-encoding','UTF-8','--release','8','-classpath',($classes.FullName + $sep + $PlatformJar),'-d',$tests.FullName,"$root/scripts/ContentRequestCheck.java")
 Invoke-BuildTool $java @('-cp',($classes.FullName + $sep + $tests.FullName),'ru.chronograph.quiz.ContentRequestCheck',$Repository,"$assets/app.js")
 Invoke-BuildTool $jar @('--create','--file',"$build/classes.jar",'-C',$classes.FullName,'.')
 Invoke-BuildTool $java @('-cp',"$BuildTools/lib/d8.jar",'com.android.tools.r8.D8','--min-api','23','--lib',$PlatformJar,'--output',$dex.FullName,"$build/classes.jar")
