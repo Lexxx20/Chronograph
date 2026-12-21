@@ -90,8 +90,12 @@ jobs:
           if not initial['assets']:
               data = api('git/blobs/6abd932d30bad226057661437abadba4dbe9fdc2', '-H', 'Accept: application/vnd.github.raw+json')
               check(hashlib.sha256(data).hexdigest() == digest, 'Staged APK differs')
-              subprocess.run(['gh','api','https://uploads.github.com/repos/Lexxx20/Chronograph/releases/491213676/assets?name=chronograph.apk',
-                              '-H','Content-Type: application/vnd.android.package-archive','--input','-','--silent'], input=data, check=True)
+              import urllib.request
+              request = urllib.request.Request('https://uploads.github.com/repos/Lexxx20/Chronograph/releases/491213676/assets?name=chronograph.apk',
+                                               data=data, headers={'Content-Type':'application/vnd.android.package-archive',
+                                                                   'Authorization':'Bearer ' + os.environ['GH_TOKEN']})
+              with urllib.request.urlopen(request, timeout=120) as response:
+                  check(response.status == 201, 'Upload failed')
           asset_id, size = verify(get(path))
           apk = api('releases/assets/' + str(asset_id), '-H', 'Accept: application/octet-stream')
           check(len(apk) == size and hashlib.sha256(apk).hexdigest() == digest, 'Downloaded APK differs from approved APK')
