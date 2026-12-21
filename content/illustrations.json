@@ -3231,6 +3231,150 @@
       "sheet": "revised",
       "row": 5,
       "originalSha256": "814d5e34f65e08e1f2ca5995efdf35f7fdc2530b7b768c33620d79b07c00b723"
+    },
+    "cover-kilwa.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-21",
+      "checked": "2026-12-21",
+      "sha256": "d0b5d892484bf2cc2cad5a064fdac89a4bb071e18e807a7a10c87d044a4baeb4",
+      "sheet": "ports",
+      "row": 1,
+      "originalSha256": "f76bcfe5a516a717c82a0bb6d620c118f5b66fe356e846ef49c8b7b38a26f67e"
+    },
+    "cover-swahili.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-21",
+      "checked": "2026-12-21",
+      "sha256": "bf8736b1f82e62e2f011cee1b5ea18477a94ac7da13eb6315c8376f8505582bf",
+      "sheet": "ports",
+      "row": 2,
+      "originalSha256": "f76bcfe5a516a717c82a0bb6d620c118f5b66fe356e846ef49c8b7b38a26f67e"
+    },
+    "cover-lalibela.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-21",
+      "checked": "2026-12-21",
+      "sha256": "4ff7d447c2bb11364fee4ada7dab1e695ba2cb0d3af125d625832750c0f58151",
+      "sheet": "ports",
+      "row": 3,
+      "originalSha256": "f76bcfe5a516a717c82a0bb6d620c118f5b66fe356e846ef49c8b7b38a26f67e"
+    },
+    "cover-agra.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-21",
+      "checked": "2026-12-21",
+      "sha256": "e6abf7aed39c61f33e87004642caff5a701ec21a6073c00e7626fbe86c5f8212",
+      "sheet": "ports",
+      "row": 4,
+      "originalSha256": "f76bcfe5a516a717c82a0bb6d620c118f5b66fe356e846ef49c8b7b38a26f67e"
+    },
+    "cover-goldrush.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-21",
+      "checked": "2026-12-21",
+      "sha256": "76b7df5fefa3d2072343fe2c6c813563ca8f370aa131173032e02e299adbcfea",
+      "sheet": "america",
+      "row": 1,
+      "originalSha256": "64bac1db788aad8ca3f843753f8b582fb54694809f3b88d557010d40342e4ccd"
+    },
+    "cover-sheriff.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-21",
+      "checked": "2026-12-21",
+      "sha256": "43d2dd89517b43b8616a190221c9af8eb0ca1178a4c577766f54e0be8dd2b0e6",
+      "sheet": "america",
+      "row": 2,
+      "originalSha256": "64bac1db788aad8ca3f843753f8b582fb54694809f3b88d557010d40342e4ccd"
+    },
+    "cover-plains.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-21",
+      "checked": "2026-12-21",
+      "sha256": "0552fadbed3627a57260ac333db02992c09247f07f57586a06f157ed8a1d5072",
+      "sheet": "america",
+      "row": 3,
+      "originalSha256": "64bac1db788aad8ca3f843753f8b582fb54694809f3b88d557010d40342e4ccd"
+    },
+    "cover-freedom.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-21",
+      "checked": "2026-12-21",
+      "sha256": "8fcf86d088061dbb28a2f2af698bf2a3753dd43342e6bde09883361911e3b928",
+      "sheet": "america",
+      "row": 4,
+      "originalSha256": "64bac1db788aad8ca3f843753f8b582fb54694809f3b88d557010d40342e4ccd"
+    },
+    "cover-union.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-21",
+      "checked": "2026-12-21",
+      "sha256": "e18a3952433003d62ef3abba96bb45be6373e79c26c3d6d4a6e6ef37b13d9851",
+      "sheet": "wars",
+      "row": 1,
+      "originalSha256": "dae2263020a8d6e47c8382ae354e399a434e83788bb02849889fd87646152067"
+    },
+    "cover-hospital.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-21",
+      "checked": "2026-12-21",
+      "sha256": "7e94f58e9faf05d7543717bb94b32f18c7fd8a2be9aa8a0e1fadada901d847a3",
+      "sheet": "wars",
+      "row": 2,
+      "originalSha256": "dae2263020a8d6e47c8382ae354e399a434e83788bb02849889fd87646152067"
+    },
+    "cover-sepoys.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-21",
+      "checked": "2026-12-21",
+      "sha256": "a73d866e66ffd5226fbd1905c13f4da2ee6e2c9d39a056d72a8ebe76da679d52",
+      "sheet": "wars",
+      "row": 3,
+      "originalSha256": "dae2263020a8d6e47c8382ae354e399a434e83788bb02849889fd87646152067"
+    },
+    "cover-sevastopol.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-21",
+      "checked": "2026-12-21",
+      "sha256": "4d242b85e042d52044491f53c8882335bc7a05754adb54ee0ff1652db179186e",
+      "sheet": "wars",
+      "row": 4,
+      "originalSha256": "dae2263020a8d6e47c8382ae354e399a434e83788bb02849889fd87646152067"
+    },
+    "cover-senate.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-21",
+      "checked": "2026-12-21",
+      "sha256": "9519eeac7b8cb09c6bc5583abda9e8e4fbe1a75cbd1cb6ada5eb7b6e1cb383cf",
+      "sheet": "cities",
+      "row": 1,
+      "originalSha256": "bc25c71ecbde6e35d8e9b1cc2e6a3581742739e2fb5e11ebdeb59fe34f7ee21f"
+    },
+    "cover-augustus.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-21",
+      "checked": "2026-12-21",
+      "sha256": "14c06716434a17c43f83e8a614f54440862da44f5ef978c0da5e2580a1d7222b",
+      "sheet": "cities",
+      "row": 2,
+      "originalSha256": "bc25c71ecbde6e35d8e9b1cc2e6a3581742739e2fb5e11ebdeb59fe34f7ee21f"
+    },
+    "cover-bastille.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-21",
+      "checked": "2026-12-21",
+      "sha256": "3b410964f164a9d0cd2c657b57029f5a1915ed1192e0e10e074204782cea8813",
+      "sheet": "cities",
+      "row": 3,
+      "originalSha256": "bc25c71ecbde6e35d8e9b1cc2e6a3581742739e2fb5e11ebdeb59fe34f7ee21f"
+    },
+    "cover-flags.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-21",
+      "checked": "2026-12-21",
+      "sha256": "43da106e591274cd714b8ad4ba56e5cf90df84ecfda336546abbc6f6cca39a83",
+      "sheet": "cities",
+      "row": 4,
+      "originalSha256": "bc25c71ecbde6e35d8e9b1cc2e6a3581742739e2fb5e11ebdeb59fe34f7ee21f"
     }
   }
 }
