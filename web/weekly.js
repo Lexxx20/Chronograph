@@ -158,6 +158,20 @@ const weeklyQuiz = (() => {
           run.first=score+Number(run.answers[i]===q.correct);
           const previousCount=progress.length;
           run.xp=creditWeek(week,run.first,title(run.issue));
+          // The history and the weekly checkpoint use two different keys.
+          // A failed history write must not consume the first attempt.
+          const credited=progress.find(r=>r.weeklyDay===week);
+          if (!credited) {
+            run.answers.pop();
+            run.first=null;
+            delete run.xp;
+            save();
+            unsaved=true;
+            show(archiveDay);
+            return;
+          }
+          // If the app stopped after the history write, its first score wins.
+          run.first=credited.score;
           if (progress.length>previousCount) {
             const notice={};
             attachRewards(notice);

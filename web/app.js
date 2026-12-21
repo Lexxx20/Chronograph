@@ -1995,7 +1995,7 @@ function revealProfileSection(id,index) {
 }
 
 function historyRow(r) {
-  const mode=Number.isInteger(r.weeklyDay) ? 'Квиз недели' : r.dailyEdition ? 'Квиз дня' :
+  const mode=Number.isInteger(r.weeklyDay) ? 'Квиз недели' : (r.dailyEdition || Number.isInteger(r.dailyDay)) ? 'Квиз дня' :
     r.experiment ? 'Случайная тема' : 'Свободный режим';
   const canReview=r.dailyEdition && Number.isInteger(r.dailyDay) && r.dailyDay<=dayNumber() && dailyResult(r.dailyDay)===r;
   const text=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;');
@@ -2018,7 +2018,24 @@ function loadHistoryPage() {
   first.scrollIntoView({block:'nearest'});
 }
 
+// Versions 1.2.1–3 and 1.2.4 wrote identical records but used different
+// level formulas. Only the player can confirm which applied before the update.
+function earlyLevelRecovery() {
+  const old=progress.filter(r=>r.xp===undefined);
+  if(damagedHistory!==null || !old.length || old.length>=LEGACY_MAX_LEVEL ||
+     !old.every(r=>typeof r.century==='string' && typeof r.slice==='string' &&
+       typeof r.topic==='string' && !('epoch' in r || 'review' in r || 'dailyQuestions' in r)))return null;
+  let left=LEGACY_MAX_LEVEL;
+  const restored=progress.map(r=>{
+    if(r.xp!==undefined)return r;
+    const levels=Math.min(left,1+r.score);
+    left-=levels;
+    return {...r,xp:levels*XP_PER_LEVEL};
+  });
+  return totalXP(restored)>totalXP(progress)?restored:null;
+}
 function showProgress() {
+  const restored=earlyLevelRecovery();
   const stats = streak(progress);
   const best = Math.max(0,...progress.map(r=>r.score));
   const average = progress.length ? (progress.reduce((sum,r)=>sum+r.score,0)/progress.length)
@@ -2049,6 +2066,12 @@ function showProgress() {
     <button type="button" class="secondary" data-import>Загрузить из файла</button></div>
     <input type="file" accept=".json,application/json" hidden>
     <p class="meta" role="status" id="transfer-status"></p>
+    ${restored?`<details><summary>Восстановить уровень из 1.2.1–1.2.3</summary>
+      <p>Только для прямого перехода с первых трёх версий. В них каждый верный ответ давал целый уровень. После пересчёта у вас будет уровень ${playerLevel(restored)}. Сначала сохраните копию профиля.</p>
+      <label><input type="checkbox" data-early-confirm> До обновления у меня была версия 1.2.1, 1.2.2 или 1.2.3</label>
+      <button type="button" class="secondary" data-early-restore>Восстановить уровень</button>
+      <p role="status" data-early-status></p>
+    </details>`:''}
   </details>
   <section class="panel" id="profile-awards"><h2 tabindex="-1">Достижения</h2><p class="meta">Получено ${awardCount} из ${badges.length}</p>
   ${badgeGroups.map(([group,items])=>`<details class="award-group">
@@ -2307,6 +2330,28 @@ function toggleTopic(key) {
 app.addEventListener('click', async event => {
   const button = event.target.closest('button');
   if (!button) return;
+  if(button.hasAttribute('data-early-restore')){
+    const status=app.querySelector('[data-early-status]');
+    if(!app.querySelector('[data-early-confirm]').checked){
+      status.textContent='Подтвердите прежнюю версию приложения.';
+      return;
+    }
+    const restored=earlyLevelRecovery();
+    if(!restored)return;
+    const previous=progress;
+    try{
+      progress=restored;
+      saveRounds();
+    }catch{
+      progress=previous;
+      status.textContent='Не удалось сохранить уровень. Попробуйте ещё раз.';
+      return;
+    }
+    showProgress();
+    app.querySelector('#profile-transfer').open=true;
+    app.querySelector('#transfer-status').textContent='Уровень восстановлен · '+playerLevel(progress);
+    return;
+  }
   if (button.hasAttribute('data-profile-awards')) {revealProfileSection('awards');return;}
   if (button.hasAttribute('data-history-more')) {loadHistoryPage();return;}
   if (button.hasAttribute('data-history-toggle')) {
