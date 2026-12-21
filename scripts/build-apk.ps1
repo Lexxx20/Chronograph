@@ -48,7 +48,8 @@ function Invoke-BuildTool([string] $Program, [string[]] $ToolArgs) {
 if (!$UnsignedOnly -and !$SigningFile -and !$env:CHRONOGRAPH_SIGNING_P12_B64) {
     throw 'Отсутствует секрет CHRONOGRAPH_SIGNING_P12_B64.'
 }
-Copy-Item "$root/web/*" $assets.FullName -Force
+# Keep the original in source control. The WebView uses the compressed sheet.
+Copy-Item "$root/web/*" $assets.FullName -Force -Exclude 'epoch-art.png'
 node "$root/scripts/pack-calendar.cjs" $assets.FullName
 if ($LASTEXITCODE -ne 0) { throw 'Не удалось подготовить календарь.' }
 $js = (Get-Content -Raw "$assets/app.js").Replace('__RELEASE_REPOSITORY__',$Repository).Replace('__APP_VERSION__',$version)

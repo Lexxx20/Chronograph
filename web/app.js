@@ -853,6 +853,16 @@ function artAttributes(visual) {
   const data=window.quizArt.local(id);
   return data?'src="data:image/webp;base64,'+data+'"':'data-picture="'+id+'"';
 }
+// Extend the colours to the sides of narrower originals without cropping the artwork.
+app.addEventListener('load',event=>{
+  const img=event.target;
+  if(!img.matches('.museum-cover > img:first-child') || img.nextElementSibling)return;
+  const background=new Image();
+  background.alt='';
+  background.className='cover-backdrop';
+  background.src=img.src;
+  img.after(background);
+},true);
 function fillPictures() {
   for(const img of app.querySelectorAll('img[data-picture]:not([data-loading])')){
     img.dataset.loading='1';
@@ -977,6 +987,73 @@ const holidayCovers = new Map([
   ['rus-victories','victories.svg'],
   ['day-2027-11-04','unity.svg']
 ]);
+// Stable issue IDs survive calendar moves. Never derive file paths from feed text.
+const panoramaIds = new Map([
+  ['harbour', ['rome-carthage', 'phoenician-sea', 'summer-rome-harbor']],
+  ['pompeii', ['pompeii-city']],
+  ['byzantium', ['byzantium-emperors', 'byzantine-neighbours']],
+  ['crusades', ['jerusalem-crusades']],
+  ['persia', ['sasanian-court', 'achaemenid-court', 'summer-persia-silver', 'day-2027-07-23', 'day-2027-08-12', 'day-2027-10-11', 'day-2027-12-10', 'day-2027-09-21']],
+  ['legion', ['britain-rome', 'holiday-08-22']],
+  ['aztec', ['tenochtitlan', 'aztec-neighbours', 'day-2027-10-18']],
+  ['oaxaca', ['zapotec-monte-alban', 'oaxaca-war', 'day-2027-08-29']],
+  ['indus', ['indus-cities']],
+  ['angkor', ['angkor-khmer', 'day-2027-08-10']],
+  ['korea', ['korea-dynasties', 'day-2027-11-28']],
+  ['pueblo', ['pueblo-homes']],
+  ['nubia', ['nubian-kingdoms']],
+  ['zimbabwe', ['great-zimbabwe-trade', 'day-2027-08-06']],
+  ['benin', ['medieval-0519', 'day-2027-08-16', 'day-2027-10-15']],
+  ['nordic', ['old-prussians', 'medieval-0603']],
+  ['highlands', ['patrick-ireland', 'holiday-11-12']],
+  ['kremlin', ['russia-time-troubles', 'day-2027-07-17', 'day-2027-08-26', 'day-2027-09-15', 'day-2027-10-25', 'day-2027-11-14', 'day-2027-12-04', 'day-2027-10-05', 'day-2027-12-24']],
+  ['cannons', ['pugachev-uprising', 'holiday-07-10', 'holiday-12-24', 'summer-route-38']],
+  ['manuscript', ['ethiopian-churches', 'holiday-05-02']],
+  ['boulevard', ['unifying-italy', 'holiday-07-14', 'day-2027-08-28', 'day-2027-10-07', 'day-2027-10-27', 'day-2027-11-16', 'day-2027-12-06', 'day-2027-12-26']],
+  ['balloon', ['early-flight', 'summer-route-14', 'day-2027-08-17']],
+  ['printing', ['reformation-europe', 'early-printing', 'holiday-04-23', 'day-2027-09-01', 'holiday-10-05']],
+  ['stage', ['holiday-03-26', 'april-jokes']],
+  ['telescope', ['early-modern-astronomy', 'science-societies', 'day-2027-09-26', 'day-2027-10-16', 'day-2027-12-18']],
+  ['crafts', ['summer-route-20', 'summer-route-56', 'summer-india-craft', 'day-2027-07-31', 'day-2027-08-07', 'day-2027-08-27', 'day-2027-09-16', 'day-2027-11-18']],
+  ['letters', ['holiday-07-20', 'holiday-12-12', 'holiday-2028-02-14']],
+  ['papyrus', ['holiday-02-21', 'summer-scrolls', 'day-2027-10-31']],
+  ['naturalist', ['holiday-10-04', 'earth-life-science']],
+  ['square', ['spain-golden-age', 'day-2027-09-20', 'holiday-10-01']],
+  ['crown', ['parliament-against-charles', 'medici-paris', 'culloden', 'tudor-court', 'charlemagne', 'french-revolution', 'britain-stuart', 'lublin-union', 'summer-route-26', 'holiday-06-17', 'day-2027-07-22', 'holiday-08-30', 'day-2027-09-06', 'day-2027-09-17', 'holiday-11-05', 'day-2027-12-15', 'day-2027-07-28', 'day-2027-11-05', 'day-2027-11-25', 'day-2027-07-08']],
+  ['compass', ['viking-world', 'siberia', 'hansa', 'polynesia', 'napoleonic-europe', 'swahili-ports', 'germany-unification', 'us-civil-war', 'crimean-war', 'viking-north-atlantic', 'defenders', 'holiday-02-26', 'russian-explorers', 'habsburg-ottoman', 'balkan-states', 'mexico-republic', 'indian-rebellion', 'russia-caucasus', 'crimean-shores', 'holiday-05-11', 'medieval-0609', 'summer-route-47', 'southeast-ports', 'day-2027-07-11', 'holiday-07-24', 'day-2027-08-03', 'day-2027-08-23', 'day-2027-09-02', 'holiday-09-27', 'day-2027-09-29', 'day-2027-10-22', 'day-2027-12-11', 'russia-frontiers', 'holiday-2028-02-23']],
+  ['studio', ['bosch', 'impressionist-art', 'bruegel', 'medieval-0531', 'durer']],
+  ['court', ['abbasid-baghdad', 'ottoman-rise', 'geniza-merchants', 'mamluk-sultans', 'medieval-0606', 'medieval-0624', 'medieval-0630', 'day-2027-07-15', 'day-2027-08-04', 'day-2027-08-24', 'day-2027-09-13', 'day-2027-10-03', 'day-2027-10-23', 'day-2027-12-02', 'day-2027-12-22', 'mamluk-cairo', 'mogul-rulers', 'day-2027-11-12']],
+  ['bronze', ['qin-empire', 'han-confucian', 'han-tombs', 'bronze-age-china', 'summer-han-craft', 'summer-china-throne', 'day-2027-07-05', 'day-2027-07-25', 'day-2027-08-14', 'day-2027-09-03', 'day-2027-09-23', 'day-2027-10-13', 'day-2027-11-22', 'day-2027-12-12', 'day-2027-11-02', 'han-inventions']],
+  ['clay', ['assyrian-palaces', 'bronze-east', 'day-2027-11-20']],
+  ['andes', ['inca-empire', 'spanish-american-independence', 'andin-coasts', 'spanish-conquest', 'day-2027-09-28', 'day-2027-11-01', 'day-2027-12-17', 'spain-america']],
+  ['maya', ['maya-tikal', 'maya-copan', 'summer-maya-food', 'medieval-0525', 'summer-maya-sign', 'day-2027-07-30', 'day-2027-09-18', 'day-2027-10-08', 'day-2027-11-07', 'day-2027-11-17', 'day-2027-11-27', 'day-2027-12-27', 'day-2027-07-20', 'day-2027-08-09', 'day-2027-09-08']],
+  ['mexico', ['teotihuacan-city', 'teotihuacan-contact', 'day-2027-08-19', 'day-2027-10-28', 'day-2027-12-07']],
+  ['rio', ['brazil-empire', 'summer-route-53']],
+  ['maize', ['new-world-table', 'medieval-0618', 'holiday-11-25', 'day-2027-07-10']],
+  ['river', ['mississippian-mounds', 'new-france', 'holiday-10-06', 'holiday-12-19']],
+  ['china', ['song-city-life', 'medieval-0615', 'tang-world', 'day-2027-09-19', 'day-2027-10-06']],
+  ['japan', ['meiji-transformation', 'tokugawa-edo', 'samurai-shoguns', 'meiji-life', 'medieval-0528', 'summer-route-50', 'day-2027-09-09', 'day-2027-10-09', 'day-2027-12-05', 'day-2027-12-08', 'day-2027-12-28', 'day-2027-08-30']],
+  ['india', ['gupta-india', 'early-buddhist-art', 'india-maurya', 'india-west', 'india-learning', 'ashoka-edicts', 'summer-route-35', 'day-2027-07-13', 'day-2027-08-02', 'day-2027-10-21', 'day-2027-11-10', 'day-2027-11-15', 'day-2027-11-30', 'day-2027-12-20', 'day-2027-08-22', 'summer-india-stone', 'day-2027-09-11', 'day-2027-10-01']],
+  ['caravan', ['silk-road-caravans', 'iran-caravan-cities', 'roman-arabia', 'summer-caravan', 'summer-silk', 'day-2027-07-18', 'day-2027-07-21', 'day-2027-08-15', 'day-2027-10-26', 'day-2027-10-29']],
+  ['ur', ['mesopotamia-cuneiform', 'babylon-sumer', 'summer-water', 'day-2027-12-30']],
+  ['sahel', ['sahel-empires', 'day-2027-07-27', 'day-2027-09-05', 'day-2027-09-25', 'day-2027-11-24', 'empire-of-mali', 'day-2027-07-07', 'day-2027-12-14']],
+  ['hellas', ['spartan-life', 'alexander-campaign', 'hellenistic-heirs', 'delphi-olympia', 'holiday-03-27', 'athenian-democracy', 'greco-persian-wars', 'summer-olympus', 'day-2027-07-16', 'day-2027-08-25', 'day-2027-09-14', 'day-2027-10-24', 'day-2027-12-03', 'day-2027-10-04']],
+  ['rome', ['republic-power', 'rome-frontier', 'rome-augustus', 'summer-roman-home', 'summer-papyri', 'summer-roman-last', 'day-2027-08-05', 'day-2027-11-13', 'day-2027-12-23']],
+  ['rus', ['rus-start', 'holiday-04-18', 'holiday-05-24', 'day-2027-07-12', 'holiday-07-28', 'day-2027-08-01', 'holiday-09-21', 'day-2027-09-30', 'day-2027-10-20', 'day-2027-11-29', 'day-2027-12-19', 'medieval-novgorod']],
+  ['neva', ['decembrists', 'alexander-reforms', 'russian-art', 'catherine-court', 'catherine-diplomacy', 'summer-route-23', 'day-2027-07-06', 'day-2027-07-26', 'day-2027-09-04', 'day-2027-09-24', 'day-2027-10-14', 'day-2027-11-03', 'day-2027-11-23', 'holiday-12-14']],
+  ['colonies', ['franklin-workshop', 'american-revolution', 'summer-route-41', 'holiday-06-14', 'holiday-07-04', 'day-2027-09-12', 'day-2027-07-14']],
+  ['industry', ['industry-world-fairs', 'photography-cinema', 'electric-city', 'may-day', 'summer-route-29', 'summer-route-44', 'day-2027-07-19', 'day-2027-08-08', 'day-2027-08-13', 'day-2027-08-20', 'day-2027-09-22', 'day-2027-11-21', 'holiday-12-07', 'day-2027-12-13', 'communications-century', 'summer-route-59', 'day-2027-10-12', 'day-2027-07-24']],
+  ['nile', ['egypt-ptolemies', 'egyptian-pyramids', 'egyptian-afterlife', 'egypt-pharaohs', 'alexandrian-science', 'egypt-building', 'summer-egypt-museum', 'day-2027-07-09', 'day-2027-07-29', 'day-2027-08-18', 'day-2027-09-07', 'day-2027-10-17', 'day-2027-11-06', 'day-2027-11-26', 'day-2027-12-16', 'day-2027-09-27']],
+  ['town', ['hastings', 'holiday-01-18', 'holiday-01-25', 'medieval-towns', 'iberian-kingdoms', 'holiday-04-04', 'hundred-years-war', 'medieval-0513', 'medieval-0516', 'medieval-0621', 'day-2027-08-11', 'day-2027-08-21', 'day-2027-08-31', 'day-2027-09-10', 'day-2027-10-10', 'day-2027-10-30', 'day-2027-11-09', 'day-2027-11-19', 'day-2027-12-09', 'day-2027-12-29', 'holiday-2028-01-25', 'medieval-0627']],
+  ['sail', ['peter-reforms', 'taino-caribbean', 'medieval-0522', 'holiday-06-08', 'summer-route-32', 'holiday-07-07', 'holiday-08-09', 'holiday-09-19', 'day-2027-10-02', 'holiday-10-12', 'day-2027-10-19', 'day-2027-11-08', 'day-2027-11-11', 'day-2027-12-01', 'day-2027-12-21']],
+  ['rail', ['railways-century']],
+  ['steppe', ['mongol-khans', 'attila-huns', 'huns-steppe']]
+].flatMap(([name,ids])=>ids.map(id=>[id,name])));
+function panorama(daily){
+  const name=panoramaIds.get(daily.id) || 'library';
+  return `<span aria-hidden="true" class="issue-illustration panorama"><img alt="" src="cover-${name}.jpg"></span>`;
+}
+
 function dailyCover(daily) {
   if (newYearIssues.has(daily.id)) return newYearCover();
   const holiday=holidayCovers.get(daily.id);
@@ -985,7 +1062,7 @@ function dailyCover(daily) {
   if (!object || visual?.question !== null || visual.rights !== 'CC0' ||
       visual.source !== 'https://www.metmuseum.org/art/collection/search/'+object ||
       !visual.data || !/^[A-Za-z0-9+/]+=*$/.test(visual.data))
-    return epochArt(daily.epoch,' issue-illustration');
+    return panorama(daily);
   return `<span aria-hidden="true" class="issue-illustration museum-cover"><img alt="" ${artAttributes(visual)}></span>`;
 }
 
