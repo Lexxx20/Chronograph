@@ -1,15 +1,32 @@
 name: Закрытая сборка для владельца
 on:
-  push:
-    branches: ['security/android-review-63']
-permissions:
-  contents: read
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Версия vX.Y.Z
+        type: string
+        required: true
+      delivery_cert:
+        description: Публичный RSA-сертификат получателя в формате PEM, закодированный в base64 без переносов
+        type: string
+        required: true
+
+permissions: {}
+env:
+  TAG: ${{ inputs.tag }}
+
 jobs:
-  verify:
-    if: github.repository == 'Lexxx20/Chronograph' && contains(github.event.head_commit.message, '[private-apk]')
-    timeout-minutes: 20
+  build:
+    if: github.repository == 'Lexxx20/Chronograph' && github.actor == 'Lexxx20' && github.triggering_actor == 'Lexxx20' && github.ref == 'refs/heads/main' && github.run_attempt == '1'
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
     steps:
+      - name: Проверить версию
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})$ ]]
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
@@ -43,8 +60,101 @@ jobs:
       - name: Собрать и проверить без доступа к ключу подписи
         shell: pwsh
         run: |
-          ./scripts/build-apk.ps1 -UnsignedOnly -VersionTag 'v1.2.79' -Repository $env:GITHUB_REPOSITORY -BuildTools $env:CHRONOGRAPH_BUILD_TOOLS -PlatformJar $env:CHRONOGRAPH_PLATFORM_JAR
+          ./scripts/build-apk.ps1 -UnsignedOnly -VersionTag $env:TAG -Repository $env:GITHUB_REPOSITORY -BuildTools $env:CHRONOGRAPH_BUILD_TOOLS -PlatformJar $env:CHRONOGRAPH_PLATFORM_JAR
+      - name: Зашифровать промежуточный файл для отдельного задания подписи
+        env:
+          TRANSFER_KEY: ${{ secrets.CHRONOGRAPH_TRANSFER_KEY }}
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 - <<'PY'
+          import os, pathlib, secrets
+          from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+          key = bytes.fromhex(os.environ['TRANSFER_KEY'])
+          if len(key) != 32:
+              raise SystemExit('Ожидался ключ передачи длиной 32 байта')
+          context = '|'.join(os.environ[k] for k in ('GITHUB_REPOSITORY', 'GITHUB_SHA', 'GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT', 'TAG')).encode()
+          nonce = secrets.token_bytes(12)
+          data = pathlib.Path('build/aligned.apk').read_bytes()
+          pathlib.Path('unsigned.enc').write_bytes(nonce + AESGCM(key).encrypt(nonce, data, context))
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: unsigned-encrypted
+          path: unsigned.enc
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+
+  sign:
+    needs: build
+    if: github.repository == 'Lexxx20/Chronograph' && github.actor == 'Lexxx20' && github.triggering_actor == 'Lexxx20' && github.ref == 'refs/heads/main' && github.run_attempt == '1'
+    environment: android-signing
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions: {}
+    steps:
+      - name: Проверить сертификат получателя и версию
+        env:
+          DELIVERY_CERT: ${{ inputs.delivery_cert }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})$ ]]
+          /usr/bin/python3 - <<'PY'
+          import base64, os, pathlib
+          from cryptography import x509
+          from cryptography.hazmat.primitives import serialization
+          from cryptography.hazmat.primitives.asymmetric import rsa
+          pem = base64.b64decode(os.environ['DELIVERY_CERT'], validate=True)
+          cert = x509.load_pem_x509_certificate(pem)
+          public = cert.public_key()
+          clean = cert.public_bytes(serialization.Encoding.PEM)
+          if clean.strip() != pem.replace(b'\r\n', b'\n').strip() or not isinstance(public, rsa.RSAPublicKey) or public.key_size < 2048:
+              raise SystemExit('Требуется один открытый RSA-сертификат от 2048 бит')
+          pathlib.Path(os.environ['RUNNER_TEMP'], 'delivery.crt').write_bytes(clean)
+          PY
+          openssl x509 -in "$RUNNER_TEMP/delivery.crt" -checkend 0 -noout -fingerprint -sha256
+          openssl verify -partial_chain -trusted "$RUNNER_TEMP/delivery.crt" "$RUNNER_TEMP/delivery.crt"
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Установить компоненты Android SDK
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --proto =https --proto-redir =https --retry 3 -fsSLO https://dl.google.com/android/repository/platform-35_r02.zip
+          curl --proto =https --proto-redir =https --retry 3 -fsSLO https://dl.google.com/android/repository/build-tools_r35_linux.zip
+          printf '%s\n' \
+            '0988cacad01b38a18a47bac14a0695f246bc76c1b06c0eeb8eb0dc825ab0c8e0  platform-35_r02.zip' \
+            'bd3a4966912eb8b30ed0d00b0cda6b6543b949d5ffe00bea54c04c81e1561d88  build-tools_r35_linux.zip' | sha256sum -c
+          unzip -q platform-35_r02.zip -d chronograph-platform
+          unzip -q build-tools_r35_linux.zip -d chronograph-build-tools
+          platform=$(find "$RUNNER_TEMP/chronograph-platform" -type f -name android.jar -print -quit)
+          aapt2=$(find "$RUNNER_TEMP/chronograph-build-tools" -type f -name aapt2 -print -quit)
+          test -n "$platform" && test -n "$aapt2"
+          printf 'CHRONOGRAPH_PLATFORM_JAR=%s\nCHRONOGRAPH_BUILD_TOOLS=%s\n' "$platform" "$(dirname "$aapt2")" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: unsigned-encrypted
+          path: ${{ runner.temp }}/incoming
+      - name: Проверить целостность пакета и привязку к запуску
+        env:
+          TRANSFER_KEY: ${{ secrets.CHRONOGRAPH_TRANSFER_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir build dist
+          /usr/bin/python3 -I - <<'PY'
+          import os, pathlib
+          from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+          key = bytes.fromhex(os.environ['TRANSFER_KEY'])
+          if len(key) != 32:
+              raise SystemExit('Ожидался ключ передачи длиной 32 байта')
+          context = '|'.join(os.environ[k] for k in ('GITHUB_REPOSITORY', 'GITHUB_SHA', 'GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT', 'TAG')).encode()
+          data = pathlib.Path(os.environ['RUNNER_TEMP'], 'incoming', 'unsigned.enc').read_bytes()
+          pathlib.Path('build/aligned.apk').write_bytes(AESGCM(key).decrypt(data[:12], data[12:], context))
+          PY
       - name: Подписать штатным ключом и сверить сертификат
+        id: signed
         env:
           CHRONOGRAPH_SIGNING_P12_B64: ${{ secrets.CHRONOGRAPH_SIGNING_P12_B64 }}
           CHRONOGRAPH_APK_SIGNING: ${{ secrets.CHRONOGRAPH_APK_SIGNING }}
@@ -62,7 +172,8 @@ jobs:
           java -jar "$signer" verify --print-certs "$apk" | grep -Fx 'Signer #1 certificate SHA-256 digest: 9cde4f68e3bd3e14a17fbbeb0aabd5671099f9d25cda392049f8450006b26d84'
           "$CHRONOGRAPH_BUILD_TOOLS/zipalign" -c -P 16 4 "$apk"
           stat -c "APK %s bytes" "$apk"
-          version=1.2.79
+          test -s "$apk"
+          version=${TAG#v}
           IFS=. read -r major minor patch <<< "$version"
           code=$((major*1000000+minor*1000+patch))
           "$CHRONOGRAPH_BUILD_TOOLS/aapt2" dump badging "$apk" > "$RUNNER_TEMP/badging"
@@ -70,38 +181,13 @@ jobs:
           test "$(grep -c '^uses-permission:' "$RUNNER_TEMP/badging")" = 2
           grep -Fx "uses-permission: name='android.permission.INTERNET'" "$RUNNER_TEMP/badging"
           grep -Fx "uses-permission: name='android.permission.REQUEST_INSTALL_PACKAGES'" "$RUNNER_TEMP/badging"
-          sha256sum "$apk"
-      - name: Зашифровать единственную передаваемую копию
+          (cd dist && sha256sum chronograph.apk) > receipt.txt
+          cat receipt.txt
+          echo "digest=$(cut -d' ' -f1 receipt.txt)" >> "$GITHUB_OUTPUT"
+      - name: Зашифровать подписанный файл для владельца
         run: |
           set -euo pipefail
           umask 077
-          cat > "$RUNNER_TEMP/delivery.crt" <<'CERT'
-          -----BEGIN CERTIFICATE-----
-          MIIENTCCAp2gAwIBAgIUZK9ysI0rVhFT4PaCyd6ZD7e3FxswDQYJKoZIhvcNAQEL
-          BQAwKjEoMCYGA1UEAwwfQ2hyb25vZ3JhcGggcHJpdmF0ZSBkZWxpdmVyeSA3OTAe
-          Fw0yNjEyMTgxNTA3MzVaFw0yNjEyMjUxNTA3MzVaMCoxKDAmBgNVBAMMH0Nocm9u
-          b2dyYXBoIHByaXZhdGUgZGVsaXZlcnkgNzkwggGiMA0GCSqGSIb3DQEBAQUAA4IB
-          jwAwggGKAoIBgQDAzjV8qVR9ca5L/4oGeedPv905RRkpbAFyxvzbOYzg0N9u8GJY
-          AKXWD9x/YKZKDhFFziezIAkQ3ir4codpyuWuKGYAsVOiOv2h7CSxDIvo0r56uA9E
-          dnQXc0p8g+cvuDW9vIrO/tl5NW5g5v2D+mbzUC7DwCuciOql0PDixn2k4EWy1z31
-          026XbvRj0vvz+IseptIE2U5dVHeJ2105aQEu5SoccVKJ9FVDXKYl83E5PyFfcU1l
-          AqbFtEzcdoHHNjAHkGHZzdn1BIKguXmQwbMDTOr7bOOyJXb7GVH+4540QumoemJj
-          k3hcgjbxqtXEPSXMFUrooaJevPAnRnHrvrlHt2wAqdjOOS4muMFWVJlX2sWsfV2K
-          jjyj85wTU1yzAnIsPmw7pAkMYQF6EDYTfHofEGvE+uDuEFUbKfT5+5uZp+SYUqsv
-          F31kG6PocswDLlbOglqPyCbUwmn7/LlQQyKBsgZGXdme11m0mbhFqC/+pBNpsWTt
-          MSUoxOrfSrKzg7sCAwEAAaNTMFEwHQYDVR0OBBYEFNQt/nCU2sXNhL8Jy6jgpZ+h
-          EYPTMB8GA1UdIwQYMBaAFNQt/nCU2sXNhL8Jy6jgpZ+hEYPTMA8GA1UdEwEB/wQF
-          MAMBAf8wDQYJKoZIhvcNAQELBQADggGBAGnY9kNGUJUN1UIbs0AF25CC+G/Vl1zP
-          z8v4q+X/LRwLqbYrwxL8sHJ9L7FjkCfoAo2eCxrG4onsuUV+Du0sap5KygJf53Mm
-          iLzUr/4EmipFXRSdb83AOeA+8MSoLBAwdgBjqvuXbkdcZYmDAZ/8tzWf9ExrINPZ
-          3cTKyq0nyZBQBweMup5o6QsTC8o8+EskGWhn5oo9W5Kf1X7inmdVMnDy5BmP7+Rd
-          2TAFbTw9ROW4hNxKV/iPg1cdVeFNNFpndgZH4RDapW3qE0NhsSkADiBphrQ1C+7+
-          F6Hgz2HVmZ3boMLU8neWBW7AW/szhgPje1ojcGFIGGXzJ2lBJcRX3D2BLqiVWEa1
-          1H2V4qrcZxHB6BAyRj/GDBmzqhpWo8q0kfdSyde57BgAe0bD6pfdNfCCSCQgFjUg
-          VKkOjAcxkLHxX91skZlT3vBbzJhjnTuVWw1zw4KNllrr6DDrsIUzE113uhfl7dQv
-          phM2CM6ZRgtYNjcR3gnBcOF7b61h6sOojQ==
-          -----END CERTIFICATE-----
-          CERT
           openssl cms -encrypt -binary -aes-256-gcm -in dist/chronograph.apk -out "$RUNNER_TEMP/chronograph.cms" -outform DER "$RUNNER_TEMP/delivery.crt"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
@@ -109,4 +195,10 @@ jobs:
           path: ${{ runner.temp }}/chronograph.cms
           if-no-files-found: error
           compression-level: 0
-          retention-days: 1
+          retention-days: 14
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: approved-${{ inputs.tag }}-${{ steps.signed.outputs.digest }}
+          path: receipt.txt
+          if-no-files-found: error
+          retention-days: 14

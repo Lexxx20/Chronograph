@@ -1,0 +1,62 @@
+name: Проверка изоляции ключа Android
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  scope:
+    if: github.repository == 'Lexxx20/Chronograph' && github.ref == 'refs/heads/main' && github.actor == 'Lexxx20' && github.triggering_actor == 'Lexxx20'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Проверить видимость без среды
+        env:
+          HAS_KEY: ${{ secrets.CHRONOGRAPH_SIGNING_P12_B64 != '' }}
+          HAS_PASSWORD: ${{ secrets.CHRONOGRAPH_APK_SIGNING != '' }}
+        run: |
+          if [[ "$HAS_KEY" == false && "$HAS_PASSWORD" == false ]]; then
+            echo "REPOSITORY COPIES ABSENT"
+          else
+            echo "::warning::REPOSITORY COPIES PRESENT"
+          fi
+  verify:
+    needs: scope
+    environment: android-signing
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Проверить сертификат и подпись случайной строки
+        env:
+          P12: ${{ secrets.CHRONOGRAPH_SIGNING_P12_B64 }}
+          PASS: ${{ secrets.CHRONOGRAPH_APK_SIGNING }}
+        run: |
+          set -eu
+          umask 077
+          cd "$RUNNER_TEMP"
+          cat > Check.java <<'JAVA'
+          import java.io.*;
+          import java.security.*;
+          import java.util.*;
+          class Check {
+            public static void main(String[] args) throws Exception {
+              var ks = KeyStore.getInstance("PKCS12");
+              var pw = System.getenv("PASS").toCharArray();
+              if (pw.length == 0) throw new Exception("Missing password");
+              ks.load(new ByteArrayInputStream(Base64.getDecoder().decode(System.getenv("P12"))), pw);
+              var cert = ks.getCertificate("chronograph");
+              var hash = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(cert.getEncoded()));
+              if (!hash.equals("9cde4f68e3bd3e14a17fbbeb0aabd5671099f9d25cda392049f8450006b26d84"))
+                throw new Exception("Unexpected certificate");
+              var challenge = new SecureRandom().generateSeed(64);
+              var key = (PrivateKey)ks.getKey("chronograph",pw);
+              var s = Signature.getInstance("SHA256withRSA");
+              s.initSign(key);
+              s.update(challenge);
+              var proof = s.sign();
+              s.initVerify(cert);
+              s.update(challenge);
+              if (!s.verify(proof)) throw new Exception("Verification failed");
+              System.out.println("SIGNING CHECK OK");
+            }
+          }
+          JAVA
+          "$JAVA_HOME_17_X64/bin/java" Check.java

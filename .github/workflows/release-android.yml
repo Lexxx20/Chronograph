@@ -1,92 +1,93 @@
-name: Выпуск APK
-
+name: Публикация проверенного APK
 on:
-  push:
-    tags: ['v*.*.*']
-
-permissions:
-  contents: read
-
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Тег проверенного выпуска (vX.Y.Z)
+        required: true
+      run:
+        description: Номер запуска закрытой сборки (run ID)
+        required: true
+      draft:
+        description: ID черновика выпуска
+        required: true
+      sha256:
+        description: SHA-256 подписанного APK с телефона
+        required: true
+permissions: {}
 concurrency:
-  group: apk-${{ github.ref }}
+  group: android-release
   cancel-in-progress: false
 
 jobs:
-  release:
-    timeout-minutes: 20
+  publish:
+    if: github.repository == 'Lexxx20/Chronograph' && github.ref == 'refs/heads/main' && github.actor == 'Lexxx20' && github.triggering_actor == 'Lexxx20' && github.run_attempt == '1'
+    environment: android-release
     runs-on: ubuntu-24.04
+    timeout-minutes: 8
     permissions:
       contents: write
+      actions: read
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - name: Проверить выпуски квиза дня и запасные вопросы
-        run: |
-          python3 scripts/check-android.py --manifest-only
-          node content/build-weekly.cjs
-          node content/build-thematic-editions.cjs
-          node content/check-h2-draft.cjs
-          git diff --exit-code -- web/weekly-data.js
-          git diff --exit-code -- web/thematic-editions.js
-          node content/check-classic-play.cjs --daily
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
-        with:
-          distribution: temurin
-          java-version: '17'
-      - name: Установить компоненты Android SDK
-        run: |
-          cd "$RUNNER_TEMP"
-          curl --proto =https --proto-redir =https --retry 3 -fsSLO https://dl.google.com/android/repository/platform-35_r02.zip
-          curl --proto =https --proto-redir =https --retry 3 -fsSLO https://dl.google.com/android/repository/build-tools_r35_linux.zip
-          printf '%s\n' \
-            '0988cacad01b38a18a47bac14a0695f246bc76c1b06c0eeb8eb0dc825ab0c8e0  platform-35_r02.zip' \
-            'bd3a4966912eb8b30ed0d00b0cda6b6543b949d5ffe00bea54c04c81e1561d88  build-tools_r35_linux.zip' | sha256sum -c
-          unzip -q platform-35_r02.zip -d chronograph-platform
-          unzip -q build-tools_r35_linux.zip -d chronograph-build-tools
-          platform=$(find "$RUNNER_TEMP/chronograph-platform" -type f -name android.jar -print -quit)
-          aapt2=$(find "$RUNNER_TEMP/chronograph-build-tools" -type f -name aapt2 -print -quit)
-          test -n "$platform" && test -n "$aapt2"
-          printf 'CHRONOGRAPH_PLATFORM_JAR=%s\nCHRONOGRAPH_BUILD_TOOLS=%s\n' "$platform" "$(dirname "$aapt2")" >> "$GITHUB_ENV"
-      - name: Собрать и проверить без доступа к ключу подписи
-        shell: pwsh
-        run: |
-          ./scripts/build-apk.ps1 -UnsignedOnly -VersionTag $env:GITHUB_REF_NAME -Repository $env:GITHUB_REPOSITORY -BuildTools $env:CHRONOGRAPH_BUILD_TOOLS -PlatformJar $env:CHRONOGRAPH_PLATFORM_JAR
-      - name: Подписать штатным ключом и сверить сертификат
-        env:
-          CHRONOGRAPH_SIGNING_P12_B64: ${{ secrets.CHRONOGRAPH_SIGNING_P12_B64 }}
-          CHRONOGRAPH_APK_SIGNING: ${{ secrets.CHRONOGRAPH_APK_SIGNING }}
-        run: |
-          set -euo pipefail
-          umask 077
-          key=$(mktemp "$RUNNER_TEMP/chronograph-XXXXXX.p12")
-          trap 'rm -f -- "$key"' EXIT
-          printf '%s' "$CHRONOGRAPH_SIGNING_P12_B64" | base64 --decode > "$key"
-          unset CHRONOGRAPH_SIGNING_P12_B64
-          apk=dist/chronograph.apk
-          signer="$CHRONOGRAPH_BUILD_TOOLS/lib/apksigner.jar"
-          java -jar "$signer" sign --ks "$key" --ks-key-alias chronograph --ks-pass env:CHRONOGRAPH_APK_SIGNING --v4-signing-enabled false --out "$apk" build/aligned.apk
-          unset CHRONOGRAPH_APK_SIGNING
-          java -jar "$signer" verify --print-certs "$apk" | grep -Fx 'Signer #1 certificate SHA-256 digest: 9cde4f68e3bd3e14a17fbbeb0aabd5671099f9d25cda392049f8450006b26d84'
-          "$CHRONOGRAPH_BUILD_TOOLS/zipalign" -c -P 16 4 "$apk"
-          stat -c "APK %s bytes" "$apk"
-          version=${GITHUB_REF_NAME#v}
-          IFS=. read -r major minor patch <<< "$version"
-          code=$((major*1000000+minor*1000+patch))
-          "$CHRONOGRAPH_BUILD_TOOLS/aapt2" dump badging "$apk" > "$RUNNER_TEMP/badging"
-          grep -F "package: name='ru.chronograph.quiz' versionCode='$code' versionName='$version'" "$RUNNER_TEMP/badging"
-          test "$(grep -c '^uses-permission:' "$RUNNER_TEMP/badging")" = 2
-          grep -Fx "uses-permission: name='android.permission.INTERNET'" "$RUNNER_TEMP/badging"
-          grep -Fx "uses-permission: name='android.permission.REQUEST_INSTALL_PACKAGES'" "$RUNNER_TEMP/badging"
-          sha256sum "$apk"
-      - name: Опубликовать GitHub Release
+      # No checkout, compilation, signing secrets or asset uploads in this job.
+      - name: Сверить проверенный файл, тег и черновик перед публикацией
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          RUN_ID: ${{ inputs.run }}
+          DRAFT_ID: ${{ inputs.draft }}
+          EXPECTED: ${{ inputs.sha256 }}
+        shell: python
         run: |
-          notes="release-notes/$GITHUB_REF_NAME.md"
-          if [[ -f "$notes" ]]; then
-            gh release create "$GITHUB_REF_NAME" dist/chronograph.apk --verify-tag --title "Хронограф ${GITHUB_REF_NAME#v}" --notes-file "$notes"
-          else
-            gh release create "$GITHUB_REF_NAME" dist/chronograph.apk --verify-tag --title "Хронограф ${GITHUB_REF_NAME#v}" --generate-notes
-          fi
+          import hashlib, json, os, re, subprocess
 
+          def check(condition, message):
+              if not condition:
+                  raise SystemExit(message)
+
+          def api(path, *args):
+              return subprocess.check_output(['gh', 'api', 'repos/Lexxx20/Chronograph/' + path, *args])
+
+          def get(path):
+              return json.loads(api(path))
+
+          tag, run, draft, digest, commit = (os.environ[k] for k in ('TAG','RUN_ID','DRAFT_ID','EXPECTED','GITHUB_SHA'))
+          check(re.fullmatch(r'v(0|[1-9][0-9]{0,2})(\.(0|[1-9][0-9]{0,2})){2}', tag), 'Invalid tag')
+          check(all(re.fullmatch('[1-9][0-9]{0,19}', x) for x in (run, draft)), 'Invalid ID')
+          check(re.fullmatch('[a-f0-9]{64}', digest), 'Invalid SHA-256')
+          check(get('branches/main')['protected'], 'Protect main first')
+          active = {(r['name'], r['target']) for r in get('rulesets?per_page=100') if r['enforcement'] == 'active'}
+          check({('Chronograph immutable release tags', 'tag'), ('Chronograph release tag creation', 'tag'),
+                 ('Chronograph protect main', 'branch')} <= active, 'Missing release protections')
+          ref = get('git/ref/tags/' + tag)['object']
+          check(ref['type'] == 'commit' and ref['sha'] == commit, 'Wrong tag target')
+          job = 'actions/runs/' + run
+          source = get(job)
+          check(source['path'] == '.github/workflows/private-check.yml' and source['head_branch'] == 'main'
+                and source['head_sha'] == commit and source['actor']['login'] == 'Lexxx20'
+                and source['triggering_actor']['login'] == 'Lexxx20' and source['event'] == 'workflow_dispatch' and source['run_attempt'] == 1
+                and source['conclusion'] == 'success', 'Invalid build provenance')
+          receipt = 'approved-' + tag + '-' + digest
+          artifacts = get(job + '/artifacts?per_page=100')['artifacts']
+          check(sum(a['name'] == receipt and not a['expired'] for a in artifacts) == 1, 'No matching receipt')
+          path = 'releases/' + draft
+          def verify(info):
+              check(info['draft'] and not info['prerelease'] and info['tag_name'] == tag
+                    and info['target_commitish'] == commit, 'Unexpected draft')
+              check(len(info['assets']) == 1, 'Unexpected attachments')
+              asset = info['assets'][0]
+              check(asset['name'] == 'chronograph.apk' and asset['state'] == 'uploaded'
+                    and asset['digest'] == 'sha256:' + digest and asset['size'] > 0, 'Wrong APK')
+              return asset['id'], asset['size']
+          asset_id, size = verify(get(path))
+          apk = api('releases/assets/' + str(asset_id), '-H', 'Accept: application/octet-stream')
+          check(len(apk) == size and hashlib.sha256(apk).hexdigest() == digest, 'Downloaded APK differs from approved APK')
+          check(get('git/ref/heads/main')['object']['sha'] == commit, 'Main moved')
+          check(get('git/ref/tags/' + tag)['object'] == ref, 'Tag changed')
+          check(verify(get(path)) == (asset_id, size), 'Draft changed')
+          result = json.loads(api(path, '-X', 'PATCH', '-F', 'draft=false', '-f', 'make_latest=true'))
+          check(not result['draft'] and result['tag_name'] == tag and len(result['assets']) == 1
+                and result['assets'][0]['size'] == size and result['assets'][0]['id'] == asset_id
+                and result['assets'][0]['digest'] == 'sha256:' + digest,
+                'Inspect published release immediately')
+          print(result['html_url'], digest)
