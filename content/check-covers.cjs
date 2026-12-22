@@ -63,7 +63,27 @@ const {chromium}=require('playwright');
         'day-2027-10-26':'steppe'})){
         if(panoramaIds.get(id)!==name)throw Error('Incorrect regional art for '+id);
       }
-      const individual={'swahili-ports': 'kilwa', 'medieval-0609': 'swahili', 'ethiopian-churches': 'lalibela', 'mogul-rulers': 'agra', 'holiday-02-26': 'goldrush', 'holiday-05-11': 'sheriff', 'holiday-07-24': 'plains', 'holiday-10-06': 'freedom', 'us-civil-war': 'union', 'crimean-war': 'hospital', 'indian-rebellion': 'sepoys', 'holiday-2028-02-23': 'sevastopol', 'republic-power': 'senate', 'rome-augustus': 'augustus', 'holiday-07-14': 'bastille', 'holiday-08-22': 'flags'};
+      const additions={
+        sejm: ['holiday-05-03', 'lublin-union'],
+        diplomacy: ['holiday-06-09', 'holiday-03-30'],
+        messolonghi: ['holiday-03-25'],
+        helsinki: ['holiday-12-06'],
+        lucerne: ['holiday-08-01'],
+        meiji: ['meiji-transformation', 'meiji-life'],
+        taino: ['taino-caribbean', 'holiday-10-12'],
+        cabildo: ['holiday-05-25'],
+        balkans: ['medieval-0516'],
+        prussia: ['germany-unification'],
+        cable: ['holiday-05-17'],
+        toledo: ['iberian-kingdoms'],
+        bastille: ['holiday-07-14', 'french-revolution'],
+        sepoys: ['indian-rebellion', 'holiday-08-15']
+      };
+      for(const [name,ids] of Object.entries(additions)){
+        if(ids.some(id=>panoramaIds.get(id)!==name) || [...panoramaIds.values()].filter(x=>x===name).length!==ids.length)
+          throw Error('Incorrect cover assignments for '+name);
+      }
+      const individual={'swahili-ports': 'kilwa', 'medieval-0609': 'swahili', 'ethiopian-churches': 'lalibela', 'mogul-rulers': 'agra', 'holiday-02-26': 'goldrush', 'holiday-05-11': 'sheriff', 'holiday-07-24': 'plains', 'holiday-10-06': 'freedom', 'us-civil-war': 'union', 'crimean-war': 'hospital', 'holiday-2028-02-23': 'sevastopol', 'republic-power': 'senate', 'rome-augustus': 'augustus', 'holiday-08-22': 'flags'};
       for(const [id,name] of Object.entries(individual)){
         if(panoramaIds.get(id)!==name || [...panoramaIds.values()].filter(x=>x===name).length!==1)
           throw Error('Expected exclusive cover for '+id);
