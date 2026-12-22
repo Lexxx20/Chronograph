@@ -55,7 +55,7 @@ const {chromium}=require('playwright');
         'summer-papyri':'papyrus',
         'day-2027-08-10':'japan',
         'summer-india-craft':'india',
-        'day-2027-10-15':'sahel',
+        'day-2027-10-15':'kongo',
         'hansa':'town',
         'day-2027-09-20':'town',
         'crimean-shores':'sail',
@@ -64,12 +64,25 @@ const {chromium}=require('playwright');
         if(panoramaIds.get(id)!==name)throw Error('Incorrect regional art for '+id);
       }
       const additions={
+        ireland: ['patrick-ireland'],
+        grunwald: ['holiday-07-15'],
+        palmares: ['holiday-11-20'],
+        aachen: ['charlemagne'],
+        orleans: ['hundred-years-war'],
+        qin: ['qin-empire'],
+        kongo: ['day-2027-10-15'],
+        quebec: ['holiday-07-01'],
+        impressionists: ['impressionist-art'],
+        mills: ['day-2027-07-06'],
+        pirates: ['holiday-09-19'],
+        university: ['holiday-01-25', 'holiday-2028-01-25'],
+
         pharos: ['egypt-ptolemies', 'alexandrian-science', 'day-2027-07-29', 'day-2027-08-18', 'day-2027-10-17', 'day-2027-11-06', 'day-2027-11-26', 'day-2027-12-16', 'day-2027-09-27', 'day-2027-09-07'],
         han: ['han-confucian', 'han-tombs', 'summer-china-throne', 'day-2027-07-05', 'day-2027-07-25', 'day-2027-08-14', 'day-2027-09-23', 'day-2027-11-22', 'han-inventions', 'day-2027-09-03'],
         ashoka: ['india-maurya', 'ashoka-edicts', 'day-2027-07-13', 'day-2027-08-02', 'day-2027-11-10', 'day-2027-08-22'],
         cairo: ['geniza-merchants', 'mamluk-sultans', 'day-2027-09-13', 'mamluk-cairo', 'day-2027-11-12', 'day-2027-07-15'],
         baghdad: ['abbasid-baghdad', 'medieval-0606', 'medieval-0630', 'day-2027-12-22', 'day-2027-10-03', 'day-2027-12-02'],
-        normans: ['hastings', 'hundred-years-war', 'medieval-0513', 'day-2027-08-31', 'day-2027-10-10', 'day-2027-11-19'],
+        normans: ['hastings', 'medieval-0513', 'day-2027-08-31', 'day-2027-10-10', 'day-2027-11-19'],
         gupta: ['gupta-india', 'india-learning', 'day-2027-12-20', 'day-2027-10-21'],
         garibaldi: ['unifying-italy', 'holiday-06-02'],
         ottomans: ['ottoman-rise', 'habsburg-ottoman', 'day-2027-10-29', 'day-2027-12-08', 'day-2027-12-28'],
@@ -175,7 +188,7 @@ const {chromium}=require('playwright');
         for(let day=firstDailyDay;day<=lastDailyDay;day++){
           const d=challenge(day),html=dailyCover(d);
           const kind=html.includes('holiday-cover')?'holiday':html.includes('museum-cover')?'museum':html.includes('panorama')?'panorama':'other';
-          if(seen.has(kind)&&!['polynesia','siberia','sitka','mexicoind','andescampaign','darial','danube','malacca','treatyports','napoleon','peipus','kulikovo'].includes(panoramaIds.get(d.id))&&!d.id.startsWith('holiday-'))continue;
+          if(seen.has(kind)&&!['polynesia','siberia','sitka','mexicoind','andescampaign','darial','danube','malacca','treatyports','napoleon','peipus','kulikovo', 'ireland', 'grunwald', 'palmares', 'aachen', 'orleans', 'qin', 'kongo', 'quebec', 'impressionists', 'mills', 'pirates', 'university'].includes(panoramaIds.get(d.id))&&!d.id.startsWith('holiday-'))continue;
           seen.add(kind);
           for(const result of [false,true]){
             if(result)dailySummary({dailyDay:d.day,score:10,hints:0});
