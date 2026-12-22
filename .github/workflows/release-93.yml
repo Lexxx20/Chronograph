@@ -1,0 +1,110 @@
+name: Выпуск проверенного APK 1.2.93
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Тег проверенного выпуска (vX.Y.Z)
+        required: true
+      run:
+        description: Номер запуска закрытой сборки (run ID)
+        required: true
+      draft:
+        description: ID черновика выпуска
+        required: true
+      sha256:
+        description: SHA-256 подписанного APK с телефона
+        required: true
+permissions: {}
+concurrency:
+  group: android-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'Lexxx20/Chronograph' && github.ref == 'refs/heads/main' && github.actor == 'Lexxx20' && github.triggering_actor == 'Lexxx20' && github.run_attempt == '1'
+    environment: android-release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      # No checkout, compilation, signing secrets or signing steps in this job.
+      - name: Сверить проверенный файл, тег и черновик перед публикацией
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          RUN_ID: ${{ inputs.run }}
+          DRAFT_ID: ${{ inputs.draft }}
+          EXPECTED: ${{ inputs.sha256 }}
+        shell: python
+        run: |
+          import hashlib, json, os, re, subprocess
+
+          def check(condition, message):
+              if not condition:
+                  raise SystemExit(message)
+
+          def api(path, *args):
+              return subprocess.check_output(['gh', 'api', 'repos/Lexxx20/Chronograph/' + path, *args])
+
+          def get(path):
+              return json.loads(api(path))
+
+          tag, run, draft, digest, commit = (os.environ[k] for k in ('TAG','RUN_ID','DRAFT_ID','EXPECTED','GITHUB_SHA'))
+          target = '653e72d75ac045550ec56773817565401c9abd83'
+          check((tag, run, draft, digest) == ('v1.2.93', '51007581693', '492466841', 'ce134715665421179f86c48c6bae0610ab7b11175ca4571c9d4fbcc8bc778891'), 'Unexpected inputs')
+          check(re.fullmatch(r'v(0|[1-9][0-9]{0,2})(\.(0|[1-9][0-9]{0,2})){2}', tag), 'Invalid tag')
+          check(all(re.fullmatch('[1-9][0-9]{0,19}', x) for x in (run, draft)), 'Invalid ID')
+          check(re.fullmatch('[a-f0-9]{64}', digest), 'Invalid SHA-256')
+          check(get('branches/main')['protected'], 'Protect main first')
+          active = {(r['name'], r['target']) for r in get('rulesets?per_page=100') if r['enforcement'] == 'active'}
+          check({('Chronograph immutable release tags', 'tag'), ('Chronograph release tag creation', 'tag'),
+                 ('Chronograph protect main', 'branch')} <= active, 'Missing release protections')
+          ref = get('git/ref/tags/' + tag)['object']
+          check(ref['type'] == 'commit' and ref['sha'] == target, 'Wrong tag target')
+          job = 'actions/runs/' + run
+          source = get(job)
+          check(source['path'] == '.github/workflows/private-93.yml' and source['head_branch'] == 'main'
+                and source['head_sha'] == '5b30bd86f806538746f29d83fc189da8d7099c5a' and source['actor']['login'] == 'Lexxx20'
+                and source['triggering_actor']['login'] == 'Lexxx20' and source['event'] == 'workflow_dispatch' and source['run_attempt'] == 1
+                and source['conclusion'] == 'success', 'Invalid build provenance')
+          receipt = 'private-receipt-' + tag + '-' + digest
+          artifacts = get(job + '/artifacts?per_page=100')['artifacts']
+          check(sum(a['name'] == receipt and not a['expired'] for a in artifacts) == 1, 'No matching receipt')
+          check(any(a['id'] == 17526215084 and a['name'] == receipt and a['digest'] ==
+                    'sha256:befd850775d4468f9bea00728ebbc4ccf591f3ba402ca468c78b3f73d58237d8' for a in artifacts), 'Receipt changed')
+          path = 'releases/' + draft
+          def verify_draft(info):
+              check(info['draft'] and not info['prerelease'] and info['tag_name'] == tag
+                    and info['target_commitish'] == target, 'Unexpected draft')
+          def verify(info):
+              verify_draft(info)
+              check(len(info['assets']) == 1, 'Unexpected attachments')
+              asset = info['assets'][0]
+              check(asset['name'] == 'chronograph.apk' and asset['state'] == 'uploaded'
+                    and asset['digest'] == 'sha256:' + digest and asset['size'] > 0, 'Wrong APK')
+              return asset['id'], asset['size']
+          initial = get(path)
+          verify_draft(initial)
+          if not initial['assets']:
+              data = api('git/blobs/f755f9b20b1af153212e758cf7c3a5a86addc81a', '-H', 'Accept: application/vnd.github.raw+json')
+              check(hashlib.sha256(data).hexdigest() == digest, 'Staged APK differs')
+              import urllib.request
+              request = urllib.request.Request('https://uploads.github.com/repos/Lexxx20/Chronograph/releases/492466841/assets?name=chronograph.apk',
+                                               data=data, headers={'Content-Type':'application/vnd.android.package-archive',
+                                                                   'Authorization':'Bearer ' + os.environ['GH_TOKEN']})
+              with urllib.request.urlopen(request, timeout=120) as response:
+                  check(response.status == 201, 'Upload failed')
+          asset_id, size = verify(get(path))
+          apk = api('releases/assets/' + str(asset_id), '-H', 'Accept: application/octet-stream')
+          check(len(apk) == size and hashlib.sha256(apk).hexdigest() == digest, 'Downloaded APK differs from approved APK')
+          check(get('git/ref/heads/main')['object']['sha'] == commit, 'Main moved')
+          check(get('git/ref/tags/' + tag)['object'] == ref, 'Tag changed')
+          check(verify(get(path)) == (asset_id, size), 'Draft changed')
+          result = json.loads(api(path, '-X', 'PATCH', '-F', 'draft=false', '-f', 'make_latest=true'))
+          check(not result['draft'] and result['tag_name'] == tag and len(result['assets']) == 1
+                and result['assets'][0]['size'] == size and result['assets'][0]['id'] == asset_id
+                and result['assets'][0]['digest'] == 'sha256:' + digest,
+                'Inspect published release immediately')
+          print(result['html_url'], digest)
