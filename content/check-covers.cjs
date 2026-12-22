@@ -51,7 +51,7 @@ const {chromium}=require('playwright');
         'day-2027-12-26':'napoleon',
         'holiday-04-18':'peipus',
         'holiday-09-21':'kulikovo',
-        'day-2027-10-29':'crafts',
+        'day-2027-10-29':'ottomans',
         'summer-papyri':'papyrus',
         'day-2027-08-10':'japan',
         'summer-india-craft':'india',
@@ -64,7 +64,22 @@ const {chromium}=require('playwright');
         if(panoramaIds.get(id)!==name)throw Error('Incorrect regional art for '+id);
       }
       const additions={
-        sejm: ['holiday-05-03', 'lublin-union'],
+        pharos: ['egypt-ptolemies', 'alexandrian-science', 'day-2027-07-29', 'day-2027-08-18', 'day-2027-10-17', 'day-2027-11-06', 'day-2027-11-26', 'day-2027-12-16', 'day-2027-09-27', 'day-2027-09-07'],
+        han: ['han-confucian', 'han-tombs', 'summer-china-throne', 'day-2027-07-05', 'day-2027-07-25', 'day-2027-08-14', 'day-2027-09-23', 'day-2027-11-22', 'han-inventions', 'day-2027-09-03'],
+        ashoka: ['india-maurya', 'ashoka-edicts', 'day-2027-07-13', 'day-2027-08-02', 'day-2027-11-10', 'day-2027-08-22'],
+        cairo: ['geniza-merchants', 'mamluk-sultans', 'day-2027-09-13', 'mamluk-cairo', 'day-2027-11-12', 'day-2027-07-15'],
+        baghdad: ['abbasid-baghdad', 'medieval-0606', 'medieval-0630', 'day-2027-12-22', 'day-2027-10-03', 'day-2027-12-02'],
+        normans: ['hastings', 'hundred-years-war', 'medieval-0513', 'day-2027-08-31', 'day-2027-10-10', 'day-2027-11-19'],
+        gupta: ['gupta-india', 'india-learning', 'day-2027-12-20', 'day-2027-10-21'],
+        garibaldi: ['unifying-italy', 'holiday-06-02'],
+        ottomans: ['ottoman-rise', 'habsburg-ottoman', 'day-2027-10-29', 'day-2027-12-08', 'day-2027-12-28'],
+        plaza: ['day-2027-10-02', 'day-2027-12-01', 'day-2027-12-21', 'spain-america', 'day-2027-11-11'],
+        fez: ['day-2027-08-04', 'day-2027-10-23', 'medieval-0624'],
+        lepanto: ['holiday-10-07'],
+        union: ['us-civil-war', 'holiday-04-09'],
+        hospital: ['crimean-war', 'holiday-05-12'],
+
+        sejm: ['holiday-05-03', 'lublin-union', 'holiday-11-11'],
         diplomacy: ['holiday-06-09', 'holiday-03-30'],
         messolonghi: ['holiday-03-25'],
         helsinki: ['holiday-12-06'],
@@ -73,7 +88,7 @@ const {chromium}=require('playwright');
         taino: ['taino-caribbean', 'holiday-10-12'],
         cabildo: ['holiday-05-25'],
         balkans: ['medieval-0516'],
-        prussia: ['germany-unification'],
+        prussia: ['germany-unification', 'holiday-10-03'],
         cable: ['holiday-05-17'],
         toledo: ['iberian-kingdoms'],
         bastille: ['holiday-07-14', 'french-revolution'],
@@ -83,7 +98,7 @@ const {chromium}=require('playwright');
         if(ids.some(id=>panoramaIds.get(id)!==name) || [...panoramaIds.values()].filter(x=>x===name).length!==ids.length)
           throw Error('Incorrect cover assignments for '+name);
       }
-      const individual={'swahili-ports': 'kilwa', 'medieval-0609': 'swahili', 'ethiopian-churches': 'lalibela', 'mogul-rulers': 'agra', 'holiday-02-26': 'goldrush', 'holiday-05-11': 'sheriff', 'holiday-07-24': 'plains', 'holiday-10-06': 'freedom', 'us-civil-war': 'union', 'crimean-war': 'hospital', 'holiday-2028-02-23': 'sevastopol', 'republic-power': 'senate', 'rome-augustus': 'augustus', 'holiday-08-22': 'flags'};
+      const individual={'swahili-ports': 'kilwa', 'medieval-0609': 'swahili', 'ethiopian-churches': 'lalibela', 'mogul-rulers': 'agra', 'holiday-02-26': 'goldrush', 'holiday-05-11': 'sheriff', 'holiday-07-24': 'plains', 'holiday-10-06': 'freedom', 'holiday-2028-02-23': 'sevastopol', 'republic-power': 'senate', 'rome-augustus': 'augustus', 'holiday-08-22': 'flags'};
       for(const [id,name] of Object.entries(individual)){
         if(panoramaIds.get(id)!==name || [...panoramaIds.values()].filter(x=>x===name).length!==1)
           throw Error('Expected exclusive cover for '+id);

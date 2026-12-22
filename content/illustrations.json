@@ -3591,6 +3591,114 @@
       "sheet": "balkans",
       "row": 4,
       "originalSha256": "d0c6af020424d1ecb11db14fb4a3e12e2f4d9f1b6d136fc8e05eb848306cce94"
+    },
+    "cover-pharos.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "ed1df0d440268b006918e0e08ea2062c3973a0d085ec6f9e96decd4ca0830faf",
+      "sheet": "pharos",
+      "row": 1,
+      "originalSha256": "f86f9b21c4718aa1a152ae7d530afbcd97703fdd177a68b35db94f4e1ab231c0"
+    },
+    "cover-han.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "e7a70bc39068a12c04e38e57b209123c84eaa22b282c4cecd68b02257e0eadd7",
+      "sheet": "pharos",
+      "row": 2,
+      "originalSha256": "f86f9b21c4718aa1a152ae7d530afbcd97703fdd177a68b35db94f4e1ab231c0"
+    },
+    "cover-ashoka.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "d0824fbd8d084aa64cfdce4a0397fd3ddf21f46a956fc9fb54db9b0d2186484d",
+      "sheet": "pharos",
+      "row": 3,
+      "originalSha256": "f86f9b21c4718aa1a152ae7d530afbcd97703fdd177a68b35db94f4e1ab231c0"
+    },
+    "cover-cairo.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "b6002e708c33f0c099e6fcc36177a1ef9cc16a69afa1f793a5bad6562d28b13a",
+      "sheet": "pharos",
+      "row": 4,
+      "originalSha256": "f86f9b21c4718aa1a152ae7d530afbcd97703fdd177a68b35db94f4e1ab231c0"
+    },
+    "cover-baghdad.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "dab7cabdfdab6cf551d31303d915eb8db59435cbc3a647aa89328ce06989d84d",
+      "sheet": "baghdad",
+      "row": 1,
+      "originalSha256": "e315cba0759aab5ab61499264e43944c2a0d7d89acdf953e0824268b4aab0802"
+    },
+    "cover-normans.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "2a80361d52bb02c974f95c085a0ada0f15a5ebd139d561536568512758d03af5",
+      "sheet": "baghdad",
+      "row": 2,
+      "originalSha256": "e315cba0759aab5ab61499264e43944c2a0d7d89acdf953e0824268b4aab0802"
+    },
+    "cover-gupta.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "afa33cc4123b095c6016eb9603267d6898061865571b95a80ea729ac77e9160f",
+      "sheet": "baghdad",
+      "row": 3,
+      "originalSha256": "e315cba0759aab5ab61499264e43944c2a0d7d89acdf953e0824268b4aab0802"
+    },
+    "cover-garibaldi.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "90f98c90932d18c42b82f7e2f3f7267c3389312d048958200ef48b54279ab500",
+      "sheet": "baghdad",
+      "row": 4,
+      "originalSha256": "e315cba0759aab5ab61499264e43944c2a0d7d89acdf953e0824268b4aab0802"
+    },
+    "cover-ottomans.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "1cd81816b07e71b5d80797e44354aa549a698b8095c43fb1b5435636a199e8c5",
+      "sheet": "ottomans",
+      "row": 1,
+      "originalSha256": "06a4c39109eb1ef0c42dfab55c114ef64a236d88f6bd64f6f1890eb7e5d91dfa"
+    },
+    "cover-plaza.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "dc766ffce25a33228548ba9f74c7dc8341b5aca0240e584386569c74fd4a5d26",
+      "sheet": "ottomans",
+      "row": 2,
+      "originalSha256": "06a4c39109eb1ef0c42dfab55c114ef64a236d88f6bd64f6f1890eb7e5d91dfa"
+    },
+    "cover-fez.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "60c34716432a4c284e41b68d358847b23bd45be570839fcf75b0a311e00504a6",
+      "sheet": "ottomans",
+      "row": 3,
+      "originalSha256": "06a4c39109eb1ef0c42dfab55c114ef64a236d88f6bd64f6f1890eb7e5d91dfa"
+    },
+    "cover-lepanto.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "4932665461505a1183784294f5a23f86463f8078139feaa522f11ad49e51dbbb",
+      "sheet": "ottomans",
+      "row": 4,
+      "originalSha256": "06a4c39109eb1ef0c42dfab55c114ef64a236d88f6bd64f6f1890eb7e5d91dfa"
     }
   }
 }
