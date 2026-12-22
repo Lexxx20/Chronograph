@@ -21,7 +21,7 @@ const {chromium}=require('playwright');
       img.src='epoch-art.png';
       await img.decode();
       if(img.width*2!==img.height*3)throw Error('Invalid epoch sheet');
-      for(const [id,name] of Object.entries({'inca-empire':'andes','brazil-empire':'rio','spartan-life':'hellas','maya-tikal':'maya',
+      for(const [id,name] of Object.entries({'inca-empire':'andes','brazil-empire':'rio','spartan-life':'hoplites','maya-tikal':'maya',
         'day-2027-07-31':'korea',
         'viking-world':'nordic',
         'viking-north-atlantic':'nordic',
@@ -56,7 +56,7 @@ const {chromium}=require('playwright');
         'day-2027-08-10':'japan',
         'summer-india-craft':'india',
         'day-2027-10-15':'kongo',
-        'hansa':'town',
+        'hansa':'hanse',
         'day-2027-09-20':'town',
         'crimean-shores':'sail',
         'day-2027-12-13':'rail',
@@ -64,6 +64,19 @@ const {chromium}=require('playwright');
         if(panoramaIds.get(id)!==name)throw Error('Incorrect regional art for '+id);
       }
       const additions={
+        cahokia: ['mississippian-mounds'],
+        broadway: ['day-2027-08-13', 'day-2027-11-21', 'summer-route-29'],
+        americas: ['day-2027-09-02', 'day-2027-11-01', 'day-2027-12-11'],
+        yokohama: ['day-2027-08-20', 'summer-route-59'],
+        alexander: ['alexander-campaign', 'hellenistic-heirs'],
+        hoplites: ['spartan-life', 'greco-persian-wars'],
+        london: ['tudor-court', 'britain-stuart', 'holiday-11-05'],
+        hanse: ['hansa'],
+        scribe: ['maya-copan', 'summer-maya-sign', 'medieval-0525', 'day-2027-09-18'],
+        samurai: ['samurai-shoguns'],
+        marathas: ['summer-route-35'],
+        truso: ['old-prussians'],
+
         ireland: ['patrick-ireland'],
         grunwald: ['holiday-07-15'],
         palmares: ['holiday-11-20'],
@@ -188,7 +201,7 @@ const {chromium}=require('playwright');
         for(let day=firstDailyDay;day<=lastDailyDay;day++){
           const d=challenge(day),html=dailyCover(d);
           const kind=html.includes('holiday-cover')?'holiday':html.includes('museum-cover')?'museum':html.includes('panorama')?'panorama':'other';
-          if(seen.has(kind)&&!['polynesia','siberia','sitka','mexicoind','andescampaign','darial','danube','malacca','treatyports','napoleon','peipus','kulikovo', 'ireland', 'grunwald', 'palmares', 'aachen', 'orleans', 'qin', 'kongo', 'quebec', 'impressionists', 'mills', 'pirates', 'university'].includes(panoramaIds.get(d.id))&&!d.id.startsWith('holiday-'))continue;
+          if(seen.has(kind)&&!['polynesia','siberia','sitka','mexicoind','andescampaign','darial','danube','malacca','treatyports','napoleon','peipus','kulikovo', 'ireland', 'grunwald', 'palmares', 'aachen', 'orleans', 'qin', 'kongo', 'quebec', 'impressionists', 'mills', 'pirates', 'university', 'cahokia', 'broadway', 'americas', 'yokohama', 'alexander', 'hoplites', 'london', 'hanse', 'scribe', 'samurai', 'marathas', 'truso'].includes(panoramaIds.get(d.id))&&!d.id.startsWith('holiday-'))continue;
           seen.add(kind);
           for(const result of [false,true]){
             if(result)dailySummary({dailyDay:d.day,score:10,hints:0});
@@ -206,7 +219,7 @@ const {chromium}=require('playwright');
       const art=page.locator('.issue-illustration');
       assert.equal(await art.locator('img').getAttribute('src'),'cover-rail.jpg');
       await page.evaluate(()=>{featuredDay=Date.parse('2026-12-21')/dayMs;home()});
-      assert.equal(await art.locator('img').getAttribute('src'),'cover-hellas.jpg');
+      assert.equal(await art.locator('img').getAttribute('src'),'cover-hoplites.jpg');
     }
     if(process.env.COVER_SCREENSHOT)await page.locator('.issue-card').screenshot({path:process.env.COVER_SCREENSHOT});
     assert.deepEqual(errors,[]);

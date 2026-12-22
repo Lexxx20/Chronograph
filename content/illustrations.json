@@ -3807,6 +3807,114 @@
       "sheet": "impressionists",
       "row": 4,
       "originalSha256": "5cbb78864e3ed4c485467bb3f550900dad354a88de2be7331fa71a4d8d871a92"
+    },
+    "cover-cahokia.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "cd6b86f78aac1cacb99f39b62c4ad35b51d95f82594c87e1be78e9681b9d28b8",
+      "sheet": "cahokia",
+      "row": 1,
+      "originalSha256": "66eca686e0e19ea56ad73f5107968490e55532214381f9192d22b0cf969172da"
+    },
+    "cover-broadway.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "4b9304f8e83fbd0592bc6d56136f408917bb2b6a087e9c86445f136944abe019",
+      "sheet": "cahokia",
+      "row": 2,
+      "originalSha256": "66eca686e0e19ea56ad73f5107968490e55532214381f9192d22b0cf969172da"
+    },
+    "cover-americas.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "4e8a491894090a13b54a32f4a14d5c7871395a73a7f57157eb6fffa224003b13",
+      "sheet": "cahokia",
+      "row": 3,
+      "originalSha256": "66eca686e0e19ea56ad73f5107968490e55532214381f9192d22b0cf969172da"
+    },
+    "cover-yokohama.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "abe0aacf60309acad14561d6ab7c2136a447723c0371db75553d50262163147f",
+      "sheet": "cahokia",
+      "row": 4,
+      "originalSha256": "66eca686e0e19ea56ad73f5107968490e55532214381f9192d22b0cf969172da"
+    },
+    "cover-alexander.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "cbe6c0f8f2672ef1af183ef395817d302217ebaca3769bf99df08b9c1d53527d",
+      "sheet": "samurai",
+      "row": 2,
+      "originalSha256": "d39e98f003399c1109346e3736d16173277244002d2b1eda45a5dd7a477f9caf"
+    },
+    "cover-hoplites.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "0c2e6e3325ed094568305cdd8ca4c6de3021f2ccbbbe8fb50bd85dca6032c0cd",
+      "sheet": "alexander",
+      "row": 2,
+      "originalSha256": "28333bad9942c1490e077cc3007a1a9d95bde9c6b4d638b06e06ee50a2fdb8b7"
+    },
+    "cover-london.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "93c3e79d57919cec6780f0fd0dcac7315e66a1dfdaccfe3a6178c7f261516562",
+      "sheet": "alexander",
+      "row": 3,
+      "originalSha256": "28333bad9942c1490e077cc3007a1a9d95bde9c6b4d638b06e06ee50a2fdb8b7"
+    },
+    "cover-hanse.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "b4268932a9471710b9ced53a84d6db07b9ca4e18ea9fe0af95d5c942a41884da",
+      "sheet": "alexander",
+      "row": 4,
+      "originalSha256": "28333bad9942c1490e077cc3007a1a9d95bde9c6b4d638b06e06ee50a2fdb8b7"
+    },
+    "cover-scribe.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "387594f3d658127a1d192bb23f504e0847574e85c24bcdc8f026428331505ba0",
+      "sheet": "scribe",
+      "row": 1,
+      "originalSha256": "f80c287d53c29baebc82928dd9dfaf527c32317a480f98402c43c08241d0c093"
+    },
+    "cover-samurai.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "ed29830d297a779d7663813690572e4a63751d051a60cf7cd3c5994f4ee340ed",
+      "sheet": "samurai",
+      "row": 1,
+      "originalSha256": "d39e98f003399c1109346e3736d16173277244002d2b1eda45a5dd7a477f9caf"
+    },
+    "cover-marathas.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "dd02bb174ebb0dccdb9e8d67b8592251f81cf37205cbb5eddef07a69bf8ecec5",
+      "sheet": "scribe",
+      "row": 3,
+      "originalSha256": "f80c287d53c29baebc82928dd9dfaf527c32317a480f98402c43c08241d0c093"
+    },
+    "cover-truso.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "e42c3b20b7d675dd4ffb961bfdfeb99cae97598498d74728f0218cdd2760b758",
+      "sheet": "scribe",
+      "row": 4,
+      "originalSha256": "f80c287d53c29baebc82928dd9dfaf527c32317a480f98402c43c08241d0c093"
     }
   }
 }
