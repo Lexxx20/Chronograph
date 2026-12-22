@@ -3699,6 +3699,114 @@
       "sheet": "ottomans",
       "row": 4,
       "originalSha256": "06a4c39109eb1ef0c42dfab55c114ef64a236d88f6bd64f6f1890eb7e5d91dfa"
+    },
+    "cover-ireland.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "08244835d6a4df18aadb854b9d1932450eac3cd30913ee068a6c44bbd5e0f45f",
+      "sheet": "ireland",
+      "row": 1,
+      "originalSha256": "8aca468994afc800b2084d9609c36c114875035d59832606128dc36c1efe784b"
+    },
+    "cover-grunwald.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "effa8be487e4a6244ac23f78f8dfde1d39b2912b895e31a6fdd119024af8dd55",
+      "sheet": "grunwald",
+      "row": 1,
+      "originalSha256": "16cba5ba861e7b671908afadf9d91065afcaca87b32e7cac0383372a5109d22a"
+    },
+    "cover-palmares.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "70056354c995d004f6feb835d2ee0adb29e9b4d6217bcd5bdd19d10bcc853ad4",
+      "sheet": "ireland",
+      "row": 3,
+      "originalSha256": "8aca468994afc800b2084d9609c36c114875035d59832606128dc36c1efe784b"
+    },
+    "cover-aachen.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "0608f4453a53729a89505fc80a796ead760b76218c98dfafd91db6a7c5d23c71",
+      "sheet": "ireland",
+      "row": 4,
+      "originalSha256": "8aca468994afc800b2084d9609c36c114875035d59832606128dc36c1efe784b"
+    },
+    "cover-orleans.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "d9999bbec3183a68a2cb46672ec9308928b756f4eafc696bf327ca669e66b44e",
+      "sheet": "orleans",
+      "row": 1,
+      "originalSha256": "beef289f6ef818d7f90d6063ac30cbe34f7d898ad1c4e5f19170b569a33c85f1"
+    },
+    "cover-qin.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "de1aa477f1a37e2953e17a15170e754e9171afbabcedbb0bb86dc7c87e69231f",
+      "sheet": "orleans",
+      "row": 2,
+      "originalSha256": "beef289f6ef818d7f90d6063ac30cbe34f7d898ad1c4e5f19170b569a33c85f1"
+    },
+    "cover-kongo.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "84fd1c8839b59101fb25e44f7f57a19a2ee84e635fcc97cc18d52cbbe53b9568",
+      "sheet": "orleans",
+      "row": 3,
+      "originalSha256": "beef289f6ef818d7f90d6063ac30cbe34f7d898ad1c4e5f19170b569a33c85f1"
+    },
+    "cover-quebec.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "521247ea3393ab0250d2cb3776ec34773e7a68a8d89052c5a96dbaaa01fe1caa",
+      "sheet": "orleans",
+      "row": 4,
+      "originalSha256": "beef289f6ef818d7f90d6063ac30cbe34f7d898ad1c4e5f19170b569a33c85f1"
+    },
+    "cover-impressionists.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "42c53b3a2c1a73f2e424def16bccab81b398a6146c2d407dfa38f2c26f905391",
+      "sheet": "impressionists",
+      "row": 1,
+      "originalSha256": "5cbb78864e3ed4c485467bb3f550900dad354a88de2be7331fa71a4d8d871a92"
+    },
+    "cover-mills.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "f20cf773647eee56125eb817a3aac212986809040f2c125f17845d64971faeba",
+      "sheet": "impressionists",
+      "row": 2,
+      "originalSha256": "5cbb78864e3ed4c485467bb3f550900dad354a88de2be7331fa71a4d8d871a92"
+    },
+    "cover-pirates.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "811d06e25e251036f58cb5e0016abe0fcba7cd9c64179de93d7d6bf871bbb5c9",
+      "sheet": "impressionists",
+      "row": 3,
+      "originalSha256": "5cbb78864e3ed4c485467bb3f550900dad354a88de2be7331fa71a4d8d871a92"
+    },
+    "cover-university.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "466da0a2eff75c82f82585e3d6fad7acadea27ee8ba8859d3340ab196d5d0979",
+      "sheet": "impressionists",
+      "row": 4,
+      "originalSha256": "5cbb78864e3ed4c485467bb3f550900dad354a88de2be7331fa71a4d8d871a92"
     }
   }
 }
