@@ -3375,6 +3375,114 @@
       "sheet": "cities",
       "row": 4,
       "originalSha256": "bc25c71ecbde6e35d8e9b1cc2e6a3581742739e2fb5e11ebdeb59fe34f7ee21f"
+    },
+    "cover-polynesia.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "a51814a9796e869a45941d89f9c11ef1fd799480a44a7948b68f0cb4fc956b1a",
+      "sheet": "polynesia",
+      "row": 1,
+      "originalSha256": "023de488f0748f4027a2a2c08989405f44bfca34159700117d9979a4fa93f49e"
+    },
+    "cover-siberia.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "35937272c7586951819002f83f6335af065e0b401588e128c3e810a1f1cd50b9",
+      "sheet": "polynesia",
+      "row": 2,
+      "originalSha256": "023de488f0748f4027a2a2c08989405f44bfca34159700117d9979a4fa93f49e"
+    },
+    "cover-sitka.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "50469377197a4b5c75817ffb223dc388d9f0df0c9b5cb5f6cd607a3f887a4a58",
+      "sheet": "polynesia",
+      "row": 3,
+      "originalSha256": "023de488f0748f4027a2a2c08989405f44bfca34159700117d9979a4fa93f49e"
+    },
+    "cover-mexicoind.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "0bf233cb15d9ad1d100c01691a7f934976a802e2752abf8fd4cc7acf1b1719c7",
+      "sheet": "polynesia",
+      "row": 4,
+      "originalSha256": "023de488f0748f4027a2a2c08989405f44bfca34159700117d9979a4fa93f49e"
+    },
+    "cover-andescampaign.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "1c3995af4f3400c159296f87fcfaa32cf2a90aaaa2a57de090a3ff650def2841",
+      "sheet": "andescampaign",
+      "row": 1,
+      "originalSha256": "6964fbb5a2a86a6a5fb92dc8dbab74746dfbd557e0cd53c6bf14dfc3dfb52205"
+    },
+    "cover-darial.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "86908c466879ff0d526ff3f813bb1456cc13456f04595e0f7b2ad62f34795b91",
+      "sheet": "andescampaign",
+      "row": 2,
+      "originalSha256": "6964fbb5a2a86a6a5fb92dc8dbab74746dfbd557e0cd53c6bf14dfc3dfb52205"
+    },
+    "cover-danube.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "ea16aef231694d9ab248bd0082dc3730ce9957b152261ffc2ade5f0fd58e326f",
+      "sheet": "andescampaign",
+      "row": 3,
+      "originalSha256": "6964fbb5a2a86a6a5fb92dc8dbab74746dfbd557e0cd53c6bf14dfc3dfb52205"
+    },
+    "cover-malacca.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "c7188040882c7ce480362bb73d9cfaa08b9855ffbd73c387a82e9456e3851208",
+      "sheet": "andescampaign",
+      "row": 4,
+      "originalSha256": "6964fbb5a2a86a6a5fb92dc8dbab74746dfbd557e0cd53c6bf14dfc3dfb52205"
+    },
+    "cover-treatyports.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "3a6a83809b52008c33c694e1ed95d6010d1361121a8183ee71b7e73e5e88d089",
+      "sheet": "treatyports",
+      "row": 1,
+      "originalSha256": "d1209ba137fe3ee40dc529e199faf3d68a363035b7dc70b365cc312bd689c076"
+    },
+    "cover-napoleon.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "2a34c971e60f400abcac5203a6d99718a61cd9d23c42db797a02c9bbad168c6b",
+      "sheet": "treatyports",
+      "row": 2,
+      "originalSha256": "d1209ba137fe3ee40dc529e199faf3d68a363035b7dc70b365cc312bd689c076"
+    },
+    "cover-peipus.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "a9d8767c84e33cbed6d6de96b4144c9a1acc7c06cf806e6329491b44151cd705",
+      "sheet": "treatyports",
+      "row": 3,
+      "originalSha256": "d1209ba137fe3ee40dc529e199faf3d68a363035b7dc70b365cc312bd689c076"
+    },
+    "cover-kulikovo.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "db405f8fb1e2c25214132545af98f612e10c43709bb1c235c9a2918cd133462a",
+      "sheet": "treatyports",
+      "row": 4,
+      "originalSha256": "d1209ba137fe3ee40dc529e199faf3d68a363035b7dc70b365cc312bd689c076"
     }
   }
 }

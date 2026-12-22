@@ -6,8 +6,8 @@ require('../web/thematic-editions.js');
 const all=window.thematicArchive.concat(window.thematicEditions);
 const day=iso=>all[(Date.parse(iso)-Date.UTC(2026,11,2))/86400000];
 assert.equal(new Set(all.map(d=>d.id)).size,all.length);
-assert.equal(Object.keys(slots).length,56);
-assert.equal(all.length,451);
+assert.equal(Object.keys(slots).length,95);
+assert.equal(all.length,490);
 for(const [i,[key,[old,,,label]]] of Object.entries(slots).entries()){
   const entry=day(holidayDate(key)), moved=day(new Date(Date.UTC(2028,0,1+i)).toISOString().slice(0,10));
   assert.equal(entry.id,'holiday-'+key);
@@ -17,7 +17,7 @@ for(const [i,[key,[old,,,label]]] of Object.entries(slots).entries()){
   if(later!==i)assert.equal(moved.id,'holiday-'+Object.keys(slots)[later]);
   assert.equal(entry.questions.length,10);
   assert.equal(entry.reserve.length,3);
-  assert.equal(entry.visual.rights,'CC0');
+  assert.equal(entry.visual.rights,i<56?'CC0':'Public Domain');
   assert.equal(entry.questions.concat(entry.reserve).filter(q=>Array.isArray(q)&&q[0].startsWith('edition:holiday-'+key+'-')).length,13);
 }
 for(const [i,d] of all.entries()){

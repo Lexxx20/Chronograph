@@ -4,7 +4,7 @@ const catalog=require('./illustrations.json');
 const extended=new Map(require('./H2-draft.json').filter(x=>x.questions).map(d=>['day-'+d.date,d]));
 const holidays=require('./holidays/art.json');
 const moved=Object.values(require('./holiday-additions.cjs').slots).map(row=>row[0]);
-const firstQuestion={'medieval-novgorod':2,'mogul-rulers':4,'day-2027-07-08':3};
+const firstQuestion={'medieval-novgorod':2,'mogul-rulers':4,'day-2027-07-08':3, 'day-2027-11-11':2};
 const web=path.resolve(__dirname,'../web');
 const checksum=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
 function inspectSource(a) {
@@ -29,7 +29,7 @@ function artwork(days,verifyOnly=false){
     assert.ok(record,'Unverified image '+name);
     if (/^cover-[a-z]+[.]jpg$/.test(name)) {
       assert.equal(record.rights,'Project original');
-      assert.equal(record.source,'Chronograph panoramas 2026-12-21');
+      assert.equal(record.source,['polynesia', 'siberia', 'sitka', 'mexicoind', 'andescampaign', 'darial', 'danube', 'malacca', 'treatyports', 'napoleon', 'peipus', 'kulikovo'].includes(name.slice(6,-4))?'Chronograph panoramas 2026-12-22':'Chronograph panoramas 2026-12-21');
       assert.match(record.originalSha256,/^[a-f0-9]{64}$/);
       assert.ok(record.row>=1 && record.row<=6);
     } else if(name==='epoch-art.jpg'){

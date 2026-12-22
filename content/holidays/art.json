@@ -670,5 +670,473 @@
     "slot": 0,
     "checked": "2026-12-17",
     "sha256": "eee0d1af30344ba9f3610daab5ce2a0b26e9d0305d93de7899ced2923db1d6c0"
+  },
+  "holiday-01-24": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "caption": "Лондон. Географический ориентир к выпуску.",
+    "coords": [
+      -0.13,
+      51.51
+    ],
+    "checked": "2026-12-22",
+    "slot": 8,
+    "sha256": "18981f04e7a02f300bfe7073c372bffeabb4a0a417a899661e014836fb00e33b"
+  },
+  "holiday-01-26": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "caption": "Фатехпур-Сикри. Географический ориентир к выпуску.",
+    "coords": [
+      77.66,
+      27.1
+    ],
+    "checked": "2026-12-22",
+    "slot": 8,
+    "sha256": "e4cbe4e3123cfaa350175a194899006a026230fb02d09b796c8c55ee4e56b04a"
+  },
+  "holiday-03-25": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "caption": "Афины. Географический ориентир к выпуску.",
+    "coords": [
+      23.73,
+      37.98
+    ],
+    "checked": "2026-12-22",
+    "slot": 8,
+    "sha256": "6630c83560d80aa6645a4da99eb7ff2bd45d92829169b2bc2880f13bb91a7a87"
+  },
+  "holiday-03-30": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "caption": "Чёрное море. Географический ориентир к выпуску.",
+    "coords": [
+      34,
+      44
+    ],
+    "checked": "2026-12-22",
+    "slot": 8,
+    "sha256": "7c461441e4a6aba75fffe7c7dc0314527b34f0dd6d71d704105596ec8a7a7105"
+  },
+  "holiday-04-09": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "caption": "Аппоматтокс. Географический ориентир к выпуску.",
+    "coords": [
+      -78.8,
+      37.38
+    ],
+    "checked": "2026-12-22",
+    "slot": 8,
+    "sha256": "a2183bff1b980f4f4093ddf7769ba8127347c3e84fdd1cf91fe4559f254d6b02"
+  },
+  "holiday-04-22": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "caption": "Фонтенбло. Географический ориентир к выпуску.",
+    "coords": [
+      2.7,
+      48.4
+    ],
+    "checked": "2026-12-22",
+    "slot": 8,
+    "sha256": "4f758455e965e72c72549a3de81fbac37a4ac3477fdf2d454868256455e3d1fd"
+  },
+  "holiday-04-27": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "caption": "Юг Африки. Географический ориентир к выпуску.",
+    "coords": [
+      29,
+      -24
+    ],
+    "checked": "2026-12-22",
+    "slot": 8,
+    "sha256": "9055276492f72fff34cfed84c0c7d10c1088d82554ed9452d44d11391cd1f793"
+  },
+  "holiday-05-03": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "caption": "Варшава. Географический ориентир к выпуску.",
+    "coords": [
+      21,
+      52.22
+    ],
+    "checked": "2026-12-22",
+    "slot": 8,
+    "sha256": "9efc4b5056f0a6511c6cadf33b81b1f4e4a7a6dc90c5478b1999eff9ef469d4a"
+  },
+  "holiday-05-05": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "caption": "Пуэбла. Географический ориентир к выпуску.",
+    "coords": [
+      -98.2,
+      19.04
+    ],
+    "checked": "2026-12-22",
+    "slot": 8,
+    "sha256": "96a8918f6cc618a5c2065aa16187f65090e4242ee52a294af28c09b0ee5b0d69"
+  },
+  "holiday-05-12": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "caption": "Балаклава. Географический ориентир к выпуску.",
+    "coords": [
+      33.6,
+      44.5
+    ],
+    "checked": "2026-12-22",
+    "slot": 8,
+    "sha256": "df06af0b16d626459d1ec5730836a9d2f8635bc61d38475982024b1a70e27c7c"
+  },
+  "holiday-05-17": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "caption": "Северная Атлантика. Географический ориентир к выпуску.",
+    "coords": [
+      -31,
+      51
+    ],
+    "checked": "2026-12-22",
+    "slot": 8,
+    "sha256": "b9ec5ae060e3056eaafd15325d7379dfe2d805e8cecd816f896a72d5b4ce072a"
+  },
+  "holiday-05-25": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "caption": "Буэнос-Айрес. Географический ориентир к выпуску.",
+    "coords": [
+      -58.38,
+      -34.61
+    ],
+    "checked": "2026-12-22",
+    "slot": 8,
+    "sha256": "c7b40200c60be598daff29b54da26623e1045bc979bf1a0a499dcdd833de8b5a"
+  },
+  "holiday-05-29": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "caption": "Константинополь. Географический ориентир к выпуску.",
+    "coords": [
+      28.98,
+      41.01
+    ],
+    "checked": "2026-12-22",
+    "slot": 8,
+    "sha256": "eb59e7b8744f5fdc62ba861987be3ca08b9423ba375c256f2a7bd17836f3a658"
+  },
+  "holiday-06-02": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "caption": "Марсала. Географический ориентир к выпуску.",
+    "coords": [
+      12.43,
+      37.8
+    ],
+    "checked": "2026-12-22",
+    "slot": 8,
+    "sha256": "48feae5026d00a852c02904733019c733004373128ccd5308cd89282f1ab0867"
+  },
+  "holiday-06-09": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "caption": "Вена. Географический ориентир к выпуску.",
+    "coords": [
+      16.37,
+      48.21
+    ],
+    "checked": "2026-12-22",
+    "slot": 8,
+    "sha256": "bc547f683df33f611a78e7dc9f914aa3a3c3a6faaa60e1cf7b1ba77d9cbfa4e7"
+  },
+  "holiday-06-10": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "caption": "Лиссабон. Географический ориентир к выпуску.",
+    "coords": [
+      -9.14,
+      38.72
+    ],
+    "checked": "2026-12-22",
+    "slot": 8,
+    "sha256": "7d1b93762c199dec7ae5b5c0a18c6e36cee8e353d44c0d37d71430e6b3bcbad2"
+  },
+  "holiday-06-18": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "caption": "Ватерлоо. Географический ориентир к выпуску.",
+    "coords": [
+      4.41,
+      50.68
+    ],
+    "checked": "2026-12-22",
+    "slot": 8,
+    "sha256": "79eb2072f84b02add28218598729075f7032cafbfa1fc7e80f57ccc1778d39ca"
+  },
+  "holiday-06-24": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "caption": "Стерлинг. Географический ориентир к выпуску.",
+    "coords": [
+      -3.92,
+      56.09
+    ],
+    "checked": "2026-12-22",
+    "slot": 8,
+    "sha256": "d602e910f87ad09f49240d6a72edb33e0e116bfbaa26e9b1ce928751e9d4c34d"
+  },
+  "holiday-07-01": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "caption": "Оттава. Географический ориентир к выпуску.",
+    "coords": [
+      -75.7,
+      45.42
+    ],
+    "checked": "2026-12-22",
+    "slot": 8,
+    "sha256": "84620940ff8123d9978afee7f6b9b15d59a549081934ce1240f8c4f3172b28b1"
+  },
+  "holiday-07-09": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "caption": "Тукуман. Географический ориентир к выпуску.",
+    "coords": [
+      -65.22,
+      -26.83
+    ],
+    "checked": "2026-12-22",
+    "slot": 8,
+    "sha256": "3027d1f92b78664fcd1913cdf2a834e242662156ebd32375bbd1ac4abfa1c4ae"
+  },
+  "holiday-07-15": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "caption": "Грюнвальд. Географический ориентир к выпуску.",
+    "coords": [
+      20.12,
+      53.49
+    ],
+    "checked": "2026-12-22",
+    "slot": 8,
+    "sha256": "f8d30b5bd75379d26ecbc5fdf76cad528434f27b8cfd23d2862d3c1d7f9816f2"
+  },
+  "holiday-08-01": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "caption": "Центральные Альпы. Географический ориентир к выпуску.",
+    "coords": [
+      8.6,
+      46.96
+    ],
+    "checked": "2026-12-22",
+    "slot": 8,
+    "sha256": "5be77224d0ca0899f073c9cdb77842348631112b106ef6c3c076fbc3b120936c"
+  },
+  "holiday-08-15": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "caption": "Дели. Географический ориентир к выпуску.",
+    "coords": [
+      77.23,
+      28.61
+    ],
+    "checked": "2026-12-22",
+    "slot": 8,
+    "sha256": "7ddfc462fc792026e9d5aedc1ede8d8757c04c64a3a7912a4f7e5016506b0224"
+  },
+  "holiday-09-03": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "caption": "Нью-Йорк. Географический ориентир к выпуску.",
+    "coords": [
+      -74,
+      40.71
+    ],
+    "checked": "2026-12-22",
+    "slot": 8,
+    "sha256": "cdcc072c6a9fa004d649b0e8b31e0f4ae2a4d95f99ea2269ae911a9a782b857f"
+  },
+  "holiday-09-07": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "caption": "Сан-Паулу. Географический ориентир к выпуску.",
+    "coords": [
+      -46.63,
+      -23.55
+    ],
+    "checked": "2026-12-22",
+    "slot": 8,
+    "sha256": "f366fb24d52190458997c947305382c9d2c30cead116ccb90a43100e2db5c3c6"
+  },
+  "holiday-09-12": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "caption": "Вена. Географический ориентир к выпуску.",
+    "coords": [
+      16.37,
+      48.21
+    ],
+    "checked": "2026-12-22",
+    "slot": 8,
+    "sha256": "86edc7733a91903caa7c019b821539d84f50d7f968a3f7d632c7d5be9bb3a357"
+  },
+  "holiday-09-16": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "caption": "Долорес. Географический ориентир к выпуску.",
+    "coords": [
+      -100.94,
+      21.16
+    ],
+    "checked": "2026-12-22",
+    "slot": 8,
+    "sha256": "45235110992330d78b8d41939bff58814ac30b4a23005565c49df0f174910ccf"
+  },
+  "holiday-09-18": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "caption": "Сантьяго. Географический ориентир к выпуску.",
+    "coords": [
+      -70.67,
+      -33.45
+    ],
+    "checked": "2026-12-22",
+    "slot": 8,
+    "sha256": "55c10e9a3755000638e8c3c4a09f34807f0a77f1b388a25954a97338999e4c18"
+  },
+  "holiday-10-03": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "caption": "Мюнхен. Географический ориентир к выпуску.",
+    "coords": [
+      11.58,
+      48.14
+    ],
+    "checked": "2026-12-22",
+    "slot": 8,
+    "sha256": "075418e492e1c9122819b16e89882c1725432bd8b41132bd4e06d3907d126550"
+  },
+  "holiday-10-07": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "caption": "У входа в залив Патраикос. Географический ориентир к выпуску.",
+    "coords": [
+      21.3,
+      38.3
+    ],
+    "checked": "2026-12-22",
+    "slot": 8,
+    "sha256": "01626aef518a4c17b01faccfedaf75fee7c275382fffb078740064cae4491959"
+  },
+  "holiday-10-09": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "caption": "Лондон. Географический ориентир к выпуску.",
+    "coords": [
+      -0.13,
+      51.51
+    ],
+    "checked": "2026-12-22",
+    "slot": 8,
+    "sha256": "2e8f462b4187238f8b6eaff80e955b199b2930bc65d538b6a80fbaf2938e131b"
+  },
+  "holiday-10-14": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "caption": "Гастингс. Географический ориентир к выпуску.",
+    "coords": [
+      0.49,
+      50.91
+    ],
+    "checked": "2026-12-22",
+    "slot": 8,
+    "sha256": "fe869e59c032962cbc218d3646b3a2c0b7fc60d3421dfaecd356530eab15795e"
+  },
+  "holiday-10-19": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "caption": "Йорктаун. Географический ориентир к выпуску.",
+    "coords": [
+      -76.51,
+      37.24
+    ],
+    "checked": "2026-12-22",
+    "slot": 8,
+    "sha256": "fb3bacd30bd03fa7e673a8e127060776a80a0add2a5e31f8a1b70b9259b7d5b0"
+  },
+  "holiday-10-21": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "caption": "Мыс Трафальгар. Географический ориентир к выпуску.",
+    "coords": [
+      -6.03,
+      36.18
+    ],
+    "checked": "2026-12-22",
+    "slot": 8,
+    "sha256": "09df61ac110eb9430fd002e43cc98848e3e35b1bc8026f6c9a39792bafbd4ac4"
+  },
+  "holiday-10-24": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "caption": "Мюнстер. Географический ориентир к выпуску.",
+    "coords": [
+      7.63,
+      51.96
+    ],
+    "checked": "2026-12-22",
+    "slot": 8,
+    "sha256": "d5815c5daecb6c10fd1668c5dad9d2641c0ba6d6a664780b37f2472ef7be408a"
+  },
+  "holiday-11-11": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "caption": "Варшава. Географический ориентир к выпуску.",
+    "coords": [
+      21.01,
+      52.23
+    ],
+    "checked": "2026-12-22",
+    "slot": 8,
+    "sha256": "8933ab8815e192091cb4472c89db505d71eb660ab5d21b1f3cbc6050e5c19282"
+  },
+  "holiday-11-20": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "caption": "Серра-да-Баррига. Географический ориентир к выпуску.",
+    "coords": [
+      -36.1,
+      -9.17
+    ],
+    "checked": "2026-12-22",
+    "slot": 8,
+    "sha256": "9deae8338f57a120a66746505d26626922985449aec8c6f3e8d9d88c00f81e61"
+  },
+  "holiday-12-02": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "caption": "Аустерлиц. Географический ориентир к выпуску.",
+    "coords": [
+      16.88,
+      49.15
+    ],
+    "checked": "2026-12-22",
+    "slot": 8,
+    "sha256": "5df5fcfe9d57fb4949a0e9b682c8b474a7bfb0ef06af774ec3f75f48149c0166"
+  },
+  "holiday-12-06": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "caption": "Порвоо. Географический ориентир к выпуску.",
+    "coords": [
+      25.66,
+      60.39
+    ],
+    "checked": "2026-12-22",
+    "slot": 8,
+    "sha256": "f893bb7fdd3f724db9d1178dc3ef445d97440cc77c34b5d1573ab9364bd21945"
   }
 }

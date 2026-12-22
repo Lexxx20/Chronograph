@@ -34,7 +34,23 @@ const {chromium}=require('playwright');
         'russian-art':'stage',
         'holiday-03-27':'stage',
         'summer-route-23':'stage',
-        'southeast-ports':'crafts',
+        'polynesia':'polynesia',
+        'siberia':'siberia',
+        'russia-frontiers':'siberia',
+        'holiday-12-19':'sitka',
+        'mexico-republic':'mexicoind',
+        'spanish-american-independence':'andescampaign',
+        'russia-caucasus':'darial',
+        'balkan-states':'danube',
+        'southeast-ports':'malacca',
+        'day-2027-10-19':'treatyports',
+        'day-2027-11-08':'treatyports',
+        'day-2027-09-29':'treatyports',
+        'napoleonic-europe':'napoleon',
+        'day-2027-09-17':'napoleon',
+        'day-2027-12-26':'napoleon',
+        'holiday-04-18':'peipus',
+        'holiday-09-21':'kulikovo',
         'day-2027-10-29':'crafts',
         'summer-papyri':'papyrus',
         'day-2027-08-10':'japan',
@@ -91,7 +107,7 @@ const {chromium}=require('playwright');
         }
         const photo=art.querySelector('img');
         if(!photo || !art.classList.contains('panorama'))throw Error(d.id);
-        if(d.day<=Date.parse('2028-02-25')/dayMs && !panoramaIds.has(d.id))throw Error('Missing thematic cover: '+d.id);
+        if(d.day<=Date.parse('2028-04-04')/dayMs && !panoramaIds.has(d.id))throw Error('Missing thematic cover: '+d.id);
         const expectedPhoto='cover-'+(panoramaIds.get(d.id)||'library')+'.jpg';
         if(photo.getAttribute('src')!==expectedPhoto)throw Error(d.id);
         await photo.decode();
@@ -124,7 +140,7 @@ const {chromium}=require('playwright');
         for(let day=firstDailyDay;day<=lastDailyDay;day++){
           const d=challenge(day),html=dailyCover(d);
           const kind=html.includes('holiday-cover')?'holiday':html.includes('museum-cover')?'museum':html.includes('panorama')?'panorama':'other';
-          if(seen.has(kind))continue;
+          if(seen.has(kind)&&!['polynesia','siberia','sitka','mexicoind','andescampaign','darial','danube','malacca','treatyports','napoleon','peipus','kulikovo'].includes(panoramaIds.get(d.id))&&!d.id.startsWith('holiday-'))continue;
           seen.add(kind);
           for(const result of [false,true]){
             if(result)dailySummary({dailyDay:d.day,score:10,hints:0});
