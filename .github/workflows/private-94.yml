@@ -25,7 +25,7 @@ jobs:
           [[ "$TAG" =~ ^v(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})$ ]]
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: fa58ec10e22f5fa4dce314994faf4c989450b992
+          ref: 0368e7d3faa50b0790c7014c1de01b09f92a7506
           persist-credentials: false
       - name: Проверить выпуски квиза дня и запасные вопросы
         run: |
