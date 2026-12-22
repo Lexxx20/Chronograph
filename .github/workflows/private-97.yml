@@ -25,7 +25,7 @@ jobs:
           [[ "$TAG" =~ ^v(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})$ ]]
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 65d8006a684b5a28b83c2b04d7dc13ee1c9ff365
+          ref: 5dffa2862ddafca75fa6150952dfcacdadadbd81
           persist-credentials: false
       - name: Проверить выпуски квиза дня и запасные вопросы
         run: |
@@ -103,7 +103,7 @@ jobs:
           from cryptography.hazmat.primitives.asymmetric import rsa
           pem = base64.b64decode(os.environ['DELIVERY_CERT'], validate=True)
           import hashlib
-          if hashlib.sha256(pem).hexdigest() != 'cdf1093a3a567bab9944f34f530b2c7c8c40930feb5bbfc6285a69e5ac20607a':
+          if hashlib.sha256(pem).hexdigest() != 'bd2d531b9273dc958347c9bb91fba506abedc9aa5bf4a842e3d4209e5499917d':
               raise SystemExit('Неверный сертификат получателя')
           cert = x509.load_pem_x509_certificate(pem)
           public = cert.public_key()
