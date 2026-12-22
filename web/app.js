@@ -1599,8 +1599,9 @@ function home() {
   if (!weeklyQuiz.available(featuredWeek,today)) featuredWeek=undefined;
   const weeklyCard = weeklyQuiz.card(featuredWeek);
   const showWeek = weeklyTab && weeklyCard;
+  const winterHome = today >= Date.UTC(2026,11,25)/dayMs && today < Date.UTC(2027,0,11)/dayMs;
   app.innerHTML = `${modeTabs('home')}
-  <div class="edition-home">
+  <div class="edition-home${winterHome ? ' winter-home' : ''}">
     <section class="issue-intro" aria-labelledby="intro-title">
       <div class="intro-heading"><h1 id="intro-title">История каждый день</h1><a class="secondary intro-help" href="#help" aria-label="Справка: как играть">?</a></div>
       <p>${showWeek?'Каждое воскресенье выходит новый квиз из десяти вопросов.':'Десять вопросов и факт, который вам захочется пересказать.'}</p>
