@@ -53,10 +53,13 @@ def check_manifest(manifest, resources):
         raise ValueError('Automatic backup and migration must remain disabled')
     check_backup_rules(resources)
     permissions = [p.get(a+'name') for p in document.getroot() if p.tag.startswith('uses-permission')]
-    if permissions != ['android.permission.INTERNET']:
+    if permissions != ['android.permission.INTERNET', 'android.permission.REQUEST_INSTALL_PACKAGES']:
         raise ValueError(f'Unexpected permission list: {permissions}')
-    if [p.get(a+'name') for p in app.findall('provider')] != ['.ResultImageProvider']:
+    if [p.get(a+'name') for p in app.findall('provider')] != ['.ResultImageProvider', '.VerifiedApkProvider']:
         raise ValueError('Unexpected provider')
+    provider=app.findall('provider')[1]
+    if provider.get(a+'authorities')!='ru.chronograph.quiz.updates' or provider.get(a+'grantUriPermissions')!='true':
+        raise ValueError('Unexpected update provider configuration')
     for component in app:
         if component.tag not in {'provider', 'receiver', 'activity', 'activity-alias', 'service'}:
             continue
@@ -124,10 +127,13 @@ def check(work, tools, platform, java_bin):
                        b'exportProfile', b'importProfile', b'profile:']:
             if symbol not in bytecode:
                 raise ValueError('Missing DEX symbol: ' + symbol.decode())
-        for symbol in [b'addJavascriptInterface', b'UpdateInstaller', b'REQUEST_INSTALL_PACKAGES',
-                       b'android.intent.action.INSTALL_PACKAGE', b'application/vnd.android.package-archive']:
+        for symbol in [b'addJavascriptInterface', b'UpdateInstaller']:
+
             if symbol in bytecode:
                 raise ValueError('Unexpected DEX symbol: ' + symbol.decode())
+        for symbol in [b'android.intent.action.INSTALL_PACKAGE', b'application/vnd.android.package-archive', b'VerifiedApkProvider']:
+            if symbol not in bytecode:
+                raise ValueError('Missing update component')
         if b'ProfileDocumentCheck' in bytecode or b'__RELEASE_REPOSITORY__' in bytecode:
             raise ValueError('Unexpected test code or placeholder in APK')
         for src in assets.rglob('*'):

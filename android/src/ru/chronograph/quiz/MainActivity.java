@@ -51,6 +51,7 @@ public final class MainActivity extends Activity {
     private static final Uri APP_ORIGIN = Uri.parse("https://" + HOST);
     private WebMessagePort channel;
     private boolean checkingRelease;
+    private final AppUpdate update = new AppUpdate(this);
     private WebView web;
     private FrameLayout root;
     private ProfileTransfer profile;
@@ -256,7 +257,7 @@ public final class MainActivity extends Activity {
         }
     }
 
-    private static String readLatestRelease() throws IOException {
+    static String readLatestRelease() throws IOException {
         HttpsURLConnection connection = (HttpsURLConnection) new URL(RELEASE_API).openConnection();
         connection.setInstanceFollowRedirects(false);
         connection.setConnectTimeout(5000);
@@ -297,6 +298,7 @@ public final class MainActivity extends Activity {
     @Override
     protected void onDestroy() {
         closeChannel();
+        update.stop();
         profile.detach(this);
         super.onDestroy();
     }
@@ -304,6 +306,7 @@ public final class MainActivity extends Activity {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (update.returned(requestCode)) return;
         profile.result(requestCode, resultCode, data);
     }
 
@@ -313,12 +316,11 @@ public final class MainActivity extends Activity {
 
     private boolean handleNavigation(Uri uri, boolean userGesture) {
         if (uri.toString().matches("https://github[.]com/__RELEASE_REPOSITORY__/releases/download/v[0-9]{1,3}[.][0-9]{1,3}[.][0-9]{1,3}/chronograph[.]apk")) {
-            // Android 6 only supplies a URL, without a gesture flag.
-            if (android.os.Build.VERSION.SDK_INT < 24) {
-                uri = Uri.parse("https://github.com/__RELEASE_REPOSITORY__/releases/tag/" + uri.getPathSegments().get(4));
-            } else if (userGesture) {
-                return openExternal(uri);
-            } else return true;
+            if (onAppPage()) {
+                if (Build.VERSION.SDK_INT < 24) update.confirm(uri);
+                else if (userGesture) update.start(uri);
+            }
+            return true;
         }
         if (isLocal(uri)) return !isStart(uri);
         if (uri.getEncodedUserInfo() != null || uri.getPort() != -1) return true;
