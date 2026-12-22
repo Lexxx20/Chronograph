@@ -29,7 +29,7 @@ function artwork(days,verifyOnly=false){
     assert.ok(record,'Unverified image '+name);
     if (/^cover-[a-z]+[.]jpg$/.test(name)) {
       assert.equal(record.rights,'Project original');
-      assert.equal(record.source,['polynesia', 'siberia', 'sitka', 'mexicoind', 'andescampaign', 'darial', 'danube', 'malacca', 'treatyports', 'napoleon', 'peipus', 'kulikovo'].includes(name.slice(6,-4))?'Chronograph panoramas 2026-12-22':'Chronograph panoramas 2026-12-21');
+      assert.equal(record.source,['polynesia', 'siberia', 'sitka', 'mexicoind', 'andescampaign', 'darial', 'danube', 'malacca', 'treatyports', 'napoleon', 'peipus', 'kulikovo', 'sejm', 'diplomacy', 'messolonghi', 'helsinki', 'lucerne', 'meiji', 'taino', 'cabildo', 'balkans', 'prussia', 'cable', 'toledo'].includes(name.slice(6,-4))?'Chronograph panoramas 2026-12-22':'Chronograph panoramas 2026-12-21');
       assert.match(record.originalSha256,/^[a-f0-9]{64}$/);
       assert.ok(record.row>=1 && record.row<=6);
     } else if(name==='epoch-art.jpg'){

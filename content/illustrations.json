@@ -3483,6 +3483,114 @@
       "sheet": "treatyports",
       "row": 4,
       "originalSha256": "d1209ba137fe3ee40dc529e199faf3d68a363035b7dc70b365cc312bd689c076"
+    },
+    "cover-sejm.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "587ac918d0a78f332cc40036f6e8a807525f0b7745ed37b595d825d595eb8900",
+      "sheet": "sejm",
+      "row": 1,
+      "originalSha256": "05e1af823900fbb90d045c42db6766c24ccb32f37b673dcf4a16d1441edac98b"
+    },
+    "cover-diplomacy.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "10ac117aef76b38e3b8aeeaecc5b907566475383c4b15b39c2590a8578f4228c",
+      "sheet": "sejm",
+      "row": 2,
+      "originalSha256": "05e1af823900fbb90d045c42db6766c24ccb32f37b673dcf4a16d1441edac98b"
+    },
+    "cover-messolonghi.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "e285e050175291f983f4c1a725a8f636ad622675ed0dad9130cbcf65f8e955e7",
+      "sheet": "sejm",
+      "row": 3,
+      "originalSha256": "05e1af823900fbb90d045c42db6766c24ccb32f37b673dcf4a16d1441edac98b"
+    },
+    "cover-helsinki.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "6db609445a0a3c321565abb6b9e9a3d6905585d6789e87fcb1583e4341be3407",
+      "sheet": "sejm",
+      "row": 4,
+      "originalSha256": "05e1af823900fbb90d045c42db6766c24ccb32f37b673dcf4a16d1441edac98b"
+    },
+    "cover-lucerne.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "3d31c790021eb82ea2bb82b5f1886f414ffdc994a6d3162db373228ec2506374",
+      "sheet": "lucerne",
+      "row": 1,
+      "originalSha256": "280eafa21d0cbc6fcd9883f82a080da95a123869eb066f1848c70f47f15193aa"
+    },
+    "cover-meiji.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "60b3f55303833f92ca91dba1ade2b16025ae93a4f6cde608532a4dc67ca716fa",
+      "sheet": "lucerne",
+      "row": 2,
+      "originalSha256": "280eafa21d0cbc6fcd9883f82a080da95a123869eb066f1848c70f47f15193aa"
+    },
+    "cover-taino.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "1ee8f6fa66fc87d2bfb489a68efbe1811095b15687f9e3d0e2a4044825c0a74f",
+      "sheet": "lucerne",
+      "row": 3,
+      "originalSha256": "280eafa21d0cbc6fcd9883f82a080da95a123869eb066f1848c70f47f15193aa"
+    },
+    "cover-cabildo.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "9d89ea30e0a47548c0f831a921cf369ea000cd1642bb8648e65ac7d80ab1cb72",
+      "sheet": "lucerne",
+      "row": 4,
+      "originalSha256": "280eafa21d0cbc6fcd9883f82a080da95a123869eb066f1848c70f47f15193aa"
+    },
+    "cover-balkans.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "f3253e49c7c6a623a5ec2933025268fed50b1405a85674df9b664f5794575c64",
+      "sheet": "balkans",
+      "row": 1,
+      "originalSha256": "d0c6af020424d1ecb11db14fb4a3e12e2f4d9f1b6d136fc8e05eb848306cce94"
+    },
+    "cover-prussia.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "95d7d65b90e609f255484d5bb76eaf1e7747d8635d3b60267a856c12ebc39e77",
+      "sheet": "balkans",
+      "row": 2,
+      "originalSha256": "d0c6af020424d1ecb11db14fb4a3e12e2f4d9f1b6d136fc8e05eb848306cce94"
+    },
+    "cover-cable.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "4c765f83379d0afcf6a9a0f55634a86382dd86987f78cbf0995bdedff300efef",
+      "sheet": "balkans",
+      "row": 3,
+      "originalSha256": "d0c6af020424d1ecb11db14fb4a3e12e2f4d9f1b6d136fc8e05eb848306cce94"
+    },
+    "cover-toledo.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-22",
+      "checked": "2026-12-22",
+      "sha256": "3a974e785758fe490fe4e465a3c0304143621f024f42e421bdecbd2e9566e93f",
+      "sheet": "balkans",
+      "row": 4,
+      "originalSha256": "d0c6af020424d1ecb11db14fb4a3e12e2f4d9f1b6d136fc8e05eb848306cce94"
     }
   }
 }
