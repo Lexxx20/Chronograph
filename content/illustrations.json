@@ -3922,6 +3922,168 @@
       "checked": "2026-12-23",
       "sha256": "e3955ee5ad0a520a7d02d303b47bf7538831427398ae7630064ccbb69763f845",
       "originalSha256": "6ba0cfe659b0beb19ed10f726a09dc2fcffc7924236c4d00cad384ae88114964"
+    },
+    "cover-yorktown.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-23",
+      "checked": "2026-12-23",
+      "sha256": "f0333a9976fa4facc24ed05867201667341de08aa928997264a261525efabd47",
+      "sheet": "yorktown",
+      "row": 1,
+      "originalSha256": "704f2b986d603db0219fc15d53252dd922a59977cdd520156a3f904273a24e0e"
+    },
+    "cover-excavation.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-23",
+      "checked": "2026-12-23",
+      "sha256": "5dd9daced06a07e97dfa3364771718b0130f1bad608506db68ea53b14334979d",
+      "sheet": "yorktown",
+      "row": 2,
+      "originalSha256": "704f2b986d603db0219fc15d53252dd922a59977cdd520156a3f904273a24e0e"
+    },
+    "cover-picchu.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-23",
+      "checked": "2026-12-23",
+      "sha256": "7c693a3ce4a4acc53853812f690719b3db7988e43928f4504821a4e62c45240b",
+      "sheet": "yorktown",
+      "row": 3,
+      "originalSha256": "704f2b986d603db0219fc15d53252dd922a59977cdd520156a3f904273a24e0e"
+    },
+    "cover-phonograph.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-23",
+      "checked": "2026-12-23",
+      "sha256": "239d04354ee5fd07bd01146bf6d61e86b95dfca11ef193266e6bd89aa807fb89",
+      "sheet": "yorktown",
+      "row": 4,
+      "originalSha256": "704f2b986d603db0219fc15d53252dd922a59977cdd520156a3f904273a24e0e"
+    },
+    "cover-fleets.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-23",
+      "checked": "2026-12-23",
+      "sha256": "ccfbcf6ff08d4c5c02c9d4bee84c70d30c3902635431f276ba3a2ea9e7701a36",
+      "sheet": "fleets",
+      "row": 1,
+      "originalSha256": "1341f0c61a97343a3c761ce6cd36b9a31542a6144885389f6d60d2eb365a7d38"
+    },
+    "cover-clocks.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-23",
+      "checked": "2026-12-23",
+      "sha256": "32fd742491e8cab40924f97df157a88ac2dbeb02ac916c420613b3960ce3e1a6",
+      "sheet": "fleets",
+      "row": 2,
+      "originalSha256": "1341f0c61a97343a3c761ce6cd36b9a31542a6144885389f6d60d2eb365a7d38"
+    },
+    "cover-presses.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-23",
+      "checked": "2026-12-23",
+      "sha256": "8df176ea6b5072196a11173ebc25586c5464125380719965878bd396b4703e93",
+      "sheet": "fleets",
+      "row": 3,
+      "originalSha256": "1341f0c61a97343a3c761ce6cd36b9a31542a6144885389f6d60d2eb365a7d38"
+    },
+    "cover-historian.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-23",
+      "checked": "2026-12-23",
+      "sha256": "d703b3a78265719461e933ffd484022a99fe7584f4287b91fdb3ee91f0d3dc48",
+      "sheet": "fleets",
+      "row": 4,
+      "originalSha256": "1341f0c61a97343a3c761ce6cd36b9a31542a6144885389f6d60d2eb365a7d38"
+    },
+    "cover-griffin.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-23",
+      "checked": "2026-12-23",
+      "sha256": "19f8f8a2e70e3f47a6ed279d7a8f18222e649ee703b898f1f8ddbb0f4d3219ef",
+      "sheet": "fleets",
+      "row": 5,
+      "originalSha256": "1341f0c61a97343a3c761ce6cd36b9a31542a6144885389f6d60d2eb365a7d38"
+    },
+    "cover-siege.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-23",
+      "checked": "2026-12-23",
+      "sha256": "975f5dd67d3ee7437d720453f77530fddd9db2b1bdc3c41fe9dcdd5f824bcced",
+      "sheet": "fleets",
+      "row": 6,
+      "originalSha256": "1341f0c61a97343a3c761ce6cd36b9a31542a6144885389f6d60d2eb365a7d38"
+    },
+    "cover-beethoven.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-23",
+      "checked": "2026-12-23",
+      "sha256": "4d19e4072b515c2a44cd5998a9ee40c17438bb8c2aca666bca7a33eda890d450",
+      "sheet": "beethoven",
+      "row": 1,
+      "originalSha256": "d3b45e3e11f5d9b4eb801092afbe14bacb72c36051768775d512919c60716687"
+    },
+    "cover-jester.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-23",
+      "checked": "2026-12-23",
+      "sha256": "b2f807537d5a3ce89b476c994ad0ed25c95283c980b2926d8fc1414857f79da6",
+      "sheet": "beethoven",
+      "row": 2,
+      "originalSha256": "d3b45e3e11f5d9b4eb801092afbe14bacb72c36051768775d512919c60716687"
+    },
+    "cover-election.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-23",
+      "checked": "2026-12-23",
+      "sha256": "f972d6fdaf2547699aea56ab2ce5d518ec8bc29cb15d6e15f284a7d3493cc601",
+      "sheet": "beethoven",
+      "row": 3,
+      "originalSha256": "d3b45e3e11f5d9b4eb801092afbe14bacb72c36051768775d512919c60716687"
+    },
+    "cover-chess.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-23",
+      "checked": "2026-12-23",
+      "sha256": "fc24d5f6e263cec3c973207bf739a6dc0f6305838306f46292d7cd55c7b4bc54",
+      "sheet": "beethoven",
+      "row": 4,
+      "originalSha256": "d3b45e3e11f5d9b4eb801092afbe14bacb72c36051768775d512919c60716687"
+    },
+    "cover-decembrists.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-23",
+      "checked": "2026-12-23",
+      "sha256": "005d08c48e072ef3991cab87414175f9cade1b15c46e3d76585c2cac03a5757a",
+      "sheet": "decembrists",
+      "row": 1,
+      "originalSha256": "79fdb263cd6179aa1a10320cef297b2a246bfab9a8ce91c31633ad7a10f17fa0"
+    },
+    "cover-cinema.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-23",
+      "checked": "2026-12-23",
+      "sha256": "5322e9abac4d96c7911c553cfe686a6b5e9ee6a913f6d8a62f03e4d526c530ff",
+      "sheet": "decembrists",
+      "row": 2,
+      "originalSha256": "79fdb263cd6179aa1a10320cef297b2a246bfab9a8ce91c31633ad7a10f17fa0"
+    },
+    "cover-hantomb.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-23",
+      "checked": "2026-12-23",
+      "sha256": "72848d8b73b0b5060b8568bfa71fda41e14c35c48d105166e7c6dc524dcde1be",
+      "sheet": "decembrists",
+      "row": 3,
+      "originalSha256": "79fdb263cd6179aa1a10320cef297b2a246bfab9a8ce91c31633ad7a10f17fa0"
+    },
+    "cover-electricity.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph panoramas 2026-12-23",
+      "checked": "2026-12-23",
+      "sha256": "bdc967e3b67640aee90e311fb51499f30f094acaa94b440196fadf9aa2a03980",
+      "sheet": "decembrists",
+      "row": 4,
+      "originalSha256": "79fdb263cd6179aa1a10320cef297b2a246bfab9a8ce91c31633ad7a10f17fa0"
     }
   }
 }

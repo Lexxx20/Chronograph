@@ -64,6 +64,19 @@ const {chromium}=require('playwright');
         if(panoramaIds.get(id)!==name)throw Error('Incorrect regional art for '+id);
       }
       const additions={
+        decembrists: ['decembrists', 'holiday-12-14'],
+        cinema: ['photography-cinema'],
+        hantomb: ['han-tombs'],
+        electricity: ['electric-city'],
+        beethoven: ['holiday-03-26'],
+        jester: ['april-jokes'],
+        election: ['lublin-union'],
+        chess: ['holiday-07-20'],
+        yorktown: ['holiday-10-19'],
+        excavation: ['day-2027-11-07'],
+        picchu: ['day-2027-11-27'],
+        phonograph: ['holiday-12-07'],
+
         cahokia: ['mississippian-mounds'],
         broadway: ['day-2027-08-13', 'day-2027-11-21', 'summer-route-29'],
         americas: ['day-2027-09-02', 'day-2027-11-01', 'day-2027-12-11'],
@@ -91,7 +104,7 @@ const {chromium}=require('playwright');
         university: ['holiday-01-25', 'holiday-2028-01-25'],
 
         pharos: ['egypt-ptolemies', 'alexandrian-science', 'day-2027-07-29', 'day-2027-08-18', 'day-2027-10-17', 'day-2027-11-06', 'day-2027-11-26', 'day-2027-12-16', 'day-2027-09-27', 'day-2027-09-07'],
-        han: ['han-confucian', 'han-tombs', 'summer-china-throne', 'day-2027-07-05', 'day-2027-07-25', 'day-2027-08-14', 'day-2027-09-23', 'day-2027-11-22', 'han-inventions', 'day-2027-09-03'],
+        han: ['han-confucian', 'summer-china-throne', 'day-2027-07-05', 'day-2027-07-25', 'day-2027-08-14', 'day-2027-09-23', 'day-2027-11-22', 'han-inventions', 'day-2027-09-03'],
         ashoka: ['india-maurya', 'ashoka-edicts', 'day-2027-07-13', 'day-2027-08-02', 'day-2027-11-10', 'day-2027-08-22'],
         cairo: ['geniza-merchants', 'mamluk-sultans', 'day-2027-09-13', 'mamluk-cairo', 'day-2027-11-12', 'day-2027-07-15'],
         baghdad: ['abbasid-baghdad', 'medieval-0606', 'medieval-0630', 'day-2027-12-22', 'day-2027-10-03', 'day-2027-12-02'],
@@ -105,7 +118,7 @@ const {chromium}=require('playwright');
         union: ['us-civil-war', 'holiday-04-09'],
         hospital: ['crimean-war', 'holiday-05-12'],
 
-        sejm: ['holiday-05-03', 'lublin-union', 'holiday-11-11'],
+        sejm: ['holiday-05-03', 'holiday-11-11'],
         diplomacy: ['holiday-06-09', 'holiday-03-30'],
         messolonghi: ['holiday-03-25'],
         helsinki: ['holiday-12-06'],
@@ -201,7 +214,7 @@ const {chromium}=require('playwright');
         for(let day=firstDailyDay;day<=lastDailyDay;day++){
           const d=challenge(day),html=dailyCover(d);
           const kind=html.includes('holiday-cover')?'holiday':html.includes('museum-cover')?'museum':html.includes('panorama')?'panorama':'other';
-          if(seen.has(kind)&&!['polynesia','siberia','sitka','mexicoind','andescampaign','darial','danube','malacca','treatyports','napoleon','peipus','kulikovo', 'ireland', 'grunwald', 'palmares', 'aachen', 'orleans', 'qin', 'kongo', 'quebec', 'impressionists', 'mills', 'pirates', 'university', 'cahokia', 'broadway', 'americas', 'yokohama', 'alexander', 'hoplites', 'london', 'hanse', 'scribe', 'samurai', 'marathas', 'truso'].includes(panoramaIds.get(d.id))&&!d.id.startsWith('holiday-'))continue;
+          if(seen.has(kind)&&!['polynesia','siberia','sitka','mexicoind','andescampaign','darial','danube','malacca','treatyports','napoleon','peipus','kulikovo', 'ireland', 'grunwald', 'palmares', 'aachen', 'orleans', 'qin', 'kongo', 'quebec', 'impressionists', 'mills', 'pirates', 'university', 'cahokia', 'broadway', 'americas', 'yokohama', 'alexander', 'hoplites', 'london', 'hanse', 'scribe', 'samurai', 'marathas', 'truso', 'decembrists', 'cinema', 'hantomb', 'electricity', 'beethoven', 'jester', 'election', 'chess', 'yorktown', 'excavation', 'picchu', 'phonograph'].includes(panoramaIds.get(d.id))&&!d.id.startsWith('holiday-'))continue;
           seen.add(kind);
           for(const result of [false,true]){
             if(result)dailySummary({dailyDay:d.day,score:10,hints:0});

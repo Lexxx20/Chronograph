@@ -78,8 +78,10 @@ const weeklyQuiz = (() => {
     if (week<start) return '';
     const {index,first,answers,issue}=readWeek(week);
     const label=index===10 ? 'Открыть результат' : answers.length ? 'Продолжить' : 'Начать квиз';
+    const art = issue.kind==='myth' ? ['historian','griffin','siege'] : ['fleets','clocks','presses'];
+    const cover = art[Math.floor((week-start)/14)%art.length];
     return `<a href="#weekly${archived?'-'+week:''}" class="week-card" ${archived&&!homeSlide?'':'data-week="'+(homeSlide?weekOf(dayNumber()):week)+'"'}>
-      <span class="week-art"></span>
+      <span class="week-art week-${cover}" aria-hidden="true"></span>
       <span class="week-tags">Квиз недели · ${issue.repeat?'Повтор':first===null?(issue.kind==='myth'?'10 утверждений':'10 пар событий'):'✓ '+first+' из 10'}</span>
       <strong>${title(issue)}</strong>
       <span class="week-action">${label} <span aria-hidden="true">→</span></span>

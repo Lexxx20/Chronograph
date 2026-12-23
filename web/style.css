@@ -352,7 +352,13 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 /* Weekly chronology */
 .week-card{display:grid;position:relative;isolation:isolate;overflow:hidden;padding:18px;border-radius:14px;color:#fffaec;background:#162f29;gap:6px}
 .edition-summary .week-card{margin-top:12px}
-.week-art{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#142e28 4%,#142e28e6 50%,#142e2840),linear-gradient(transparent 42%,#142e28 98%),url(all.jpg) center 44%/cover}
+.week-art{position:absolute;inset:0 0 auto auto;width:min(100%,400px);aspect-ratio:1024/250;z-index:-1;background:linear-gradient(90deg,#162f29 4%,#162f29ed 55%,#162f2922 79%),linear-gradient(#142e2866 32%,transparent 55%,#162f29 100%),var(--week-picture,url(all.jpg)) center/contain no-repeat}
+.week-fleets{--week-picture:url(cover-fleets.jpg)}
+.week-clocks{--week-picture:url(cover-clocks.jpg)}
+.week-presses{--week-picture:url(cover-presses.jpg)}
+.week-historian{--week-picture:url(cover-historian.jpg)}
+.week-griffin{--week-picture:url(cover-griffin.jpg)}
+.week-siege{--week-picture:url(cover-siege.jpg)}
 .week-tags{font-weight:750;color:#f1d5a5;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase}
 .week-card strong{font:700 clamp(1.34rem,5.6vw,1.8rem)/1.2 var(--serif);text-shadow:0 1px 5px #142e28}
 .week-action{background:#fffaec;color:#162f29;border-radius:9px;padding:10px 15px;justify-self:start;margin:5px 0;font-weight:700}
