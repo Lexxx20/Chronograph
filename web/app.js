@@ -1340,7 +1340,7 @@ function rewardNotice(r) {
     </button>`;
   return `<div class="prizes" aria-label="Получено за раунд">
     ${level?`<div class="portrait-up"><span>${level}</span><strong>Новый уровень · ${playerLevel(progress)}</strong></div>`:''}
-    ${series?prize('collections',series.index,'▤','Открыты 3 карточки',series.name):''}
+    ${series?prize('collections',series.index,'▤','Открыта карточка · '+series.number+' из 3',series.name):''}
     ${count?prize('awards',awards[0],badges[awards[0]][0],count===1?'Новое достижение':'Новые достижения · '+count,badges[awards[0]][1]+(count>1?' и ещё '+(count-1):'')):''}
   </div>`;
 }
@@ -1384,7 +1384,7 @@ function showHelp() {
       <p>После десятого ответа результат сохраняется на устройстве. Нажмите «Показать результат», чтобы прочитать факт дня. В статистику идёт первая попытка, а разбор показывает последнюю.</p>
       <p>По воскресеньям в 00:00 по Москве форматы чередуются. В «Что было раньше?» выберите более раннее событие. В «Правда или миф?» решите, верно ли утверждение. В календаре воскресенья с двумя выпусками отмечены точкой.</p>
       <p>В «Свободном режиме» вы сами выбираете эпоху, темы и регионы, где доступен этот фильтр. В режиме «Случайная тема» эпоха, регион и тема выпадут случайно.</p>
-      <p>Чтобы открыть карточки, выберите серию в разделе «Коллекции» в профиле. Пройдите свободный раунд с предложенными настройками. Все три карточки серии откроются при любом счёте.</p>
+      <p>Чтобы открыть карточки, выберите серию в разделе «Коллекции» в профиле. Пройдите свободный раунд с предложенными настройками. Каждый завершённый раунд открывает одну карточку при любом счёте. В серии три карточки.</p>
     </section>
     <section class="panel help-periods" aria-labelledby="help-periods-title">
       <h2 id="help-periods-title">Почему мы так назвали эпохи</h2>
@@ -1723,7 +1723,7 @@ function updateSetup(message='') {
   const limited = settings.region!=='all' || settings.topic!=='all' || (settings.epoch ? settings.epoch!=='all' : settings.century!=='all');
   app.querySelector('[data-action="reset-setup"]').disabled = !limited;
   app.querySelector('#availability').textContent = !plan.picked ?
-    limited ? 'Не хватает свежих вопросов. Сбросьте фильтры или выберите другую эпоху.' : bankExhausted :
+    collection ? 'Для этой серии пока не хватает свежих вопросов. Попробуйте позже. Уже открытые карточки сохранятся.' : limited ? 'Не хватает свежих вопросов. Сбросьте фильтры или выберите другую эпоху.' : bankExhausted :
     collection ? 'Коллекция «'+collection+'»' : message || '5 простых · 3 средних · 2 сложных';
   app.querySelectorAll('[data-topic]').forEach(button => {
     button.setAttribute('aria-pressed',String(topicSelected(button.dataset.topic)));
@@ -1933,6 +1933,8 @@ function finish() {
     result.dailyQuestions = s.initialQuestions;
   }
   const {review, ...record} = result;
+  // Older qualifying records permanently grant the entire series.
+  if (window.historyCollections?.matching(record)) record.singleCard=true;
   const previous = s.daily && dailyResult(s.daily.day);
   if (!previous) Object.assign(result,creditRound(s.daily ? {...record,review} : record));
   else {

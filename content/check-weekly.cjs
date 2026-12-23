@@ -74,7 +74,7 @@ const runtime={
   window:{weeklyIssues:original,validateWeekly:validate},
   localStorage:{getItem:key=>saved.get(key)??null},
   app:{querySelector:selector=>selector==='.weekly'?{}:null},
-  referenceMode:'',dayNumber:()=>last,shortDailyDate:String,rewardNotice:()=>''
+  referenceMode:'',dayNumber:()=>last,shortDailyDate:String,rewardNotice:()=>'',resultPortrait:(xp,weekly)=>{assert.equal(weekly,true);return xp?'+'+xp+' опыта за первую попытку':''}
 };
 const quiz=vm.runInNewContext(source+'\n;weeklyQuiz',runtime);
 assert.equal(quiz.lastScheduled(),day('2027-06-27'));

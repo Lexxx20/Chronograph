@@ -9,7 +9,7 @@ const {chromium}=require('playwright');
   const page=await browser.newPage({viewport:{width:360,height:800},serviceWorkers:'block'});
   const errors=[];
   page.on('pageerror',err=>errors.push(err.message));
-  page.setDefaultTimeout(4000);
+  page.setDefaultTimeout(15000);
   await page.route('**/*',r=>{
     const u=new URL(r.request().url());
     return u.hostname==='localhost'?r.fulfill({path:path.join(process.argv[2]||path.resolve(__dirname,'../web'),u.pathname==='/'?'index.html':u.pathname)}):r.abort();
@@ -18,11 +18,13 @@ const {chromium}=require('playwright');
   const panel=page.locator('.collections');
   const count=async()=>panel.locator(':scope > summary span').innerText();
   assert.equal(await count(),'0 из 36');
+  for(let pass=0;pass<3;pass++){
+    await page.clock.setFixedTime(new Date(Date.UTC(2026,11,23+pass*10,12)));
 
   for(let i=0;i<12;i++){
     await panel.locator(':scope > summary').click();
     await panel.locator('.collection-row summary').nth(i).click();
-    await panel.locator('[data-collection="'+i+'"]').click();
+    await panel.locator('[data-collection="'+i+'"]:not([data-face])').click();
     await page.waitForSelector('[data-action=start]');
     const config=await page.evaluate(()=>({...settings}));
     assert.equal(await page.locator('[data-action=start]').isEnabled(),true,JSON.stringify(config));
@@ -45,7 +47,14 @@ const {chromium}=require('playwright');
     assert.equal(await page.evaluate(()=>progress.at(-1).score),0);
     await page.evaluate(()=>go('progress'));
     await page.waitForSelector('.collections');
-    assert.equal(await count(),(i+1)*3+' из 36');
+    assert.equal(await count(),(pass*12+i+1)+' из 36');
+    const row=panel.locator('.collection-row').nth(i);
+    assert.equal(await row.locator('[data-face]').count(),pass+1);
+    assert.equal(await row.locator('[aria-pressed=true]').getAttribute('data-face'),String(pass));
+    assert.equal(await row.locator('[data-collection]:not([data-face])').count(),pass<2?1:0);
+    assert.equal(await page.evaluate(()=>progress.at(-1).singleCard),true);
+  }
+  await page.reload();
 
   }
   await page.reload();

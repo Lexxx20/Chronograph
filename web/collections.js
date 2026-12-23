@@ -69,16 +69,27 @@ function face(i,n){
     </g></svg><p class="meta">${date}</p><h3>${title}</h3><p>${fact}</p>
     ${window.readingLinks.card(url,source,title)}</article>`;
 }
+function cardCount(rounds,c){
+  let count=0;
+  for(const r of rounds){
+    if(!earned(r,c))continue;
+    // Unmarked rounds, including imported backups, earned all three.
+    if(r.singleCard!==true)return types.length;
+    count++;
+    if(count===types.length)return count;
+  }
+  return count;
+}
 function shelf(rounds,label){
-  const unlocked=conditions.map(c=>rounds.some(r=>earned(r,c)));
-  const count=3*unlocked.filter(Boolean).length;
+  const unlocked=conditions.map(c=>cardCount(rounds,c));
+  const count=unlocked.reduce((sum,n)=>sum+n,0);
   return `<details class="panel collections"><summary>Коллекции <span>${count} из ${data.length*3}</span></summary>
-    <p class="meta">Завершите свободный квиз с указанными настройками. Все три карточки серии откроются при любом счёте.</p>
+    <p class="meta">За каждый свободный квиз с указанными настройками открывается одна карточка при любом счёте.</p>
     ${data.map(([name],i)=>`<details name="collection" class="collection-row">
-      <summary>${name} <span>${unlocked[i]?'3 из 3':'0 из 3'}</span></summary>
-      ${unlocked[i]?`<div class="collection-types" role="group" aria-label="Карточки">${types.map((t,n)=>`<button data-collection="${i}" data-face="${n}" aria-pressed="${n===0}">${t}</button>`).join('')}</div>
-        <div class="collection-face" aria-live="polite">${face(i,0)}</div>`:
-        `<p class="meta">${label(conditions[i])}</p><button class="secondary" data-collection="${i}">Выбрать в свободном режиме</button>`}
+      <summary>${name} <span>${unlocked[i]} из 3</span></summary>
+      ${unlocked[i]?`<div class="collection-types" role="group" aria-label="Карточки">${types.slice(0,unlocked[i]).map((t,n)=>`<button data-collection="${i}" data-face="${n}" aria-pressed="${n===unlocked[i]-1}">${t}</button>`).join('')}</div>
+        <div class="collection-face" aria-live="polite">${face(i,unlocked[i]-1)}</div>`:''}
+      ${unlocked[i]<types.length?`<p class="meta">${label(conditions[i])}</p><button class="secondary" data-collection="${i}">${unlocked[i]?'Открыть следующую · '+types[unlocked[i]]:'Выбрать в свободном режиме'}</button>`:''}
     </details>`).join('')}</details>`;
 }
 function select(button,preset){
@@ -91,11 +102,15 @@ function select(button,preset){
 }
 function matching(settings,rounds=[]) {
   const index=conditions.findIndex(c=>earned({...settings,score:0},c));
-  if(index>=0 && !rounds.some(r=>earned(r,conditions[index])))return data[index][0];
+  if(index>=0 && cardCount(rounds,conditions[index])<types.length)return data[index][0];
 }
 function unlockedBy(round,previous) {
-  const name=matching(round,previous);
-  return name ? {name,index:data.findIndex(row=>row[0]===name)} : null;
+  const index=conditions.findIndex(c=>earned(round,c));
+  if(index<0)return null;
+  const before=cardCount(previous,conditions[index]);
+  if(before===types.length)return null;
+  const number=round.singleCard===true?before+1:types.length;
+  return {index,number,name:data[index][0]+' · '+types[number-1]};
 }
 return {shelf,select,matching,unlockedBy};
 })();

@@ -51,7 +51,7 @@ for (const [hash,session,result] of [
     session,result,location,history:{replaceState(s,t,h){location.hash=h}},
     document:{documentElement:{dataset:{}},querySelector:()=>({}),querySelectorAll:()=>[]},
     window:{scrollTo(){}},artViewer:{},app:{},questionActions:[],progress:[],focusCalendar:false,
-    streak:()=>({current:0}),numDays:String,showPendingUpdate(){},renderedPage:undefined,
+    streak:()=>({current:0}),numDays:String,showPendingUpdate(){},refreshMenuPortrait(){},renderedPage:undefined,
     home:()=>screens.push('home'),summary:()=>screens.push('result'),round:()=>screens.push('round'),
     dailyReview:()=>screens.push('review'),makeBank:rows=>rows,makeEditions:days=>days,
     themedEditions:[],epochBank:[],thematicArchive:[],firstDailyDay:1,dayNumber:()=>1
