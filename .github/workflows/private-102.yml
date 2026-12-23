@@ -161,7 +161,7 @@ jobs:
           test "$(grep -c '^uses-permission:' "$RUNNER_TEMP/unsigned-info")" = 2
           grep -Fx "uses-permission: name='android.permission.INTERNET'" "$RUNNER_TEMP/unsigned-info"
           grep -Fx "uses-permission: name='android.permission.REQUEST_INSTALL_PACKAGES'" "$RUNNER_TEMP/unsigned-info"
-          test "$(unzip -Z1 build/aligned.apk | grep -c '^assets/cover-.*[.]jpg$')" = 136
+          test "$(unzip -Z1 build/aligned.apk | grep -c '^assets/cover-.*[.]jpg$')" = 154
       - name: Подписать штатным ключом и сверить сертификат
         id: signed
         env:
