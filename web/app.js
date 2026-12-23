@@ -2097,6 +2097,82 @@ function earlyLevelRecovery() {
   });
   return totalXP(restored)>totalXP(progress)?restored:null;
 }
+// Device-local appearance only. Never write game progress or the transfer file.
+function mountPlayerCard(card) {
+  const preference='chronograph-player-card-v1';
+  const portraits=['Египтянка','Греческий философ','Китайская придворная','Скандинавский мореплаватель','Учёный из Мали',
+    'Флорентийка','Самурай','Боярыня','Джентльмен','Исследовательница','Кечуа','Польский шляхтич','Монголка','Минойка','Индийская придворная'];
+  const valid=name=>typeof name==='string' && name.length>=2 && name.length<=20 &&
+    /^(?=.*[a-zа-яё])[a-zа-яё0-9]+(?:[ -][a-zа-яё0-9]+)*$/i.test(name);
+  let saved=null;
+  try {
+    const value=JSON.parse(localStorage.getItem(preference));
+    if(value && valid(value.name) && Number.isInteger(value.avatar) && value.avatar>=0 && value.avatar<portraits.length) saved=value;
+  } catch {}
+  card.innerHTML=`<div class="player-row"><span aria-hidden="true" class="player-face"></span>
+    <strong></strong><button class="secondary" type="button" aria-expanded="false" aria-controls="player-edit">Изменить</button></div>
+    <form id="player-edit" hidden>
+      <label for="player-name">Имя в игре <output></output></label>
+      <input id="player-name" maxlength="20" autocomplete="off" placeholder="Введите имя" aria-describedby="player-hint">
+      <p class="meta" id="player-hint">2–20 знаков. Русские и латинские буквы, цифры, пробел и дефис.</p>
+      <b>Выберите портрет</b>
+      <div class="player-options" role="group" aria-label="Портреты"></div>
+      <p class="meta" role="alert"></p>
+      <div class="player-row"><button type="button" class="secondary">Отмена</button>
+      <button class="primary" type="submit">Сохранить</button></div>
+    </form>`;
+  const find=s=>card.querySelector(s),field=find('input'),form=find('form'),edit=find('button');
+  const label=find('strong'),warning=find('[role=alert]'),grid=find('.player-options');
+  let chosen=0;
+  function paint(face,i) {
+    face.style.backgroundPosition=(i%5*25)+'% '+(Math.floor(i/5)*50)+'%';
+  }
+  function select(i) {
+    chosen=i;
+    paint(find('.player-face'),i);
+    Array.from(grid.children).forEach((el,k)=>el.setAttribute('aria-pressed',String(i===k)));
+  }
+  portraits.forEach((title,i)=>{
+    const option=document.createElement('button');
+    option.type='button';
+    option.setAttribute('aria-label',title);
+    option.innerHTML='<span class="player-face"></span>';
+    paint(option.firstChild,i);
+    option.onclick=()=>select(i);
+    grid.appendChild(option);
+  });
+  function preview() {
+    const name=field.value.trim(),ok=valid(name);
+    label.textContent=ok?name:(saved?saved.name:'Игрок');
+    find('output').textContent=field.value.length+' / 20';
+    find('[type=submit]').disabled=!ok;
+    warning.textContent=ok || !field.value?'':'Нужна хотя бы одна буква. От 2 до 20 знаков, без эмодзи и двойных разделителей.';
+  }
+  function show(open) {
+    edit.hidden=open;
+    edit.setAttribute('aria-expanded',String(open));
+    form.hidden=!open;
+    field.value=saved?saved.name:'';
+    select(saved?saved.avatar:0);
+    preview();
+  }
+  field.oninput=preview;
+  edit.onclick=()=>{show(true);field.focus();};
+  function close(){show(false);edit.focus();}
+  find('form .secondary').onclick=close;
+  form.onkeydown=e=>{if(e.key==='Escape')close();};
+  form.onsubmit=e=>{
+    e.preventDefault();
+    const next={name:field.value.trim(),avatar:chosen};
+    if(!valid(next.name))return;
+    try{localStorage.setItem(preference,JSON.stringify(next));}
+    catch{warning.textContent='Не удалось сохранить профиль. Проверьте свободное место.';return;}
+    saved=next;
+    close();
+  };
+  show(false);
+}
+
 function showProgress() {
   const restored=earlyLevelRecovery();
   const stats = streak(progress);
@@ -2107,7 +2183,7 @@ function showProgress() {
   const awardCount=earned(awards);
   app.innerHTML = `<div class="progress journal-progress"><div class="section-title"><h1>Профиль</h1>
     <button class="secondary" data-profile-awards aria-controls="profile-awards">Достижения · ${awardCount}/${badges.length} ↓</button></div>
-  <section class="panel"><h2>Уровень ${playerLevel(progress)} / ${MAX_LEVEL}</h2>${levelMeter(totalXP(progress))}${displayTitle(playerLevel(progress))}
+  <section class="panel"><div class="player-card"></div><h2>Уровень ${playerLevel(progress)} / ${MAX_LEVEL}</h2>${levelMeter(totalXP(progress))}${displayTitle(playerLevel(progress))}
   <div class="stats">
     <div>Завершено раундов<strong>${progress.length}</strong></div>
     <div>Средний балл<strong>${average}<small> из 10</small></strong></div>
@@ -2144,6 +2220,7 @@ function showProgress() {
     return `<article tabindex="-1" class="award ${unlocked ? '' : 'locked'}"><span class="symbol" aria-hidden="true">${icon}</span><strong>${name}</strong><p class="meta">${rule}</p><small>${unlocked ? 'Получена' : 'Не получена'}</small></article>`;
   }).join('')}</div></details>`).join('')}</section>
   </div>`;
+  mountPlayerCard(app.querySelector('.player-card'));
   profileTransfer.mount();
 }
 

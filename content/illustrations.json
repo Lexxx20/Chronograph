@@ -3915,6 +3915,13 @@
       "sheet": "scribe",
       "row": 4,
       "originalSha256": "f80c287d53c29baebc82928dd9dfaf527c32317a480f98402c43c08241d0c093"
+    },
+    "player-portraits.jpg": {
+      "rights": "Project original",
+      "source": "Chronograph profile portraits 2026-12-22",
+      "checked": "2026-12-23",
+      "sha256": "e3955ee5ad0a520a7d02d303b47bf7538831427398ae7630064ccbb69763f845",
+      "originalSha256": "6ba0cfe659b0beb19ed10f726a09dc2fcffc7924236c4d00cad384ae88114964"
     }
   }
 }

@@ -705,3 +705,24 @@ body:has(.winter-home){
 @media(max-width:390px){.winter-home .issue-countdown{background-size:95px auto}}
 @media(max-width:349px){.winter-home .issue-countdown{background-image:none}}
 body:has(.winter-home) .journal-bar .seal{color:transparent;background:var(--winter-brand) center/contain no-repeat}
+
+/* Player card */
+.player-card{margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.player-card [hidden]{display:none!important}
+.player-row,.player-card label{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.player-row strong{flex:1;min-width:0;overflow-wrap:anywhere;font:700 1.35rem/1.2 var(--serif)}
+.player-face{display:block;width:100%;aspect-ratio:1;border-radius:50%;background:url("player-portraits.jpg") 0 0/500% 300%}
+.player-row .player-face{width:clamp(52px,16vw,72px);flex:none}
+.player-card button.secondary{padding:9px 12px;font-size:.92rem;min-height:44px}
+.player-card label{margin:14px 0 6px;font-weight:650}
+.player-card output{color:var(--muted);font-size:.86rem;font-weight:400}
+.player-card input{width:100%;font:inherit;background:var(--cream);color:var(--ink);border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+.player-card input:focus{outline:2px solid var(--green)}
+.player-card .meta{font-size:.87rem;margin:6px 0 12px}
+.player-card [role=alert]:empty{display:none}
+.player-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 4px;max-width:400px;margin:10px auto 16px}
+.player-options button{position:relative;background:none;min-width:0;min-height:44px;padding:3px;border:2px solid transparent;border-radius:50%}
+.player-options button[aria-pressed=true]{border-color:var(--green)}
+.player-options button[aria-pressed=true]::after{content:"✓";position:absolute;bottom:0;right:-1px;width:18px;height:18px;line-height:18px;font-size:13px;border-radius:50%;color:var(--paper);background:var(--green)}
+.player-row .primary{flex:1;justify-content:center;min-height:44px}
+@media(max-width:360px){.player-options{margin-inline:-6px;gap:6px 2px}.player-card button.secondary{padding-inline:8px}.player-row strong{font-size:1.12rem}}
