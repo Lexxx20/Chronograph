@@ -53,6 +53,7 @@
     }
     const ids=new Set();
     for (const [i,e] of archive.concat(editions).entries()) {
+      if(e.coverSha256!==undefined)requireValid(validHash(e.coverSha256));
       const v=e.visual;
       requireValid(v && text(v.caption) && typeof v.source==='string' &&
         ((v.rights==='CC0' && /^https:\/\/www\.metmuseum\.org\/art\/collection\/search\/[0-9]+$/.test(v.source)) ||
@@ -287,6 +288,7 @@
       }
       let bytes=await onePicture(id).catch(()=>null);
       if(!(bytes instanceof ArrayBuffer) || bytes.byteLength>imageLimit || await hash(bytes)!==id){
+        if(navigator.onLine===false)throw Error('Offline');
         bytes=await download(root+id+'.webp',imageLimit);
         requireValid(await hash(bytes)===id);
         await onePicture(id,bytes).catch(()=>{});
@@ -311,7 +313,7 @@
     return {load,warm,local};
   }
   window.validateWeekly=weekly;
-  window.createQuizFeed=(root,prepare,status,manifestName='latest.json')=>{
+  window.createQuizFeed=(root,prepare,status,manifestName='latest.json',coverIds=[])=>{
     const rolling=!!window.monthArt;
     if(rolling)window.quizArt=rollingArtwork(root);
     // The pinned 395-day calendar is already in the APK, plus ten holiday issues.
@@ -355,6 +357,12 @@
       if(rolling)for(const [,day] of pins){
         const id=day.visual.data;
         if(validHash(id)&&!images.has(id))images.set(id,{stored:true});
+      }
+      // Preserve current cover bytes during calendar cache replacement.
+      if(rolling){
+        for(const id of coverIds)images.set(id,{stored:true});
+        for(const day of [...data.archive,...data.editions,...pins.map(p=>p[1])])
+          if(validHash(day.coverSha256))images.set(day.coverSha256,{stored:true});
       }
       return {cached,images,install};
     }

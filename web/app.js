@@ -809,6 +809,7 @@ app.addEventListener('load',event=>{
   img.after(background);
 },true);
 function fillPictures() {
+  fillCovers();
   for(const img of app.querySelectorAll('img[data-picture]:not([data-loading])')){
     img.dataset.loading='1';
     const box=img.closest('figure,.issue-illustration');
@@ -824,7 +825,9 @@ function fillPictures() {
 function warmCalendar(){
   if(!window.quizArt)return;
   const start=Math.max(0,dayNumber()-firstDailyDay);
-  window.quizArt.warm(themedEditions.slice(start,start+30));
+  const upcoming=themedEditions.slice(start,start+30);
+  warmCovers(upcoming);
+  window.quizArt.warm(upcoming);
   fillPictures();
 }
 function illustration(visual,reveal) {
@@ -1084,9 +1087,44 @@ const panoramaIds = new Map([
   ['picchu', ['day-2027-11-27']],
   ['phonograph', ['holiday-12-07']]
 ].flatMap(([name,ids])=>ids.map(id=>[id,name])));
+const remoteCovers={"aachen":"a27ce9602e6253e7b7b32cffb96e10d6827b3699fd89882616dfa4585ef08638","agra":"ba1c1ba4862980a3a80f180b9bebb48a5902a56fe85a1e29ea550b9d1fac85a6","alexander":"ef9113a5b3817ef0eeaf7c38eb0514898e3db0acbd7ac8c3156b6a27bccfccaf","americas":"ae7a99009414ebe1c0620733be3634641d9d78753b5aa3c0bd93e91b937ffa08","andes":"738d028a3e4f1a40d6c851bba59e36fb8fc4cd280e44791036c2455dabe934fc","andescampaign":"2c409e534139461e1fce2fc62c84dc474d8bd091b58c05d29199ed9e1b973e31","angkor":"5276b86f362bbf064694b237fab254b814cabe87bcbf55c7092276532fd020f4","ashoka":"2cdc43577d40cc40c946b186caade11c4f66932d274a0ff479a07a1463636b6f","augustus":"9bc5ee4975915a23f7d792e7e31d466b7d2257355bfda99adfdc1c30405d8538","aztec":"4598a1b0b2a075c109b2c6f5a08aa473993e5e083ecbd9373374da28b236c4ac","baghdad":"547abeb24d8954b9f30af672bfaffe53bc75e34b3145ea25247140d8f50fdddd","balkans":"01b9714c6d3528a8f30e2d2302339ea9d8c9b13fb397c896ac9f77de46798b33","balloon":"a55aab2c973184d1d5af21d3b3219a25255cff2f5d3535b6c8a60365d0c982b4","bastille":"b32f49e33a62b5f4fe28effc07f39b2dbcfcf80b514e9739d737eafad61b4727","beethoven":"8da4948e281ceff0aaf5035cd8e2f64a91757aa145bfe4e62191ac21e95758aa","benin":"3fa7e94b51ad6d0cf3d77ca60c8b5f3b992cb85c9eb02db06b21aaebe660d7e0","boulevard":"f3ce92088f9401c59a5b3494f3364d33c8b0c5c0b5aaccd3a10112afe1ac812c","broadway":"c31dc679f1740dd39cf7975a05cfe6dabcb66d48cf968a90640c29937d738837","bronze":"5cefad4342201efa424231d80a5dbf009152abeb170d641e075fb6051beede2d","byzantium":"380c2b57e16ded182d86e8f28ce0d0299f9ec0001de8fe7359e24fe08e19da0a","cabildo":"81ca3293d401d64792fd8f10cac597592de372e388e41d5aa4a5cd0977b63837","cable":"bb007dfdce70ff6ac124cdccb236fd80f3454b4a0e8508b1f67f8ed92b8c5371","cahokia":"8c30fd8cb9dfe16657607e855ac1c75e8adb9fa95393cacb7afb0a44b4c2e12a","cairo":"82356653e886dc1cbc0fc38688ad8416e070ba6de9bcf83c09154733c5d134a1","cannons":"f3eb0365f76ae306a31f0690a1a6500afe418884f2950901dd9c1e6bed8c2c73","caravan":"ad335a49415cc600676a73b1d4585f7155d2b84bb1ab737080d8276b17fd41e7","chess":"2601ba6c3d197b4f673db310198c29cfebab13a3460c2629d1f1c00327cf1c4d","china":"b8b0125293a0c6a620049e663fb6955915c2e601d19231f260ee4bb5e3329c67","cinema":"1ea3f529d3b399e9150acef4b5e26eb83d6d0c05fea57fc971e7d7383d4965bf","clay":"646c1c12cd1f71cb91bf091cf384b4385e2691d5967193dcde31c9c9c2ab6146","colonies":"8b99bb3030fa9d197e0f32ebf024d16e8263dab5f94a76c9ed55a7df92dbd816","compass":"dc13f64d56a7a0b306c06cf6c31fb2fbf53f382c23d25ad7eb0aaf4d503bba84","court":"c13339f18cccdf02449370107dbdce414ea81ca87b0adcb7435cd9eea712c656","crafts":"2f9448ceb3964d3ed5362659263e41f9840830cb956e8f5ae847aafd61e43896","crusades":"42c4b9f3018d9246f3d7abc4f42644f9ded88990367c8fbf6e8f082fd3f6d7f9","danube":"9d12ec78280bacb18d2fa82d4ff151bec8b08a717688c471bfecddf107efcf2c","darial":"e9c6ddd52be3dca4cba8d7db3d660f344351c0915fcff5507380111dec37cc18","decembrists":"d5a5f7db17126289c2263ec2603bb57b1654aaf6188151617a996bf1518c0b9d","diplomacy":"97969a7c99fc7dadccea210ed94ba55583413ee02bc09551123942c4620facf8","election":"d269cef591ab07d28d6238a54a3c89ec5a63f3950e0e2a618d25649f0b08fd1f","electricity":"5b30a6ba06c1b6fe44ae699b505653cb2cbca15f09e660804ec0a8994407451b","excavation":"d1c8b985d64e5bf79daefa1ce75faad36ee7a14544e65a8fe2faa2601da39148","fez":"6cfd38690fec54e0fc87eb34a0dc4fdc0d1c40b92bc628ca36a6b14e07896893","flags":"86381f6635e3f835c6c642d0bae690af025938f7e12b2fb84d076e0543b6e935","freedom":"f28b05ab99db6407370c2e03722591d3cd78f8548187af97ebefa45b52422e10","garibaldi":"b4e9e77e1df19a42e52c549fd433f4abfd68cd2325316b9abce9a779aa538844","goldrush":"0cc34947da6a387f0e60d3aeeead4ff792ee35ca02bbc9baface9ef5533862fb","grunwald":"c381a48f1fbe651e725ffddf5bf59006259487ddd68d66edff374419e51a5812","gupta":"f8f9266b0821f1cb0e3b9b7a12a8bbd4df47a2bb7ff5f865f1a34097095ad8a6","hanse":"222404503784b6e5d30039d28f8c125071b834f5427296bb206669a0cad7103d","hantomb":"f690170fa68dc8fd6c5d468c8349d436bec32680f39a23f1d5b33cd0928ce846","harbour":"cedb7a93842d8c744a248cf2b17599e52403cfac33ba67f3fcfb4674c8a22878","helsinki":"0eaf69855a8f333a31005ccbbdcfa0e6eae180bef2a69a6526b901f46fcb72e4","highlands":"32a585e54bd2e0a5e4ea5356b1d7a664e63d4d041cfeb3d2ab9795d9a8b0c6cc","hoplites":"0b05d1125c5f813d099948d935c4ccc64a33aa2e56dd7e652b67a2dd9e19c88b","hospital":"f3b00d8b2048e4b609c9f7fa452cd1f46d5532182088874753a245cb7390401a","impressionists":"e69fb5e3778b4a1385b9cd0c4f9e894109482db1e3998aad90698df5849d1ed7","indus":"4a4ed514db9401f8b9702e7fd9845a51d5ee5e00bcc120069d3fc4f153e45db3","ireland":"a2f080f197b4b35ed5f7707cd3a5fd1f7eb3356e4f3ca95961f6e2f181066831","japan":"83cd34d6e1adadcb45db7fb6273898e79bd7f582847d86a1d710f5a156fe13ed","jester":"d23dd689947b0d35514acf537f18606a9b9f73a8451a2b79c58b5518a386f53d","kilwa":"3cb113aafcb6d5cf1b8ef46c84f961e0e6ff80196d630fa3b6cee10dba1020a0","kongo":"03ec5079b6ef9fcdd5c48149ba5ed3531bc66ed2c36aa5f1c87b0b6833fa87e6","korea":"77dc6dd39f194934de6099f5bc7b17a47d316785a610f0726428b4597431c336","kremlin":"f786738251799851d18f3f2088e65d9a28931d9b7c8ea50de28b29de5b7792c3","kulikovo":"a272b31c725b7070cf94784ed105f37bbe59ad9afca4c841973a443701d74cc5","lalibela":"44a8913ef1e3b2ec0f658204a3532b7cc98a7700384027222d5b1b1dfa318539","legion":"a13f44aab45686aa27258876a0e08d3ac0d6c1fed80e2480388eb77607690fdc","lepanto":"a75108c1a67edcbd7c2ae9c2e272455ace70c7b42ca75b9a562da97360057306","letters":"7df510a8c5c94447f589d5b7b8e7451c5b339b83b38be2ae75e5c2a5be9adaed","london":"c16fec877dd82c3b9d7e29ac2b5948c2b61f636264d147d0153f3632f159b0a7","lucerne":"13868baa804b7a772e198c47a3c98c2e7c2a402d1b2fdb4863c24beb1a4e401e","maize":"fc560efff9a0ac8f222f7f605f78b605ced46d9fc2342b0a082d082acc57ab82","malacca":"74a2a0a2ebaaee2b4e4ed25d800471a351e4272b7c4b968735dd4af7ba2afa44","manuscript":"e5de6c0bf121cfb516c8002ea42bf9b9b1cb2b39e909f7147e1521cd895b4914","marathas":"16a47c6d0a75838eacbd678bf6d340fc70f36190e4ae628bc66509dd5910ca24","meiji":"27df590729e436e712b146d3c4fb47a83ff7f3ac181ff581a0cb369388a7b646","messolonghi":"853d7e4c79c9e91b1da48674ba96b25aa6ba354a2dbc2d5656effb4872dc88e9","mexico":"a4c64573c389398b15c1b2f943cbbad297b542f174603f11bb2a50980ff3ea4d","mexicoind":"0422a9cb256168923c8a349c606a4416868b6a264b658d9ea55f379456d89944","mills":"1c91620ee935702d90c67aaa0cbc610fc82dec60db54611d55460b6f716e4418","napoleon":"90bd138155ba18dee459f246f072cfc60fc07e016f8a1766f44e543ddd60af70","naturalist":"796e50c9abbeb6ff81897060f3d193c0bb2db87d242ed55a0d53fa9a5f69429a","nile":"0d506c569a1d14b82f09509f9f6f991d2952aefd36fb379d501824816f71bdd3","nordic":"f5a3bfff10471dbfadb622b354041111a5c2de264ee8b914833939ba7ac82c0f","normans":"c442fc7d0fd2d7ff418c937215f10b2c6ef0214ff547a196f494c5ef4a18cf06","nubia":"628ced54eb0baf28b6b3ee994f2de2032d1f4574c5343c04a97206be0cccd669","oaxaca":"a830c37c5b15aea03ffa3accb79a91d040bc57037b2b03bbea0648fa98880754","orleans":"5104ecd0861bcc8c0bb39026a2b0a5e5dda7ddb4a5e8722fb22afab55cb9bd5a","ottomans":"42b3049f35b98eabc4a246c8d3ff2fd4b2a4f84c3896ada480b6e4cd3bad5fbf","palmares":"753995c7f7d56ac0f628ba44bc8965292f5e82d117b57a1b6c3b877699cd955d","papyrus":"699b2541346975302e69c4780d3382b94aefb39bccceae1e8fb7c2164f47777b","peipus":"623a24cbf4a7b2e06b02f81fbe90a14371b639078f644fe34320221379fe52d2","phonograph":"2f4c08d723601f6d696765a260c14c5d86f0da88dffdba5c3335f01f2ffd9860","picchu":"c1494e80bb37927703462cae2086ba12e92cab6043201e151baf4d48911c2c72","pirates":"05dbb1e1eec8ab9277bc408fc7b084ee73d181182e00a89e2bd1ab684918e5f0","plains":"cb1283a817585a52dca6007f91e39fefe35bfdad6ebbec3cfa57f63ec57747c0","plaza":"b43e36a19e274d630be797c6033b470c5a5c12b19c5d8c45d486e098a412d6b9","polynesia":"2741ea8fe6f2ef6d81b28a0e7f2f4aa29250fc52b5e013e9f931d741546b6f8d","pompeii":"bcfad131e930c25e5efdc61b7405bb8c40b8e7b2692f5fa9c9312ca93d301a78","printing":"6c38cf5027d6121d6086ffab2edbbad298d908d1f02448685731d6c69ab37c87","prussia":"4733ced60bec91369c3600c00ce8ac92f762673e5cf6d1f31b45814ba4987e03","pueblo":"d9947a68563c7c467ea92c8beb303af64c32f7eecce7958e9cc1fcc87c5a1c5e","qin":"7f1d477abec12106facd8b1df6ed73ad82a9dee3f089611e49999694591f60df","quebec":"003fbb3ec7b3577363259deefd6dd179956166794da14c3daa375ed62a9898b2","rail":"202b1444e0d976fd3e8337c09e7847386ef00b4b91c6b30bbda172de72bdbade","rio":"7ab238aa0a93586aec049e94849b2e38e54fa49020839514b3b830d3e9e90810","river":"c212f1c82351a786fac17a97c2c422bd015a7e05a30564db85ee5b6d0125fb09","rome":"2b98d14a5de2a12767d037ea95707d33c07cc63ecbc24210e122db6d231ec5a5","sahel":"777e5be45c0071e276fab8bea4fe5294447dacfec2a71a0d54fb71f9e518150c","sail":"26cd365fdf578fd9be9a87f0a8146a1f3e1a83526d2f493027f02cdbeb440812","samurai":"28cb708842609266268414a7c0fe54779a0a3d43bc9c23b27d9db946553a9e56","scribe":"46271ca94e633d82bf6de0cc847c66b5907710001b9684d0b9956c530310457d","sejm":"ed2b56e3c4d2833d89fae1480cc9211ba99133b8a16511a67830575bf67069c8","senate":"81a60b24200d64fffdb382c152965a4c5d4fc29727d59be284f2492b480fc4d7","sepoys":"192898e926613450a046d6ebc6b3f65234732d2b3506c8f05c9bf5b6435a7c1a","sevastopol":"e08edf0073fe53e58ad45e422f2f058b1d09d2c027c15656060026e90f767fa9","sheriff":"c72e006be8989e59561fdb6a952a3383b3683673f356fd25b906ae974d38de20","siberia":"d77dc7ed91a56f2f0ff90af33e42e3ccb758003f47569c8446033b72777fcb1d","sitka":"16aaae6ba766b4e4943d52110f3c91dc036d8a092c1363784d6be67ef6c4fd7f","square":"2aaf35725f49a1f1c29eb843ff53ed4fe07629625a03436830b72c2866e8b178","stage":"fd13647aa5d68713e93e07017b80b374044e19b1a621942b22df20441d67901f","steppe":"e48e419adec92873c21c33a167b09e49626934acc5368f3032f67ae7ed9b48fa","studio":"b173cb96e0bd9a10a7471828ae7472bdf18114dd52846e4ed9b7936f4555434b","swahili":"71b4fbd718253cf6ccd4a97e8f5dbd2bb34893449955ee5e8def7d76e3f0b672","taino":"79d13a5165d0e19771ddae7ee38eeea628d4979ffa788b25f33f10a9facf74b3","telescope":"5ad66c0b894c1541040d2ae53e9400c5d6b055798e64a7ea03651007816e30fb","toledo":"ac8832423adf4dfbfaa3565aafbbeb9ea20e1c7580b48c08be54ffab9c1efc51","treatyports":"cf2dfcca252944f9a646d81e27c361d32533be258be99ce96bda78aa789ce659","truso":"13b3141cb9993553e964eb4a02366de4eeafa05732bda01df7212d596b5d2b7a","union":"898c480c586e0e6110eed98f9e18126e141a2bd5e7b42c7a6d5b520b5ec8e24a","university":"f668516ea58ad4f16a9907b0ca8a95bb1dff9f00f8d168410aefcbf403d1f2b6","ur":"df2a286bb607a327b87eeaf3a18e41f1f6e927445719c19182aa67ceec776a15","yokohama":"66e7f79b57a018c5e6460412c1f60fdc54f242201fed6339d4eb4bb178df4cb1","yorktown":"607a87b35624fed5c2841f22a5fce583926c42e2bd3e5076b08b15d36d7c1462","zimbabwe":"6e95154172d2249ac62437645d6e74e9ba7a5f115c51d95a60fe55ddcdd2dac3"};
+const basicCovers=new Set('library town crown rus pharos maya india hellas neva industry han persia'.split(' '));
+function coverDigest(day){
+  if(typeof day.coverSha256==='string' && /^[a-f0-9]{64}$/.test(day.coverSha256))return day.coverSha256;
+  return remoteCovers[panoramaIds.get(day.id)];
+}
 function panorama(daily){
-  const name=panoramaIds.get(daily.id) || 'library';
-  return `<span aria-hidden="true" class="issue-illustration panorama"><img alt="" src="cover-${name}.jpg"></span>`;
+  const name=panoramaIds.get(daily.id);
+  const local=basicCovers.has(name)?name:'library';
+  const id=coverDigest(daily);
+  return `<span aria-hidden="true" class="issue-illustration panorama"><img alt="" src="cover-${local}.jpg"${id?' data-cover="'+id+'"':''}></span>`;
+}
+const coverPending=new WeakSet();
+function fillCovers(){
+  for(const img of app.querySelectorAll('img[data-cover]')){
+    if(coverPending.has(img))continue;
+    coverPending.add(img);
+    const id=img.dataset.cover;
+    window.quizArt.load(id).then(async data=>{
+      if(!img.isConnected)return;
+      const next=new Image();
+      next.src='data:image/webp;base64,'+data;
+      await next.decode();
+      if(img.isConnected && img.dataset.cover===id && next.naturalWidth===864 && next.naturalHeight===213){
+        img.src=next.src;
+        delete img.dataset.cover;
+      }
+    }).catch(()=>{}).finally(()=>coverPending.delete(img));
+  }
+}
+let coverGeneration=0;
+async function warmCovers(days){
+  const generation=++coverGeneration;
+  const ids=new Set(days.filter(d=>!newYearIssues.has(d.id)&&!holidayCovers.has(d.id)&&!coverObjects.has(d.id)).map(coverDigest));
+  for(const id of ids){
+    if(generation!==coverGeneration || navigator.onLine===false)return;
+    if(id)await window.quizArt.load(id).catch(()=>{});
+  }
 }
 
 function dailyCover(daily) {
@@ -2396,7 +2434,7 @@ function prepareFeed({rows,archive,editions,weekly},restoring=false,pins=[]) {
 const feedRepository=repositoryUrl.includes('__')?'Lexxx20/Chronograph':repositoryUrl.slice('https://github.com/'.length);
 const checkFeed=window.createQuizFeed('https://raw.githubusercontent.com/'+feedRepository+'/quiz-content/v1/',prepareFeed,message=>{
   feedStatus=message;
-},'calendar.json');
+},'calendar.json',Object.values(remoteCovers));
 function showSettings() {
   app.innerHTML = `<div class="quiz settings"><h1>Настройки</h1>
   <section class="panel"><h2>Оформление</h2><button class="secondary" data-action="theme" type="button"></button></section>

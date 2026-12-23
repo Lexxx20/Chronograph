@@ -22,6 +22,14 @@ function inspectSource(a) {
   assert.match(a.originalSha256,/^[a-f0-9]{64}$/);
 }
 function artwork(days,verifyOnly=false){
+  const covers=JSON.parse(fs.readFileSync(path.join(web,'app.js'),'utf8').match(/^const remoteCovers=(.*);$/m)[1]);
+  assert.deepEqual(covers,Object.fromEntries(Object.entries(catalog.remoteCovers).map(([k,v])=>[k,v.sha256])));
+  for(const [k,v] of Object.entries(catalog.remoteCovers)){
+    assert.match(k,/^[a-z]+$/);
+    assert.equal(v.rights,'Project original');
+    for(const id of [v.sha256,v.fromJpeg,v.originalSha256]) assert.match(id,/^[a-f0-9]{64}$/);
+    assert.ok(!catalog.interface['cover-'+k+'.jpg']);
+  }
   const files=fs.readdirSync(web).filter(name=>/\.(jpe?g|png|gif|webp|svg|avif)$/i.test(name));
   for (const name of files) {
     if (['icon-192.png','icon-512.png'].includes(name)) continue;
