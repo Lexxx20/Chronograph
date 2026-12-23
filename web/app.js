@@ -1323,6 +1323,7 @@ function attachRewards(r) {
   if (r.unsaved || !progress.length) return;
   const previous=progress.slice(0,-1);
   const before=badgeStats(previous), after=badgeStats(progress);
+  r.advanced=playerLevel(progress)>playerLevel(previous);
   r.newAwards=badges.flatMap((badge,i)=>!badge[3](before) && badge[3](after) ? [i] : []);
   r.newSeries=window.historyCollections?.unlockedBy(progress.at(-1),previous);
 }
@@ -1330,13 +1331,15 @@ function rewardNotice(r) {
   if (!r || r.unsaved) return '';
   const {newSeries:series,newAwards:awards=[]}=r;
   const count=awards.length;
-  if (!series && !count) return '';
+  const level=r.advanced?portrait(2):'';
+  if (!series && !count && !level) return '';
   const prize=(section,index,icon,title,name)=>
     `<button type="button" class="prize" data-prize="${section}" data-index="${index}">
-      <span class="prize-icon" aria-hidden="true">${icon}</span>
+      <span class="prize-icon" aria-hidden="true">${section==='awards'?(portrait(3)||icon):icon}</span>
       <span><small>${title}</small><strong>${name}</strong></span><span aria-hidden="true">→</span>
     </button>`;
   return `<div class="prizes" aria-label="Получено за раунд">
+    ${level?`<div class="portrait-up"><span>${level}</span><strong>Новый уровень · ${playerLevel(progress)}</strong></div>`:''}
     ${series?prize('collections',series.index,'▤','Открыты 3 карточки',series.name):''}
     ${count?prize('awards',awards[0],badges[awards[0]][0],count===1?'Новое достижение':'Новые достижения · '+count,badges[awards[0]][1]+(count>1?' и ещё '+(count-1):'')):''}
   </div>`;
@@ -1995,7 +1998,7 @@ function dailySummary(r) {
         <div class="daily-result"><strong>${r.score} / 10</strong><span>верных ответов</span>
           <span class="score-track" aria-hidden="true">${Array.from({length:10},(_,i)=>`<i class="${i<r.score?'correct':''}"></i>`).join('')}</span>
         </div>
-        ${r.gain ? `<p class="meta">+${r.gain} опыта</p>` : ''}
+        ${resultPortrait(r.gain)}
         ${resultStats(r.score,r.hints ?? 0)}
         ${r===result ? rewardNotice(r) : ''}
       </div>
@@ -2030,8 +2033,8 @@ function summary() {
   displayedResultCard = {title:description(r),date:r.date,score:r.score,hints:r.hints};
   const [headline,praise]=scoreMessages[r.score];
   app.innerHTML = `<div class="quiz free-summary"><p class="meta">${r.dailyTitle || description(r)}</p><h1>${headline}</h1><p class="sub">${praise}</p>
-  <section class="panel"><h2>${r.score} из 10</h2><p><strong>Уровень ${r.level} / ${MAX_LEVEL}</strong> ${r.gain ? `· +${r.gain} опыта` : ''}</p>${levelMeter(totalXP(progress))}${displayTitle(r.level, r.promoted)}
-  <div class="stats"><div><strong>${r.hints}</strong>Подсказок</div><div><strong>${streak(progress).current}</strong>Дней подряд</div><div><strong>${r.badges}</strong>Новых наград</div></div>
+  <section class="panel"><h2>${r.score} из 10</h2>${portraitPrefs().areas[1]?resultPortrait(r.gain):`<p><strong>Уровень ${r.level} / ${MAX_LEVEL}</strong> ${r.gain ? `· +${r.gain} опыта` : ''}</p>${levelMeter(totalXP(progress))}`}${displayTitle(r.level, r.promoted)}
+  <div class="stats"><div><strong>${r.hints}</strong>Подсказок</div><div>${portrait(4)}<strong>${streak(progress).current}</strong>Дней подряд</div><div><strong>${r.badges}</strong>Новых наград</div></div>
   ${rewardNotice(r)}
   ${r.unsaved ? '<p role="status">Браузер заблокировал сохранение прогресса.</p>':''}
   <div class="actions">${r.experiment ? '<button class="primary" data-action="next-experiment">Другая случайная тема</button>' :
@@ -2098,38 +2101,129 @@ function earlyLevelRecovery() {
   return totalXP(restored)>totalXP(progress)?restored:null;
 }
 // Device-local appearance only. Never write game progress or the transfer file.
+const portraitAreas=['Главное меню','Результаты квиза','Повышение уровня','Получение достижения','Серия дней','Статистика'];
+const portraitFrames=['Без рамки','Бронза','Серебро','Золото','Империя'];
+const portraitGoals=[0,1,5,15,30];
+const portraitKey='chronograph-portrait-options-v1';
+const playerKey='chronograph-player-card-v1';
+const validPlayerName=name=>typeof name==='string' && name.length>=2 && name.length<=20 &&
+  /^(?=.*[a-zа-яё])[a-zа-яё0-9]+(?:[ -][a-zа-яё0-9]+)*$/i.test(name);
+function readPlayer(){
+  try{
+    const v=JSON.parse(localStorage.getItem(playerKey));
+    if(v && validPlayerName(v.name) && Number.isInteger(v.avatar) && v.avatar>=-1 && v.avatar<15)return v;
+  }catch{}
+  return {avatar:-1,name:''};
+}
+function portraitPrefs(){
+  let v;
+  try{v=JSON.parse(localStorage.getItem(portraitKey));}catch{}
+  const frame=Number.isInteger(v?.frame)&&v.frame>0&&portraitGoals[v.frame]<=earned()?v.frame:0;
+  return {frame,areas:portraitAreas.map((_,i)=>typeof v?.areas?.[i]==='boolean'?v.areas[i]:i<4)};
+}
+function paintPortrait(face,i,frame){
+  face.classList.toggle('silhouette',i<0);
+  face.style.backgroundPosition=i<0?'':(i%5*25)+'% '+(Math.floor(i/5)*50)+'%';
+  face.dataset.rim=frame;
+}
+function portrait(area,frame=portraitPrefs().frame){
+  if(area!=null&&!portraitPrefs().areas[area])return '';
+  const face=document.createElement('span');
+  face.className='player-face';
+  face.setAttribute('aria-hidden','true');
+  paintPortrait(face,readPlayer().avatar,frame);
+  return face.outerHTML;
+}
+function refreshMenuPortrait(){
+  const link=document.querySelector('.profile-link');
+  link.querySelector('.player-face')?.remove();
+  if(portraitPrefs().areas[0]&&readPlayer().avatar>=0)link.insertAdjacentHTML('beforeend',portrait(0));
+  link.querySelector('svg').style.display=link.querySelector('.player-face')?'none':'';
+}
+function resultPortrait(gain,weekly=false){
+  const face=portrait(1);
+  const xp=gain?'+'+gain+' опыта'+(weekly?' за первую попытку':''):'';
+  if(!face)return xp?'<p class="meta">'+xp+'</p>':'';
+  return `<div class="portrait-line">${face}<div><strong>${readPlayer().name||'Игрок'}</strong>
+    <div class="meta">Уровень ${playerLevel(progress)} ${xp?' · '+xp:''}</div>${levelMeter(totalXP(progress))}</div></div>`;
+}
+function portraitSettings(card){
+  const prefs=portraitPrefs(),count=earned();
+  let selected=prefs.frame;
+  const panel=document.createElement('section');
+  panel.className='panel portrait-settings';
+  panel.innerHTML=`<h1 tabindex="-1">Отображение портрета</h1>
+   <div class="portrait-line">${portrait(null,0)}<div><strong>${readPlayer().name||'Игрок'}</strong><div class="meta">Уровень ${playerLevel(progress)}</div></div>
+   <span class="menu-sample">${portrait(null,0)}<small>В меню</small></span></div>
+   <h2>Рамка портрета</h2>
+   <div class="rim-list">${portraitFrames.map((name,i)=>`<button type="button" aria-disabled="${count<portraitGoals[i]}" aria-label="${name}${count<portraitGoals[i]?', нужно достижений '+portraitGoals[i]:''}">${portrait(null,i)}${name}</button>`).join('')}</div>
+   <p role="status" class="meta"></p>
+   <h2>Где показывать портрет</h2>
+   ${portraitAreas.map((name,i)=>`<label>${name}<input type="checkbox" role="switch" ${prefs.areas[i]?'checked':''}></label>`).join('')}
+   <p class="meta">При отправке результата портрет не добавляется.</p>
+   <div class="player-row"><button class="secondary">Отмена</button><button class="primary">Сохранить</button></div>`;
+  const journal=card.closest('.journal-progress');
+  journal.hidden=true;
+  journal.before(panel);
+  const switches=Array.from(panel.querySelectorAll('input'));
+  const buttons=Array.from(panel.querySelectorAll('.rim-list button'));
+  const note=panel.querySelector('[role=status]');
+  function preview(){
+    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===selected)));
+    panel.querySelectorAll('.portrait-line .player-face').forEach(el=>el.dataset.rim=selected);
+    panel.querySelector('.menu-sample').hidden=!switches[0].checked;
+    note.textContent='Достижения · '+count+' / '+badges.length;
+  }
+  buttons.forEach((button,i)=>button.onclick=()=>{
+    if(count<portraitGoals[i]){
+      note.textContent=portraitFrames[i]+' · нужно достижений '+portraitGoals[i]+', получено '+count;
+      return;
+    }
+    selected=i;preview();
+  });
+  switches[0].onchange=preview;
+  function close(){
+    panel.remove();journal.hidden=false;
+    card.querySelector('.portrait-open').focus();
+  }
+  panel.querySelector('.secondary').onclick=close;
+  panel.onkeydown=e=>{if(e.key==='Escape')close();};
+  panel.querySelector('.primary').onclick=()=>{
+    try{localStorage.setItem(portraitKey,JSON.stringify({frame:selected,areas:switches.map(el=>el.checked)}));}
+    catch{note.textContent='Не удалось сохранить настройки.';return;}
+    close();refreshMenuPortrait();showProgress();
+    app.querySelector('.portrait-open').focus();
+  };
+  preview();panel.querySelector('h1').focus();window.scrollTo(0,0);
+}
 function mountPlayerCard(card) {
-  const preference='chronograph-player-card-v1';
+  const preference=playerKey;
   const portraits=['Египтянка','Греческий философ','Китайская придворная','Скандинавский мореплаватель','Учёный из Мали',
     'Флорентийка','Самурай','Боярыня','Джентльмен','Исследовательница','Кечуа','Польский шляхтич','Монголка','Минойка','Индийская придворная'];
-  const valid=name=>typeof name==='string' && name.length>=2 && name.length<=20 &&
-    /^(?=.*[a-zа-яё])[a-zа-яё0-9]+(?:[ -][a-zа-яё0-9]+)*$/i.test(name);
-  let saved=null;
-  try {
-    const value=JSON.parse(localStorage.getItem(preference));
-    if(value && valid(value.name) && Number.isInteger(value.avatar) && value.avatar>=0 && value.avatar<portraits.length) saved=value;
-  } catch {}
+  const valid=validPlayerName;
+  let saved=readPlayer();
   card.innerHTML=`<div class="player-row"><span aria-hidden="true" class="player-face"></span>
     <strong></strong><button class="secondary" type="button" aria-expanded="false" aria-controls="player-edit">Изменить</button></div>
+    <button type="button" class="secondary portrait-open">Отображение портрета</button>
     <form id="player-edit" hidden>
       <label for="player-name">Имя в игре <output></output></label>
       <input id="player-name" maxlength="20" autocomplete="off" placeholder="Введите имя" aria-describedby="player-hint">
       <p class="meta" id="player-hint">2–20 знаков. Русские и латинские буквы, цифры, пробел и дефис.</p>
       <b>Выберите портрет</b>
       <div class="player-options" role="group" aria-label="Портреты"></div>
-      <p class="meta" role="alert"></p>
+      <button type="button" class="portrait-reset secondary">Без портрета</button><p class="meta" role="alert"></p>
       <div class="player-row"><button type="button" class="secondary">Отмена</button>
       <button class="primary" type="submit">Сохранить</button></div>
     </form>`;
   const find=s=>card.querySelector(s),field=find('input'),form=find('form'),edit=find('button');
   const label=find('strong'),warning=find('[role=alert]'),grid=find('.player-options');
-  let chosen=0;
+  let chosen=-1;
   function paint(face,i) {
     face.style.backgroundPosition=(i%5*25)+'% '+(Math.floor(i/5)*50)+'%';
   }
   function select(i) {
     chosen=i;
-    paint(find('.player-face'),i);
+    paintPortrait(find('.player-face'),i,portraitPrefs().frame);
     Array.from(grid.children).forEach((el,k)=>el.setAttribute('aria-pressed',String(i===k)));
   }
   portraits.forEach((title,i)=>{
@@ -2143,23 +2237,26 @@ function mountPlayerCard(card) {
   });
   function preview() {
     const name=field.value.trim(),ok=valid(name);
-    label.textContent=ok?name:(saved?saved.name:'Игрок');
+    label.textContent=ok?name:(saved.name||'Игрок');
     find('output').textContent=field.value.length+' / 20';
     find('[type=submit]').disabled=!ok;
     warning.textContent=ok || !field.value?'':'Нужна хотя бы одна буква. От 2 до 20 знаков, без эмодзи и двойных разделителей.';
   }
   function show(open) {
+    find('.portrait-open').hidden=open;
     edit.hidden=open;
     edit.setAttribute('aria-expanded',String(open));
     form.hidden=!open;
     field.value=saved?saved.name:'';
-    select(saved?saved.avatar:0);
+    select(saved.avatar);
     preview();
   }
   field.oninput=preview;
   edit.onclick=()=>{show(true);field.focus();};
   function close(){show(false);edit.focus();}
-  find('form .secondary').onclick=close;
+  find('.portrait-reset').onclick=()=>select(-1);
+  find('.portrait-open').onclick=()=>portraitSettings(card);
+  find('form .player-row .secondary').onclick=close;
   form.onkeydown=e=>{if(e.key==='Escape')close();};
   form.onsubmit=e=>{
     e.preventDefault();
@@ -2168,7 +2265,7 @@ function mountPlayerCard(card) {
     try{localStorage.setItem(preference,JSON.stringify(next));}
     catch{warning.textContent='Не удалось сохранить профиль. Проверьте свободное место.';return;}
     saved=next;
-    close();
+    close();refreshMenuPortrait();showProgress();
   };
   show(false);
 }
@@ -2185,10 +2282,10 @@ function showProgress() {
     <button class="secondary" data-profile-awards aria-controls="profile-awards">Достижения · ${awardCount}/${badges.length} ↓</button></div>
   <section class="panel"><div class="player-card"></div><h2>Уровень ${playerLevel(progress)} / ${MAX_LEVEL}</h2>${levelMeter(totalXP(progress))}${displayTitle(playerLevel(progress))}
   <div class="stats">
-    <div>Завершено раундов<strong>${progress.length}</strong></div>
+    <div>${portrait(5)}Завершено раундов<strong>${progress.length}</strong></div>
     <div>Средний балл<strong>${average}<small> из 10</small></strong></div>
     <div>Лучший результат<strong>${best}<small> из 10</small></strong></div>
-    <div>Текущая серия<strong>${numDays(stats.current)}</strong><span>Рекорд · ${numDays(stats.best)}</span></div>
+    <div>${portrait(4)}Текущая серия<strong>${numDays(stats.current)}</strong><span>Рекорд · ${numDays(stats.best)}</span></div>
   </div>
   </section>
   <section class="panel profile-history"><h2>Последние раунды</h2>
@@ -2316,6 +2413,7 @@ function render() {
   renderedPage = page;
   document.documentElement.dataset.screen = page==='round' && session ? 'round' : '';
   document.documentElement.dataset.page = page || 'home';
+  refreshMenuPortrait();
   document.querySelector('#streak').textContent = numDays(streak(progress).current);
   const section = ['progress','mistakes','favorites'].includes(page) ? 'progress'
     : ['settings','help'].includes(page) ? 'settings' : page==='archive' ? 'archive' : 'home';

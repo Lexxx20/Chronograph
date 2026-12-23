@@ -726,3 +726,47 @@ body:has(.winter-home) .journal-bar .seal{color:transparent;background:var(--win
 .player-options button[aria-pressed=true]::after{content:"✓";position:absolute;bottom:0;right:-1px;width:18px;height:18px;line-height:18px;font-size:13px;border-radius:50%;color:var(--paper);background:var(--green)}
 .player-row .primary{flex:1;justify-content:center;min-height:44px}
 @media(max-width:360px){.player-options{margin-inline:-6px;gap:6px 2px}.player-card button.secondary{padding-inline:8px}.player-row strong{font-size:1.12rem}}
+
+/* Local portrait preferences */
+.player-face.silhouette{background:radial-gradient(circle at 50% 35%,transparent 13%,#ecdcb8 14% 18%,transparent 19%),radial-gradient(ellipse 32% 28% at 50% 84%,transparent 70%,#ecdcb8 73% 88%,transparent 90%) 50% 0/100% 90% no-repeat,#38554a}
+.player-face[data-rim]{position:relative;flex:none}
+.player-face[data-rim="1"]{--rim:#ce854c}
+.player-face[data-rim="2"]{--rim:#d2dbe3}
+.player-face[data-rim="3"],.player-face[data-rim="4"]{--rim:#f9d277}
+.player-face[data-rim]:not([data-rim="0"]){box-shadow:0 0 0 1px #322c1b,0 0 0 3px var(--rim),0 0 0 4px #54483b,0 0 0 5px var(--rim)}
+.player-face[data-rim="4"]{outline:2px solid #953e42;outline-offset:1px}
+.player-face[data-rim="4"]:after{content:"♛";position:absolute;left:50%;top:-12px;transform:translateX(-50%);font:18px/1 serif;color:#ffdd85;text-shadow:0 1px 2px #321}
+.profile-link .player-face,.menu-sample .player-face{width:32px;border-radius:7px}
+.profile-link .player-face[data-rim="4"]:after,.stats .player-face[data-rim="4"]:after,.prize-icon .player-face[data-rim="4"]:after{font-size:13px;top:-8px}
+.portrait-open,.portrait-reset{margin:12px 0 4px;width:100%}
+.portrait-settings{max-width:480px;margin:auto;padding:16px}
+.portrait-settings h1{font-size:1.55rem}
+.portrait-settings h2{font-size:1.24rem;margin:14px 0 8px}
+.portrait-settings [hidden],.journal-progress[hidden]{display:none!important}
+.portrait-settings label{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:48px;border-bottom:1px solid var(--line);font-weight:500;margin:0}
+.portrait-settings input{appearance:none;-webkit-appearance:none;flex:none;width:44px;height:26px;margin:0;border:0;border-radius:16px;background:#627269;padding:3px}
+.portrait-settings input:before{content:"";display:block;width:20px;height:20px;background:white;border-radius:50%}
+.portrait-settings input:checked{background:var(--green)}
+.portrait-settings input:checked:before{transform:translateX(18px);background:var(--paper)}
+.portrait-settings .meta,.portrait-line .meta{font-size:.84rem;margin:6px 0}
+.portrait-settings .primary{flex:1}
+.portrait-settings .player-row{margin-top:14px}
+.portrait-line{display:flex;align-items:center;gap:15px;text-align:left;margin:12px 0;padding:14px 5px;border-block:1px solid var(--line)}
+.portrait-line>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.portrait-line strong{font:700 1.2rem var(--serif)}
+.portrait-line .xp-line{margin:0;flex-wrap:wrap}
+.portrait-line>.player-face{width:48px}
+.portrait-settings .portrait-line>.player-face{width:65px}
+.menu-sample{text-align:center}
+.menu-sample .player-face{margin:6px auto 10px}
+.rim-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin:0 -8px}
+.rim-list button{position:relative;font-size:clamp(10px,2.95vw,13px);padding:16px 0 8px;min-width:0;overflow-wrap:anywhere;background:transparent;color:var(--ink);border:1px solid transparent;border-radius:10px}
+.rim-list .player-face{width:68%;max-width:48px;margin:0 auto 12px}
+.rim-list [aria-pressed=true]{border-color:var(--green)}
+.rim-list [aria-pressed=true]:after,.rim-list [aria-disabled=true]:after{content:"✓";position:absolute;right:1px;top:2px;border-radius:50%;background:var(--green);color:var(--paper);width:17px;line-height:17px}
+.rim-list [aria-disabled=true] .player-face{opacity:.55}
+.rim-list [aria-disabled=true]:after{content:"🔒";background:var(--paper);font-size:11px}
+.stats .player-face,.prize-icon .player-face{display:block;width:26px;margin:5px auto}
+.portrait-up{grid-column:1/-1;text-align:center;padding:10px}
+.portrait-up>span{display:block;margin:4px auto 10px;width:70px;padding:0 6px;border:double #d5ab60;border-width:0 4px 4px;border-radius:50%}
+.portrait-up .player-face{width:50px;margin:auto}

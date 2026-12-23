@@ -134,7 +134,7 @@ const weeklyQuiz = (() => {
       ${answered?`<section class="week-note" role="status"><h2>${myth?(q.correct?'Это миф':'Это правда'):run.answers[i]===q.correct?'Верно!':'Наоборот!'}</h2>${fact(q)}</section>
       <button class="primary" data-week-next>${i===9?'Посмотреть результат':myth?'Следующий вопрос →':'Следующая пара →'}</button>`:''}`
       : `<div class="daily-result"><strong>${score} / 10</strong><span>верных ответов</span></div>
-      ${run.xp?`<p class="meta">+${run.xp} опыта за первую попытку</p>`:''}
+      ${resultPortrait(run.xp,true)}
       ${rewardNotice(rewards.get(run))}
       ${run.first!==score?`<p>Первая попытка · ${run.first} из 10</p>`:''}
       ${pairs.map((p,j)=>`<details class="panel"><summary>${run.answers[j]===p.correct?'✓':'✗'} ${j+1}. ${myth?p.claim:p.options[p.correct].title}</summary>
