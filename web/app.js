@@ -1155,7 +1155,7 @@ function attemptScore(r) {
     : `${r.score}/10`;
 }
 
-function dailyCard(daily) {
+function dailyCard(daily,wide=false) {
   if (!daily) return `<section class="panel issue-empty"><h2 id="daily-title">Сегодня без выпуска</h2>
     <p>Сегодня выпуск ещё не опубликован. В архиве можно выбрать любой вышедший квиз.</p>
     <a class="secondary" href="#archive">Открыть архив</a></section>`;
@@ -1163,10 +1163,11 @@ function dailyCard(daily) {
   return `<section class="panel issue-card" data-holiday="${window.chronographUI?.holiday(daily.id)||''}" aria-labelledby="daily-title">
     <div class="issue-body">
       <div class="issue-copy">
+        ${wide ? `<p class="issue-kicker wide-label">Квиз дня　/　${dailyDate(daily.day,{day:'numeric',month:'long'})}</p>` : ''}
         ${occasion(daily)}
         <h2 id="daily-title" class="${daily.title.length>38?'long-title':''}">${daily.title}</h2>
         ${daily.subtitle && !daily.id.startsWith('holiday-') ? `<p class="issue-subtitle">${daily.subtitle}</p>` : ''}
-        <p class="meta">${dailyScope(daily)}</p>
+        <p class="meta">${dailyScope(daily)}${wide?" · 10 вопросов":""}</p>
       </div>
       ${dailyCover(daily)}
       <div class="issue-actions">
@@ -1197,20 +1198,25 @@ function modeTabs(active) {
     `<a href="#${page}" ${page===active ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav>`;
 }
 
-function calendar(today) {
+function calendar(today,selected,month) {
+  const inline=selected!==undefined;
   const lower = firstDailyDay;
   today = Math.min(today,lastDailyDay);
   if (today<lower) return '<p>Здесь появятся выпуски после первого квиза дня.</p>';
-  if (calendarDay === undefined || calendarDay < lower || calendarDay > today) {
-    calendarDay = today;
-    calendarMonth = monthOf(calendarDay);
+  if (!inline) {
+    if (calendarDay === undefined || calendarDay < lower || calendarDay > today) {
+      calendarDay = today;
+      calendarMonth = monthOf(calendarDay);
+    }
+    if (!calendarMonth || calendarMonth < monthOf(lower) || calendarMonth > monthOf(today)) calendarMonth = monthOf(calendarDay);
+    selected=calendarDay;
+    month=calendarMonth;
   }
-  if (!calendarMonth || calendarMonth < monthOf(lower) || calendarMonth > monthOf(today)) calendarMonth = monthOf(calendarDay);
-  const first = new Date(calendarMonth+'-01T00:00:00Z');
+  const first = new Date(month+'-01T00:00:00Z');
   const start = first.getTime()/dayMs;
   const offset = (first.getUTCDay()+6)%7;
   const last = Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,1)/dayMs-1;
-  const daily = calendarDay >= start && calendarDay <= last ? challenge(calendarDay) : null;
+  const daily = selected >= start && selected <= last ? challenge(selected) : null;
   const completed = daily && dailyResult(daily.day);
   let hasWeekly=false, hasPartial=false, selectedCount;
   const dates = Array.from({length:last-start+1},(_,i)=>{
@@ -1221,12 +1227,12 @@ function calendar(today) {
     const weekScore=weekly ? weeklyQuiz.firstScore(day) : null;
     const count=Number(!!score)+Number(weekScore!==null);
     const partial=weekly && count===1;
-    if (weekly && day===calendarDay) selectedCount=count;
+    if (weekly && day===selected) selectedCount=count;
     hasWeekly ||= weekly;
     hasPartial ||= partial;
     const dayLabel=score ? 'пройден, '+attemptScore(score) : 'не пройден';
     const weekLabel=weekScore===null ? 'не пройден' : 'пройден, '+weekScore+' из 10';
-    return `<button class="calendar-date${weekly?' double-issue':''}" data-calendar-day="${day}" aria-pressed="${day===calendarDay}"
+    return `<button class="calendar-date${weekly?' double-issue':''}" data-calendar-day="${day}" aria-pressed="${day===selected}"
       aria-label="${shortDailyDate(day)}, квиз дня ${dayLabel}${weekly?', квиз недели '+weekLabel:''}">${i+1}${partial ? '<span aria-hidden="true" class="calendar-partial"></span>' : count ? '<span aria-hidden="true">✓</span>' : ''}</button>`;
   }).join('');
   return `<section class="panel daily-calendar" aria-labelledby="calendar-title">
@@ -1240,14 +1246,15 @@ function calendar(today) {
       ${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(label=>`<span class="calendar-weekday">${label}</span>`).join('')}
       ${'<span aria-hidden="true"></span>'.repeat(offset)}${dates}
     </div>
+    ${inline ? '<a class="wide-archive" href="#archive">Архив квизов <span aria-hidden="true">→</span></a>' : `
     <div class="calendar-key">${hasWeekly?`<p class="meta double-legend">Два квиза${hasPartial?'<span class="calendar-partial" aria-hidden="true"></span>Пройден один':''}</p>`:'<p class="meta">Только ежедневные квизы</p>'}</div>
-    <p class="meta calendar-completed" role="status">${shortDailyDate(calendarDay)} · ${selectedCount!==undefined?'Пройдено '+selectedCount+' из 2':completed?'Пройден':'Не пройден'}</p>
+    <p class="meta calendar-completed" role="status">${shortDailyDate(selected)} · ${selectedCount!==undefined?'Пройдено '+selectedCount+' из 2':completed?'Пройден':'Не пройден'}</p>
     ${daily ? `<div class="calendar-selection">
       <div><p class="meta">Квиз дня${completed ? ' · '+attemptScore(completed) : ''}</p>
       ${occasion(daily)}<strong>${daily.title}</strong>${completed ? `<a class="source calendar-review" href="#daily-review-${daily.day}">Разбор ответов</a>` : ''}</div>
       <button class="secondary" data-play-day="${daily.day}">${completed?'Повторить':'Играть'}</button>
     </div>${weeklyQuiz.card(daily.day)}` : ''}
-  </section>`;
+    `}</section>`;
 }
 
 function periodBounds(s) {
@@ -1693,6 +1700,35 @@ function issueSlide(day,today,showWeek,week) {
     `;
 }
 
+// Keep compact screens on the original home, including landscape phones.
+const wideHomeQuery=window.matchMedia('(min-width: 900px) and (min-height: 560px), (min-width: 1100px) and (pointer: fine)');
+function refreshWideHome(){
+  if (app.querySelector('.edition-home') && !session) home();
+}
+if (wideHomeQuery.addEventListener) wideHomeQuery.addEventListener('change',refreshWideHome);
+else if (wideHomeQuery.addListener) wideHomeQuery.addListener(refreshWideHome);
+
+function wideHome(day,today,winter) {
+  const selected=Math.min(day,lastDailyDay);
+  const next=challenge(today+1);
+  const week=weeklyQuiz.available(selected,today) && day!==today ? selected : undefined;
+  return `${modeTabs('home')}
+    <div class="edition-home wide-home${winter?' winter-home':''}">
+      <div class="wide-heading">
+        <h1>История каждый день</h1>
+        ${next?`<div class="wide-timer">До нового выпуска <b id="issue-countdown" role="timer"></b></div>`:''}
+      </div>
+      <div class="featured-issue">${dailyCard(challenge(day),true)}</div>
+      <aside class="wide-side">
+        <div id="calendar">${calendar(today,selected,monthOf(selected))}</div>
+        ${weeklyQuiz.card(week)}
+        ${day!==today?'<button class="secondary" data-action="today">Вернуться к сегодняшнему выпуску</button>':''}
+      </aside>
+      <div class="wide-foot"><span>Десять вопросов и факт, который вам захочется пересказать.</span>
+        <a href="#help">О квизе дня　?</a></div>
+    </div>`;
+}
+
 function home() {
   const now = new Date();
   const today = dayNumber(now);
@@ -1701,6 +1737,12 @@ function home() {
   const weeklyCard = weeklyQuiz.card(featuredWeek);
   const showWeek = weeklyTab && weeklyCard;
   const winterHome = today >= Date.UTC(2026,11,25)/dayMs && today < Date.UTC(2027,0,11)/dayMs;
+  if (wideHomeQuery.matches) {
+    app.innerHTML=wideHome(day,today,winterHome);
+    updateIssueCountdown(now);
+    weeklyQuiz.tick(now);
+    return;
+  }
   app.innerHTML = `${modeTabs('home')}
   <div class="edition-home${winterHome ? ' winter-home' : ''}">
     <section class="issue-intro" aria-labelledby="intro-title">
@@ -2767,6 +2809,13 @@ app.addEventListener('click', async event => {
   if (button.dataset.calendarDay || button.dataset.calendarMonth) {
     const today = dayNumber();
     const requested = Number(button.dataset.calendarDay ?? button.dataset.calendarMonth);
+    if (button.closest('.wide-home')) {
+      const chosen=Math.min(today,lastDailyDay,Math.max(firstDailyDay,requested));
+      featuredDay=chosen===today?undefined:chosen;
+      home();
+      app.querySelector('[data-calendar-day][aria-pressed=true]')?.focus({preventScroll:true});
+      return;
+    }
     if (button.dataset.calendarMonth) {
       calendarDay = Math.min(today,lastDailyDay,Math.max(firstDailyDay,requested));
       calendarMonth = monthOf(calendarDay);

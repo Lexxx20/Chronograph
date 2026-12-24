@@ -776,3 +776,57 @@ body:has(.winter-home) .journal-bar .seal{color:transparent;background:var(--win
 .portrait-up{grid-column:1/-1;text-align:center;padding:10px}
 .portrait-up>span{display:block;margin:4px auto 10px;width:70px;padding:0 6px;border:double #d5ab60;border-width:0 4px 4px;border-radius:50%}
 .portrait-up .player-face{width:50px;margin:auto}
+
+/* Wide edition dashboard. Compact home and the round keep their own layout. */
+.wide-home{width:100%;grid-template-columns:minmax(0,2.1fr) minmax(320px,1fr);gap:22px}
+.wide-heading,.wide-foot,.wide-archive{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wide-heading,.wide-foot{grid-column:1/-1}
+.wide-heading h1{font-size:clamp(2rem,3.3vw,2.8rem);margin:0}
+.wide-timer,.wide-foot{color:var(--muted);font-size:.94rem}
+.wide-timer b{margin-left:10px;font-variant-numeric:tabular-nums}
+.wide-foot a,.wide-archive{color:var(--green);font-weight:650}
+.wide-home .featured-issue{grid-template-rows:1fr;min-width:0}
+.wide-home .issue-card{border-radius:19px;grid-template-columns:minmax(0,1fr)}
+.wide-home .issue-body{padding:0;gap:0}
+.wide-home .issue-body .issue-illustration{order:-1;border-radius:0;margin:0;aspect-ratio:864/213;flex:0 0 auto}
+.wide-home .issue-copy{flex:auto;margin:22px 4%;min-height:0}
+.wide-home .wide-label{font-size:.82rem;margin-bottom:12px}
+.wide-home .issue-copy h2{font-size:clamp(1.95rem,3.2vw,2.8rem);line-height:1.07;text-wrap:balance;margin:0 0 15px}
+.wide-home .issue-copy h2.long-title{font-size:clamp(1.7rem,2.65vw,2.45rem)}
+.wide-home .issue-copy .meta,.wide-home .issue-copy .issue-subtitle{font-size:.98rem}
+.wide-home .issue-actions{margin:0 4% 4%;min-height:56px}
+.wide-home .issue-action{font-size:1.16rem;padding:10px 22px}
+.wide-side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.wide-side .daily-calendar{padding:16px 20px;margin:0;width:100%;border-radius:18px}
+.wide-side .calendar-heading,.wide-side .week-clock{display:none}
+.wide-side .calendar-month{margin:0 0 7px;display:grid;grid-template-columns:1fr 44px 44px;gap:2px}
+.wide-side .calendar-month strong{grid-area:1/1;text-align:left;font:700 1.48rem var(--serif)}
+.wide-side .calendar-month button{border:none;background:none;min-height:44px}
+.wide-side .calendar-days{grid-template-rows:none;grid-auto-rows:auto;gap:3px}
+.wide-side .calendar-date{min-width:0;min-height:40px;padding:0;line-height:1;font-size:.95rem}
+.wide-archive{border-top:1px solid var(--line);margin-top:10px;padding-top:12px;min-height:44px}
+.wide-side .week-card{flex:auto;align-content:center;min-height:170px}
+.wide-side .week-art{width:100%;height:100%;background:linear-gradient(90deg,#112b25 0%,#142e28b5 58%,#142e2822),var(--week-picture) 72% center/cover}
+.wide-side .week-action{min-height:44px}
+@media(min-width:900px) and (min-height:560px),(min-width:1100px) and (pointer:fine){
+ :root[data-page=home] :is(main,.journal-bar,footer){max-width:1260px;width:100%;padding-inline:3%}
+ :root[data-page=home] main{padding-top:22px}
+ :root[data-page=home] .journal-bar{min-height:76px}
+ :root[data-page=home] .brand{font-size:1.75rem}
+ :root[data-page=home] .brand-copy small{display:none}
+ :root[data-page=home] .mode-tabs{max-width:none;padding:0;background:none;border:none;border-bottom:1px solid var(--line);border-radius:0}
+ :root[data-page=home] .mode-tabs a{font-size:.98rem;font-weight:600;background:none;border-radius:0}
+ :root[data-page=home] .mode-tabs [aria-current]{color:var(--green);border-bottom:3px solid}
+}
+@media(min-width:1100px) and (min-height:560px),(min-width:1100px) and (pointer:fine){
+ :root[data-page=home] .mode-tabs{position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(47%,560px);height:76px;border:0;z-index:2}
+}
+@media(max-width:1099px),(max-height:760px){
+ .wide-home{gap:14px}
+ .wide-home .issue-copy{margin-block:16px}
+ .wide-side .calendar-date{min-height:36px}
+ .wide-side .daily-calendar{padding:10px 14px}
+ .wide-side .week-card{min-height:145px;padding:14px}
+ .wide-side .week-card strong{font-size:1.55rem}
+ .wide-side{gap:12px}
+}
