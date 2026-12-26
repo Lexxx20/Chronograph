@@ -121,6 +121,7 @@ const weeklyQuiz = (() => {
     const answered=run.answers.length>i;
     const chosen=answered ? run.answers[i] : null;
     const wasRight=answered && chosen===q.correct;
+    const mythVerdict=(item,answer)=>(item.correct===answer?'Верно! ':'Неверно. ')+(item.correct?'Это миф':'Это правда');
     const choiceClass=j=>{
       if (myth) return j===chosen ? 'myth-choice myth-answer '+(wasRight?'right':'wrong') : 'myth-choice';
       if (!answered) return '';
@@ -133,16 +134,22 @@ const weeklyQuiz = (() => {
       <div class="week-track">${pairs.map((p,j)=>`<i class="${j<run.answers.length?run.answers[j]===p.correct?'right':'wrong':j===i?'active':''}"></i>`).join('')}</div>
       ${myth?`<h2 class="myth-claim">${q.claim}</h2>`:''}
       ${q.options.map((o,j)=>`<button class="week-choice ${choiceClass(j)}" data-choice="${j}" ${myth && chosen===j ? 'aria-label="'+o.title+'. Ваш ответ '+(wasRight?'верный':'неверный')+'"' : ''} ${answered?'disabled':''}>
-        <b>${answered && (!myth || chosen===j) ? (j===q.correct?'✓':'✗') : 'АБ'[j]}</b><span>${o.title}${answered&&!myth?`<small>${o.date}</small>`:''}</span>
+        <b>${answered && !myth ? (j===q.correct?'✓':'✗') : 'АБ'[j]}</b><span>${o.title}${answered&&!myth?`<small>${o.date}</small>`:''}</span>
       </button>`).join('')}
-      ${answered?`<section class="week-note" role="status"><h2>${myth?(wasRight?'Верно! ':'Неверно. ')+(q.correct?'Это миф':'Это правда'):wasRight?'Верно!':'Наоборот!'}</h2>${fact(q)}</section>
+      ${answered?`<section class="week-note" role="status"><h2>${myth?mythVerdict(q,chosen):wasRight?'Верно!':'Наоборот!'}</h2>${fact(q)}</section>
       <button class="primary" data-week-next>${i===9?'Посмотреть результат':myth?'Следующий вопрос →':'Следующая пара →'}</button>`:''}`
       : `<div class="daily-result"><strong>${score} / 10</strong><span>верных ответов</span></div>
       ${resultPortrait(run.xp,true)}
       ${rewardNotice(rewards.get(run))}
       ${run.first!==score?`<p>Первая попытка · ${run.first} из 10</p>`:''}
-      ${pairs.map((p,j)=>`<details class="panel"><summary>${run.answers[j]===p.correct?'✓':'✗'} ${j+1}. ${myth?p.claim:p.options[p.correct].title}</summary>
-        ${myth?`<p><b>${p.options[p.correct].title}</b></p>`:[p.correct,1-p.correct].map(k=>`<p><b>${p.options[k].date}</b><br>${p.options[k].title}</p>`).join('')}${fact(p)}</details>`).join('')}
+      ${pairs.map((p,j)=>{
+        const right=run.answers[j]===p.correct;
+        if (myth) return `<details class="panel myth-result ${right?'right':'wrong'}">
+          <summary aria-describedby="myth-verdict-${j}">${j+1}. ${p.claim}</summary>
+          <p id="myth-verdict-${j}"><b>${mythVerdict(p,run.answers[j])}</b></p>${fact(p)}</details>`;
+        return `<details class="panel"><summary>${right?'✓':'✗'} ${j+1}. ${p.options[p.correct].title}</summary>
+          ${[p.correct,1-p.correct].map(k=>`<p><b>${p.options[k].date}</b><br>${p.options[k].title}</p>`).join('')}${fact(p)}</details>`;
+      }).join('')}
       <button class="secondary" data-week-replay>Пройти ещё раз</button>`;
     app.innerHTML=`<div class="edition-summary daily-summary weekly" ${archived?'':'data-week="'+week+'"'}>
       ${archived?`<a class="daily-back" href="#archive" data-archive-day="${week}">‹ В календарь</a>`:'<a class="daily-back" href="#home">‹ На главную</a>'}

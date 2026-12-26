@@ -76,7 +76,7 @@ try{
  // The chosen tile alone reflects correctness, for both answer labels.
  const mythWeek=Date.UTC(2026,11,20)/86400000;
  await p.evaluate(week=>location.hash='weekly-'+week,mythWeek);
- const verdicts=new Set();
+ const verdicts=new Set(),answers=[];
  const questions=await p.evaluate(()=>weeklyIssues[0].items);
  const occurrences=[0,0];
  for(const q of questions){
@@ -84,18 +84,31 @@ try{
    const tile=p.locator('.myth-choice').nth(pick);
    await p.locator('.myth-choice:enabled').first().waitFor();
    assert.equal(await p.locator('.myth-answer,.week-note').count(),0);
+   assert.deepEqual(await p.locator('.myth-choice b').allTextContents(),['А','Б']);
    await tile.click();
    assert.equal(await p.locator('.myth-answer').getAttribute('data-choice'),String(pick));
    assert.equal(await p.locator('.myth-choice.right,.myth-choice.wrong').count(),1);
    assert.equal(await tile.evaluate(el=>el.classList.contains('right')),good);
    assert.equal(await tile.evaluate(el=>el.classList.contains('wrong')),!good);
-   assert.equal(await tile.locator('b').textContent(),good?'✓':'✗');
+   assert.deepEqual(await p.locator('.myth-choice b').allTextContents(),['А','Б']);
+   assert.equal(await tile.getAttribute('aria-label'),(pick?'Миф':'Правда')+'. Ваш ответ '+(good?'верный':'неверный'));
    assert.equal(await p.locator('.week-note p').first().textContent(),q.fact);
    assert.equal(await p.locator('.week-note h2').textContent(),(good?'Верно! ':'Неверно. ')+(correct?'Это миф':'Это правда'));
    assert.equal(await p.locator('.myth-choice:enabled').count(),0);
    verdicts.add(correct+'-'+pick);
+   answers.push(good);
    await p.locator('[data-week-next]').click();
  }
  assert.equal(verdicts.size,4);
+ const results=p.locator('.weekly .myth-result');
+ assert.equal(await results.count(),questions.length);
+ for(const [i,q] of questions.entries()){
+   const card=results.nth(i),summary=card.locator('summary');
+   assert.equal(await summary.textContent(),(i+1)+'. '+q.claim);
+   assert.equal(await card.evaluate(el=>el.classList.contains('right')),answers[i]);
+   assert.equal(await card.evaluate(el=>el.classList.contains('wrong')),!answers[i]);
+   const verdict=(answers[i]?'Верно! ':'Неверно. ')+(q.correct?'Это миф':'Это правда');
+   assert.equal(await summary.evaluate(el=>document.getElementById(el.getAttribute('aria-describedby')).textContent),verdict);
+ }
  assert.deepEqual(errors,[]);console.log('Pass: modes, myth choices, offline, layouts, themes, invalid payloads, Moscow dates, fallback, rollback');
 }finally{await browser.close()}})()
