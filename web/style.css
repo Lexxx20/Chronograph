@@ -830,3 +830,20 @@ body:has(.winter-home) .journal-bar .seal{color:transparent;background:var(--win
  .wide-side .week-card strong{font-size:1.55rem}
  .wide-side{gap:12px}
 }
+
+/* Extra issues in the archive only. */
+.special-list.panel,.special-result .panel{border-radius:14px;padding:14px 16px}
+.special-list summary,.special-result summary{cursor:pointer;color:var(--green);font-weight:750;line-height:1.45}
+.special-list summary span{float:right;color:var(--muted);font-size:.84rem;font-weight:550}
+.special-list h2{margin:20px 0 8px;font-size:1.25rem}
+.special-list .meta{margin:10px 0}
+.special-choice{display:flex;align-items:center;text-align:left;justify-content:space-between;gap:14px;width:100%;padding:13px 0;background:none;color:var(--ink);border:0;border-top:1px solid var(--line);border-radius:0}
+.special-choice small,.special-choice strong{display:block;line-height:1.35;overflow-wrap:anywhere}
+.special-choice small{font-size:.79rem;color:var(--accent);font-weight:650;margin-bottom:4px}
+.special-choice strong{font:700 1.13rem/1.23 var(--serif)}
+.special-choice span:last-child{font-size:1.35rem;color:var(--green)}
+.special-choice:hover,.special-choice:focus-visible{background:var(--cream)}
+.special-result{display:grid;gap:12px;overflow-wrap:anywhere}
+.special-result h1,.special-result .meta{margin:0}
+.special-result a{text-align:center}
+.special-result p:last-child{margin:12px 0 0}

@@ -1770,12 +1770,47 @@ function home() {
 let archiveReturnPage = 'home';
 let renderedPage;
 
+// These local samples reuse normal questions and hints, outside the signed
+// calendar, question history, saved rounds, mistakes and collections.
+const specials = makeEditions(window.specialIssues105 || [], editionBank);
+let specialOpen = false;
+function specialList() {
+  if (!specials.length) return '';
+  return `<details class="special-list panel" ${specialOpen?'open':''}>
+    <summary>Спецвыпуски <span>${specials.length} квизов</span></summary>
+    <p class="meta">По 10 вопросов с подсказками. Можно играть без интернета. Результаты не сохраняются и не влияют на серию.</p>
+    ${specials.map((d,i)=>`${i===0?'<h2>Памятные даты</h2>':i===4?'<h2>1901–1918</h2>':''}
+      <button type="button" class="special-choice" data-special="${i}">
+        <span><small>${d.label}</small><strong>${d.title}</strong></span>
+        <span aria-hidden="true">→</span>
+      </button>`).join('')}
+  </details>`;
+}
+
+function specialSummary(r) {
+  const d=r.special;
+  displayedResultCard=null;
+  app.innerHTML=`<div class="quiz special-result">
+    <p class="meta">Спецвыпуск · ${d.label}</p><h1>${d.title}</h1>
+    <section class="panel"><h2>Верно ${r.score} из ${r.review.length}</h2>
+      <p class="meta">Подсказок использовано — ${r.hints}. Без начисления опыта.</p>
+      <p>${d.fact}</p>
+    </section>
+    ${r.score<r.review.length?`<details class="panel"><summary>Разбор ошибок</summary>${mistakeList(r.review,d)}</details>`:''}
+    <a class="primary" href="#archive">К спецвыпускам</a>
+    <button class="secondary" data-special="${specials.indexOf(d)}">Пройти ещё раз</button>
+    <a class="secondary" href="#home">На главную</a></div>`;
+}
+
 function showArchive() {
   app.innerHTML = `<div class="edition-archive">
     <div class="section-title"><h1>Архив квизов</h1><p class="meta">Выберите дату выпуска</p></div>
+    ${specialList()}
     <div id="calendar">${calendar(dayNumber())}</div>
     <a class="secondary archive-home" href="#${archiveReturnPage}">Назад</a>
   </div>`;
+  const list=app.querySelector('.special-list');
+  if (list) list.ontoggle=()=>{specialOpen=list.open;};
 }
 
 function showSetup(message='') {
@@ -1850,7 +1885,7 @@ function start(daily = null, config = settings, retry = null) {
   const {candidates,picked,priority}=retry ? {candidates:retry,picked:retry,priority:()=>0} : daily ?
     {candidates:daily.questions,picked:daily.fixed,priority:()=>0} : planRound(config,random);
   if (!picked) return;
-  session={settings:{...config},daily,candidates,priority,startedDay:dayNumber(),
+  session={settings:{...config},daily,special:specials.includes(daily),candidates,priority,startedDay:dayNumber(),
     origin:location.hash.slice(1) || 'home',initialQuestions:picked.map(questionIdentity),
     questions:picked.map(q=>({...q,choices:shuffle(q.options,random)})),seen:new Set(picked.map(q=>q.event.id)),
     index:0,selected:null,hidden:[],questionHint:null,usedHints:new Set(),score:0,review:[],dateShown:picked.some(q=>q.dateQuestion)};
@@ -1871,6 +1906,7 @@ function discardRound() {
   try {draftStore().removeItem(draftKey);} catch {}
 }
 function checkpoint(s) {
+  if (s.special) return;
   if (s.settings.practice || result?.unsaved && s.finished) {discardRound();return;}
   try {
     draftStore().setItem(draftKey,JSON.stringify({
@@ -1955,7 +1991,7 @@ function round() {
   checkpoint(s);
   const q = s.questions[s.index];
   questionActions=[];
-  if (!s.settings.practice) rememberQuestion(q);
+  if (!s.special && !s.settings.practice) rememberQuestion(q);
   const answered = s.selected !== null;
   const correct = answered && s.selected === q.options[0];
   const hintsLeft=hintActions.length-s.usedHints.size-Number(!!s.settings.practice);
@@ -1982,7 +2018,7 @@ function round() {
       return `<button class="answer ${cls}" data-answer="${i}" ${answered || s.hidden.includes(choice) ? 'disabled' : ''}><b>${'АБВГ'[i]}</b><span>${choice}</span>${cls==='good' ? '<span class="answer-mark" aria-hidden="true">✓</span>' : cls==='bad' ? '<span class="answer-mark" aria-hidden="true">×</span>' : ''}</button>`;
     }).join('')}</div>
     <p class="feedback ${answered ? (correct ? 'feedback-correct' : 'feedback-wrong') : ''}" role="status">${answered ? (correct ? '<strong>Верно!</strong>' : '<strong>Неверно. Правильный ответ — '+'АБВГ'[q.choices.indexOf(q.options[0])]+'.</strong>') : ''}</p>
-    ${s.finished && !s.settings.practice && !result.unsaved ? '<p class="meta round-saved" role="status">Результат сохранён</p>' : ''}
+    ${s.finished && !s.special && !s.settings.practice && !result.unsaved ? '<p class="meta round-saved" role="status">Результат сохранён</p>' : ''}
     ${answered ? answerReference(q,s.daily?.title) : ""}
     <div class="actions round-controls">${answered ? `<button class="primary" data-action="next">${s.index===s.questions.length-1?'Показать результат':'Следующий вопрос'}</button>` : `<div class="hint-tools">
       <p class="meta" role="status">${s.questionHint
@@ -1995,7 +2031,7 @@ function round() {
       </div>
       ${s.questionHint==='clue' ? '<p class="hint-note">'+q.clue+'</p>' : ''}
       </div>`}</div>
-    ${answered?studyActions(q,s.daily || q.studyEdition,s.settings.practice?'Работа над ошибками':s.settings.experiment?'Случайная тема':'Свободный режим',q.choices,s.index+1):''}
+    ${answered && !s.special?studyActions(q,s.daily || q.studyEdition,s.settings.practice?'Работа над ошибками':s.settings.experiment?'Случайная тема':'Свободный режим',q.choices,s.index+1):''}
     ${s.storageFailed || s.finished && result.unsaved?'<p role="status">Изменения доступны только до закрытия приложения.</p>':s.draftFailed && !s.finished?'<p role="status">Не удалось сохранить место в раунде.</p>':''}
   </section></div>`;
 }
@@ -2006,6 +2042,10 @@ function finish() {
   const s = session;
   if (s.finished) return;
   s.finished=true;
+  if (s.special) {
+    result={special:s.daily,score:s.score,hints:s.usedHints.size,review:s.review};
+    return;
+  }
   if (s.settings.practice) {
     result={practice:true,score:s.score,review:s.review,unsaved:s.storageFailed};
     return;
@@ -2054,7 +2094,7 @@ function mistakeList(review,edition = null) {
     const editionQuestion = original?.questions.find(q=>q.identity===m.identity && q.options[0]===m.correct);
     const question = editionQuestion ?? (!edition ? editionBank.get(m.identity) ??
       bank.find(q=>q.identity===m.identity) : undefined);
-    return `<li><strong>${editionQuestion?.prompt ?? m.prompt}</strong>${m.subject ? '<br>'+m.subject : ''}<br>Ваш ответ — ${m.selected}. Верный — ${m.correct}.${question ? answerReference(question,original?.title) : ''}${question ? studyActions({...question,prompt:editionQuestion?.prompt || m.prompt || question.prompt,subject:m.subject,options:[m.correct]},original,m.mode || 'Разбор',m.choices || question.options,review.indexOf(m)+1) : ''}</li>`;
+    return `<li><strong>${editionQuestion?.prompt ?? m.prompt}</strong>${m.subject ? '<br>'+m.subject : ''}<br>Ваш ответ — ${m.selected}. Верный — ${m.correct}.${question ? answerReference(question,original?.title) : ''}${question && !specials.includes(original) ? studyActions({...question,prompt:editionQuestion?.prompt || m.prompt || question.prompt,subject:m.subject,options:[m.correct]},original,m.mode || 'Разбор',m.choices || question.options,review.indexOf(m)+1) : ''}</li>`;
   }).join('')}</ol>`;
 }
 
@@ -2114,6 +2154,7 @@ function dailySummary(r) {
 
 function summary() {
   const r = result;
+  if (r.special) return specialSummary(r);
   if (r.practice) {
     displayedResultCard=null;
     app.innerHTML=`<div class="quiz"><h1>Работа над ошибками</h1><section class="panel"><h2>Верно ${r.score} из ${r.review.length}</h2>
@@ -2552,7 +2593,7 @@ let exitDestination = 'home';
 let exitToToday = false;
 function confirmExit(destination, toToday = false) {
   if (session?.finished && !result.unsaved) {
-    discardRound();
+    if (!session.special) discardRound();
     session=null;
     if (toToday) featuredDay=undefined;
     go(destination);
@@ -2560,6 +2601,7 @@ function confirmExit(destination, toToday = false) {
   }
   document.querySelector('#exit-description').textContent=session?.finished
     ? 'Не удалось сохранить итог на устройстве. После закрытия приложения он пропадёт.'
+    : session?.special ? 'В этом выпуске ответы не сохраняются. Можно начать заново в архиве.'
     : session?.settings.practice ? 'Вопросы, на которые вы уже ответили верно, останутся исправленными.'
     : 'Раунд не зачтётся. Ошибки и избранное сохранятся.';
   exitToToday = toToday;
@@ -2569,7 +2611,7 @@ function confirmExit(destination, toToday = false) {
 document.querySelector('#exit-cancel').addEventListener('click',()=>exitDialog.close());
 document.querySelector('#exit-confirm').addEventListener('click',()=>{
   exitDialog.close();
-  discardRound();
+  if (!session?.special) discardRound();
   session = null;
   if (exitToToday) featuredDay=undefined;
   go(exitDestination);
@@ -2662,6 +2704,15 @@ function toggleTopic(key) {
 app.addEventListener('click', async event => {
   const button = event.target.closest('button');
   if (!button) return;
+  if (button.hasAttribute('data-special') && !session) {
+    const issue=specials[Number(button.dataset.special)];
+    if (issue) {
+      specialOpen=true;
+      start(issue);
+      session.origin='archive';
+    }
+    return;
+  }
   if(button.hasAttribute('data-early-restore')){
     const status=app.querySelector('[data-early-status]');
     if(!app.querySelector('[data-early-confirm]').checked){
@@ -2857,11 +2908,13 @@ app.addEventListener('click', async event => {
     s.selected = q.choices[Number(button.dataset.answer)];
     if (s.hidden.includes(s.selected)) {s.selected = null; return;}
     s.score += Number(s.selected === q.options[0]);
-    const origin=s.daily || q.studyEdition;
-    const item=studyKey(q,origin);
-    study.mistakes.delete(item);
-    if (s.selected!==q.options[0]) study.mistakes.add(item);
-    s.storageFailed=!saveShelf();
+    if (!s.special) {
+      const origin=s.daily || q.studyEdition;
+      const item=studyKey(q,origin);
+      study.mistakes.delete(item);
+      if (s.selected!==q.options[0]) study.mistakes.add(item);
+      s.storageFailed=!saveShelf();
+    }
     s.review.push(reviewEntry(s,q,s.selected));
     if (s.index===s.questions.length-1) finish();
     round();
@@ -2896,7 +2949,7 @@ app.addEventListener('click', async event => {
   if (button.dataset.action === 'exit') confirmExit(s.origin);
 });
 window.addEventListener('hashchange',()=>{
-  if (renderedPage==='result' && !session && location.hash!=='#result') discardRound();
+  if (renderedPage==='result' && !session && !result?.special && location.hash!=='#result') discardRound();
   if (session && location.hash !== '#round') {
     const destination = location.hash.slice(1) || 'home';
     history.pushState(null,'','#round');
