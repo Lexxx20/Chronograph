@@ -15,6 +15,22 @@
   const pairs=[['result-bg','result-ink'],['error-bg','error-ink'],['hint-bg','hint-ink']];
   // Keep the theme with the issue when browsing the archive or moving a date.
   const defaults={
+    "holiday-2028-01-01":"winter",
+    "holiday-2028-01-07":"star",
+    "holiday-2028-01-25":"unity",
+    "holiday-2028-02-14":"spring",
+    "holiday-2028-02-23":"laurel",
+    "holiday-2028-04-16":"star",
+    "holiday-2028-05-01":"spring",
+    "holiday-2028-05-09":"laurel",
+    "holiday-2028-06-12":"unity",
+    "holiday-2028-07-08":"spring",
+    "holiday-2028-09-01":"star",
+    "holiday-2028-10-05":"laurel",
+    "holiday-2028-11-04":"unity",
+    "holiday-2028-12-12":"winter",
+    "holiday-2028-12-31":"winter",
+
     "year-end": "winter",
     "new-year": "winter",
     "christmas": "star",
@@ -151,7 +167,8 @@
   }
   function holiday(id){
     const map=active.holidays || defaults;
-    return Object.prototype.hasOwnProperty.call(map,id)?map[id]:'';
+    return Object.prototype.hasOwnProperty.call(map,id)?map[id]:
+      id.startsWith('holiday-2028-') && Object.prototype.hasOwnProperty.call(defaults,id)?defaults[id]:'';
   }
   window.chronographUI={ready,sync,theme,begin,finish,holiday};
 })();

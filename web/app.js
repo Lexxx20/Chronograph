@@ -4,9 +4,9 @@ const topics = {all:'Все темы',state:'Государство',war:'Вой
 const regions = {all:'Все регионы',eu:'Европа',ru:'Россия и СССР',as:'Азия и Ближний Восток',am:'Америка'};
 const centuries = {16:'XVI век',17:'XVII век',18:'XVIII век',19:'XIX век',20:'XX век'};
 const epochNames = {all:'Все эпохи',early:'Ранние цивилизации',classic:'Классический период',
-  postclassic:'Постклассический период',modern:'Раннее Новое время',late:'Новейшее время'};
+  postclassic:'Постклассический период',modern:'Раннее Новое время',late:'Новейшее время',xx:'Начало XX века'};
 const epochDates = {early:'До 500 г. до н. э.',classic:'500 до н. э. – 500 н. э.',
-  postclassic:'500–1500',modern:'1501–1800',late:'1801–1900'};
+  postclassic:'500–1500',modern:'1501–1800',late:'1801–1900',xx:'1901 – 11 ноября 1918'};
 const epochRegions = {
   classic:{grecoroman:'Греция и Рим',egypt:'Египет и Нубия',persia:'Персия',india:'Индия',china:'Китай',mesoamerica:'Мезоамерика'},
   postclassic:{europe:'Европа',rus:'Русь и Восточная Европа',mena:'Ближний Восток и Северная Африка',
@@ -16,8 +16,9 @@ const epochRegions = {
 const epochTopics = {early:{all:'Все темы',state:'Общество и власть','writing+belief':'Письмо и верования',
   build:'Строительство и технологии',life:'Быт и традиции'},
   postclassic:{all:'Все темы',state:topics.state,war:topics.war,culture:topics.culture,
-    discoveries:topics.discoveries,people:topics.people,life:'Быт и традиции'}};
-const topicImages = {life:'trivia',build:'discoveries','writing+belief':'culture'};
+    discoveries:topics.discoveries,people:topics.people,life:'Быт и традиции'},
+  xx:{all:'Все темы',war:'Войны начала века','state+culture+trivia':'Общество и культура'}};
+const topicImages = {life:'trivia',build:'discoveries','writing+belief':'culture','state+culture+trivia':'culture'};
 const spans = {all:[1,100],h1:[1,50],h2:[51,100],q1:[1,25],q2:[26,50],q3:[51,75],q4:[76,100]};
 const badgeMilestones = (icon, tiers, metric, describe) =>
   tiers.map(([value,name])=>[icon,name,describe(value), stats=>metric(stats)>=value]);
@@ -42,7 +43,7 @@ const badgeGroups = [
     s=>s.streak,n=>'Сыграть дней подряд · '+n)],
   ['Свободный режим', [
     ...badgeMilestones('✧',[[1,'Свой маршрут'],[5,'По своим правилам'],[15,'Свободное исследование']],s=>s.free,n=>'Завершить свободные раунды · '+n),
-    ['⊙','От древности до XIX века','Завершить свободный раунд в каждой из пяти эпох',s=>s.epochs===5],
+    ['⊙','Пять эпох','Завершить свободные раунды в пяти разных эпохах',s=>s.epochs>=5],
     ['⌖','Знаток регионов','Пройти раунд в каждом из четырёх регионов',s=>s.regions]
   ]],
   ['Квиз недели', [
@@ -922,6 +923,16 @@ function newYearCover() {
 
 // Match the issue itself, including archived quizzes and rescheduled dates.
 const holidayCovers = new Map([
+  ["holiday-2028-04-16","festival-04-16.svg"],
+  ["holiday-2028-05-01","festival-05-01.svg"],
+  ["holiday-2028-05-09","festival-05-09.svg"],
+  ["holiday-2028-06-12","festival-06-12.svg"],
+  ["holiday-2028-07-08","festival-07-08.svg"],
+  ["holiday-2028-09-01","festival-09-01.svg"],
+  ["holiday-2028-10-05","festival-10-05.svg"],
+  ["holiday-2028-11-04","festival-11-04.svg"],
+  ["holiday-2028-12-12","festival-12-12.svg"],
+  ["holiday-2028-12-31","festival-12-31.svg"],
   ['holiday-02-09','venice.jpg'],
   ['holiday-05-27','neva.jpg'],
   ['holiday-09-08','borodino.jpg'],
@@ -939,6 +950,88 @@ const holidayCovers = new Map([
 ]);
 // Stable issue IDs survive calendar moves. Never derive file paths from feed text.
 const panoramaIds = new Map([
+  ["hellas",["athens-1896","cal28-05-13","cal28-10-10","cal28-12-20"]],
+  ["manuscript",["cal28-04-06","cal28-04-30","cal28-06-03","cal28-07-21","cal28-09-04","cal28-09-21","cal28-11-16","cal28-12-25"]],
+  ["court",["cal28-04-07","cal28-05-15","cal28-06-11","cal28-08-11","cal28-08-20","cal28-09-22","cal28-10-07","cal28-11-17","cal28-12-02"]],
+  ["town",["cal28-04-08","cal28-04-11","cal28-05-02","cal28-07-15","cal28-08-04","cal28-08-08","cal28-08-26","cal28-09-03","cal28-10-12","cal28-10-18","cal28-11-22","cal28-11-28","cal28-12-14","cal28-12-24"]],
+  ["legion",["cal28-04-09","cal28-05-06","cal28-06-02","cal28-08-24","cal28-09-14","cal28-10-09","cal28-10-20","cal28-12-09"]],
+  ["industry",["cal28-04-10"]],
+  ["telescope",["cal28-04-12","cal28-06-21","cal28-07-25","cal28-10-26"]],
+  ["caravan",["cal28-04-13","cal28-05-05","cal28-08-14","cal28-09-25","cal28-11-12"]],
+  ["studio",["cal28-04-14","cal28-06-30","cal28-08-02","cal28-09-18"]],
+  ["library",["cal28-04-15","cal28-06-06","cal28-08-05"]],
+  ["crown",["cal28-04-17","cal28-04-27","cal28-06-01","cal28-06-25","cal28-08-13","cal28-09-28","cal28-10-02","cal28-10-31","cal28-11-23"]],
+  ["sejm",["cal28-04-18","cal28-10-01"]],
+  ["pharos",["cal28-04-19","cal28-06-29","cal28-08-01"]],
+  ["sahel",["cal28-04-20","cal28-05-21","cal28-11-20"]],
+  ["ur",["cal28-04-21","cal28-08-12","cal28-10-03","cal28-11-05"]],
+  ["rus",["cal28-04-22","cal28-07-07","cal28-09-05","cal28-12-01","cal28-12-28"]],
+  ["printing",["cal28-04-23","cal28-07-05","cal28-08-07","cal28-10-17","cal28-10-21","cal28-12-05","cal28-12-16"]],
+  ["diplomacy",["cal28-04-24","cal28-06-09","cal28-07-11","cal28-08-15","cal28-09-13","cal28-09-29","cal28-10-27","cal28-11-11","cal28-12-06","cal28-12-22"]],
+  ["excavation",["cal28-04-25","cal28-05-18","cal28-06-08","cal28-06-18","cal28-07-03","cal28-07-20","cal28-09-10","cal28-10-25","cal28-12-15"]],
+  ["crafts",["cal28-04-26","cal28-05-12","cal28-07-06","cal28-07-27","cal28-08-28","cal28-09-17","cal28-10-22","cal28-11-18"]],
+  ["neva",["cal28-04-28","cal28-11-06"]],
+  ["bronze",["cal28-04-29","cal28-08-22","cal28-09-12","cal28-10-29"]],
+  ["india",["cal28-05-03","cal28-06-07","cal28-10-28","cal28-11-27","cal28-12-29"]],
+  ["boulevard",["cal28-05-04"]],
+  ["colonies",["cal28-05-07","cal28-07-16","cal28-11-09","cal28-12-19"]],
+  ["persia",["cal28-05-08","cal28-06-17","cal28-07-19","cal28-12-10"]],
+  ["rail",["cal28-05-10"]],
+  ["angkor",["cal28-05-11"]],
+  ["stage",["cal28-05-14","cal28-06-14","cal28-08-23"]],
+  ["meiji",["cal28-05-16","cal28-12-13"]],
+  ["han",["cal28-05-17","cal28-06-22","cal28-08-06","cal28-10-16","cal28-11-21","cal28-12-17"]],
+  ["papyrus",["cal28-05-19","cal28-07-24","cal28-10-15"]],
+  ["baghdad",["cal28-05-20","cal28-07-09","cal28-10-23"]],
+  ["nile",["cal28-05-22","cal28-07-26","cal28-12-03"]],
+  ["clay",["cal28-05-23","cal28-09-08","cal28-10-24","cal28-12-18"]],
+  ["danube",["cal28-05-24"]],
+  ["harbour",["cal28-05-25","cal28-06-20"]],
+  ["sail",["cal28-05-26","cal28-06-28","cal28-09-27","cal28-12-23"]],
+  ["malacca",["cal28-05-27","cal28-09-06"]],
+  ["scribe",["cal28-05-28","cal28-06-13","cal28-08-25","cal28-09-15","cal28-11-01","cal28-12-21"]],
+  ["andes",["cal28-05-29","cal28-06-24"]],
+  ["steppe",["cal28-05-30","cal28-11-02","cal28-12-07"]],
+  ["maya",["cal28-05-31","cal28-07-04","cal28-09-09","cal28-09-16","cal28-10-19","cal28-11-25","cal28-12-26"]],
+  ["compass",["cal28-06-04","cal28-08-30","cal28-09-26","cal28-12-27"]],
+  ["cairo",["cal28-06-05"]],
+  ["bastille",["cal28-06-10","cal28-09-19","cal28-11-29"]],
+  ["union",["cal28-06-15","cal28-11-13"]],
+  ["sepoys",["cal28-06-16","cal28-08-18"]],
+  ["rome",["cal28-06-19","cal28-07-22"]],
+  ["senate",["cal28-06-23","cal28-07-12","cal28-10-08","cal28-11-10"]],
+  ["electricity",["cal28-06-26","cal28-07-31","cal28-11-19"]],
+  ["cannons",["cal28-06-27","cal28-07-29","cal28-08-16","cal28-08-31","cal28-10-06","cal28-12-08"]],
+  ["zimbabwe",["cal28-07-01"]],
+  ["aztec",["cal28-07-02"]],
+  ["agra",["cal28-07-10"]],
+  ["china",["cal28-07-13"]],
+  ["indus",["cal28-07-14"]],
+  ["cable",["cal28-07-17"]],
+  ["ottomans",["cal28-07-18"]],
+  ["freedom",["cal28-07-23"]],
+  ["decembrists",["cal28-07-28"]],
+  ["hanse",["cal28-07-30","cal28-09-20"]],
+  ["benin",["cal28-08-03"]],
+  ["cahokia",["cal28-08-09"]],
+  ["square",["cal28-08-10","cal28-09-11"]],
+  ["river",["cal28-08-17","cal28-11-15"]],
+  ["ashoka",["cal28-08-19"]],
+  ["election",["cal28-08-21"]],
+  ["samurai",["cal28-08-27","cal28-11-14"]],
+  ["pompeii",["cal28-08-29"]],
+  ["mills",["cal28-09-02","cal28-11-03","cal28-12-30"]],
+  ["plaza",["cal28-09-07","cal28-09-24","cal28-12-11"]],
+  ["taino",["cal28-09-23"]],
+  ["university",["cal28-09-30","cal28-12-04"]],
+  ["naturalist",["cal28-10-04","cal28-11-08"]],
+  ["maize",["cal28-10-11","cal28-11-24"]],
+  ["letters",["cal28-10-13"]],
+  ["lalibela",["cal28-10-14"]],
+  ["london",["cal28-10-30"]],
+  ["normans",["cal28-11-07"]],
+  ["fez",["cal28-11-26"]],
+  ["hospital",["cal28-11-30"]],
   ['harbour', ['rome-carthage', 'phoenician-sea', 'summer-rome-harbor']],
   ['pompeii', ['pompeii-city']],
   ['byzantium', ['byzantium-emperors', 'byzantine-neighbours', 'holiday-05-29']],
@@ -1439,7 +1532,7 @@ function showHelp() {
       <h2>Как выбрать раунд</h2>
       <p>Новый выпуск «Квиза Дня» выходит в полночь по Москве. Чтобы начать квиз, нажмите «Играть». Если пропустили день, откройте нужную дату в архиве.</p>
       <p>После десятого ответа результат сохраняется на устройстве. Нажмите «Показать результат», чтобы прочитать факт дня. В статистику идёт первая попытка, а разбор показывает последнюю.</p>
-      <p>По воскресеньям в 00:00 по Москве форматы чередуются. В «Что было раньше?» выберите более раннее событие. В «Правда или миф?» решите, верно ли утверждение. В календаре воскресенья с двумя выпусками отмечены точкой.</p>
+      <p>По воскресеньям в 00:00 по Москве форматы чередуются. В «Что было раньше?» выберите более раннее событие. В «Правда или миф?» решите, верно ли утверждение. При верном ответе выбранная плашка станет зелёной, при ошибке — красной. Под ответами появится пояснение. В календаре воскресенья с двумя выпусками отмечены точкой.</p>
       <p>В «Свободном режиме» вы сами выбираете эпоху, темы и регионы, где доступен этот фильтр. В режиме «Случайная тема» эпоха, регион и тема выпадут случайно.</p>
       <p>Чтобы открыть карточки, выберите серию в разделе «Коллекции» в профиле. Пройдите свободный раунд с предложенными настройками. Каждый завершённый раунд открывает одну карточку при любом счёте. В серии три карточки.</p>
     </section>
@@ -1457,16 +1550,18 @@ function showHelp() {
         <dd>В этом периоде мы рассказываем, как испанцы и их союзники завоевали Теночтитлан и как британские колонии в Северной Америке добились независимости. Морские пути меняли торговлю, а печатные книги ускоряли обмен идеями.</dd>
         <dt>${epochNames.late} <span>${epochDates.late}</span></dt>
         <dd>В наших квизах эта эпоха охватывает XIX век, время технических открытий. Железные дороги изменили повседневные поездки, телеграф ускорил распространение новостей, а новые научные теории меняли представления людей о мире.</dd>
+        <dt>${epochNames.xx} <span>${epochDates.xx}</span></dt>
+        <dd>В начале XX века самолёты впервые пересекли Ла-Манш, а на заводах Форда заработал движущийся конвейер. Вопросы о Первой мировой войне охватывают бои на разных континентах и жизнь в тылу.</dd>
       </dl>
       <p>Американский историк Джерри Бентли предложил делить всемирную историю на эпохи по тому, как менялись связи между обществами. Мы взяли из его статьи границы Классического периода, а два следующих отрезка, с 500 по 1500 год, объединили в один.</p>
       <p class="meta">Джерри Бентли, «Cross-Cultural Interaction and Periodization in World History», 1996. DOI 10.1086/ahr/101.3.749</p>
-      <h3>Почему мы остановились на 1900 годе</h3>
-      <p>О XX веке многие знают по семейным рассказам. Одни и те же события помнят по-разному, и разговор о них легко переходит к сегодняшней политике. Пока мы доходим до конца XIX века и ставим точку. Может быть, однажды наше путешествие по историческим эпохам приведёт нас и в XX век.</p>
+      <h3>Каким событием заканчивается игра?</h3>
+      <p>В свободном режиме вопросы доходят до 11 ноября 1918 года. В этот день вступило в силу Компьенское перемирие и прекратились бои на Западном фронте. В архиве откройте «Спецвыпуски» и раздел «После перемирия». Там история продолжается до биржевого обвала 29 октября 1929 года.</p>
     </section>
     <section class="panel">
       <h2>Какие бывают вопросы</h2>
       <p>В каждом раунде чередуются 5 простых, 3 средних и 2 сложных вопроса. В свободном режиме и «Случайной теме» уже показанный вопрос не выпадет снова в течение десяти дней. Если вы вернётесь к выпуску в архиве, в нём будет та же подборка.</p>
-      <p>Темы зависят от эпохи. Для ранних цивилизаций можно выбрать «Общество и власть», «Письмо и верования», «Строительство и технологии» или «Быт и традиции». В других эпохах есть «Государство», «Войны», «Культура и наука», «Открытия и изобретения» и «Исторические личности». В Постклассическом периоде к ним добавляется «Быт и традиции», а в Классическом периоде, Раннем Новом и Новейшем времени доступны «Интересные факты».</p>
+      <p>Темы зависят от эпохи. Для ранних цивилизаций можно выбрать «Общество и власть», «Письмо и верования», «Строительство и технологии» или «Быт и традиции». В начале XX века можно выбрать «Войны начала века» или «Общество и культура». В остальных эпохах есть «Государство», «Войны», «Культура и наука», «Открытия и изобретения» и «Исторические личности». В Постклассическом периоде к ним добавляется «Быт и традиции», а в Классическом периоде, Раннем Новом и Новейшем времени доступны «Интересные факты».</p>
     </section>
     <section class="panel">
       <h2>Узнать больше</h2>
@@ -1779,7 +1874,7 @@ function specialList() {
   return `<details class="special-list panel" ${specialOpen?'open':''}>
     <summary>Спецвыпуски <span>${specials.length} квизов</span></summary>
     <p class="meta">По 10 вопросов с подсказками. Можно играть без интернета. Результаты не сохраняются и не влияют на серию.</p>
-    ${specials.map((d,i)=>`${i===0?'<h2>Памятные даты</h2>':i===4?'<h2>1901–1918</h2>':''}
+    ${specials.map((d,i)=>`${i===0?'<h2>Памятные даты</h2>':i===4?'<h2>1901–1918</h2>':i===12?'<h2>После перемирия · 1918–1929</h2>':''}
       <button type="button" class="special-choice" data-special="${i}">
         <span><small>${d.label}</small><strong>${d.title}</strong></span>
         <span aria-hidden="true">→</span>
@@ -1802,15 +1897,151 @@ function specialSummary(r) {
     <a class="secondary" href="#home">На главную</a></div>`;
 }
 
+// Local archive cards, independent of rounds, daily availability and profiles.
+const commemorations = (window.anniversaries || []).slice().sort((a,b)=>
+  a.md.localeCompare(b.md) || a.year-b.year || a.id.localeCompare(b.id));
+const anniversaryYears = commemorations[0]?.dates.map(d=>Number(d.date.slice(0,4))) || [];
+const anniversaryCategories = [...new Set((window.anniversaries || []).map(q=>q.category))];
+const anniversaryMonths = ['января','февраля','марта','апреля','мая','июня',
+  'июля','августа','сентября','октября','ноября','декабря'];
+let anniversaryState;
+function anniversaryDate(q) {
+  const [month,day]=q.md.split('-').map(Number);
+  return day+' '+anniversaryMonths[month-1];
+}
+function anniversaryYearsText(n) {
+  const end=n%100, last=n%10;
+  return n+' '+(end>=11 && end<=14?'лет':last===1?'год':last>=2 && last<=4?'года':'лет');
+}
+function anniversaryList() {
+  if (!commemorations.length) return '';
+  if (!anniversaryState) {
+    const today=new Date(dayNumber()*dayMs).toISOString();
+    const current=anniversaryYears.indexOf(Number(today.slice(0,4)));
+    anniversaryState={open:false,year:Math.max(current,0),category:'',round:false,
+      id:current<0 ? null : commemorations.find(q=>q.md>=today.slice(5,10))?.id, choice:null};
+  }
+  return `<details class="anniversaries panel" ${anniversaryState.open?'open':''}>
+    <summary>Памятные даты <span>${anniversaryYears[0]}–${anniversaryYears.at(-1)}</span></summary>
+    <p class="meta">По одному вопросу на каждое событие. Без очков и записи в профиль.</p>
+    <div class="ann-years" role="group" aria-label="Год календаря">
+      ${anniversaryYears.map((year,i)=>`<button type="button" data-ann-year="${i}" aria-pressed="${i===anniversaryState.year}">${year}</button>`).join('')}
+    </div>
+    <div class="ann-filters">
+      <select aria-label="Раздел памятных дат" data-ann-category>
+        <option value="">Все разделы</option>
+        ${anniversaryCategories.map(name=>`<option value="${name}" ${name===anniversaryState.category?'selected':''}>${name==='Независимость и государственность'?'Государственность':name}</option>`).join('')}
+      </select>
+      <label><input type="checkbox" data-ann-round ${anniversaryState.round?'checked':''}> Круглые даты</label>
+    </div>
+    <div class="ann-content"></div>
+  </details>`;
+}
+
+function bindAnniversaries() {
+  const root=app.querySelector('.anniversaries');
+  if (!root) return;
+  const state=anniversaryState, body=root.querySelector('.ann-content');
+  const categories=root.querySelector('[data-ann-category]');
+  const round=root.querySelector('[data-ann-round]');
+  root.ontoggle=()=>{state.open=root.open;};
+  let visible=[];
+  const selected=()=>visible.find(q=>q.id===state.id);
+  function card() {
+    const q=selected();
+    if (!q) return '';
+    const anniversary=q.dates[state.year], answered=state.choice!==null;
+    const titleDate=q.basis==='Дата праздника'?
+      anniversaryDate(q)+' — дата праздника. Год события — '+q.year+'.':
+      anniversaryDate(q)+' '+q.year+' года'+(q.basis?' · '+q.basis:'');
+    const source=answered && referenceMode==='reading-room'
+      ? window.readingLinks.section(q.source,q.answer,'Источник','',q.prompt) : '';
+    return `<p class="ann-kicker">${q.category} · ${q.basis==='Год рождения спорный'?'Условно ':''}${anniversaryYearsText(anniversary.years)}${anniversary.round?' · Круглая дата':''}</p>
+      ${q.basis?`<p class="ann-basis">${q.basis}</p>`:''}
+      <h2 tabindex="-1">${q.prompt}</h2>
+      <div class="ann-answers">${q.options.map((option,i)=>{
+        const correct=answered && i===q.correct, wrong=answered && i===state.choice && !correct;
+        return `<button type="button" data-ann-choice="${i}" class="answer${correct?' good':wrong?' bad':''}" ${answered?'disabled':''}>
+          ${correct?'✓ ':wrong?'× ':''}${option}</button>`;
+      }).join('')}</div>
+      ${answered?`<div class="ann-result" tabindex="-1" role="status">
+        <strong>${state.choice===q.correct?'Верно!':'Правильный ответ —'} ${q.answer}.</strong>
+        <p>${titleDate}</p>
+        <p>${q.note}</p>${source}
+      </div>`:''}`;
+  }
+  function show(keepFocus='') {
+    visible=commemorations.filter(q=>(!state.category || q.category===state.category) &&
+      (!state.round || q.dates[state.year].round));
+    if (!selected()) {state.id=visible[0]?.id;state.choice=null;}
+    const index=visible.indexOf(selected());
+    const count=visible.length;
+    body.innerHTML=`${state.round?'<p class="meta">Годовщины, кратные 10 или 25 годам.</p>':''}
+      ${count?`<div class="ann-jump">
+        <select data-ann-jump aria-label="Памятная дата">
+          ${visible.map((q,i)=>`<option value="${q.id}" ${i===index?'selected':''}>${i+1}. ${anniversaryDate(q)} · ${q.basis==='Дата праздника'?'праздник':q.year}</option>`).join('')}
+        </select>
+        <span class="meta" aria-live="polite">${index+1} из ${count}</span>
+      </div>
+      <section class="ann-card">${card()}</section>
+      <div class="ann-actions">
+        <button type="button" data-ann-step="-1" ${index===0?'disabled':''}>‹ Назад</button>
+        <button type="button" data-ann-step="1" ${index===count-1?'disabled':''}>Дальше ›</button>
+      </div>`:'<p role="status">Таких дат в этом году нет. Попробуйте другой год или снимите фильтр.</p>'}`;
+    if (keepFocus) body.querySelector(keepFocus)?.focus({preventScroll:true});
+  }
+  function changeDate(id,keepFocus) {
+    state.id=id;
+    state.choice=null;
+    show(keepFocus);
+  }
+  root.onchange=event=>{
+    if (event.target===categories || event.target===round) {
+      state.category=categories.value;
+      state.round=round.checked;
+      changeDate(null);
+    } else if (event.target.hasAttribute('data-ann-jump')) {
+      changeDate(event.target.value,'[data-ann-jump]');
+    }
+  };
+  root.onclick=event=>{
+    const button=event.target.closest('button');
+    if (!button || button.disabled) return;
+    if (button.hasAttribute('data-ann-year')) {
+      const year=Number(button.dataset.annYear);
+      if (year===state.year) return;
+      state.year=year;
+      for (const other of root.querySelectorAll('[data-ann-year]'))
+        other.setAttribute('aria-pressed',String(other===button));
+      changeDate(state.id);
+    } else if (button.hasAttribute('data-ann-step')) {
+      const next=visible[visible.indexOf(selected())+Number(button.dataset.annStep)];
+      if (!next) return;
+      changeDate(next.id,'.ann-card h2');
+      body.querySelector('.ann-jump').scrollIntoView({block:'nearest'});
+    } else if (button.hasAttribute('data-ann-choice') && state.choice===null) {
+      state.choice=Number(button.dataset.annChoice);
+      body.querySelector('.ann-card').innerHTML=card();
+      const result=body.querySelector('.ann-result');
+      result.focus({preventScroll:true});
+      result.scrollIntoView({block:'nearest'});
+    }
+  };
+  show();
+}
+
+
 function showArchive() {
   app.innerHTML = `<div class="edition-archive">
     <div class="section-title"><h1>Архив квизов</h1><p class="meta">Выберите дату выпуска</p></div>
     ${specialList()}
+    ${anniversaryList()}
     <div id="calendar">${calendar(dayNumber())}</div>
     <a class="secondary archive-home" href="#${archiveReturnPage}">Назад</a>
   </div>`;
   const list=app.querySelector('.special-list');
   if (list) list.ontoggle=()=>{specialOpen=list.open;};
+  bindAnniversaries();
 }
 
 function showSetup(message='') {

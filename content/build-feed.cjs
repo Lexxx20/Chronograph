@@ -2,7 +2,8 @@
 const fs=require('node:fs'),path=require('node:path');
 const {hash,makePatch}=require('./feed-patch.cjs');
 const validate=require('../web/content-feed.js');
-const limit=16*1024*1024;
+// Inline snapshots are still consumed by 1.2.44.
+const legacyInlineBytes=16*1024*1024;
 const encode=value=>Buffer.from(JSON.stringify(value));
 const isHash=s=>typeof s==='string' && /^[a-f0-9]{64}$/.test(s);
 
@@ -31,7 +32,7 @@ function build(pack,dir,version,bases=[],legacyDir,manifestName='latest.json') {
   if (!bytes) {
     // All clients supporting the revised calendar use split images.
     legacy={};
-  } else if (bytes.length<=limit) {
+  } else if (bytes.length<=legacyInlineBytes) {
     legacy={format:1,version,sha256:hash(bytes)};
     write(legacy.sha256+'.json',bytes);
   } else {
@@ -42,7 +43,7 @@ function build(pack,dir,version,bases=[],legacyDir,manifestName='latest.json') {
     if (old.format!==1 || !isHash(old.sha256) || !Number.isSafeInteger(old.version) ||
         old.version<=0 || old.version>=version) throw Error('Invalid previous version');
     const previous=fs.readFileSync(path.join(legacyDir,old.sha256+'.json'));
-    if (previous.length>limit || hash(previous)!==old.sha256) throw Error('Invalid legacy snapshot');
+    if (previous.length>legacyInlineBytes || hash(previous)!==old.sha256) throw Error('Invalid legacy snapshot');
     validate(JSON.parse(previous));
     legacy={format:1,version:old.version,sha256:old.sha256};
     write(old.sha256+'.json',previous);
@@ -58,7 +59,6 @@ function build(pack,dir,version,bases=[],legacyDir,manifestName='latest.json') {
     write(name,data);
   }),true);
   const text=encode(split),sha256=hash(text);
-  if (text.length>limit) throw Error('Text alone exceeds 16 MiB');
   write(sha256+'.json',text);
   const patches=[];
   for (const filename of new Set(bases)) {
@@ -76,7 +76,7 @@ function build(pack,dir,version,bases=[],legacyDir,manifestName='latest.json') {
     write(patch.sha256+'.json',delta);
     patches.push(patch);
   }
-  const manifest={...legacy,split:{format:1,version,sha256,patches}};
+  const manifest={...legacy,split:{format:1,version,sha256,patches,size:text.length}};
   const json=encode(manifest);
   if (json.length>2048) throw Error('Manifest exceeds 2 KiB');
   write(manifestName,json);

@@ -4,6 +4,22 @@ const {chromium}=require('playwright');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const assets=path.resolve(process.argv[2]||path.join(__dirname,'../web'));
 const calendar={
+  '2028-01-01':'winter',
+  '2028-01-07':'star',
+  '2028-01-25':'unity',
+  '2028-02-14':'spring',
+  '2028-02-23':'laurel',
+  '2028-04-16':'star',
+  '2028-05-01':'spring',
+  '2028-05-09':'laurel',
+  '2028-06-12':'unity',
+  '2028-07-08':'spring',
+  '2028-09-01':'star',
+  '2028-10-05':'laurel',
+  '2028-11-04':'unity',
+  '2028-12-12':'winter',
+  '2028-12-31':'winter',
+
   '2026-12-31':'winter','2027-01-01':'winter','2027-01-07':'star','2027-03-08':'spring',
   '2027-05-09':'laurel','2027-11-04':'unity','2027-12-25':'star','2027-12-31':'winter'
 };
@@ -78,6 +94,6 @@ const calendar={
       }
     }
     assert.deepEqual(errors,[]);
-    console.log('Eight holiday dates, ordinary day, both themes, signed legacy UI, daily and regular PNG colors OK');
+    console.log('23 holiday dates, ordinary day, both themes, signed legacy UI, daily and regular PNG colors OK');
   }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

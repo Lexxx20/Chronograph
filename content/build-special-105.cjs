@@ -2,7 +2,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
-const issues = require('./special-105.json');
+const issues = require('./special-105.json').concat(require('./special-106.json'));
 const file = path.resolve(__dirname, '../web/special-issues.js');
 const unique = new Set();
 const normalize = s => s.trim().toLowerCase().replace(/ё/g, 'е').replace(/\s+/g,' ');
@@ -12,7 +12,7 @@ function once(s) {
 }
 const levels = ['easy','medium','hard'];
 const distribution = [...Array(5).fill('easy'),...Array(3).fill('medium'),'hard','hard'];
-assert.equal(issues.length,12);
+assert.equal(issues.length,24);
 assert(!/[<>]/.test(JSON.stringify(issues)));
 let variants = 0;
 for (const d of issues) {

@@ -119,8 +119,10 @@ const weeklyQuiz = (() => {
     const score=run.answers.filter((answer,j)=>answer===pairs[j].correct).length;
     const q=pairs[i];
     const answered=run.answers.length>i;
+    const chosen=answered ? run.answers[i] : null;
+    const wasRight=answered && chosen===q.correct;
     const choiceClass=j=>{
-      if (myth) return answered && j===q.correct ? 'myth-choice myth-answer' : 'myth-choice';
+      if (myth) return j===chosen ? 'myth-choice myth-answer '+(wasRight?'right':'wrong') : 'myth-choice';
       if (!answered) return '';
       return j===q.correct ? 'right' : 'wrong';
     };
@@ -130,10 +132,10 @@ const weeklyQuiz = (() => {
     const body=q ? `<div class="week-line"><b>${myth?'Вопрос':'Пара'} ${i+1} из 10</b><span>Верно · ${score}</span></div>
       <div class="week-track">${pairs.map((p,j)=>`<i class="${j<run.answers.length?run.answers[j]===p.correct?'right':'wrong':j===i?'active':''}"></i>`).join('')}</div>
       ${myth?`<h2 class="myth-claim">${q.claim}</h2>`:''}
-      ${q.options.map((o,j)=>`<button class="week-choice ${choiceClass(j)}" data-choice="${j}" ${answered?'disabled':''}>
-        <b>${answered&&!myth?j===q.correct?'✓':'✗':'АБ'[j]}</b><span>${o.title}${answered&&!myth?`<small>${o.date}</small>`:''}</span>
+      ${q.options.map((o,j)=>`<button class="week-choice ${choiceClass(j)}" data-choice="${j}" ${myth && chosen===j ? 'aria-label="'+o.title+'. Ваш ответ '+(wasRight?'верный':'неверный')+'"' : ''} ${answered?'disabled':''}>
+        <b>${answered && (!myth || chosen===j) ? (j===q.correct?'✓':'✗') : 'АБ'[j]}</b><span>${o.title}${answered&&!myth?`<small>${o.date}</small>`:''}</span>
       </button>`).join('')}
-      ${answered?`<section class="week-note" role="status"><h2>${myth?(q.correct?'Это миф':'Это правда'):run.answers[i]===q.correct?'Верно!':'Наоборот!'}</h2>${fact(q)}</section>
+      ${answered?`<section class="week-note" role="status"><h2>${myth?(wasRight?'Верно! ':'Неверно. ')+(q.correct?'Это миф':'Это правда'):wasRight?'Верно!':'Наоборот!'}</h2>${fact(q)}</section>
       <button class="primary" data-week-next>${i===9?'Посмотреть результат':myth?'Следующий вопрос →':'Следующая пара →'}</button>`:''}`
       : `<div class="daily-result"><strong>${score} / 10</strong><span>верных ответов</span></div>
       ${resultPortrait(run.xp,true)}

@@ -13,7 +13,7 @@ const root=path.resolve(process.argv[2]||path.join(__dirname,'../web'));
    const u=new URL(r.request().url());
    return u.origin===base?r.fulfill({path:path.join(root,path.basename(u.pathname))}):r.abort();
   });
-  await p.clock.setFixedTime(new Date('2028-01-09T12:00:00Z'));
+  await p.clock.setFixedTime(new Date('2028-12-31T12:00:00Z'));
   await p.goto(base+'/index.html');
   await p.waitForSelector('.issue-action');
   for(const [width,height,zoom] of [[320,640,100],[360,800,100],[375,812,100],[410,820,100],[412,915,100],[320,760,130],[360,800,130],[410,820,130],[768,980,100]]){
@@ -35,7 +35,9 @@ const root=path.resolve(process.argv[2]||path.join(__dirname,'../web'));
      weeklyTab=false;
      for(let d=firstDailyDay;d<=lastDailyDay;d++){
       featuredDay=d;home();
-      measure('day','.issue-date .issue-illustration .issue-action .issue-card .issue-countdown .issue-links',challenge(d).title);
+      const countdown=Boolean(challenge(dayNumber()+1));
+      if(Boolean(app.querySelector('.issue-countdown'))!==countdown)throw Error('Incorrect next-day timer');
+      measure('day','.issue-date .issue-illustration .issue-action .issue-card '+(countdown?'.issue-countdown ':'')+'.issue-links',challenge(d).title);
      }
      weeklyTab=true;
      for(let i=0;i<=weeklyIssues.length;i++){

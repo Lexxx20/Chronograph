@@ -12,20 +12,25 @@ const art={};
 // New holiday pictures are absent from the live feed. Package them separately
 // for on-demand loading, unless already in the initial 30-day window.
 const holidays=new Set(Object.values(require('../content/holidays/art.json')).map(x=>x.sha256));
-const extras=[];
+// Until the 2028 atlas is available on the feed, local review builds can
+// include the missing pictures as lazy assets with the same digest and reader.
+if(process.argv.includes('--local-atlas') || process.env.CHRONOGRAPH_LOCAL_ATLAS==='1'){
+  for(const record of Object.values(require('../content/atlas-2028/records.json'))) holidays.add(record.sha256);
+}
+const extras=new Set();
 let i=0;
 const result=source.replace(/"data":\s*"(UklGR[A-Za-z0-9+/]+=*)"/g,(_,data)=>{
   const id=crypto.createHash('sha256').update(Buffer.from(data,'base64')).digest('hex');
   if(i>=start && i<start+30) art[id]=data;
   else if(holidays.has(id)){
     fs.writeFileSync(path.join(path.dirname(file),id+'.json'),JSON.stringify(data));
-    extras.push(id);
+    extras.add(id);
   }
   i++;
   return '"data": "'+id+'"';
 });
 if(!i || i!==(source.match(/"visual":/g)||[]).length)throw Error('Incomplete artwork index');
-if(extras.length+Object.keys(art).filter(id=>holidays.has(id)).length!==holidays.size)
+if(new Set([...extras,...Object.keys(art).filter(id=>holidays.has(id))]).size!==holidays.size)
   throw Error('Incomplete holiday artwork');
-fs.writeFileSync(file,result+'\nwindow.bundledPictures='+JSON.stringify(extras)+';'+'\nwindow.monthArt='+JSON.stringify(art)+';\n');
+fs.writeFileSync(file,result+'\nwindow.bundledPictures='+JSON.stringify([...extras].filter(id=>!art[id]))+';'+'\nwindow.monthArt='+JSON.stringify(art)+';\n');
 console.log(today,i,'days,',Object.keys(art).length,'offline pictures');

@@ -109,6 +109,14 @@ if (!allowIncomplete || editions[aprilSlot]?.id==='inca-empire') {
   editions[aprilSlot]={...spain,date:'2027-04-24'};
 }
 require('./holiday-additions.cjs').applyHolidays(editions,start);
+const extension = require('./daily-2028.json');
+assert.equal(extension.length,271);
+const extensionIds = new Set(extension.map(d=>d.id));
+for(const day of extension) {
+  assert.equal(day.date,new Date(start+editions.length*86400000).toISOString().slice(0,10));
+  const {holiday,...issue}=day;
+  editions.push(holiday ? {...issue,subtitle:holiday} : issue);
+}
 const all = archive.concat(editions);
 // The archive starts on December 2 and is already played. Check upcoming issues only.
 const ancientEgypt = new Set(["egyptian-pyramids","egyptian-afterlife","alexandrian-science","egypt-pharaohs","egypt-building"]);
@@ -159,7 +167,7 @@ function checkedQuestion(question, edition, reserve = false) {
   editorialEdits.delete(id);
   const {prompt=originalPrompt,options=originalOptions,clue=originalClue,
     explanation=originalExplanation,source=originalSource} = edit || {};
-  assert.ok(epoch===edition.epoch && Object.hasOwn(totals,difficulty),`${edition.id}: ${id} epoch or difficulty`);
+  assert.ok((epoch===edition.epoch || (bankId && edition.epoch==='all' && extensionIds.has(edition.id))) && Object.hasOwn(totals,difficulty),`${edition.id}: ${id} epoch or difficulty`);
   assert.ok(bankId || (inline ? typeof id==='string' && id.trim() : slug.test(question.id)),`${edition.id}: ${id} invalid id`);
   assert.ok(prompt?.endsWith('?') && !exactDate.test(prompt),`${edition.id}: ${id} prompt`);
   if (edition.id==='industry-world-fairs' || /всемирн[а-яё]+ выставк/iu.test(prompt)) {

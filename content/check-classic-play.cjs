@@ -46,6 +46,7 @@ const {results,repeatedNotes} = vm.runInContext(`(() => {
     ...(testAllEpochs ? ['classic','postclassic','modern','late'] : ['classic']).flatMap(epoch =>
       Object.keys(epochRegions[epoch]).filter(region => region !== 'all').flatMap(region =>
         Object.keys(epochTopics[epoch] || topics).slice(1).map(topic => [epoch, region, topic]))),
+    ...(testAllEpochs ? Object.keys(epochTopics.xx).map(topic => ['xx', 'all', topic]) : []),
     ...Object.keys(epochTopics.early).slice(1).map(topic => ['early', 'all', topic])
   ]) {
     let passed = 0;
@@ -58,7 +59,7 @@ const {results,repeatedNotes} = vm.runInContext(`(() => {
         if (!picked) break;
         if (extra || picked.length !== 10 || picked.some((q,i) =>
           q.epoch !== epoch || region !== 'all' && !q.regions.includes(region) ||
-          !topic.split('+').some(tag=>q.tags.includes(tag)) || q.difficulty !== roundOrder[i] ||
+          topic !== 'all' && !topic.split('+').some(tag=>q.tags.includes(tag)) || q.difficulty !== roundOrder[i] ||
           questionHistory.has(q.identity))) throw Error('Invalid round ' + [epoch, region, topic]);
         if (new Set(picked.map(q=>q.explanation)).size!==picked.length) repeatedNotes++;
         for (const q of picked) questionHistory.set(q.identity, dayNumber());

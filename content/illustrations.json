@@ -2860,6 +2860,56 @@
       "sheet": "fleets",
       "row": 6,
       "originalSha256": "1341f0c61a97343a3c761ce6cd36b9a31542a6144885389f6d60d2eb365a7d38"
+    },
+    "festival-04-16.svg": {
+      "rights": "Project original",
+      "source": "Chronograph 2028 panoramas 2026-12-26:web/festival-04-16.svg",
+      "sha256": "d0ed454f826e42033bd98b4fca187cb3ad4f86457fe17daca26d13575ddf41f2"
+    },
+    "festival-05-01.svg": {
+      "rights": "Project original",
+      "source": "Chronograph 2028 panoramas 2026-12-26:web/festival-05-01.svg",
+      "sha256": "00aaa03df863220ec0c2ed9ca11fef25d193d3f1e6ca9fbbf622f9485a29b603"
+    },
+    "festival-05-09.svg": {
+      "rights": "Project original",
+      "source": "Chronograph 2028 panoramas 2026-12-26:web/festival-05-09.svg",
+      "sha256": "cbeb11c6ddf8217f208069d1bf80ee091860cc6d645a05ac7ecf82982cef1775"
+    },
+    "festival-06-12.svg": {
+      "rights": "Project original",
+      "source": "Chronograph 2028 panoramas 2026-12-26:web/festival-06-12.svg",
+      "sha256": "30326e722f69b6f24f28e5a647c4b4fed87594e0880eff1bab9ed054bfcfb820"
+    },
+    "festival-07-08.svg": {
+      "rights": "Project original",
+      "source": "Chronograph 2028 panoramas 2026-12-26:web/festival-07-08.svg",
+      "sha256": "bba02da3dd9a19dfa1d6d7dd1cde88c3469710c45f622425c64a6de2802a8970"
+    },
+    "festival-09-01.svg": {
+      "rights": "Project original",
+      "source": "Chronograph 2028 panoramas 2026-12-26:web/festival-09-01.svg",
+      "sha256": "c7168247e433e2d37521e76df17ebaedee6db292b563aab468cd0300109e91b7"
+    },
+    "festival-10-05.svg": {
+      "rights": "Project original",
+      "source": "Chronograph 2028 panoramas 2026-12-26:web/festival-10-05.svg",
+      "sha256": "0fe1ba1152a566bb37706d7d4ab086bc2b874e7393a1de88f6b8a0c740bc70c1"
+    },
+    "festival-11-04.svg": {
+      "rights": "Project original",
+      "source": "Chronograph 2028 panoramas 2026-12-26:web/festival-11-04.svg",
+      "sha256": "523863a002a2a99c5248e8c04374cd65230858b151741d4a382874f349e8174c"
+    },
+    "festival-12-12.svg": {
+      "rights": "Project original",
+      "source": "Chronograph 2028 panoramas 2026-12-26:web/festival-12-12.svg",
+      "sha256": "9b21f6958aaaa6cc8bfaeb5c5b3d01f17de2bdd4eba6f8ede567c7bf129cc64f"
+    },
+    "festival-12-31.svg": {
+      "rights": "Project original",
+      "source": "Chronograph 2028 panoramas 2026-12-26:web/festival-12-31.svg",
+      "sha256": "44f01f28efba889b4af9730a834bc949da7da5315726484396d66eaff111cb53"
     }
   },
   "remoteCovers": {

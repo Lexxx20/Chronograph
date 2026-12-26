@@ -81,7 +81,9 @@
     }
     return pack;
   }
-  const maxBytes=16*1024*1024;
+  // The byte length is authenticated with the rest of the descriptor.
+  // Previously signed descriptors without a length were built under the old cap.
+  const legacyDownloadBytes=16*1024*1024;
   const validHash=s=>typeof s==='string' && /^[a-f0-9]{64}$/.test(s);
   function applyPatch(bytes,patch) {
     // Work on an isolated copy. No change reaches the app or the saved pack
@@ -105,7 +107,6 @@
       }
     }
     const result=new TextEncoder().encode(JSON.stringify(pack));
-    requireValid(result.byteLength<=maxBytes);
     return result.buffer;
   }
   async function storage(value,images,rolling) {
@@ -190,7 +191,7 @@
   }
   function manifest(m) {
     requireValid(m.format===1 && Number.isSafeInteger(m.version) && m.version>0 &&
-      validHash(m.sha256));
+      validHash(m.sha256) && (m.size===undefined || (Number.isSafeInteger(m.size) && m.size>0)));
   }
   async function hash(bytes) {
     const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
@@ -225,7 +226,8 @@
   async function verified(m) {
     const signed=await authenticate(m.proof);
     requireValid(m.split===true && signed.version===m.version && signed.sha256===m.sha256);
-    requireValid(m.bytes.byteLength<=maxBytes && await hash(m.bytes)===m.sha256);
+    requireValid((signed.size===undefined || m.bytes.byteLength===signed.size) &&
+      await hash(m.bytes)===m.sha256);
     return validate(parse(m.bytes),m.split===true);
   }
   async function hydrate(pack,images,root) {
@@ -332,7 +334,7 @@
       if (base.sha256===m.sha256 && await hash(base.bytes)===m.sha256) cached.bytes=base.bytes;
       const patch=Array.isArray(m.patches) && m.patches.find(p=>p?.from===base.sha256);
       if (!cached.bytes && patch && validHash(patch.sha256) &&
-          Number.isSafeInteger(patch.size) && patch.size>0 && patch.size<maxBytes) {
+          Number.isSafeInteger(patch.size) && patch.size>0 && patch.size<(m.size ?? legacyDownloadBytes)) {
         try {
           const delta=await download(root+patch.sha256+'.json',patch.size);
           requireValid(delta.byteLength===patch.size && await hash(delta)===patch.sha256);
@@ -340,7 +342,7 @@
           data=await verified(cached);
         } catch { delete cached.bytes; }
       }
-      if (!cached.bytes) cached.bytes=await download(root+m.sha256+'.json',maxBytes);
+      if (!cached.bytes) cached.bytes=await download(root+m.sha256+'.json',m.size ?? legacyDownloadBytes);
       data=data || await verified(cached);
       if (rolling) {
         for(const day of data.archive.concat(data.editions)){

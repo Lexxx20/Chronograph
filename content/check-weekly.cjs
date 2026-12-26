@@ -39,9 +39,10 @@ for (const mutate of [
 }
 console.log('Scheduled',issues.length,'editions,',issues.at(-1).date);
 const review=require('./weekly-review.json');
+const newReview=require('./weekly-2028-extension-review.json');
 const digest=x=>require('node:crypto').createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const audited=new Set();
-for (const record of review.issues) {
+for (const record of [...review.issues,...newReview.issues]) {
   const issue=issues.find(x=>x.date===record.date);
   assert(issue && !audited.has(record.date),record.date);
   audited.add(record.date);
@@ -58,14 +59,41 @@ for (const record of review.issues) {
 for (const issue of issues) assert(audited.has(issue.date),issue.date);
 console.log('Reviewed',audited.size);
 
-// Appending H2 must preserve the order, contents and storage keys of H1.
-const original=require('./weekly.json');
+// Pin the complete pre-extension calendar, including H2 and both January Sundays.
+const original=[...require('./weekly.json'),...require('./H2-draft.json').filter(x=>x.kind),
+  ...require('./weekly-2028.json')];
+assert.equal(original.length,56);
+assert.equal(digest(original),'df1514b261d3cfb8a4ae2e7da50e7e7fe335b82b5eabb4222d7f1681894b2779');
 assert.deepEqual(issues.slice(0,original.length),original);
 const extension=issues.slice(original.length);
-assert.equal(extension.length,26+require('./weekly-2028.json').length);
-for(const [i,issue] of extension.entries()){
-  assert.equal(issue.date,new Date(Date.UTC(2027,6,4+i*7)).toISOString().slice(0,10));
-  assert.equal(issue.kind,i%2?'earlier':'myth');
+assert.equal(extension.length,51);
+assert.equal(extension.at(-1).date,'2028-12-31');
+assert.deepEqual(extension,require('./weekly-2028-extension.json'));
+assert.deepEqual(newReview.issues.map(x=>x.date),extension.map(x=>x.date));
+const normalize=s=>s.toLowerCase().replaceAll('ё','е').replace(/[^a-zа-я0-9]+/g,' ').trim();
+const seenTitles=new Set(),seenFacts=new Set(),seenPairs=new Set();
+for (const [i,issue] of issues.entries()) {
+  const fresh=i>=original.length;
+  if(fresh){
+    assert.equal(issue.date,new Date(Date.UTC(2028,0,16+(i-original.length)*7)).toISOString().slice(0,10));
+    assert.equal(issue.kind,i%2?'earlier':'myth');
+    assert.equal(issue.items.filter(q=>q.correct===1).length,5,issue.date);
+  }
+  for(const item of issue.items){
+    const titles=item.options?.map(o=>normalize(o.title))??[normalize(item.claim)];
+    if(fresh){
+      assert.ok(item.fact.length<=280,issue.date);
+      assert(!seenFacts.has(normalize(item.fact)),item.fact);
+      for(const t of titles)assert(!seenTitles.has(t),t);
+    }
+    for(const t of titles)seenTitles.add(t);
+    seenFacts.add(normalize(item.fact));
+    if(item.options){
+      const key=titles.sort().join('|');
+      if(fresh)assert(!seenPairs.has(key),key);
+      seenPairs.add(key);
+    }
+  }
 }
 const day=date=>Date.parse(date+'T00:00:00Z')/86400000;
 const last=day(issues.at(-1).date);
@@ -77,7 +105,7 @@ const runtime={
   referenceMode:'',dayNumber:()=>last,shortDailyDate:String,rewardNotice:()=>'',resultPortrait:(xp,weekly)=>{assert.equal(weekly,true);return xp?'+'+xp+' опыта за первую попытку':''}
 };
 const quiz=vm.runInNewContext(source+'\n;weeklyQuiz',runtime);
-assert.equal(quiz.lastScheduled(),day('2027-06-27'));
+assert.equal(quiz.lastScheduled(),day('2028-01-09'));
 for(const [i,issue] of original.entries()){
   const week=day(issue.date), complete=i%2===0;
   const answers=issue.items.slice(0,complete?10:4).map(q=>q.correct);

@@ -3,6 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypt
 const catalog=require('./illustrations.json');
 const extended=new Map(require('./H2-draft.json').filter(x=>x.questions).map(d=>['day-'+d.date,d]));
 const holidays=require('./holidays/art.json');
+const atlas=require('./atlas-2028/records.json');
 const moved=Object.values(require('./holiday-additions.cjs').slots).map(row=>row[0]);
 const firstQuestion={'medieval-novgorod':2,'mogul-rulers':4,'day-2027-07-08':3, 'day-2027-11-11':2};
 const web=path.resolve(__dirname,'../web');
@@ -47,6 +48,9 @@ function artwork(days,verifyOnly=false){
     } else if(name==='epoch-art.jpg'){
       assert.equal(record.rights,'Project original');
       assert.equal(record.source,catalog.interface['epoch-art.png'].source);
+    } else if (/^festival-[0-9]{2}-[0-9]{2}\.svg$/.test(name)) {
+      assert.equal(record.rights,'Project original');
+      assert.equal(record.source,'Chronograph 2028 panoramas 2026-12-26:web/'+name);
     } else if (record.rights==='Project original') {
       const origin=["venice.jpg", "neva.jpg", "borodino.jpg", "moscow.jpg", "halloween.jpg", "marigolds.jpg"].includes(name)?'v1.2.57':['unity.svg','victories.svg'].includes(name)?'v1.2.56':['christmas.svg','march.svg'].includes(name)?'v1.2.53':'v1.2.41';
       assert.equal(record.source,origin+':web/'+name);
@@ -56,7 +60,7 @@ function artwork(days,verifyOnly=false){
   for(const [i,day] of days.entries()){
     const added=extended.get(day.id);
     const special=holidays[day.id];
-    const record=special || (added ? added.visual : catalog.days[day.id]);
+    const record=atlas[day.id] || special || (added ? added.visual : catalog.days[day.id]);
     const item={...record};
     if(special || (moved.includes(day.id) && day.date?.startsWith('2028-'))){
       const n=special?.slot || firstQuestion[day.id];
@@ -69,7 +73,7 @@ function artwork(days,verifyOnly=false){
     const {source,rights,question,caption}=item;
     assert.ok(caption.trim() && !caption.includes('<'));
     assert.ok(i%2 ? question && day.questions.some(q=>(typeof q==='string'?q:q[0])===question) : question===null,day.id);
-    const bytes=fs.readFileSync(special?path.join(__dirname,'holidays',day.id.slice(8)+'.webp'):path.join(__dirname,added?'h2-preview':'illustrations',(added?added.date:day.id)+'.webp'));
+    const bytes=fs.readFileSync(atlas[day.id]?path.join(__dirname,'atlas-2028',day.id+'.webp'):special?path.join(__dirname,'holidays',day.id.slice(8)+'.webp'):path.join(__dirname,added?'h2-preview':'illustrations',(added?added.date:day.id)+'.webp'));
     assert.equal(checksum(bytes),item.sha256,'Unverified replacement '+day.id);
     assert.equal(bytes.toString('ascii',8,12),'WEBP');
     const visual={source,rights,question,caption,data:bytes.toString('base64')};

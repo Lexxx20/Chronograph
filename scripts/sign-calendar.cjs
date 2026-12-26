@@ -28,6 +28,7 @@ if(require.main===module){
   const m=JSON.parse(fs.readFileSync(filename));
   if(!/^[a-f0-9]{64}$/.test(m.split.sha256))throw Error('Invalid calendar digest');
   const bytes=fs.readFileSync(path.join(path.dirname(filename),m.split.sha256+'.json'));
+  if(m.split.size!==undefined && m.split.size!==bytes.length) throw Error('Calendar length mismatch');
   if(crypto.createHash('sha256').update(bytes).digest('hex')!==m.split.sha256)
     throw Error('Calendar digest mismatch');
   require('../web/content-feed.js')(JSON.parse(bytes),true);

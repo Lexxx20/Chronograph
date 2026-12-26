@@ -73,17 +73,29 @@ try{
  await p.evaluate(()=>localStorage.setItem('chronograph-ui-v1-starting','3'));await reload();assert.equal(await title(),config.intro);
  body=sign({schema:1,revision:4});await sync();await reload();assert.equal(await title(),'История каждый день');
  assert.equal(await p.evaluate(()=>localStorage.getItem('test-progress')),'keep');
- // The archived myth round uses one neutral highlight even after a wrong guess.
+ // The chosen tile alone reflects correctness, for both answer labels.
  const mythWeek=Date.UTC(2026,11,20)/86400000;
  await p.evaluate(week=>location.hash='weekly-'+week,mythWeek);
- for(const correct of await p.evaluate(()=>weeklyIssues[0].items.slice(0,2).map(q=>q.correct))){
+ const verdicts=new Set();
+ const questions=await p.evaluate(()=>weeklyIssues[0].items);
+ const occurrences=[0,0];
+ for(const q of questions){
+   const correct=q.correct, pick=occurrences[correct]++%2, good=pick===correct;
+   const tile=p.locator('.myth-choice').nth(pick);
    await p.locator('.myth-choice:enabled').first().waitFor();
-   assert.equal(await p.locator('.myth-answer').count(),0);
-   await p.locator('.myth-choice').first().click();
-   assert.equal(await p.locator('.myth-answer').getAttribute('data-choice'),String(correct));
-   assert.equal(await p.locator('.myth-choice.right,.myth-choice.wrong').count(),0);
-   assert.deepEqual(await p.locator('.myth-choice b').allTextContents(),['А','Б']);
+   assert.equal(await p.locator('.myth-answer,.week-note').count(),0);
+   await tile.click();
+   assert.equal(await p.locator('.myth-answer').getAttribute('data-choice'),String(pick));
+   assert.equal(await p.locator('.myth-choice.right,.myth-choice.wrong').count(),1);
+   assert.equal(await tile.evaluate(el=>el.classList.contains('right')),good);
+   assert.equal(await tile.evaluate(el=>el.classList.contains('wrong')),!good);
+   assert.equal(await tile.locator('b').textContent(),good?'✓':'✗');
+   assert.equal(await p.locator('.week-note p').first().textContent(),q.fact);
+   assert.equal(await p.locator('.week-note h2').textContent(),(good?'Верно! ':'Неверно. ')+(correct?'Это миф':'Это правда'));
+   assert.equal(await p.locator('.myth-choice:enabled').count(),0);
+   verdicts.add(correct+'-'+pick);
    await p.locator('[data-week-next]').click();
  }
+ assert.equal(verdicts.size,4);
  assert.deepEqual(errors,[]);console.log('Pass: modes, myth choices, offline, layouts, themes, invalid payloads, Moscow dates, fallback, rollback');
 }finally{await browser.close()}})()

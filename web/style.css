@@ -93,6 +93,7 @@
 .epoch-art[data-art-epoch=postclassic]{--epoch-y:-75%}
 .epoch-art[data-art-epoch=modern]{--epoch-x:-50%;--epoch-y:-75%}
 .epoch-art[data-art-epoch=late]{--epoch-x:-83.333333%;--epoch-y:-75%}
+.epoch-art[data-art-epoch=xx]::before{inset:0;width:100%;height:100%;transform:none;background:url('cover-industry.jpg') center/cover no-repeat}
 @media(max-width:560px){.hero-wrap .hero{padding-top:57px}.form-grid{grid-template-columns:1fr}}
 
 .topic[hidden]{display:none}
@@ -390,9 +391,14 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 [data-theme=dark] .issue-switch{background:var(--paper);border:1px solid var(--line)}
 .weekly .myth-claim{font:700 clamp(1.17rem,5vw,1.52rem)/1.35 var(--serif);margin:18px 0}
 .weekly .myth-choice{min-height:62px;padding:12px 15px}
-.myth-answer{--edge:#796444;background:#f4eddd;border-color:var(--edge);box-shadow:inset 0 0 0 1px var(--edge)}
-[data-theme=dark] .myth-answer{--edge:#ddc69b;background:#38352c}
-.myth-answer b{background:var(--edge);color:var(--paper)}
+.myth-choice:disabled{opacity:1;color:var(--ink);-webkit-text-fill-color:currentColor}
+.myth-answer.right{--edge:#357943;background:#dcf6c6;color:#184522}
+.myth-answer.wrong{--edge:#ae373a;background:#ffe1de;color:#7a1e23}
+[data-theme=dark] .myth-answer.right{--edge:#9ddd73;background:#264c30;color:#e3ffd3}
+[data-theme=dark] .myth-answer.wrong{--edge:#ff8885;background:#61272b;color:#ffe9e8}
+.week-choice.myth-answer{border-color:var(--edge);box-shadow:inset 0 0 0 1px var(--edge)}
+.week-choice.myth-answer b{background:var(--edge);color:white}
+[data-theme=dark] .week-choice.myth-answer b{color:#131f1b}
 .daily-calendar .calendar-date{min-height:40px}
 .daily-calendar button.double-issue{background:#f7ecdb;color:#8f4426}
 [data-theme=dark] .daily-calendar button.double-issue{background:#483829;color:#f5cd9d}
@@ -552,6 +558,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 .setup-filters legend,.setup-filters .filter-field{font-size:1rem}
 .setup-filters .epoch-option,.setup-filters .topic{line-height:1.28;overflow-wrap:anywhere;hyphens:auto;scroll-margin-block-end:13rem}
 .setup-filters .epoch-option{font-size:.92rem}
+.setup-filters .epoch-option[data-epoch=all]{grid-column:1/-1}
 .setup-filters .epoch-option small{font-size:.79rem}
 .setup-filters .epoch-art,.setup-filters .topic img{height:48px}
 .setup-filters .topic,.setup-filters .epoch-option{min-width:0}
@@ -847,3 +854,59 @@ body:has(.winter-home) .journal-bar .seal{color:transparent;background:var(--win
 .special-result h1,.special-result .meta{margin:0}
 .special-result a{text-align:center}
 .special-result p:last-child{margin:12px 0 0}
+
+/* Local commemorative dates in the archive. */
+.anniversaries.panel{min-width:0;padding:14px 16px;border-radius:14px;overflow-wrap:anywhere}
+.anniversaries summary{cursor:pointer;color:var(--green);font-weight:750;line-height:1.45}
+.anniversaries summary span{float:right;color:var(--muted);font-size:.84rem;font-weight:550}
+.anniversaries .meta{margin:10px 0}
+.ann-years,.ann-actions,.ann-filters,.ann-jump,.ann-answers{display:grid;gap:7px;align-items:center}
+.ann-years{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ann-years button,.ann-actions button,.anniversaries select{border:1px solid var(--line);border-radius:8px;min-width:0;width:100%;min-height:44px;background:var(--paper);color:var(--green);font:inherit;font-weight:650;padding:7px}
+.ann-years button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--paper)}
+.ann-filters,.ann-jump{grid-template-columns:minmax(0,1fr) auto;margin:8px 0}
+.ann-filters label{display:flex;align-items:center;gap:7px;min-height:44px;font-size:.95rem;cursor:pointer}
+.ann-filters input{margin:0;width:20px;height:20px;accent-color:var(--green)}
+.ann-jump{border-top:1px solid var(--line);padding-top:12px;scroll-margin-block-start:85px}
+.ann-jump .meta{white-space:nowrap;font-variant-numeric:tabular-nums}
+.ann-card h2{margin:8px 0 14px;font:700 1.24rem/1.28 var(--serif)}
+.ann-kicker,.ann-basis{font-size:.89rem;line-height:1.4;margin:8px 0;color:var(--muted)}
+.ann-kicker{color:var(--green);font-weight:700}
+.ann-answers{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.ann-answers .answer{display:block;width:100%;min-height:44px;padding:10px;font:inherit;line-height:1.35;text-align:left;overflow-wrap:anywhere}
+.ann-answers .answer:disabled{opacity:1}
+.ann-result{background:var(--cream);padding:12px;margin:12px 0 0;border-radius:8px;line-height:1.45;scroll-margin-bottom:76px}
+.ann-result p{margin:5px 0 0}
+.ann-result p:first-of-type{font-size:.9rem;color:var(--muted)}
+.ann-actions{grid-template-columns:1fr 1fr;margin-top:12px}
+.ann-actions button:disabled{opacity:.55}
+.anniversaries :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:540px){
+  .ann-filters,.ann-answers{grid-template-columns:minmax(0,1fr)}
+  .ann-filters{gap:0;margin-bottom:0}
+  .ann-jump{margin-top:0}
+  .anniversaries select{font-size:.9rem}
+}
+@media(max-width:390px){
+  .anniversaries summary span{float:none;display:block;margin-left:1rem}
+  .ann-jump{grid-template-columns:minmax(0,1fr);gap:0}
+  .ann-jump .meta{margin:6px 0 0}
+}
+
+
+/* The ten illustrated 2028 issues retain the wide edition's title scale.
+   The mobile caption rule has higher specificity than the wide default. */
+.wide-home .issue-card:has(img[src^="festival-"]) .issue-copy h2 {
+  font-size:clamp(1.95rem,3.2vw,2.8rem);
+  line-height:1.09;
+}
+.wide-home .issue-card:has(img[src^="festival-"]) .issue-copy h2.long-title {
+  font-size:clamp(1.7rem,2.65vw,2.45rem);
+}
+.wide-home .issue-card:has(img[src^="festival-"]) .issue-copy .occasion {
+  font-size:.86rem;
+  margin-bottom:9px;
+}
+.wide-home .issue-card[data-holiday]:not([data-holiday=""]):has(img[src^="festival-"]) .issue-body::before {
+  background-color:#fff1cf;
+}

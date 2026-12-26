@@ -62,7 +62,7 @@ try {
     const manifest=JSON.parse(data),{split}=manifest;
     assert.equal(split.version,3);
     const text=read(out,split.sha256);
-    assert.ok(text.length<=16*1024*1024);
+    assert.equal(text.length,split.size);
     const book=validate(JSON.parse(text),true);
     const images=new Map();
     for (const day of book.archive.concat(book.editions)) {
@@ -90,10 +90,13 @@ try {
   assert.ok(full.archive.length+full.editions.length>=395 && weekly.length>=54);
   const updated=legacyCalendar(full,prior);
   const latest=check('latest.json',oldLatest,updated);
-  assert.equal(latest.version,3);
+  const candidate={...base,editions:updated.editions};
+  const fits=encode(candidate).length<=16*1024*1024;
+  assert.equal(latest.version,fits?3:oldLatest.version);
+  if(!fits)assert.equal(latest.sha256,oldLatest.sha256);
   const inline=read(out,latest.sha256);
   assert.ok(inline.length<=16*1024*1024);
-  assert.deepEqual(JSON.parse(inline),{...base,editions:updated.editions});
+  assert.deepEqual(JSON.parse(inline),fits?candidate:JSON.parse(read(prior,oldLatest.sha256)));
   assert.equal(updated.editions.length,legacy.editions.length);
   assert.equal(updated.editions.at(-1).date,'2027-06-30');
   assert.deepEqual(updated.editions[movedIndex],moved);
@@ -104,10 +107,10 @@ try {
   for(const day of heavy.editions) day.visual.data=largest.visual.data;
   assert.ok(encode(heavy).length>16*1024*1024);
   const next=build(heavy,out,4,[],prior);
-  assert.equal(next.version,2);
+  assert.equal(next.version,oldLatest.version);
   assert.equal(next.split.version,4);
   assert.equal(next.sha256,oldLatest.sha256);
   assert.deepEqual(read(out,next.sha256),read(prior,oldLatest.sha256));
   assert.throws(()=>build(heavy,out,4),/legacy-dir/);
-  console.log('Legacy snapshot, separate WebP files, patch and 16 MiB boundary OK');
+  console.log('Legacy snapshot, separate WebP files, patch and legacy inline boundary OK');
 } finally {fs.rmSync(tmp,{recursive:true,force:true});}

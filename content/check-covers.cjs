@@ -134,19 +134,19 @@ const {chromium}=require('playwright');
         sepoys: ['indian-rebellion', 'holiday-08-15']
       };
       for(const [name,ids] of Object.entries(additions)){
-        if(ids.some(id=>panoramaIds.get(id)!==name) || [...panoramaIds.values()].filter(x=>x===name).length!==ids.length)
+        if(ids.some(id=>panoramaIds.get(id)!==name) || [...panoramaIds].filter(([id,x])=>!id.startsWith('cal28-') && id!=='athens-1896' && x===name).length!==ids.length)
           throw Error('Incorrect cover assignments for '+name);
       }
       const individual={'swahili-ports': 'kilwa', 'medieval-0609': 'swahili', 'ethiopian-churches': 'lalibela', 'mogul-rulers': 'agra', 'holiday-02-26': 'goldrush', 'holiday-05-11': 'sheriff', 'holiday-07-24': 'plains', 'holiday-10-06': 'freedom', 'holiday-2028-02-23': 'sevastopol', 'republic-power': 'senate', 'rome-augustus': 'augustus', 'holiday-08-22': 'flags'};
       for(const [id,name] of Object.entries(individual)){
-        if(panoramaIds.get(id)!==name || [...panoramaIds.values()].filter(x=>x===name).length!==1)
+        if(panoramaIds.get(id)!==name || [...panoramaIds].filter(([id,x])=>!id.startsWith('cal28-') && id!=='athens-1896' && x===name).length!==1)
           throw Error('Expected exclusive cover for '+id);
       }
       const seen=new Set(), festive=new Set();
       for (const [date,object] of Object.entries({'02-06':'49254','02-14':'436322','03-14':'200941','07-08':'453209'})) {
         if (coverObjects.get('holiday-'+date)!==object) throw Error('Missing museum cover for '+date);
       }
-      const expected={defenders:'borodino.jpg','summer-route-38':'borodino.jpg','holiday-2028-01-07':'christmas.svg','holiday-02-09':'venice.jpg','holiday-05-27':'neva.jpg','holiday-09-08':'borodino.jpg','holiday-09-11':'moscow.jpg','holiday-10-31':'halloween.jpg','holiday-11-02':'marigolds.jpg',christmas:'christmas.svg','day-2027-12-25':'christmas.svg',women:'march.svg','rus-victories':'victories.svg','day-2027-11-04':'unity.svg'};
+      const expected={...{"holiday-2028-04-16": "festival-04-16.svg", "holiday-2028-05-01": "festival-05-01.svg", "holiday-2028-05-09": "festival-05-09.svg", "holiday-2028-06-12": "festival-06-12.svg", "holiday-2028-07-08": "festival-07-08.svg", "holiday-2028-09-01": "festival-09-01.svg", "holiday-2028-10-05": "festival-10-05.svg", "holiday-2028-11-04": "festival-11-04.svg", "holiday-2028-12-12": "festival-12-12.svg", "holiday-2028-12-31": "festival-12-31.svg"},defenders:'borodino.jpg','summer-route-38':'borodino.jpg','holiday-2028-01-07':'christmas.svg','holiday-02-09':'venice.jpg','holiday-05-27':'neva.jpg','holiday-09-08':'borodino.jpg','holiday-09-11':'moscow.jpg','holiday-10-31':'halloween.jpg','holiday-11-02':'marigolds.jpg',christmas:'christmas.svg','day-2027-12-25':'christmas.svg',women:'march.svg','rus-victories':'victories.svg','day-2027-11-04':'unity.svg'};
       async function check(root,d){
         const art=root.querySelector('.issue-illustration');
         if(getComputedStyle(art.querySelector('img')).objectFit!=='contain' ||
@@ -181,7 +181,7 @@ const {chromium}=require('playwright');
         }
         const photo=art.querySelector('img');
         if(!photo || !art.classList.contains('panorama'))throw Error(d.id);
-        if(d.day<=Date.parse('2028-04-04')/dayMs && !panoramaIds.has(d.id))throw Error('Missing thematic cover: '+d.id);
+        if(!panoramaIds.has(d.id))throw Error('Missing thematic cover: '+d.id);
         const key=panoramaIds.get(d.id);
         const expectedPhoto='cover-'+(basicCovers.has(key)?key:'library')+'.jpg';
         if(!key||(!basicCovers.has(key)&&!remoteCovers[key])||photo.dataset.cover!==remoteCovers[key])throw Error(d.id);

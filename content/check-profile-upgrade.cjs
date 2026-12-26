@@ -73,7 +73,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
   const stats=()=>p.evaluate(()=>[playerLevel(progress),totalXP(progress),earned(),streak(progress),
     document.querySelector('.collections > summary span').textContent,progress]);
   const before=await stats();
-  assert.equal(before[4],'36 из 36');
+  assert.equal(before[4],'36 из 72');
   assert.equal(before[3].current,13);
   await p.click('#profile-transfer summary');await p.click('[data-export]');
   await p.waitForFunction(()=>window.backup);
