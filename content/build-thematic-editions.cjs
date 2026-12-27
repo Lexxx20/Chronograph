@@ -109,8 +109,11 @@ if (!allowIncomplete || editions[aprilSlot]?.id==='inca-empire') {
   editions[aprilSlot]={...spain,date:'2027-04-24'};
 }
 require('./holiday-additions.cjs').applyHolidays(editions,start);
-const extension = require('./daily-2028.json');
-assert.equal(extension.length,271);
+const prior = require('./daily-2028.json');
+assert.equal(prior.length,271);
+const pilot = require('./daily-2029.json');
+assert.equal(pilot.length,7);
+const extension = prior.concat(pilot);
 const extensionIds = new Set(extension.map(d=>d.id));
 for(const day of extension) {
   assert.equal(day.date,new Date(start+editions.length*86400000).toISOString().slice(0,10));

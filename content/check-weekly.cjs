@@ -42,7 +42,7 @@ const review=require('./weekly-review.json');
 const newReview=require('./weekly-2028-extension-review.json');
 const digest=x=>require('node:crypto').createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const audited=new Set();
-for (const record of [...review.issues,...newReview.issues]) {
+for (const record of [...review.issues,...newReview.issues,...require('./weekly-2029-review.json').issues]) {
   const issue=issues.find(x=>x.date===record.date);
   assert(issue && !audited.has(record.date),record.date);
   audited.add(record.date);
@@ -65,7 +65,10 @@ const original=[...require('./weekly.json'),...require('./H2-draft.json').filter
 assert.equal(original.length,56);
 assert.equal(digest(original),'df1514b261d3cfb8a4ae2e7da50e7e7fe335b82b5eabb4222d7f1681894b2779');
 assert.deepEqual(issues.slice(0,original.length),original);
-const extension=issues.slice(original.length);
+const extension=issues.slice(original.length,107);
+assert.equal(issues.length,108);
+assert.deepEqual(issues.slice(107),require('./weekly-2029.json'));
+assert.equal(issues.at(-1).date,'2029-01-07');
 assert.equal(extension.length,51);
 assert.equal(extension.at(-1).date,'2028-12-31');
 assert.deepEqual(extension,require('./weekly-2028-extension.json'));

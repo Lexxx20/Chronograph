@@ -3777,5 +3777,103 @@
     "svgSha256": "a037bfdefe2cbcc8c42bc7456972400d0793a16dfafabe9e40da462e196e7451",
     "question": null,
     "sha256": "b23047e93a34d0e52283dfbfbe817c85f7022243550bc58e1ff1dd4ae3817aba"
+  },
+  "holiday-2029-01-01": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-26",
+    "coords": [
+      -0.127,
+      51.501
+    ],
+    "caption": "Вестминстер. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "1d22ddac12729a7da96568b11d95fc99e93abbfcf6b9026f9bfb8e9228b370ea",
+    "question": "edition:holiday-2029-01-01-5",
+    "sha256": "4f231fa3cb146ddb9199b22b7b294e1b01dda56f26e15f7d2322ccd1a152d410"
+  },
+  "again29-046": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-26",
+    "coords": [
+      130.56,
+      31.59
+    ],
+    "caption": "Кагосима. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "842ccb8c8b34d5222a96d14c5291d98700730a7ecbe9b3c61adde835b9d26af6",
+    "question": null,
+    "sha256": "748727db94eb7627c3e8cd91f2505bf065af98c95409f28df96327ec489ccfc5"
+  },
+  "again29-065": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-26",
+    "coords": [
+      -120.89,
+      38.8
+    ],
+    "caption": "Колома. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "8460ca88b9e04c3351488955ab1090f817fd123270f09f236e4dc14b02578100",
+    "question": "edition:again29-065-9",
+    "sha256": "1dde48d40fb53ea008e2dc57e3d155e3b7b2b1ef4461ca976e238d16c7d0fa49"
+  },
+  "order29-01": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-26",
+    "coords": [
+      108.94,
+      34.26
+    ],
+    "caption": "Сиань. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "5d501ccbcb1c43cde2f410918f0e6dd59b804c1fdcc9bcd99678dc697397b3bf",
+    "question": null,
+    "sha256": "0903177cf25238589c1544807f106685b4dde8f68c4f9e3f9041484487ab0802"
+  },
+  "again29-086": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-26",
+    "coords": [
+      31.23,
+      30.005
+    ],
+    "caption": "Фустат. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "c81dd893bb44af07892ac7cc80cb2f4f934100bc1263f2150473dd346d915a85",
+    "question": "edition:again29-086-7",
+    "sha256": "d21a320eb3c3a1f2c59bcfcb6b6016c40fac66a4b6e4d8f5851ece7341f74293"
+  },
+  "again29-037": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-26",
+    "coords": [
+      -0.09,
+      51.51
+    ],
+    "caption": "Лондонский Сити. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "aa4333376b3002c56abc841f0fbe4756b85747acefd6f8ff7ef3c62f11b8afb9",
+    "question": null,
+    "sha256": "5d2bf7da02b8c2b6b134b8b13110b497a41f3e7d8abebd02fb3d8cf68b92f11b"
+  },
+  "holiday-2029-01-07": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-26",
+    "coords": [
+      13.4,
+      52.52
+    ],
+    "caption": "Берлин. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "638770a53e16eb0cbd4eb583a25935a89c336f4f51622dcf23d435c8b2bfc3a4",
+    "question": "edition:holiday-2029-01-07-10",
+    "sha256": "03cc8f78371f1ed74f55c1086a64e25d7c39105aaaa5957aa78d12d6bb77c10e"
   }
 }

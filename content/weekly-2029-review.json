@@ -1,0 +1,115 @@
+{
+  "reviewed": "2026-12-26",
+  "scope": "Проверены все десять пар, обе даты, порядок и сопроводительные справки по соответствующим фрагментам источников. Полного прочтения всех статей не проводилось. В паре №4 уточнена дата начала похода. Позиции для сверки приведены в weekly-evidence.json.",
+  "issues": [
+    {
+      "date": "2029-01-07",
+      "digest": "be39a6f120429e2a6092e59c5741ec134a4d76c96da23d9ec5858dfdcadf56be",
+      "items": [
+        {
+          "position": 1,
+          "digest": "b05ef76f68c7d9f0724aa6b305d7afc4e4f9c576cc65ac5088b762b6d09b7297",
+          "note": "Гендель работал над «Мессией» с 22 августа по 14 сентября 1741 года. Премьеру в Дублине в 1742 году отделяем от завершения партитуры. Лондонское исполнение в пользу приюта состоялось в 1750 году. Погребение в Вестминстерском аббатстве относится к 1759 году.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/George_Frideric_Handel"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 2,
+          "digest": "fa8cc08ef1fdddadd9250efc49d6f5980251dd473b104787b7f6a45694d23eda",
+          "note": "Раффлз договорился с Хусейном Шахом о британской фактории в феврале 1819 года. В Лондоне 17 марта 1824 года подписан англо-нидерландский договор. Сверены положения о Сингапуре и британских владениях на Суматре.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Anglo-Dutch_Treaty_of_1824",
+            "https://en.wikipedia.org/wiki/Stamford_Raffles"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 3,
+          "digest": "22a092d2d1a2998d70720639d4f4c73a6ffcb9020f8567da760ec92b3b606771",
+          "note": "Крест в Гаспе относится к первому плаванию Картье, 24 июля 1534 года. Возвращение во Францию в октябре 1542 года завершило третье плавание. В описании груза прямо названы кварц и пирит.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Jacques_Cartier"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 4,
+          "digest": "7dfdac799dbfc1235f95cecb687618a5075d09a447e17b976c40c6fe567cf10a",
+          "note": "Осада Кайфэна началась в 1232 году, город пал в 1233-м. Поход Хубилая против Дали начался в 1253 году, сопротивление продолжалось, правитель сдался в 1256-м. В варианте ответа уточнено событие. Сверен последующий поход с юга на территорию Сун.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Dali_Kingdom",
+            "https://en.wikipedia.org/wiki/Mongol_siege_of_Kaifeng",
+            "https://en.wikipedia.org/wiki/Mongol_conquest_of_the_Song_dynasty",
+            "https://en.wikipedia.org/wiki/Kublai_Khan"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 5,
+          "digest": "9d2d860f31cd8afacfeb1791d384c707f416ffdccf3e2e96ae9348ddb1699a43",
+          "note": "После смерти Ивана II в ноябре 1359 года девятилетний Дмитрий стал московским князем. Великое княжение владимирское он получил позже. На Воже 11 августа 1378 года было разгромлено войско Бегича. Куликовская битва состоялась в 1380 году.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Dmitry_Donskoy",
+            "https://en.wikipedia.org/wiki/Battle_of_the_Vozha_River"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 6,
+          "digest": "d97a1db8a1a73d7839154a903288b04fb61501c7616553e3336151fae56f82a2",
+          "note": "Междоусобица Дзинсин относится к 672 году. Её победитель принц Оама занял престол под именем Тэмму. Фудзивара-кё стала столицей в 694 году, в правление его вдовы Дзито. Возобновление строительства в 690 году отделено от переезда двора.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Jinshin_War",
+            "https://en.wikipedia.org/wiki/Fujiwara-kyō",
+            "https://en.wikipedia.org/wiki/Empress_Jit%C5%8D"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 7,
+          "digest": "3637ee88c8bf88f4a6c7337bc213a9a890606f210cbadf9f183c74a8390d73c5",
+          "note": "Два доклада Менделя в Брюнне, нынешнем Брно, состоялись 8 февраля и 8 марта 1865 года. Мишер выделил нуклеин в 1869 году. Первую публикацию его результатов в 1871 году отделяем от лабораторной работы.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Gregor_Mendel",
+            "https://en.wikipedia.org/wiki/Friedrich_Miescher"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 8,
+          "digest": "034b9a20f29fc91a91dff9e7c8afaf8efc5c1735b5f9e21c0989c24185b648fb",
+          "note": "Отряд Эвери захватил «Гандж-и-Савай» в сентябре 1695 года. Эвери избежал поимки. Чёрная Борода погиб в 1718 году у Окракока в Северной Каролине в бою с отрядом лейтенанта Мейнарда.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Blackbeard",
+            "https://en.wikipedia.org/wiki/Henry_Every"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 9,
+          "digest": "bb83582a80aef377daa63077fbfb731ba07292ce2faab8e5402d188623d0cb82",
+          "note": "Акт о помощи бедным получил санкцию 19 декабря 1601 года. Акт о монополиях получил санкцию 29 мая 1624 года. В реестре стоит 1623 по началу парламентской сессии и старому английскому началу года. Сверен запрет в первой статье.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Statute_of_Monopolies",
+            "https://en.wikipedia.org/wiki/Act_for_the_Relief_of_the_Poor_1601",
+            "https://www.legislation.gov.uk/aep/Ja1/21/3"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 10,
+          "digest": "52b1ad6e41b320aff303ff7e55d663eff012561e5d5908d95378c27422e547ff",
+          "note": "Восстание Жёлтых повязок началось в 184 году. В источнике отдельно упомянуты действия Лю Бэя и Цао Цао при подавлении восстания. В 208 году союзники не дали Цао Цао закрепиться южнее Янцзы в битве у Красных скал.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Yellow_Turban_Rebellion",
+            "https://en.wikipedia.org/wiki/Battle_of_Red_Cliffs",
+            "https://www.britannica.com/event/Yellow-Turbans"
+          ],
+          "sourceRead": false
+        }
+      ]
+    }
+  ]
+}
