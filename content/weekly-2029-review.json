@@ -1,6 +1,6 @@
 {
-  "reviewed": "2026-12-26",
-  "scope": "Проверены все десять пар, обе даты, порядок и сопроводительные справки по соответствующим фрагментам источников. Полного прочтения всех статей не проводилось. В паре №4 уточнена дата начала похода. Позиции для сверки приведены в weekly-evidence.json.",
+  "reviewed": "2026-12-27",
+  "scope": "7 января сохранено из 108. На 14, 21 и 28 января проверены ответы и пояснения по фрагментам источников. Выписки приведены в журнале проверки.",
   "issues": [
     {
       "date": "2029-01-07",
@@ -106,6 +106,304 @@
             "https://en.wikipedia.org/wiki/Yellow_Turban_Rebellion",
             "https://en.wikipedia.org/wiki/Battle_of_Red_Cliffs",
             "https://www.britannica.com/event/Yellow-Turbans"
+          ],
+          "sourceRead": false
+        }
+      ]
+    },
+    {
+      "date": "2029-01-14",
+      "digest": "e7538f4991c0cbc8bc92aebed182274815aa63490f21ef9f234fe9e605d6d35f",
+      "items": [
+        {
+          "position": 1,
+          "digest": "6d39b1dbe2eb9d86ba5da100b1076ad3bc97ffa176fe09f90886971eaceafdfe",
+          "note": "Документ называет собор и регалии. Убрано недоказанное первенство шапки Мономаха.",
+          "sources": [
+            "https://www.prlib.ru/history/618950"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 2,
+          "digest": "13f8c2ebec8869e65364e79acc5ef2b84f48a4f60acefeb2d782a4f444f6d401",
+          "note": "Проверены возражения конкретного совета по фрагменту статьи об Илтутмише.",
+          "sources": [
+            "https://www.britannica.com/biography/Raziyya"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 3,
+          "digest": "bfeb5e67f357b021a9e00bf95d3c98ab7c4ee628378461e3839cb828616b2a7c",
+          "note": "Биография Османа Хамди-бея подтверждает находку 1887 года и остатки краски.",
+          "sources": [
+            "https://www.britannica.com/biography/Osman-Hamdi-Bey"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 4,
+          "digest": "f02e29488f02ec5fd175b5b3620c642d275948a2e2c33c22f0a2102d787f63fb",
+          "note": "Подъёмники и число работников сверены с описанием археологического парка.",
+          "sources": [
+            "https://colosseo.it/en/opere/elevators-and-platforms-or-the-machinery-behind-the-show/"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 5,
+          "digest": "c5e9f28e5b3ca4ff822d880b8808ecf7dd92b5f8604dff2caa93412f057125d6",
+          "note": "Сверены дата, город и краткость захвата.",
+          "sources": [
+            "https://www.britannica.com/place/Tibet/History"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 6,
+          "digest": "9b871c95bb7f0699c88d18b86886dd37bc2c035d81bcf72f306f5b0f37ad30a7",
+          "note": "В поэме Вергилия Эней спасается из Трои, не празднует её взятие.",
+          "sources": [
+            "https://www.open.edu/openlearn/history-the-arts/introducing-virgils-aeneid/content-section-0/?printable=1%2F1000"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 7,
+          "digest": "9d2058de787a25344a50494b88be04e83593372daea72e13c3861a0c315e5ede",
+          "note": "Именно во втором плавании использовали копию H4.",
+          "sources": [
+            "https://flinders.rmg.co.uk/ListGlossary87c0.html?ID=29"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 8,
+          "digest": "bcd046a283df9994fb6ff5357312de1debcedff84005958e2f5db10fc4d8f4e3",
+          "note": "Различены раннее упоминание способа и описание прибора Героном.",
+          "sources": [
+            "https://mathshistory.st-andrews.ac.uk/Strick/heron.pdf#page=2"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 9,
+          "digest": "fbfd4dafd9342c85f6145091fe86cca5fafaf77754d0502e3e22ff2a9e4af5b3",
+          "note": "Сверены роль аббатства, Сугерий и освящение хора.",
+          "sources": [
+            "https://artistproject.metmuseum.org/toah/ht/07/euwf.html"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 10,
+          "digest": "29543d02dda310e1b3a879f5a6522b142d2e650c3ef8451fcc2df02dc15a3785",
+          "note": "Проверена одна конкретная стела вместо обобщения обо всех майя.",
+          "sources": [
+            "https://discovery.ucl.ac.uk/id/eprint/190924/1/download4.pdf"
+          ],
+          "sourceRead": false
+        }
+      ]
+    },
+    {
+      "date": "2029-01-21",
+      "digest": "f3106b63ef230afff063f3efbcf52771c68f1705e0c8a32c6dbac4b71a6ee061",
+      "items": [
+        {
+          "position": 1,
+          "digest": "3e2ed4126735a4180987f04cdae3aa8881c281c84c79a7c93ff621b630400760",
+          "note": "Сопоставлены бегство 20–21 июня 1791 года и штурм 10 августа 1792 года.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Flight_to_Varennes",
+            "https://en.wikipedia.org/wiki/10_August_(French_Revolution)"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 2,
+          "digest": "ace22980bb7bb7db896871436cce0b55cd386d34dc9e17bea024da75ffcf2eaf",
+          "note": "Победа Крума в 811 году предшествовала договору Омуртага и Льва V.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Battle_of_Pliska",
+            "https://en.wikipedia.org/wiki/Byzantine–Bulgarian_treaty_of_815"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 3,
+          "digest": "affa2629db3e8efc549a693e91bbfe8d077304afdb58ea05f71e1d1a9ce95d20",
+          "note": "Уточнены языки издания Эразма, немецкий перевод и месяц публикации.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Luther_Bible",
+            "https://en.wikipedia.org/wiki/Erasmus"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 4,
+          "digest": "e087882db6951e191a5655686199636344e8312cbdff1a8307eafd0ec5515138",
+          "note": "Порядок верный. Английский текст называет пряжу прочной и гладкой. Тонкой в этой фразе названа ткань.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Samuel_Crompton",
+            "https://en.wikipedia.org/wiki/James_Hargreaves"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 5,
+          "digest": "eea17c9e728a808e8fb03a367011583759ee0975a5dbd93173199424d4ebe859",
+          "note": "Даты двух событий верны. Упоминание второго одноимённого форта есть в биографии, но оно требует отдельной проверки. Легче назвать численность первого гарнизона.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Pierre_Le_Moyne_d%27Iberville",
+            "https://en.wikipedia.org/wiki/René-Robert_Cavelier,_Sieur_de_La_Salle"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 6,
+          "digest": "ba0ab89e10c24daccd51e3b3bbdf81ccb17cb0ee0aef98fed4ca86bb61456bd5",
+          "note": "Для Пилата в игре принят 26 год. Справка учитывает датировку 26 или 27 годом.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Judaea_(Roman_province)",
+            "https://en.wikipedia.org/wiki/Pontius_Pilate"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 7,
+          "digest": "4ca8dba90514798b6f5050c6994d5558dea8223d1d01af48d771d776700a3769",
+          "note": "Различены бой и посещение поля Дюнаном. Сверена дата первой конвенции.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/First_Geneva_Convention",
+            "https://en.wikipedia.org/wiki/Battle_of_Solferino"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 8,
+          "digest": "f34506f505831d3cb9cfaf2d7cdb89166cc442a319b0c8e04bf800032502504b",
+          "note": "Проверены назначение 1626 года и основание колонии в 1638 году.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Peter_Minuit",
+            "https://en.wikipedia.org/wiki/New_Sweden"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 9,
+          "digest": "76dcdb146be21e7398642b68eeca46e27e0c95a35443f205aa0e82b7cdad07f1",
+          "note": "Сверены отправление из Кадиса и экспедиция Кабота.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Christopher_Columbus",
+            "https://en.wikipedia.org/wiki/John_Cabot"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 10,
+          "digest": "f0921d3d1cd69c187d6113b72ea8850fbaad39b974f3331a09254282828b6fcc",
+          "note": "Правильная последовательность. В 1303 году укрепление Сири ещё строилось. В самом варианте лучше прямо назвать лагерь.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Mongol_invasions_of_India",
+            "https://en.wikipedia.org/wiki/Mongol_invasions_of_Japan"
+          ],
+          "sourceRead": false
+        }
+      ]
+    },
+    {
+      "date": "2029-01-28",
+      "digest": "645d357f42be5820a7a4a2c18a046276f57e161d28cd20fdbfe1434e86b6048a",
+      "items": [
+        {
+          "position": 1,
+          "digest": "262aac5c44d8847831a8becb61169bcdb85c49779afdc5a5333ee4060f8a5bfb",
+          "note": "Источник говорит о двух системах письма в разных выпусках.",
+          "sources": [
+            "https://www.worldhistory.org/Kharosthi_Script/"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 2,
+          "digest": "8c9b9fe941b055b33eefee43d94999a4b7778e02f091d6ee8e07ef5896a92096",
+          "note": "Взяты даты битвы и вступления в город, точный интервал не округлён до дня.",
+          "sources": [
+            "https://www.bmweb.fr/henri-iv/guerres.php"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 3,
+          "digest": "81de2cf536208b81e3f8541939d86798917ef270fe2e220487052f82b673dcfe",
+          "note": "Проверено природное происхождение растения.",
+          "sources": [
+            "https://www.britannica.com/place/Banda-Islands"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 4,
+          "digest": "5262710513d4ccb1f8866a5b32669d25735c5ffc97476a779453f52db23087aa",
+          "note": "Музей описывает фрагменты надписи и назначение формы. Даты раскопок 1967 и 1969 выходят за пределы исторического календаря. Можно дать сюжет находки без этих дат.",
+          "sources": [
+            "https://nav.shm.ru/exhibits/604/"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 5,
+          "digest": "5f8ab621509141c64c243ccb15a61aac8d1189ad5e16997aced372aa78ebd619",
+          "note": "Святилище относят к III веку до н. э., ограду к I.",
+          "sources": [
+            "https://www.britannica.com/place/Bodh-Gaya"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 6,
+          "digest": "9096ff78ad018187a0ca398749f6e6433d4d053c89a6f5b264a802735b71470a",
+          "note": "Оригинальный сюжет отделён от поздних экранизаций.",
+          "sources": [
+            "https://www.britannica.com/topic/Frankenstein-or-The-Modern-Prometheus"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 7,
+          "digest": "a245b70372f21373f9b3e8d06752521b283321f1c19bc84d4c0324796ca74b7d",
+          "note": "Сверены номер помещения и перечень инструментов по фотографии музея.",
+          "sources": [
+            "https://maya.nmai.si.edu/gallery/bonampak"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 8,
+          "digest": "26721edc3305ad2874b62ebc6196f558a15c9e131832f94b87a716e9fcdba257",
+          "note": "Проверена последовательность двух походов и отступление.",
+          "sources": [
+            "https://rusmap.org/articles/event-1677-chigirin/"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 9,
+          "digest": "fcc4fc40d1d6817d75a071f191ada55a80695e22590edd6a9388495c331197de",
+          "note": "Музеи по-разному датируют завершение проекта, из пояснения убрана спорная дата. Закон о финансировании проверен по Лондонскому музею.",
+          "sources": [
+            "https://www.londonmuseum.org.uk/collections/london-stories/great-stink-of-1858/"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 10,
+          "digest": "ae3d7f38de36798c10e64b5e48c0d06bfc67514e5d5d6175a3d5383493db3e0a",
+          "note": "Сохранено общее название настольной игры без отождествления с современными шахматами.",
+          "sources": [
+            "https://www.britannica.com/art/qin-musical-instrument"
           ],
           "sourceRead": false
         }

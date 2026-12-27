@@ -66,9 +66,9 @@ assert.equal(original.length,56);
 assert.equal(digest(original),'df1514b261d3cfb8a4ae2e7da50e7e7fe335b82b5eabb4222d7f1681894b2779');
 assert.deepEqual(issues.slice(0,original.length),original);
 const extension=issues.slice(original.length,107);
-assert.equal(issues.length,108);
+assert.equal(issues.length,111);
 assert.deepEqual(issues.slice(107),require('./weekly-2029.json'));
-assert.equal(issues.at(-1).date,'2029-01-07');
+assert.equal(issues.at(-1).date,'2029-01-28');
 assert.equal(extension.length,51);
 assert.equal(extension.at(-1).date,'2028-12-31');
 assert.deepEqual(extension,require('./weekly-2028-extension.json'));
@@ -126,7 +126,7 @@ for(const [i,issue] of original.entries()){
   const question=issue.items[i%2?4:0];
   assert(html.includes(question.claim??question.options[question.correct].title),issue.date);
 }
-for(const issue of extension){
+for(const issue of issues.slice(original.length)){
   const week=day(issue.date);
   assert(!quiz.available(week,week-1));
   assert(quiz.available(week,week));
@@ -137,4 +137,4 @@ for(const issue of extension){
   assert(runtime.app.innerHTML.includes(first.claim??first.options[0].title),issue.date);
 }
 assert(!quiz.available(last+7,last+7));
-console.log('Restored',saved.size,'previous rounds, checked',extension.length,'new Sundays');
+console.log('Restored',saved.size,'previous rounds, checked',issues.length-original.length,'new Sundays');

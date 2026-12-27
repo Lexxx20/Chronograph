@@ -112,7 +112,7 @@ require('./holiday-additions.cjs').applyHolidays(editions,start);
 const prior = require('./daily-2028.json');
 assert.equal(prior.length,271);
 const pilot = require('./daily-2029.json');
-assert.equal(pilot.length,7);
+assert.equal(pilot.length,31);
 const extension = prior.concat(pilot);
 const extensionIds = new Set(extension.map(d=>d.id));
 for(const day of extension) {
