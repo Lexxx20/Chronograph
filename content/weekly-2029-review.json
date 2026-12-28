@@ -1,6 +1,6 @@
 {
   "reviewed": "2026-12-27",
-  "scope": "7 января сохранено из 108. На 14, 21 и 28 января проверены ответы и пояснения по фрагментам источников. Выписки приведены в журнале проверки.",
+  "scope": "7 января сохранено из 108. На 14, 21 и 28 января проверены ответы и пояснения по фрагментам источников. Выписки приведены в журнале проверки. 4 февраля сверены 20 дат и пояснения к ним по выдержкам из источников. Выпуски 11, 18 и 25 февраля сверены по фрагментам источников. Выпуски 4, 11, 18 и 25 марта сверены по фрагментам источников. Выпуски 1, 8, 15, 22 и 29 апреля сверены по фрагментам источников.",
   "issues": [
     {
       "date": "2029-01-07",
@@ -404,6 +404,1318 @@
           "note": "Сохранено общее название настольной игры без отождествления с современными шахматами.",
           "sources": [
             "https://www.britannica.com/art/qin-musical-instrument"
+          ],
+          "sourceRead": false
+        }
+      ]
+    },
+    {
+      "date": "2029-02-04",
+      "digest": "ed8644ea9957d01447f28ff420b795bc7bfe7b48db4a6be595eba5c9d6373dce",
+      "items": [
+        {
+          "position": 1,
+          "digest": "4530b7427e1725368dd89acfed18935331e529b6aea2b2749429f22239ff254e",
+          "note": "Разделены основание династии, переход Силла и объединение в 936 году.",
+          "sources": [
+            "https://www.britannica.com/biography/Wang-Kon",
+            "https://en.wikipedia.org/wiki/Silla"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 2,
+          "digest": "75dd1b5a19423f7aab448161a5ef888dcc3db555dbd937f5a4940f67ef24ab55",
+          "note": "Взята точно датированная отправка из Лондона. Обе даты даёт Национальный музей армии.",
+          "sources": [
+            "https://www.nam.ac.uk/explore/florence-nightingale"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 3,
+          "digest": "0ea4640b3612f72fc4306ca1e2169b1f8ffae0d2a8ebdb2f6d23d6271d75e4d8",
+          "note": "Дата второй части отделена от первого издания 1678 года. Проверены обе публикации и герои.",
+          "sources": [
+            "https://www.britannica.com/topic/The-Pilgrims-Progress",
+            "https://en.wikipedia.org/wiki/Oroonoko"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 4,
+          "digest": "f50c36ae8af24ef208fc5197827eec5361c549e88b547b286f401bf5dc6ee92a",
+          "note": "Различаются прибытие Адамса и начало плавания посольства, а не день его прибытия.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Hasekura_Tsunenaga",
+            "https://www.britannica.com/biography/William-Adams"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 5,
+          "digest": "2d74c3084220f3c059a70e52b5b7931d0d443e4591d30d7fb9f000188244758f",
+          "note": "Сверено низложение Авита в октябре 456 года. Кто именно убил Антемия, источники передают по-разному.",
+          "sources": [
+            "https://www.britannica.com/biography/Ricimer",
+            "https://en.wikipedia.org/wiki/Anthemius",
+            "https://en.wikipedia.org/wiki/Ricimer"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 6,
+          "digest": "cf49058ba9d9a0978e802447a77e3f3c02ef789fa1f2ef7838d5c6cca0f57eb8",
+          "note": "Проверены победители, последовательность битв и обстоятельства подхода армии к крепости.",
+          "sources": [
+            "https://www.britannica.com/event/Battle-of-Nicopolis",
+            "https://www.britannica.com/event/Battle-of-the-Maritsa-River"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 7,
+          "digest": "d38d810478c923192177969e696304f4c2655a8412d5b7a49ff2ffb4edbdb571",
+          "note": "Сопоставлены годы принятия законов. Сбор касался печатной продукции.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Stamp_Act_1765",
+            "https://www.britannica.com/event/Tea-Act"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 8,
+          "digest": "128c5e3c8e4b846cdcb9c7dfc132716ed7e3a62d0c49da66f93fa91bac9d5fa4",
+          "note": "Проверены места гибели двух братьев и участие Харальда в первой битве.",
+          "sources": [
+            "https://www.britannica.com/biography/Harald-III-Sigurdsson",
+            "https://www.britannica.com/biography/Olaf-II-Haraldsson"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 9,
+          "digest": "97bb04f86e365b2d66cf0dc7a64ad4cc793fc7e92d4f22e9250366d8c8ebc275",
+          "note": "Основание обсерватории отделено от переезда в Прагу. В паре стоит дата отъезда из Дании.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Tycho_Brahe"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 10,
+          "digest": "5d7925d4032fb48b89b49ed0b6e0d211d25e01255af25fbc37a6bae0bee4a775",
+          "note": "Учтено различие между выступлением в декабре 1825 года и казнью летом 1826-го. Сверена дата в Варшаве.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Decembrist_revolt",
+            "https://www.britannica.com/event/November-Insurrection"
+          ],
+          "sourceRead": false
+        }
+      ]
+    },
+    {
+      "date": "2029-02-11",
+      "digest": "c4008b480a08035b0431db73568d3ca707834328925ba1fafae915bc29281f52",
+      "items": [
+        {
+          "position": 1,
+          "digest": "ae885b4ea38b531f8ad3f1ab9c429db13d5725c93485b5373e188df06a190402",
+          "note": "Сверены утверждение и объяснение. Подтверждение в источнике. В Народной хартии 1838 года было шесть требований. Ввести тайное голосование в Великобритании удалось только в 1872 году.",
+          "sources": [
+            "https://www.britannica.com/event/Chartism-British-history",
+            "https://www.parliament.uk/about/living-heritage/evolutionofparliament/houseofcommons/reformacts/keydates/"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 2,
+          "digest": "1c2b3d4042083648a3409721a0cdad545299bc5aee0c432924459fc238dbf998",
+          "note": "Сверены утверждение и объяснение. Подтверждение в источнике. У Треллеборга и ещё четырёх крепостей кольцевые укрепления. Их возводили около 970–980 годов рядом с важными сухопутными и морскими путями.",
+          "sources": [
+            "https://whc.unesco.org/en/list/1660/"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 3,
+          "digest": "5d0a1b14b6c1ee192e4aaa80ecc358ae882e41417a4026f3e62b5aa311b4f9e2",
+          "note": "Сверены утверждение и объяснение. Подтверждение в источнике. Чтобы различать тёзок, исследователи добавляют к именам номера. Так, помимо Птицы-Ягуара I и II, в истории города есть Птица-Ягуар IV, правивший в VIII веке.",
+          "sources": [
+            "https://repository.essex.ac.uk/16983/1/Volume%201.pdf#page=94"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 4,
+          "digest": "c86f5771fb8b6e3b8debddf6e447bcdff6ffce8900f22f65a74d05d479112eaa",
+          "note": "Сверены утверждение и объяснение. Опровержение в источнике. Примерно 90 % осадков здесь выпадает с середины июня по сентябрь. В окрестностях Санчи исследователи нашли целую систему из 16 водохранилищ.",
+          "sources": [
+            "https://hess.copernicus.org/articles/24/4691/2020/"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 5,
+          "digest": "6c9beaa70b9db7b6caba8437e1ef7b6d8e08124d0be0b82909c6ae85d6be6384",
+          "note": "Сверены утверждение и объяснение. Опровержение в источнике. В 1565 году экспедиция обосновалась на месте нынешнего города Себу. Шесть лет спустя Легаспи основал испанскую Манилу на другом острове, Лусоне. Она и стала столицей колонии.",
+          "sources": [
+            "https://www.britannica.com/biography/Miguel-Lopez-de-Legazpi"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 6,
+          "digest": "307ae4deb1db0252895e41d43ed4c5a19c1125b8c09fb730e53713060415eed9",
+          "note": "Сверены утверждение и объяснение. Опровержение в источнике. Битва состоялась 15 июля 1410 года. До подписания Торуньского мира война продолжалась и закончилась уже в 1411 году.",
+          "sources": [
+            "https://zpe.gov.pl/a/the-great-war-with-the-teutonic-knights/DdvwgoZZJ"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 7,
+          "digest": "c8583e036b9f2f256e1345bd26a0ce6d869aa1eb715c7ca749693114b569a1ed",
+          "note": "Сверены утверждение и объяснение. Подтверждение в источнике. С капитуляцией Верцингеторига для многих побеждённых началась жизнь вдали от дома. Римляне увели пленных, большинство из них раздали или продали в рабство.",
+          "sources": [
+            "https://musee-archeologienationale.fr/en/node/1592"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 8,
+          "digest": "7dbd99bf7affcb9c212858b42cfba5cf7f132326b3cd637eb427a5af411b356e",
+          "note": "Сверены утверждение и объяснение. Подтверждение в источнике. Он прибыл в августе 1296 года и остался при дворе до июля 1297-го. Посланник описал обычаи местных жителей и храмовые комплексы Ангкора.",
+          "sources": [
+            "https://www.library.gov.au/learn/digital-classroom/angkorkhmer-empire-802-1431/way-life-khmer-empire",
+            "https://en.wikipedia.org/wiki/Zhou_Daguan"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 9,
+          "digest": "17c7665cb78bf95bf2b99a7439c78b1bed780b6468680654a709dd9bbfad3571",
+          "note": "Сверены утверждение и объяснение. Опровержение в источнике. Самуил умер в 1014 году. После него царствовали его сын и племянник. Византия подчинила царство лишь в 1018 году.",
+          "sources": [
+            "https://www.britannica.com/biography/Samuel-tsar-of-western-Bulgaria"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 10,
+          "digest": "392f985e2a034e709de7831b8fc2514aae83a8986a30d1ebed1e9a4dd436fea6",
+          "note": "Сверены утверждение и объяснение. Опровержение в источнике. В городе были колодцы, стенки которых выкладывали кирпичом. Археологи нашли и кирпичные стоки для отвода грязной воды.",
+          "sources": [
+            "https://www.harappa.com/content/seals-and-sculptures-indus-cities"
+          ],
+          "sourceRead": false
+        }
+      ]
+    },
+    {
+      "date": "2029-02-18",
+      "digest": "faa28e0a8bac6b5d6e679b111b959bc5f9ebe63ad524fc809a5a86962a658c40",
+      "items": [
+        {
+          "position": 1,
+          "digest": "97dbe69a38c85438ab298e82a8ab5340c5f4b4021643244a0f44d5899ae680f2",
+          "note": "Сопоставлены даты 1510 и 1521. Оба события пришлись на правление Василия III. Сначала Москва подчинила себе Псковскую республику, а через одиннадцать лет пришла очередь Рязанского княжества.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Vasili_III_of_Russia"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 2,
+          "digest": "5fe945ad2b38eca2c96202b15d74b92caf3d2436cb049f38fb5a342a7e1fae8b",
+          "note": "Сопоставлены даты 1135 и 1154. Стефан получил корону после смерти Генриха I. Следующим королём стал внук Генриха I по дочери Матильде. Его отцом был граф Анжуйский Жоффруа Плантагенет.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Stephen,_King_of_England",
+            "https://en.wikipedia.org/wiki/Henry_II_of_England"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 3,
+          "digest": "7c2f41a5e755a1bbe397f43ff7d1ee113f02035d593a6d1bfb0890ce77eebe9e",
+          "note": "Сопоставлены даты 627 и 614. Захватив Иерусалим, персы увезли в Ктесифон христианскую святыню, Животворящий Крест. Тринадцать лет спустя византийцы одержали победу у Ниневии.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Battle_of_Nineveh_(627)",
+            "https://en.wikipedia.org/wiki/Sasanian_conquest_of_Jerusalem"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 4,
+          "digest": "e095948954448904078a0f4ecc8433e5c5250439793ecd2493b335b2d275d48d",
+          "note": "Сопоставлены даты 1822 и 1817. К Чакабуко войска подошли после перехода через Анды. Через пять лет Сан-Мартин встретился с Симоном Боливаром в порту Гуаякиль на территории нынешнего Эквадора.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Guayaquil_Conference",
+            "https://en.wikipedia.org/wiki/José_de_San_Martín"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 5,
+          "digest": "8fdf475c70d43fcbb7998626b678a16ca05619d4008bf7797b62d06ff1fefae8",
+          "note": "Сопоставлены даты 936 и 951. Ахенская церемония сделала Оттона королём. К моменту свадьбы с Адельгейдой он носил корону уже пятнадцать лет. Императорский титул он получил позже.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Otto_the_Great",
+            "https://en.wikipedia.org/wiki/Adelaide_of_Italy"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 6,
+          "digest": "cd3b54c9ff457c7b90a9c7716fcd8e2432a17784a6c42a0cc0b2b20a73bedee8",
+          "note": "Сопоставлены даты 1872 и 1841. Сначала Кук организовал поездку в Лафборо для членов Лестерского общества трезвости. Через три десятилетия у семейного предприятия была контора в Лондоне.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Thomas_Cook"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 7,
+          "digest": "e9934d3bb6f7dad830cc9485863ca7a4b0ec6f482e5bc4053eaa098466b6dc0c",
+          "note": "Сопоставлены даты 1644 и 1616. Нурхаци назвал своё государство Цзинь. Историки добавляют слово «Поздняя», чтобы отличать его от более ранней династии. Ещё 28 лет Пекин оставался столицей императоров Мин.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Li_Zicheng",
+            "https://en.wikipedia.org/wiki/Nurhaci"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 8,
+          "digest": "28b52a7e2939ec4410280115388d0b8afe4b53b648e9c9bc70e9d0f98434433d",
+          "note": "Сопоставлены даты 1775 и 1783. Конгресс доверил Вашингтону командование только что созданной армией. Восемь лет спустя он вернул свои полномочия конгрессу, который тогда заседал в Аннаполисе.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/George_Washington_in_the_American_Revolution",
+            "https://en.wikipedia.org/wiki/George_Washington%27s_resignation_as_commander-in-chief"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 9,
+          "digest": "61c9ace09fde52fc5694a768754642837835238f2a2eb7d813699a3661b55e29",
+          "note": "Сопоставлены даты 1736 и 1722. Осада Исфахана закончилась в октябре. Между капитуляцией города и коронацией Надира прошло больше тринадцати лет. День коронации выбрали его астрологи.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Nader_Shah",
+            "https://en.wikipedia.org/wiki/Siege_of_Isfahan"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 10,
+          "digest": "855ef4e18e8503625624b7adddc3db7261d9cae9386071b841e05421be232745",
+          "note": "Сопоставлены даты 1394 и 1419. Генрих родился в Порту. Когда моряки на его службе достигли Мадейры, принцу было около 25 лет. По принятой датировке, это случилось в 1419 году.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Henry_the_Navigator",
+            "https://en.wikipedia.org/wiki/Madeira"
+          ],
+          "sourceRead": false
+        }
+      ]
+    },
+    {
+      "date": "2029-02-25",
+      "digest": "c2cf98426c53c00a060e2200beefb2f2e481bebed9535d0bf8c3dc2e54659ec6",
+      "items": [
+        {
+          "position": 1,
+          "digest": "061bcaaa69ed253bdc01053fd2b47f4a6aa6cf294f075758a844ab712399e086",
+          "note": "Сверены утверждение и объяснение. Подтверждение в источнике. В тринадцатом большом наскальном эдикте Ашока вспоминает завоевание Калинги. Он говорит о погибших и о людях, которых насильно увели из родных мест.",
+          "sources": [
+            "https://www.accesstoinsight.org/lib/authors/dhammika/wheel386.html"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 2,
+          "digest": "5c1429efd18d31fb3863ff4368a76101e96f25519ecc4c87321310780555f56e",
+          "note": "Сверены утверждение и объяснение. Опровержение в источнике. Вараха принимает облик вепря. По преданию, он поднял землю из воды на клыках. Иногда мастера изображали Вараху с человеческим телом и кабаньей головой.",
+          "sources": [
+            "https://www.britannica.com/topic/Varaha"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 3,
+          "digest": "d67de74404e86c9d5e730cbe65fb1e398134ebb98fed2d8f3c9585b491b36c83",
+          "note": "Сверены утверждение и объяснение. Опровержение в источнике. Сначала войска Атауальпы разбили армию Уаскара у Куско. В ноябре того же 1532 года в плен попал сам победитель. Его захватили люди Франсиско Писарро в Кахамарке.",
+          "sources": [
+            "https://www.britannica.com/biography/Atahuallpa"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 4,
+          "digest": "23249e8b2a58bc7b92e57d74ce7a75847e85a55898ab43f52231dc68f27a30f9",
+          "note": "Сверены утверждение и объяснение. Подтверждение в источнике. Харакс находился у Персидского залива. Здесь расходились торговые пути. Корабли доставляли товары в Индию, а по суше их отправляли в Селевкию.",
+          "sources": [
+            "https://www.iranicaonline.org/articles/arsacids-ii/"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 5,
+          "digest": "f1d10990f22ae64a281bde516a08b2f6af545852789fab4cee97d8a4b36a846e",
+          "note": "Сверены утверждение и объяснение. Подтверждение в источнике. После скрещивания гороха с фиолетовыми и белыми цветками у всех гибридов первого поколения цветки были фиолетовыми. В следующем поколении Мендель насчитал 705 растений с фиолетовыми цветками и 224 с белыми.",
+          "sources": [
+            "https://openstax.org/books/biology/pages/12-1-mendels-experiments-and-the-laws-of-probability"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 6,
+          "digest": "f63cbaafa432823ff143fea4aca89ef5e4690daffa83ca4a0958340d2187c3f4",
+          "note": "Сверены утверждение и объяснение. Опровержение в источнике. Оборона главной базы российского Черноморского флота продолжалась 349 дней. Город держался почти год.",
+          "sources": [
+            "https://www.prlib.ru/history/1909857"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 7,
+          "digest": "edd7fcbe754feee65fccee75f4ac20652741b56017e3816fda3ade5af77c84df",
+          "note": "Сверены утверждение и объяснение. Опровержение в источнике. На вершине холма археологи нашли остатки дворцового комплекса. Дома простых жителей располагались внизу, на южной террасе у подножия.",
+          "sources": [
+            "https://whc.unesco.org/document/1440#page=99"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 8,
+          "digest": "6ac07652a0fb604457901b537dcda6c6b4ecdf9081bf8f5690f3995a464f13cf",
+          "note": "Сверены утверждение и объяснение. Подтверждение в источнике. Соломонова династия возводила свой род к царю Соломону и царице Савской. В эфиопском эпосе «Кебра Негаст» их сына зовут Менеликом. Это династическое предание.",
+          "sources": [
+            "https://www.britannica.com/topic/Kebra-Negast"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 9,
+          "digest": "2f54ca98657d77baa373ccd7af6a85e68df1fe2eaffd96ba2761a273c0737584",
+          "note": "Сверены утверждение и объяснение. Опровержение в источнике. Среди рукописей уцелели частные письма, договоры и государственные документы. По ним можно узнать, как шли дела горожан и как управляли Дуньхуаном.",
+          "sources": [
+            "https://idp.bl.uk/discover/learning/dunhuang/dunhuang-articles/cave-17-the-library-cave/what-was-stored-in-cave-17/"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 10,
+          "digest": "1467397c5098ff38e6159556ddfed6ddc5b116a817eefbc7e6ddeff21101d00b",
+          "note": "Сверены утверждение и объяснение. Подтверждение в источнике. Глобус Мартина Бехайма датируют 1492 годом. Его закончили до того, как в Европу пришли известия о первом плавании Колумба. Между Европой и Азией на глобусе простирается океан.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Erdapfel"
+          ],
+          "sourceRead": false
+        }
+      ]
+    },
+    {
+      "date": "2029-03-04",
+      "digest": "3a334482ef36b7bf29931325cc173331b725f1c0dcd0b3fbf56fd3f90d61d1f6",
+      "items": [
+        {
+          "position": 1,
+          "digest": "e8f47fbd5baf24d6c71e07919f0ff48ffecf6f2a79cb2157fe34eb61909fa9d9",
+          "note": "Сопоставлены события 1851 и 1852 годов. За два месяца роман Мелвилла сменил заглавие. В октябре он вышел в Лондоне в трёх томах под названием «Кит», а в ноябре в Нью-Йорке — в одном томе как «Моби Дик, или Кит».",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Moby-Dick",
+            "https://en.wikipedia.org/wiki/Uncle_Tom%27s_Cabin"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 2,
+          "digest": "247b86e9116e3d42b4a691078b6c58d01d5ae9fdcf931d208e3c1c5689861b46",
+          "note": "Сопоставлены события 1791 и 1785 годов. Через шесть лет после отплытия Лаперуза из того же порта на его поиски отправился д’Антркасто. Последние известия от первой экспедиции пришли из залива Ботани в Австралии.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Antoine_Bruni_d%27Entrecasteaux",
+            "https://en.wikipedia.org/wiki/Jean-François_de_Galaup,_comte_de_Lapérouse"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 3,
+          "digest": "97b03ef4654bd0b1e772d16947b8d45d6af85cefc64c067a038b6cef38524b42",
+          "note": "Сопоставлены события 1013 и 991 годов. После неудачи у реки Блэкуотер королю Этельреду советовали откупиться от викингов. Спустя 22 года Свен сумел завоевать Англию.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Battle_of_Maldon",
+            "https://www.britannica.com/biography/Sweyn-I"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 4,
+          "digest": "1727b7b02f7ec71276c27c2d76ec0aec4e8d184f7d334806b81d83e2c51a0054",
+          "note": "Сопоставлены события 468 и 439 годов. Захваченный город стал столицей вандалов. Когда морская экспедиция отправилась отбивать Карфаген, вандалы пустили по ветру горящие суда и расстроили римский строй.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Battle_of_Cape_Bon_(468)",
+            "https://en.wikipedia.org/wiki/Capture_of_Carthage_(439)"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 5,
+          "digest": "4c43f1021444fe55d4254b483f25a8af9cba37a31b61152be5d5f1f8246d8df0",
+          "note": "Сопоставлены события 1821 и 1827 годов. У западного берега Пелопоннеса союзные силы России, Британии и Франции разгромили объединённый османско-египетский флот. К тому времени война шла уже шесть лет.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Greek_War_of_Independence",
+            "https://en.wikipedia.org/wiki/Battle_of_Navarino"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 6,
+          "digest": "1bb488a86e97c785de68f7bde58db172361e399cde701fd7d3997b7b09ca341f",
+          "note": "Сопоставлены события 1525 и 1531 годов. Крестьянские требования выросли из статей Меммингена. Шесть лет спустя в другой части Германии объединились влиятельные протестантские правители Гессена и Саксонии.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Schmalkaldic_League",
+            "https://en.wikipedia.org/wiki/German_Peasants%27_War"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 7,
+          "digest": "8c5bb72494759cb9b30e905276664bd6399eb92e228df909f573867b5465a8c5",
+          "note": "Сопоставлены события 1698 и 1717 годов. База появилась на берегу Азовского моря. Во время поездки во Францию царь приобрёл книги и выразил желание стать членом Академии наук.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Peter_the_Great"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 8,
+          "digest": "4d4f768e73afe37f9dac0e69294b32a7ce731513e0f355908e9badfca8542118",
+          "note": "Сопоставлены события 1422 и 1431 годов. Когда умер отец Генриха, мальчику было восемь месяцев. В Париже при коронации в соборе Парижской Богоматери ему уже исполнилось десять лет.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Henry_VI_of_England"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 9,
+          "digest": "f0c1d22ea9d63f9527eb19edb043cb93cb33a5c93a05d3f0bd155ac776c06569",
+          "note": "Сопоставлены события 1620 и 1596 годов. В феврале 1596 года в Риме определили отношения епископов со Святым престолом. Феофан занялся устройством православной митрополии 24 года спустя, возвращаясь из Москвы.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Union_of_Brest",
+            "https://en.wikipedia.org/wiki/Theophanes_III_of_Jerusalem"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 10,
+          "digest": "697b38cf62c3e7f9bf62a0b2ad90b68d22718933441f6381b25f5d81217689fa",
+          "note": "Сопоставлены события 1246 и 1229 годов. После двух лет регентства Толуя ханом избрали его старшего брата Угэдэя. Позже вдова Угэдэя добилась избрания их сына Гуюка, хотя Батый старался оттянуть выборы.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Güyük_Khan",
+            "https://en.wikipedia.org/wiki/Ögedei_Khan"
+          ],
+          "sourceRead": false
+        }
+      ]
+    },
+    {
+      "date": "2029-03-11",
+      "digest": "5a02a42cfc618e5c10b9c3335afe82c68f8409ec55619794afb6703633526b93",
+      "items": [
+        {
+          "position": 1,
+          "digest": "94abbdadb8ff40c7737d024d012df7ee8aeaf2efc5533409a8c730cd6d31b333",
+          "note": "Правда. У этого места есть и другое название — Олений парк. Здесь же, согласно традиции, Будда встретил своих первых учеников.",
+          "sources": [
+            "https://whc.unesco.org/en/list/927/"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 2,
+          "digest": "03f02cdefc850ce0dff2f04ccb9626bf4811120e1d2e17ce544267e30b254b57",
+          "note": "Правда. Он работал вместе с отцом Канъами. В центре их театра оказались пение и танец, а среди трудов Дзэами особое место занимает «Предание о цветке стиля».",
+          "sources": [
+            "https://www2.ntj.jac.go.jp/unesco/noh/en/history/history2.html"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 3,
+          "digest": "7a4ed2668973a800900cff40c879e9892795f77e86d1d4bf33040daeb9891233",
+          "note": "Миф. Этот жест встречается уже в эпоху Нового царства, в позднем бронзовом веке. Римская статуэтка Гарпократа из собрания Метрополитен-музея продолжает давнюю традицию.",
+          "sources": [
+            "https://www.metmuseum.org/art/collection/search/250685"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 4,
+          "digest": "c6eb08ad144ebc0f45e2ad388ac4d3e6dab89469da52a0725e6fac889f7e8fc3",
+          "note": "Правда. В 1589 году царь Фёдор Иванович выбрал Иова из трёх кандидатов. В поставлении участвовал константинопольский патриарх Иеремия II.",
+          "sources": [
+            "https://www.prlib.ru/history/619001"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 5,
+          "digest": "1d615f0cb8bb9e3bcb2997fa83e485aef863828a00049274917c2f93bb95c9d8",
+          "note": "Миф. В 1542 году Кабрильо дал ей имя Сан-Мигель. Название Сан-Диего появилось шестьдесят лет спустя благодаря Себастьяну Вискаино.",
+          "sources": [
+            "https://www.britannica.com/place/San-Diego-California"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 6,
+          "digest": "191aad92160d9cd781529e6c1ee9872dfc0a5c98357925ed2c633e27d8a929ae",
+          "note": "Миф. Денежное взыскание называли вирой. За княжеского мужа полагалось 80 гривен, за простого свободного мужчину — 40.",
+          "sources": [
+            "https://ru.wikipedia.org/wiki/Русская_Правда"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 7,
+          "digest": "bf413f9ccc50d5ab7f645651c1237be3f2491cadc9cd2f69dfe079218b2c31b2",
+          "note": "Миф. Среди участников шествия встречаются и животные. Их больше двухсот, и чаще всего скульпторы изображали лошадей.",
+          "sources": [
+            "https://www.theacropolismuseum.gr/en/sculptural-decoration/frieze"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 8,
+          "digest": "24eb7bb9326d3dc32492eee8eaefcac774c790e4f697f8a9ea846d26a28dfbbe",
+          "note": "Правда. Архимед был одним из авторов, сохранивших для нас идеи Аристарха. На его рассуждения о движении Земли ссылались также Плутарх и Секст Эмпирик.",
+          "sources": [
+            "https://www.britannica.com/biography/Aristarchus-of-Samos"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 9,
+          "digest": "09e37ea724b7b6b70ad3603c4f273fe8a08fbd350629127c13c9e01d542dfccf",
+          "note": "Миф. В сентябре султан разгромил армию крестоносцев. Затем Баязид продолжил расширять свои владения в Анатолии.",
+          "sources": [
+            "https://www.britannica.com/biography/Bayezid-I"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 10,
+          "digest": "b21ba7d8407ac0652a473194ead923c94d2c038b66f9d763a9e13de3ff784dd9",
+          "note": "Правда. Филлис Уитли датировала письмо и стихотворение 26 октября 1775 года. Вашингтон ответил 28 февраля 1776 года, поблагодарил её и похвалил её поэтический дар.",
+          "sources": [
+            "https://www.mountvernon.org/library/digitalhistory/digital-encyclopedia/article/phillis-wheatley"
+          ],
+          "sourceRead": false
+        }
+      ]
+    },
+    {
+      "date": "2029-03-18",
+      "digest": "41a9d49d00ec9e5c169a7f761bdea4eee1a0959e2e9d96e126a09024601ad733",
+      "items": [
+        {
+          "position": 1,
+          "digest": "62835a79b7b2eb16cc44bb3133ba6711cc3f147edd728ee9236025f468f90021",
+          "note": "Сопоставлены события 1652 и 1667 годов. Первая война началась в 1652 году. «Ройял Чарльз» захватили в 1667 году. Его кормовое украшение сохранилось в амстердамском Рейксмюсеуме.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/First_Anglo-Dutch_War",
+            "https://en.wikipedia.org/wiki/Raid_on_the_Medway"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 2,
+          "digest": "a1b4be642d419d4c835c9ad4c87241dd22a374366563f8e3631204c11f9ebf8b",
+          "note": "Сопоставлены события 166 и 142 годов. По приказу Антонина Пия в 142 году начали строить вал. К 166 году китайская хроника относит прибытие посланцев из Дацинь. Так в Китае называли Римскую империю.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Sino-Roman_relations",
+            "https://en.wikipedia.org/wiki/Antonine_Wall"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 3,
+          "digest": "e7f5c0dc350701c0a96a272fce1972336a77f5612c7f3988b7828331d88137ac",
+          "note": "Сопоставлены события 1478 и 1454 годов. Мир в Лоди заключили в 1454 году. Нападение во Флоренции произошло через 24 года. Джулиано погиб, а раненый Лоренцо уцелел.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Pazzi_conspiracy",
+            "https://en.wikipedia.org/wiki/Peace_of_Lodi"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 4,
+          "digest": "4ffa563a1a0968b50c0d77675baa71d4d731cfe89aa666afa7913645dacf075c",
+          "note": "Сопоставлены события 1252 и 1263 годов. Великим князем владимирским Александр стал в 1252 году. В 1263 году, возвращаясь после переговоров с ханом Берке, он умер в Городце на Волге.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Alexander_Nevsky"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 5,
+          "digest": "1a070f8b627af85db6bcda240ee12983f5a3d1c433c72ddb5456baa29fc7edc7",
+          "note": "Сопоставлены события 1766 и 1745 годов. Карл Эдуард добрался до Шотландии в 1745 году, хотя в пути лишился части оружия и добровольцев. Яков Стюарт умер в римском палаццо Мути в 1766 году.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Jacobite_rising_of_1745",
+            "https://en.wikipedia.org/wiki/James_Francis_Edward_Stuart"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 6,
+          "digest": "757b307168027dc253377bcf7cb9233e52355572a53c2c2c68ba799fecfb5c3a",
+          "note": "Сопоставлены события 1570 и 1565 годов. Мальту удалось отстоять в 1565 году. Через пять лет османские войска высадились на Кипре вблизи Ларнаки.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Ottoman–Venetian_War_(1570–1573)",
+            "https://en.wikipedia.org/wiki/Great_Siege_of_Malta"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 7,
+          "digest": "7c1a5e5a94ebe3da8e607aa2af1a8226b670c6211286eaafda58a21bf0c196a8",
+          "note": "Сопоставлены события 1857 и 1877 годов. Восстание началось в 1857 году в Мируте, примерно в 64 километрах от Дели. Торжественная церемония в самом Дели состоялась в 1877 году.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Indian_Rebellion_of_1857",
+            "https://en.wikipedia.org/wiki/Delhi_Durbar"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 8,
+          "digest": "fd5dccdfd13be97f84235b524dbf21ed4efcb8d3adbca0b61bdfb15cbdde48a4",
+          "note": "Сопоставлены события 1731 и 1751 годов. В 1731 году Франклин и его товарищи составили соглашение о создании библиотеки. Через двадцать лет в том же городе Франклин и врач Томас Бонд основали больницу.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Library_Company_of_Philadelphia",
+            "https://en.wikipedia.org/wiki/Pennsylvania_Hospital"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 9,
+          "digest": "91ba9d3847622445424985e27d772893a0dfe287a23fab5dd45ad0e82e38dce4",
+          "note": "Сопоставлены события 1815 и 1829 годов. В 1815 году Джексон командовал американцами в сражении у Нового Орлеана, на месте нынешнего Шалметта. Седьмым президентом США он стал в 1829 году.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Andrew_Jackson",
+            "https://en.wikipedia.org/wiki/Battle_of_New_Orleans"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 10,
+          "digest": "d417bf45b23c2e4183bfcf555cd88431cfb09d413e5cee084c7bea904d186f13",
+          "note": "Сопоставлены события 867 и 860 годов. Нападение застало столицу врасплох в 860 году. Василий сначала стал соправителем Михаила и лишь после его гибели в 867 году получил всю полноту власти.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Basil_I",
+            "https://en.wikipedia.org/wiki/Siege_of_Constantinople_(860)"
+          ],
+          "sourceRead": false
+        }
+      ]
+    },
+    {
+      "date": "2029-03-25",
+      "digest": "3c092755b54fbe3cb42fac8235d73aa8d7efa492848411ba67dd1aded5434a1c",
+      "items": [
+        {
+          "position": 1,
+          "digest": "0ab4c13c7e50da84067edc6bf039fa7c4ccdf4ccb1dc82cee42c0d70e25b5ed5",
+          "note": "Миф. Для праздников в честь долгого царствования фараона выбрали противоположный берег. Малката расположена к западу от Нила.",
+          "sources": [
+            "https://www.metmuseum.org/it/perspectives/malqata-excavation"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 2,
+          "digest": "a96ce78f218f45b8e7e4a1666377051b1d553947af19e4f39be7d23d63c5bc51",
+          "note": "Миф. Докучаев путешествовал по Северной и Центральной России. В 1880-е годы он руководил исследованиями в Нижегородской и Полтавской губерниях.",
+          "sources": [
+            "https://rgo.ru/activity/redaction/articles/dorozhe-zolota-russkiy-chernozem-180-let-nazad-rodilsya-osnovopolozhnik-pochvovedeniya-vasiliy/"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 3,
+          "digest": "d4fe491ec8174fb827a11666697f1b64f306db4be09d6450105a96174040a092",
+          "note": "Миф. Хрупкие свитки разрезали вдоль. Прочитанный слой порой соскабливали, чтобы добраться до следующего, и часть текста погибала.",
+          "sources": [
+            "https://herculaneum.classics.ox.ac.uk/index.php/papyri/"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 4,
+          "digest": "7fdf3eb270f76f18f2c78eac8e8ae3b91a46c66c3093d0fca4801cc012459f28",
+          "note": "Правда. После гибели Туран-шаха Шаджар ад-Дурр получила верховную власть. Её имя появилось на монетах и звучало во время проповеди.",
+          "sources": [
+            "https://www.islam.museum/en/person/shajar-al-durr/"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 5,
+          "digest": "0d614ace3b67dd72730df5ff0d8af97912d6958242f251cb068280b086b7a7ef",
+          "note": "Правда. У села Иваново скальные помещения обустраивали монахи-отшельники. Особую известность получили фрески XIV века, связанные с тырновской школой живописи.",
+          "sources": [
+            "https://whc.unesco.org/en/list/45/"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 6,
+          "digest": "355b29ad0112d98e7f8f48a8254f426ceb7cfbcd29b88dc56a660eefe42eb47a",
+          "note": "Миф. Археологи отмечают округлую форму основания. На четырёх этапах строительства круглой постройки лестница оставалась обращённой к востоку.",
+          "sources": [
+            "https://lugares.inah.gob.mx/en/node/4333"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 7,
+          "digest": "5d09b9dafca1b81301e0394b525f22d38804884347e010d64b3c7eca957ca303",
+          "note": "Правда. В первой поправке рядом со свободой слова и печати упомянуты право мирно собираться и право обращаться к правительству с петициями.",
+          "sources": [
+            "https://www.archives.gov/founding-docs/bill-of-rights-transcript"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 8,
+          "digest": "d5c1108e6b0e34db7d00ca77a445987684ae26a5cb24b24316d02c6e37a6a3db",
+          "note": "Правда. В «Чжоу би суань цзин» приведены длины тени от вертикального стержня — гномона. Исследователи предполагают, что составители могли подправить данные наблюдений по принятому тогда правилу.",
+          "sources": [
+            "https://iopscience.iop.org/article/10.1088/1674-4527/9/12/010"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 9,
+          "digest": "09035779fd9dc5ebdec42eafe71a78783f3bf833d9ead94a754fb68231d484bd",
+          "note": "Миф. Угловатые куфические буквы встречаются и за пределами рукописей. Ими выполнены надписи на зданиях и предметах искусства.",
+          "sources": [
+            "https://www.metmuseum.org/es/learn/educators/curriculum-resources/art-of-the-islamic-world/unit-two/the-development-and-spread-of-calligraphic-scripts"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 10,
+          "digest": "b20d94f2547d65ae2b5dae0514b66f37f64a89fd5d2e3a8b03b56e92f875a6d5",
+          "note": "Правда. О нём писали Фасянь, Сюаньцзан и Ицзин. Упоминания этого же города встречаются у античных авторов Плиния и Птолемея.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Tamralipta"
+          ],
+          "sourceRead": false
+        }
+      ]
+    },
+    {
+      "date": "2029-04-01",
+      "digest": "52e9f1f1a367d843bc7ecdbe88c6ef81e8c2fe11a4c3fce41343c7e5aaedad0e",
+      "items": [
+        {
+          "position": 1,
+          "digest": "3435e55856452d10a610f4a866ee2da467648603f4d3e366f5ccb9a6644d9e72",
+          "note": "Сопоставлены обе датировки. При Минатогаве Такаудзи ещё сражался за власть. Должность сёгуна перешла от него к сыну Ёсиакире 22 года спустя.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Ashikaga_Takauji",
+            "https://en.wikipedia.org/wiki/Ashikaga_Yoshiakira"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 2,
+          "digest": "d7656f29638cb9e50cd39d0dea312fefd15c67fbf52709ae9ea918845dbe8f23",
+          "note": "Сопоставлены обе датировки. На титульном листе «Разума и чувств» вместо имени стояло «Сочинение одной леди». «Мэнсфилд-парк» появился на три года позже.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Mansfield_Park",
+            "https://en.wikipedia.org/wiki/Sense_and_Sensibility"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 3,
+          "digest": "61ca4fbab23f5f471fcc4cbc496523910f043be4636a99f15ae99bd3e66350f1",
+          "note": "Сопоставлены обе датировки. Испания и Португалия договорились о разделе сфер влияния в Азии задолго до того, как Урданета нашёл путь с Филиппин на восток через Тихий океан.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Andrés_de_Urdaneta",
+            "https://en.wikipedia.org/wiki/Treaty_of_Zaragoza"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 4,
+          "digest": "820c930ee6c8cbb03440ea2826c3b39814f0c0e6d2315c605927019c922777c3",
+          "note": "Сопоставлены обе датировки. Между договором Вайтанги и золотой лихорадкой в Виктории прошло одиннадцать лет. В июле 1851 года золото привлекло старателей в Клунс.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Treaty_of_Waitangi",
+            "https://en.wikipedia.org/wiki/Australian_gold_rushes"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 5,
+          "digest": "5f35df10a5d6ce34f4e010062527f83bc56e291e21c5bb17ddc47430d161db47",
+          "note": "Сопоставлены обе датировки. Агриппина помогла сыну взойти на престол, но затем потеряла его расположение. Её гибель и заговор Пизона разделяют шесть лет правления Нерона.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Agrippina_the_Younger",
+            "https://en.wikipedia.org/wiki/Pisonian_conspiracy"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 6,
+          "digest": "6916e86ebf24972b54397c4caa210fade44a85cf55107593ea61688a5365709d",
+          "note": "Сопоставлены обе датировки. Восстание в Лиссабоне положило начало войне за восстановление независимости. Испания признала её по мирному договору только через 28 лет.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Treaty_of_Lisbon_(1668)",
+            "https://en.wikipedia.org/wiki/Portuguese_Restoration_War"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 7,
+          "digest": "d8323dda4310148f2947d3d5ea0d82743b2907164587a4e5b25c39c2ac64709d",
+          "note": "Сопоставлены обе датировки. После смерти Владимира развернулась борьба за киевский престол. Победу Ярослава над печенегами под Киевом летопись относит к 1036 году.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Yaroslav_the_Wise"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 8,
+          "digest": "60db39d03d87c89d5a3b1d9f421c60016d8a4339109276f1c306e555df300ff6",
+          "note": "Сопоставлены обе датировки. Взятие Калькутты предшествовало сражению у Буксара. Восемь лет спустя на берегу Ганга победу одержала Ост-Индская компания.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Battle_of_Buxar",
+            "https://en.wikipedia.org/wiki/Black_Hole_of_Calcutta"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 9,
+          "digest": "b1a893a663d2b082d8cc428aeb6bc21ca18edbd7ad56ba4fa26c33c69df92c40",
+          "note": "Сопоставлены обе датировки. Пётр и Екатерина обвенчались в Петербурге. До коронации Екатерины в Москве прошло двенадцать лет.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Catherine_I_of_Russia",
+            "https://en.wikipedia.org/wiki/Peter_the_Great"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 10,
+          "digest": "549fa019576a1912010c43d5732b0d922fa7fad9037382f2d8944ff53176b329",
+          "note": "Сопоставлены обе датировки. Братья прибыли в Великую Моравию в 863 году. Мефодий продолжил проповедовать и переводить книги после смерти брата и умер в 885 году.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Saints_Cyril_and_Methodius",
+            "https://en.wikipedia.org/wiki/Saint_Methodius"
+          ],
+          "sourceRead": false
+        }
+      ]
+    },
+    {
+      "date": "2029-04-08",
+      "digest": "197fd09473331425776472a34abc2af92c59952ee40906ed90b0a8ebab19f4c1",
+      "items": [
+        {
+          "position": 1,
+          "digest": "5346ce41818ccc93b0b9bb72c392cec2c8eefad8d9cdeabf5d8b89415ca4a596",
+          "note": "Проверено опровержение. Идальго ударил в церковный колокол. Утром 16 сентября 1810 года в Долоресе он собрал прихожан и призвал их к восстанию.",
+          "sources": [
+            "https://www.britannica.com/biography/Miguel-Hidalgo-y-Costilla"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 2,
+          "digest": "09328a19a106a42ddfb967a7d8eb15a078f91ecb71f40090d534f8a83f5e39e5",
+          "note": "Проверено опровержение. При дворе Северной Вэй происходило обратное. Китайские фамилии приняли многие знатные семьи, в том числе правящий дом.",
+          "sources": [
+            "https://www.britannica.com/topic/Wei-dynasty"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 3,
+          "digest": "933f79ee52933d9031a324d943baf174a9a47ffcab7b7081bebbd07fbb3355f1",
+          "note": "Утверждение подтверждается. Родные пытались заставить Фому отказаться от вступления в орден доминиканцев. Спустя год они уступили, и он отправился учиться в Париж.",
+          "sources": [
+            "https://plato.stanford.edu/archives/sum2026/entries/aquinas/"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 4,
+          "digest": "f7212771adadf2e562f1b08da55eb008654386b160ccbb5c8cfead638c0d545b",
+          "note": "Проверено опровержение. В плену государь лишился престола, но в 1457 году вернулся к власти. Второй период его правления известен под девизом Тяньшунь.",
+          "sources": [
+            "https://www.britannica.com/biography/Zhengtong"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 5,
+          "digest": "0aac49c690d4f38f9162be6abec343f525dc85c09cbcf3f36da7b72fc72e8337",
+          "note": "Утверждение подтверждается. Эпитафии помогают проследить судьбы женщин в раннесредневековом Китае. В них сохранились сведения о переездах из-за войн и ради воссоединения с родными.",
+          "sources": [
+            "https://www.cambridge.org/core/journals/journal-of-chinese-history/article/abs/war-captives-leftbehind-wives-and-buddhist-nuns-female-migrants-in-early-medieval-china-4th6th-century-ce/8CB2944043A958D1720D105630BCF4F0"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 6,
+          "digest": "984acb28fc22eed0de1d37577e9fd1260bcd70e72c5fd0f0314d370434757d56",
+          "note": "Проверено опровержение. Войско Василия Голицына подошло к Перекопу. Штурмовать укрепления князь не стал и отвёл армию.",
+          "sources": [
+            "https://auth.samplespace.ru/articles/event-1687-crimean-campaigns/"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 7,
+          "digest": "3c280df0496e26d17a0ae45ec2c79dc2f088fd71751c8548c0f7c99884d9ce47",
+          "note": "Проверено опровержение. Уже в XV и XVI веках Санкоре и другие медресе сделали Тимбукту одним из крупнейших центров мусульманской учёности в Африке.",
+          "sources": [
+            "https://whc.unesco.org/en/list/119/"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 8,
+          "digest": "4104fab23eb224435d481f6d2d285aaab1370f387439756abeb01c1f6e3d2bf4",
+          "note": "Утверждение подтверждается. Когда жители равнин уходили из селений на охоту, собаки помогали им перевозить и добычу, и временные жилища.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Plains_Village_period"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 9,
+          "digest": "7351b9266ca2fc7b7cf2316e03f2eea4b50c21dcf333f6e333680ab77cf323e1",
+          "note": "Утверждение подтверждается. Смит заметил, что в разных слоях горных пород встречаются разные ископаемые. По этим признакам он прослеживал пласты на сотни миль.",
+          "sources": [
+            "https://www.britannica.com/biography/William-Smith-British-geologist"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 10,
+          "digest": "dd2bbbdc5f153278a2f9253845b2256259848b83a6763385935636d841c3c634",
+          "note": "Утверждение подтверждается. Фигурку из слоновой кости обнаружили под слоем вулканического пепла. Она попала из Индии в римский город ещё до извержения Везувия.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Pompeii_Lakshmi"
+          ],
+          "sourceRead": false
+        }
+      ]
+    },
+    {
+      "date": "2029-04-15",
+      "digest": "55672fe1edae422fc901119f8cc13cf8e034588677872b3f32a864f3a201d966",
+      "items": [
+        {
+          "position": 1,
+          "digest": "c18de86d6801abf1adc655d7875a491b7bb3e1dfa52835bd05fe6bcf5f539c37",
+          "note": "Сопоставлены обе датировки. Между началом похода против альбигойцев и договором в Париже прошло двадцать лет. Мир заключили граф Тулузы Раймунд VII и французский король Людовик IX.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Treaty_of_Paris_(1229)",
+            "https://en.wikipedia.org/wiki/Albigensian_Crusade"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 2,
+          "digest": "b6b7ed8870d642adc26618ab49f9c339815ce8e51719e676af1fbee95a83ef10",
+          "note": "Сопоставлены обе датировки. Наполеон возвёл на испанский престол своего брата Жозефа. Через пять лет армия Веллингтона нанесла французам поражение при Витории.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Battle_of_Vitoria",
+            "https://en.wikipedia.org/wiki/Peninsular_War"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 3,
+          "digest": "b7ca7a367e7c3dd910fd6a9192cda3aa6f4cb3974d87ae1df5e8f1552ca11165",
+          "note": "Сопоставлены обе датировки. Император Шунь-ди уже сидел на престоле, когда Чжан Хэн представил при дворе прибор, способный указать направление подземного толчка.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Zhang_Heng",
+            "https://en.wikipedia.org/wiki/Emperor_Shun_of_Han"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 4,
+          "digest": "b3d5678bf24a023dff6ce9242cd2f913214985ed4af55f7a4dc3d06258608d79",
+          "note": "Сопоставлены обе датировки. Когда Монреаль сдался британцам, французское правление в Канаде закончилось. Спустя четырнадцать лет парламент принял закон об управлении Квебеком.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Montreal",
+            "https://en.wikipedia.org/wiki/Quebec_Act"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 5,
+          "digest": "5bb9e417a82dee4bba162137263738a3851ebc166935cd3b4fb79bc879f044b1",
+          "note": "Сопоставлены обе датировки. После обвала акций многие инвесторы потеряли деньги. А спор вокруг акцизов на вино и табак разгорелся в парламенте спустя тринадцать лет.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/South_Sea_Company",
+            "https://en.wikipedia.org/wiki/Robert_Walpole"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 6,
+          "digest": "2913edb698933517ac28d8120c622f64baa2326a0d83d4c736fd443c9dc52d54",
+          "note": "Сопоставлены обе датировки. Англичане взяли Булонь в сентябре 1544 года. Кале оставался под властью английской короны до французской осады зимой 1558 года.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/First_siege_of_Boulogne",
+            "https://en.wikipedia.org/wiki/Siege_of_Calais_(1558)"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 7,
+          "digest": "88beb4eda2062bee49ab5f6ea601a059442fe50a96d7e8748b78817af34d7cf5",
+          "note": "Сопоставлены обе датировки. На побережье нынешней Ганы уже стояла португальская крепость. Через девять лет правитель Конго при крещении принял имя Жуан.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Nzinga_a_Nkuwu",
+            "https://en.wikipedia.org/wiki/Elmina_Castle"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 8,
+          "digest": "05a82b93c7a13c80500c4067e683491220cababb6c1b4a51cd9ad88336241067",
+          "note": "Сопоставлены обе датировки. Начало работ над мечетью в Кордове относят к 785 году. Харун ар-Рашид умер в 809 году в городе Тус, куда прибыл во время похода.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Great_Mosque_of_Córdoba",
+            "https://en.wikipedia.org/wiki/Harun_al-Rashid"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 9,
+          "digest": "311957e58bddd5e8dad394c56f057a9d37b7d48a6684f3562dad4c2714653467",
+          "note": "Сопоставлены обе датировки. Между первой и последней выставками импрессионистов прошло двенадцать лет. На восьмой выставке публика увидела большое полотно Сёра.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Impressionism",
+            "https://en.wikipedia.org/wiki/A_Sunday_Afternoon_on_the_Island_of_La_Grande_Jatte"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 10,
+          "digest": "195d5faf980f64aa8ca7814d31000ca61616966c443737f247c4c53e272d9e18",
+          "note": "Сопоставлены обе датировки. В плавании 1609 года Гудзон исследовал реку, которая теперь носит его имя. В другой экспедиции моряки высадили его вместе с сыном и семью членами команды в шлюпку.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Henry_Hudson"
+          ],
+          "sourceRead": false
+        }
+      ]
+    },
+    {
+      "date": "2029-04-22",
+      "digest": "c1974d49088079f3ae0f379f65179234ba3b5e8a44170f934af75268ccaba9b5",
+      "items": [
+        {
+          "position": 1,
+          "digest": "e2f8ae374f4f7d238f5e23602a8a5fdfb3c19cfc72742d9af3cbd2161a1e449a",
+          "note": "Утверждение подтверждается. У стража пять ног. Спереди кажется, что он неподвижно стоит на двух лапах, а сбоку видны четыре ноги в движении.",
+          "sources": [
+            "https://www.metmuseum.org/art/collection/search/322609"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 2,
+          "digest": "fbcdf34bfcb8ba236494288a6e5c1ba64b48a28dc2e932c63cbfccc60ce0973f",
+          "note": "Проверено опровержение. Правитель хотел, чтобы монеты из недорогого металла принимали по номиналу серебряных. Этот денежный эксперимент потерпел неудачу.",
+          "sources": [
+            "https://www.britannica.com/biography/Muhammad-ibn-Tughluq"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 3,
+          "digest": "4fc8e98c43342f6c382b3ffb97d23c2a777eef49d6d68523df751b5129a05944",
+          "note": "Проверено опровержение. Часть инструментов в Джайпуре построили прямо на месте. Каменная кладка позволила превратить измерительные приборы в целые сооружения.",
+          "sources": [
+            "https://whc.unesco.org/en/list/1338"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 4,
+          "digest": "f82f2be7b9cafc9e837c793bf499d7d0f6c29e688f11c8d372da83792d903bf2",
+          "note": "Проверено опровержение. Томаса Блада схватили после попытки похищения драгоценностей. Его доставили к самому королю Карлу II.",
+          "sources": [
+            "https://www.hrp.org.uk/tower-of-london/history-and-stories/the-crown-jewels/"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 5,
+          "digest": "8f0956aa4cae5a80bc231d31a175eeea4326babb6f90b93256427f18785fdfc6",
+          "note": "Утверждение подтверждается. Жители трансильванских деревень укрепляли церкви. В случае нападения за этими стенами можно было укрыться.",
+          "sources": [
+            "https://whc.unesco.org/document/153838#page=2"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 6,
+          "digest": "2c3ce1008c1ec1616a0bc25c5c5399d3805da3013351afa6365e76645e92a11c",
+          "note": "Проверено опровержение. Когда Валентиниан III стал императором, ему было шесть лет. Регентом при нём стала его мать Галла Плацидия.",
+          "sources": [
+            "https://www.worldhistory.org/Galla_Placidia/"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 7,
+          "digest": "93175ff9f7d38c25ae38812a8e944da3d95e07641c405b8357afe84be73642b9",
+          "note": "Утверждение подтверждается. В портах Миос-Гормос и Береника археологи нашли лепную керамику с примесью риса. Это след технологии изготовления сосудов.",
+          "sources": [
+            "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/07C260E3C025C0203EA0E25A25242E69/S1740022823000153a.pdf/indian-merchants-abroad-integrating-the-indian-ocean-world-during-the-early-first-millennium-ce.pdf#page=12"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 8,
+          "digest": "57a80bbe7f18172bce446d1407d39c8e75e21928134b0d040ae7dab467503459",
+          "note": "Проверено опровержение. Дарственные надписи на стенах пещер в Бихаре называют адживиков. Эта община аскетов существовала в одно время с ранними буддистами.",
+          "sources": [
+            "https://pustakalaya-org.github.io/vol16_vastu/chapter03_cave_architecture.html"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 9,
+          "digest": "bdd60ce2de2ed8c9300e004144da8892eb38de7b114adba4fe595070cd0883c0",
+          "note": "Утверждение подтверждается. С 1721 года ящик для предложений выставляли трижды в месяц. Так жители могли обратиться к сёгуну напрямую.",
+          "sources": [
+            "https://san.beck.org/3-12-Japan1615-1800.html"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 10,
+          "digest": "d5c8b59325684172515ca2be7c06e4d5fddd9d940ceda2debe016a745833f2c0",
+          "note": "Утверждение подтверждается. Педаль приводила во вращение стержень с вложенными друг в друга стеклянными чашами. Музыкант касался их краёв влажными пальцами.",
+          "sources": [
+            "https://invention.si.edu/invention-stories/benjamin-franklins-inventions"
+          ],
+          "sourceRead": false
+        }
+      ]
+    },
+    {
+      "date": "2029-04-29",
+      "digest": "21c071dbe7e73324de7be165cfe4e98ee09ca96d10d761528bc6e064208ee612",
+      "items": [
+        {
+          "position": 1,
+          "digest": "dfdfb206920e94c754d347ded93b45c8556cb187349982e80b6ca80fd449f68f",
+          "note": "Сопоставлены обе датировки. Последнее из семи плаваний Чжэн Хэ завершилось в 1433 году. Через шестнадцать лет в сражении у Туму минский император попал в плен.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Zheng_He",
+            "https://en.wikipedia.org/wiki/Tumu_Crisis"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 2,
+          "digest": "013bcdb63e5f27f63adebae97d2c0edfb43c961935feb6febfad61f3c25aed2a",
+          "note": "Сопоставлены обе датировки. Лжедмитрия I венчали на царство в Москве за пять лет до Клушинской битвы. К моменту сражения на престоле был уже Василий Шуйский.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Battle_of_Klushino",
+            "https://en.wikipedia.org/wiki/False_Dmitry_I"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 3,
+          "digest": "35a7ddc06723e2422bda1cb1d1153f596da89b0001661bb6269243ae3bcd3a62",
+          "note": "Сопоставлены обе датировки. Исмаил принял шахский титул после занятия Тебриза. Через тринадцать лет его армия потерпела поражение от османов при Чалдыране.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Battle_of_Chaldiran",
+            "https://en.wikipedia.org/wiki/Ismail_I"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 4,
+          "digest": "ffbccb0d9a48fcf98a71a020a176f2c5724f635e944e58f91069884396035c92",
+          "note": "Сопоставлены обе датировки. Парламентская реформа в Британии предшествовала появлению «Народной хартии». Через шесть лет чартисты потребовали дальнейшего расширения избирательных прав.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Reform_Act_1832",
+            "https://en.wikipedia.org/wiki/Chartism"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 5,
+          "digest": "70f5012745ab84ff1e95e43dcdc0a5f6e84130a8c8538fa25cdab3573a476a94",
+          "note": "Сопоставлены обе датировки. Шу потерпело поражение в 263 году. Завоеванием У семнадцать лет спустя династия Цзинь завершила объединение Китая.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Conquest_of_Wu_by_Jin",
+            "https://en.wikipedia.org/wiki/Conquest_of_Shu_by_Wei"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 6,
+          "digest": "839a33eef8b50acec9f531913ae540f9d10605a268ddc7571782baa74b80e96c",
+          "note": "Сопоставлены обе датировки. После смерти Карла Мартелла его должности перешли к Карломану и Пипину. Через тринадцать лет в Сен-Дени папа помазал уже самого Пипина и двух его сыновей.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Donation_of_Pepin",
+            "https://en.wikipedia.org/wiki/Carloman_(mayor_of_the_palace)"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 7,
+          "digest": "82a9019a40e9c4ab1c803cdaa3beaa5e883d8fdd24b0262fcd854d32ecd03278",
+          "note": "Сопоставлены обе датировки. Павел I взошёл на престол после смерти Екатерины II. Знаменитый Швейцарский поход Суворова состоялся через три года.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Paul_I_of_Russia",
+            "https://en.wikipedia.org/wiki/Italian_and_Swiss_expedition"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 8,
+          "digest": "d529db696a9e31fddb8bb82c1d5453fd72608459706586fc8bcd7a926f7dda6c",
+          "note": "Сопоставлены обе датировки. В Риме Фридрих получил императорскую корону. Мир с союзом североитальянских городов заключили в Констанце через 28 лет.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Frederick_Barbarossa",
+            "https://en.wikipedia.org/wiki/Peace_of_Constance"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 9,
+          "digest": "4f1fe3e932fa53da67aec25fe9bd260d503444f16b0bc4c16d8e70a01cf22b67",
+          "note": "Сопоставлены обе датировки. При Лесной русские войска встретили шведский корпус, сопровождавший обоз. Три года спустя на Пруте армия Петра столкнулась уже с османами.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Pruth_River_Campaign",
+            "https://en.wikipedia.org/wiki/Battle_of_Lesnaya"
+          ],
+          "sourceRead": false
+        },
+        {
+          "position": 10,
+          "digest": "c161232b49f89c27128ffca8fc2ca55cbbbddb1cf0c7864685aee1fefc062e32",
+          "note": "Сопоставлены обе датировки. В ноябре 1783 года британские войска покинули Нью-Йорк. Через одиннадцать лет стороны подписали договор, призванный уладить оставшиеся споры.",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Evacuation_Day_(New_York)",
+            "https://en.wikipedia.org/wiki/Jay_Treaty"
           ],
           "sourceRead": false
         }

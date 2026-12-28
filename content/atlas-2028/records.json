@@ -4211,5 +4211,1251 @@
     "svgSha256": "17b378c2919763e806fc07df1abaeab812f2ae455858c5a6d0ac61ac6e5e5882",
     "question": "edition:again29-108-9",
     "sha256": "2055c9fcf60f6832ec6df2e23b483f9c23aa991f95d7c014324788fa17d6ed26"
+  },
+  "again29-210": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      129.88,
+      33.18
+    ],
+    "caption": "Арита. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "d48cadb5ad4df8e71c49ddceecc563f2af8c471bac576837c63271c9ef3b6fb1",
+    "question": null,
+    "sha256": "f13d2d01f8a7287423db2ba44b035c50428ec4f735fd36f8e11f65207f3efddc"
+  },
+  "again29-193": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      37.62,
+      55.75
+    ],
+    "caption": "Москва. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "71063815009127c037f1cd3d4b6b0d809e8ae4760ac247e506f68403396ef83f",
+    "question": "edition:again29-193-3",
+    "sha256": "cf26c8e377dd86eccd5177a5f70513749aff2487b0941d79f1c7d028de01edee"
+  },
+  "again29-387": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      4.5,
+      47.54
+    ],
+    "caption": "Алезия. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "3d67ed10b1fbf067860611a16f48049e2bc0aea71c7cfb2a37e140686bb40d41",
+    "question": null,
+    "sha256": "37df6164aed6e0327cc294f42141177a35a3d5a876b67eda427aa9b4fcda19c6"
+  },
+  "order29-06": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      2.35,
+      48.85
+    ],
+    "caption": "Париж. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "2eb0d3936d4d7f32e666040666ba8c849f80552cd931fcc8c220bcc84f4d0a0f",
+    "question": "edition:order29-06-9",
+    "sha256": "f5a3451f9cd492d32fb883394089cacbb20e0c4dec1feaadbacb575510cc688e"
+  },
+  "again29-375": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      -77.01,
+      38.89
+    ],
+    "caption": "Вашингтон. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "a16c5f0170e0e801ff5ed0761a683ae44c566673c4494b0747256fc79fc0eed7",
+    "question": null,
+    "sha256": "7a63c2bc448067a7a333e460dbb67f5b871249369d40c03e4defad4b1a356c79"
+  },
+  "again29-184": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      15.92,
+      60.07
+    ],
+    "caption": "Нурберг. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "744234f4ffadb46b2161098902b499a62173634bc72edc14cf68e6ba10f3d304",
+    "question": "edition:again29-184-4",
+    "sha256": "a24f3530cd4012af4424c4cf9d6f426dda3c802b43344dd4bfadff706d9fbac7"
+  },
+  "again29-001": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      12.51,
+      38.02
+    ],
+    "caption": "Дрепана. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "c984b7d70c1151dcec34218f0fe0d5ba56ee91a4c7bc2fa40ced9658e0eb64f8",
+    "question": null,
+    "sha256": "76d9236f43c251cfa232a1bd85c6e67d283fa064c2284df3a1ac33ae8ac9a4a4"
+  },
+  "again29-144": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      -3.7074,
+      40.4154
+    ],
+    "caption": "Мадрид. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "bc5bb402ece7d0cc9bf73f3f87e399d09ead90e4a9720d7dd909cabc19d79469",
+    "question": "edition:again29-144-1",
+    "sha256": "d990a932966a6db2f0bfb78a9cdab3dbc6d24082937b424bde29b3ce5dd3367f"
+  },
+  "order29-19": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      1.9093,
+      47.9029
+    ],
+    "caption": "Орлеан. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "ab0afaf4d58960eaa48164c70eb3866c52bdcb07503c9781480db357a25522c4",
+    "question": null,
+    "sha256": "6ef16ddab05cc6c032d9fd5eb6eeebc2d5c46e152bd81218c8e798329bae054b"
+  },
+  "again29-413": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      74.6399,
+      26.4499
+    ],
+    "caption": "Аджмер. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "9ef13d7c9c7e52a9afe052c13e9701371d3f7b55e1ae2be60939f9d8c85cc17a",
+    "question": "edition:again29-413-2",
+    "sha256": "97bcf6e624b70be8baefcd99e61ce6ba5e482b0ec158f6bbcb27cf3e8dd5b88b"
+  },
+  "again29-097": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      -2.36,
+      51.38
+    ],
+    "caption": "Бат. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "2b63cf39a62da114aa74703d16abe7e508f30df36547d4f70598e88c2a8601b9",
+    "question": null,
+    "sha256": "f73ba61c04b1e47fc0ed62ae7d9a908243580c650244b6cf06937b3633a27f37"
+  },
+  "again29-052": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      43.88,
+      34.21
+    ],
+    "caption": "Самарра. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "c38d89f57a6234fcd2cf9f70df853eb54eb1f3a399e96e302c024ef939274ee9",
+    "question": "edition:again29-052-1",
+    "sha256": "35357770ac7b1552d287a69f810e50fde0e0dc0a76322b410294325db89f2608"
+  },
+  "again29-314": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      22.5362,
+      38.7967
+    ],
+    "caption": "Фермопилы. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "403cc82deb589b8b41384e265a3355db4182ea13ab1f210c834468c0d5ce97e3",
+    "question": null,
+    "sha256": "961dfe0bbf01eaa6016eb9e85330902a906840433811e56666edea9ae062bb80"
+  },
+  "again29-075": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      78.04,
+      27.175
+    ],
+    "caption": "Агра. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "55f0cc7aa8f4159a89c3a7dedc9bdcc2d6ab3c495e74f6ff07062aa1ae352aed",
+    "question": "edition:again29-075-1",
+    "sha256": "bcbfbfab49868fcbd6e23e21a3ea2b41f7e54cad09146919b3b12e91b62714d4"
+  },
+  "again29-111": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      37.62,
+      55.75
+    ],
+    "caption": "Москва. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "b73d21d434508a9c3b94c124b6f777b765aca391ebe3afdd36b3c33cc83c5a33",
+    "question": null,
+    "sha256": "fd1a0b1db81de0d66f49ece436699dc34152fa34d15d6c827158aadedb21bb1f"
+  },
+  "order29-32": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      -0.98,
+      52.4
+    ],
+    "caption": "Нейзби. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "c7b5b4c48239e53bd866705a0a278f80df01c4ef9caf4afb24bd78cb24265ad6",
+    "question": "edition:order29-32-6",
+    "sha256": "e2a4b60be020af59ea5d45a3cd162a98d123dc19b6bf460b962e6a6c00a3584c"
+  },
+  "again29-241": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      -89.14,
+      14.84
+    ],
+    "caption": "Копан. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "25b251350e062226ecbc751259370bba1477b3e52b7f1cfc1a33496f387c4b32",
+    "question": null,
+    "sha256": "64144f1eaa64e6fc8ba4a3189448f2833e3eef8c82b99e7e5c6ce5e0152fbc01"
+  },
+  "again29-352": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      127.01,
+      37.28
+    ],
+    "caption": "Сувон. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "c04181c4e0300a3a6092c4b0012ca02c33bf96f59f0b29351e36072d69633a05",
+    "question": "edition:again29-352-2",
+    "sha256": "3b1f497b6651ba9944ff831adeed05ef780aeed8c874dab81f0137e43a6b1562"
+  },
+  "again29-442": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      31.256,
+      30.033
+    ],
+    "caption": "Каир. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "e413a1307bd4a2ebc1dfe8d61c3993420e5b0f053c6e2b552769acdb231a4428",
+    "question": null,
+    "sha256": "9ff5f7d278ee1a7bd34f406d47b3bdd2354a5d398aecc8a313bf4f01e19da104"
+  },
+  "again29-428": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      112.5,
+      34.7
+    ],
+    "caption": "Лоян. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "852d17828b01fe442c718224491de7b323c09216403a036233b97f2ec28e6e10",
+    "question": "edition:again29-428-7",
+    "sha256": "98f3f3ae7facb47e42f1ed7bd246bc50e3f218c83509fefc485276fc30beedfc"
+  },
+  "order29-45": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      -149.42,
+      -17.65
+    ],
+    "caption": "Таити. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "4874ff47994ea75281c237fb71f18c9d7331b4fd9819e9291eb9f30c7c0d8dba",
+    "question": null,
+    "sha256": "026c2846ddbedad3d690c10f39dc934edf7b7bce9a2a182c2a36ea4ee54a49bf"
+  },
+  "again29-078": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      17.56,
+      53.695
+    ],
+    "caption": "Хойнице. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "7ed3a59c10217ea2987d83c495778c0f85b21ed47c80d99f8b378efd7eaf1432",
+    "question": "edition:again29-078-4",
+    "sha256": "708f09314cdadf84c590b9f731b0e682187422b0647a83ae6be2ad2040aca061"
+  },
+  "holiday-2029-02-23": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      -2.33,
+      55.01
+    ],
+    "caption": "Хаустедс. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "db7a15a9002eb2e555c9ef53fea4b300902fbc4235ca1c8b03d0dc23ee3564aa",
+    "question": null,
+    "sha256": "d6ffa4b78f33df541610452c236fb5b560129f5cd7a86f12c389a2b9b894830f"
+  },
+  "again29-245": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      -71.01,
+      42.47
+    ],
+    "caption": "Согус. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "25e0b11bd0b9ac20432d491db2c7c15537c7bb2a4470c63fe93388c51ff2c9d0",
+    "question": "edition:again29-245-4",
+    "sha256": "9f2874bfe36dec2457033095bf09c10f52b66a278f7f303e2b8921318f20d52d"
+  },
+  "again29-242": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      116.39,
+      39.91
+    ],
+    "caption": "Пекин. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "95db0f7287f5577361af464d1b27378891031d0021ad3ed063b6c5d24a7fbe1f",
+    "question": null,
+    "sha256": "fc82379e3f3b66cec33c174472f2fba42d8a3158ada117474109c29fadbbdc02"
+  },
+  "again29-154": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      -1.086,
+      51.359
+    ],
+    "caption": "Силчестер. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "54ee1c39c53568dc73452f7422125c630c85d5b6bc98856c85793f5f655415cb",
+    "question": "edition:again29-154-5",
+    "sha256": "50fad9d49eb06bf004e45cc494d3e88227f6a64de6b1e1886fe40d3c9e58a123"
+  },
+  "again29-223": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      31.27,
+      58.52
+    ],
+    "caption": "Новгород. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "55763e7d78d0236167c8e0557374191d304356a901cfe2286cd1881b709f4a9c",
+    "question": null,
+    "sha256": "9ac5104286cd9aaf799d0b22f3500c039114cec7a18f3bc9e8b34855f666de10"
+  },
+  "order29-58": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      -87.63,
+      41.88
+    ],
+    "caption": "Чикаго. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "bfedb6ae6403d5b0b88b17bcea60448f4f042d67a65916445c41bd78698d120d",
+    "question": "edition:order29-58-6",
+    "sha256": "6ea74128539e5da81d32f02834f66fff5d406941cf528ea8053829f26090219f"
+  },
+  "again29-277": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      2.352,
+      48.857
+    ],
+    "caption": "Париж. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "940bcb4a8b523f723d0ccc35ed0e6fd01bda5ba608e131d1aeaca9024eae6c13",
+    "question": null,
+    "sha256": "74c8347d60e17fd62fde5786ed77a7e0a79d3705b94856fc12887e5e7972694c"
+  },
+  "again29-156": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      21.012,
+      52.23
+    ],
+    "caption": "Варшава. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "c83df072835e8c98e2542d545fc470d37715ea6bfc53a57d4ae81f0188bc2854",
+    "question": "edition:again29-156-1",
+    "sha256": "764964efa2303db1de241699384bdd197004091f95caaa4ca09a2c13c6a75be6"
+  },
+  "again29-043": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      -89.141,
+      14.84
+    ],
+    "caption": "Копан. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "4cd240ce3043064a1b66b351b9494392364bb3eba96d39fdf40dce062cbc1bb2",
+    "question": null,
+    "sha256": "887c6f55f161e4cc31713b4c1edd67dd88f7a03380657be6cfd16a03f926984c"
+  },
+  "again29-139": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      30.314,
+      59.94
+    ],
+    "caption": "Санкт-Петербург. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "64010cb94ee971ccbfcdda0fd9434672c3f498b0b73f38dad80407788f13b531",
+    "question": "edition:again29-139-1",
+    "sha256": "51d5c5f93de8ad7cb1ebc408ad8624a0fa3502ae1a5de3ae2e06818f994281aa"
+  },
+  "order29-11": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      -0.565,
+      51.444
+    ],
+    "caption": "Раннимид. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "0e83971a9ce36f62b2a86da41a3eed8675332174679133b3bcdc51ada2867eab",
+    "question": null,
+    "sha256": "6b5c4de77ad9f43567cbfa62f9c9ca78c0e83a1f6683556aaeb4c4ef7142f33a"
+  },
+  "again29-340": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      29.885,
+      31.214
+    ],
+    "caption": "Александрия. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "3cf9d7148fb78189241763b0a274338d4b8060a59bab5e18fa3b675e8b5d3b3c",
+    "question": "edition:again29-340-1",
+    "sha256": "28f0ee868d8bd8159500fe219d271f591dbd3de78d372ac89a7e18d9ed38586f"
+  },
+  "again29-011": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      -0.088,
+      51.508
+    ],
+    "caption": "Лондон. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "f14466394a48f2122ac82aa0e255a212bfb519bad5ea6dfbc38bda3127982b83",
+    "question": null,
+    "sha256": "78a9726bd8daf96d918ccd724d54bf7b7b567e0f893a4d3ca1010ff8c88c2aa6"
+  },
+  "holiday-2029-03-08": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      -74.006,
+      40.713
+    ],
+    "caption": "Нью-Йорк. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "e0ebee7466ee0d9882e278e8be70a4fdc6f3c40c009d006fdbb724d22370c88c",
+    "question": "edition:holiday-2029-03-08-1",
+    "sha256": "939f678306b4c088ee43f47f36c5d2547d0fba85588d6de658dd531616d06ba5"
+  },
+  "again29-270": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      2.369,
+      48.853
+    ],
+    "caption": "Париж. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "07db4c5f52c562be3d64216a9c48e2976564c05ded7ea800c61d0e269788769f",
+    "question": null,
+    "sha256": "75d294ce0bcb3d869d5730eb5817c665d6d9d86f044f73e14f9d928fba73ed5e"
+  },
+  "again29-102": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      72.995,
+      21.704
+    ],
+    "caption": "Бхаруч. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "7f6dc3763bbbb21c3c01a64fd54c0f6d8b98f74e7992ca378ef04aa53fe328d2",
+    "question": "edition:again29-102-3",
+    "sha256": "57877fa93bdcc7611851e1e8b6670f2766201db6ad95bcb9c64be358d5c8d0c2"
+  },
+  "order29-24": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      -117.2,
+      32.69
+    ],
+    "caption": "Залив Сан-Диего. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "846041f3a0e0f9ef340fd4fa547a9a87aaa3348cea85a43c7d0d2b47f979ab0e",
+    "question": null,
+    "sha256": "93d88cf60420f786d3e37c5c35e18b9fa7300a18400ce6f123885bdf2f4d8d2d"
+  },
+  "again29-349": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      102.837,
+      47.198
+    ],
+    "caption": "Каракорум. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "62a8493003dc8d7657054d812dab0e13c6e4988579b3b97088634ce30f06ff87",
+    "question": "edition:again29-349-5",
+    "sha256": "b1924120ed108bf5ac79dee9b5175b013fb04a122f4592d4ae7c6a5924f6bec5"
+  },
+  "again29-044": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      129.88,
+      33.18
+    ],
+    "caption": "Арита. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "203fa38d66f63db2c78b1fb9aecd85f2b38238b6d3312c9aebf520ea6beb956e",
+    "question": null,
+    "sha256": "f3ecbf91d11b3c7cccba95615ca57a69d441b9023eb3f1f78a939f0c45e76310"
+  },
+  "again29-085": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      54.5,
+      37.13
+    ],
+    "caption": "Горганская стена. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "0b48ea2566785045630dc45b8eed98cc1b62463b08490cd1c167b490a2d6cfec",
+    "question": "edition:again29-085-7",
+    "sha256": "569a80e256ce17ca98f61e6aec0f8abf4482124369a9e258c38885542775a8ed"
+  },
+  "again29-267": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      35.194,
+      33.271
+    ],
+    "caption": "Тир. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "9ca5ecac24a5e6c0878f1b83c67d1d46465a0bc0b39a978c0d192dc336b63778",
+    "question": null,
+    "sha256": "88b2f1f82a719c9a3724bef6a1cab1bc549ff77c4d8a277f084d484ede0b947a"
+  },
+  "again29-318": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      14.247,
+      -6.269
+    ],
+    "caption": "Мбанза-Конго. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "4ffb794a6cf1e83cd0ddb2fecaa13076e08f312bb1a611ccd422a25aa7a31172",
+    "question": "edition:again29-318-1",
+    "sha256": "ccff803fbcb602d9d33a5b3376cedee2959ba1eb22f57bd5beb4f10ce484889d"
+  },
+  "again29-432": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      37.625,
+      55.762
+    ],
+    "caption": "Москва. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "8537fe00d9980f086825bf2ea83fd86ec5564bddab8fd6cba269664931a87f77",
+    "question": null,
+    "sha256": "cf929835260ed0b640b2118926a7b5c59e9186d9f44575be4eb4bae61a9d5f9e"
+  },
+  "order29-37": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      0.116,
+      52.207
+    ],
+    "caption": "Кембридж. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "47da0d68e5c3eea39e184018f2b3189143187e397b0e083c09a606913b233966",
+    "question": "edition:order29-37-1",
+    "sha256": "1584af52c872a529e8f8bedff77e002665e7314ec7289323fc3ce3e073c3d754"
+  },
+  "again29-054": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      11.342,
+      44.495
+    ],
+    "caption": "Болонья. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "57ce69e60303817a357247aad0f41d0cab43e9e4051e3e8154540472c47e0c6d",
+    "question": null,
+    "sha256": "d0507f87e5c87f3d2bdae5c4d546022e3648b6c60d66c6a97ffe943e4505eb11"
+  },
+  "again29-142": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      -110.828,
+      44.46
+    ],
+    "caption": "Йеллоустон. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "edb315ce005633b282e68126cdacd1ab3c04bf60c3d50368f2a3c23fa9125980",
+    "question": "edition:again29-142-7",
+    "sha256": "9976a966a79821f27a7c6b87424431d257a19741776fbbb353b05708639e95e0"
+  },
+  "again29-145": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      83.276,
+      27.47
+    ],
+    "caption": "Лумбини. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "5ba5c2e6686aa0912f07168c08408e6d54fb7c9d7c255f4ff5d42bf7f8e20319",
+    "question": null,
+    "sha256": "6a2302ba929d5ff91d87908f9417f44fdee9097a675c2319ff757873f6f16ab5"
+  },
+  "again29-166": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      27.119,
+      43.276
+    ],
+    "caption": "Мадара. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "78158288ccc6f9c86b3f93b31592b978aea33135a47d41b9b8b10eba33dc13c6",
+    "question": "edition:again29-166-3",
+    "sha256": "c9ed714fe3f1360f232a238d52547d8aa6080127538ed9c0bbd8b9ac524db938"
+  },
+  "order29-50": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      -74.132,
+      -13.043
+    ],
+    "caption": "Пампа-де-Аякучо. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "953c0c095fa9960bed87333ee3835145180e8e548890d279418601d2cd0b2eee",
+    "question": null,
+    "sha256": "9b3dc3901f14eeb372762041901162fef64b7638e95560582fbf628d8cd921cc"
+  },
+  "again29-053": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      113.67,
+      22.82
+    ],
+    "caption": "Хумэнь. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "df28fc14a81d4e4646146d8bf4e273d0ad57289a4452c7fdeb24e37c92b0cf99",
+    "question": "edition:again29-053-1",
+    "sha256": "7e5c3d33f0ce0fe716a2e6d599dc094baa6a236dd4b1ac4c0f255ce64ec1bf62"
+  },
+  "again29-485": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      -89.142,
+      14.838
+    ],
+    "caption": "Акрополь Копана. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "58f20379ebcb7c0f233b662a692f37edc9be20711520f32e94b7986c3a71f5d2",
+    "question": null,
+    "sha256": "2a2039419bf030224b30af0a3aff1d13c428b1c452f4d8bf6f74e190349f5cd0"
+  },
+  "again29-333": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      -3.785,
+      56.002
+    ],
+    "caption": "Фолкерк. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "c52af9e3d56db68a0bcadf5f47951c22805e0ff1db4623094c5f8180e47312cc",
+    "question": "edition:again29-333-5",
+    "sha256": "7c6e996955dfb2fd17efe022a3672bfc1e98560971e59f932648e3d5b4fe0196"
+  },
+  "again29-478": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      129.874,
+      32.743
+    ],
+    "caption": "Дэдзима. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "1498317611f8befb9e0864573d6890eafe42c956c063322fbecd7727cfc134c4",
+    "question": null,
+    "sha256": "a4f031687cbceb2f608e209219fd72f4b4cbd84e0fd1f860c9508bfd723ab256"
+  },
+  "order29-03": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      28.975,
+      41.006
+    ],
+    "caption": "Константинополь. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "fc12efeccb6b83e2e192c392c4add30029b29e41fa38bc82e78bb5a6f81602c3",
+    "question": "edition:order29-03-1",
+    "sha256": "c209f04e0e92f68715db2f5a694a5ae0b444ee4feb250658059bfb695df8d35e"
+  },
+  "again29-427": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      14.487,
+      40.75
+    ],
+    "caption": "Помпеи. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "e0cffab5a277103e55edef8fa19abc3b7fa0ab7302e934df20739f3c06576da8",
+    "question": null,
+    "sha256": "fbc662474ccd53f098da4516619d3611e45a1ff087649e4393af4c0d2fd82b57"
+  },
+  "again29-383": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      -135.334,
+      57.053
+    ],
+    "caption": "Ситка. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "465e83b264b8d306ae02b79181d2036b532fa20c15a1774fa8cb579185c33357",
+    "question": "edition:again29-383-7",
+    "sha256": "e0018f31e04d9ca154e4320adf3e174fc5961e71aff1a90ea06125a8ba9c6e82"
+  },
+  "again29-064": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      28.949,
+      41.019
+    ],
+    "caption": "Стамбул. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "db5b711a82393bd09133670c8f6c23bbb949465cfc8885b871cb286afd52c001",
+    "question": null,
+    "sha256": "6edf8befeb9100c4614f5be6fbf035f5203fd5880e35b1f01704f7d8eacd08b6"
+  },
+  "again29-436": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      -65.754,
+      -19.59
+    ],
+    "caption": "Потоси. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "7498d84800f5828822a1a974019ba7c62932b20cf2ca838737c9a0afd0b306a2",
+    "question": "edition:again29-436-5",
+    "sha256": "9a5288a196c2de83721cd116d2a1e25028c75821849abfc01b443d696988ab21"
+  },
+  "again29-283": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      37.617,
+      55.75
+    ],
+    "caption": "Кремль. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "eb6a584e682db9c095b929aabf31aed2a3b6600bad5ad62764f4a4834dadf193",
+    "question": null,
+    "sha256": "3d4f88ab77b2875251e7be2cd0fcaa63c16d6bbf7a0e73e660c58fede8a5b1ec"
+  },
+  "order29-16": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      31.24,
+      30.05
+    ],
+    "caption": "Каир. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "c8ce81c964dc30e14756761ebb8f6b04d4b0767d83cd05be66637e1fc3e40b94",
+    "question": "edition:order29-16-2",
+    "sha256": "472c1e6c952513bd18d8f36211392eb81287cebb5cba0ded43adf416f5a1c0fb"
+  },
+  "again29-216": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      113.26,
+      23.14
+    ],
+    "caption": "Гуанчжоу. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "affa4234d71f1f861a814892b4b2a67fa506d055e4f8aa6197df22adf6c6e504",
+    "question": null,
+    "sha256": "b16fe1b386c82c724033cb749e6e49873a5f8a6887fc63878e2fd47a2f82c43a"
+  },
+  "again29-170": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      -6.42,
+      53.72
+    ],
+    "caption": "Река Бойн. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "41a2f4191f69fee3267b53797b013151a5bced55b85708dc95ec430412370b5b",
+    "question": "edition:again29-170-2",
+    "sha256": "cfe76fd7fd749e3283b48e86fef4290e18640aa91b409bb3661fe3b03a6fba7f"
+  },
+  "again29-266": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      58.82,
+      36.21
+    ],
+    "caption": "Нишапур. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "74fcac79b9dd14388b96ea7176e671ad609f07311876e1254ad9969294ee47ad",
+    "question": null,
+    "sha256": "3f6fc2c3db290ca0a0f3e6acecdc7fd1131766ff26c08536ceef453d62fa155d"
+  },
+  "again29-362": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      51.42,
+      35.68
+    ],
+    "caption": "Тегеран. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "7f8e3e49ce672f31433236932d0b5335cac6d6607a1b7943f134855afdabc522",
+    "question": "edition:again29-362-2",
+    "sha256": "7fb50de29f6d8255730a3ca72bf8d95f4aa9a1e60c0589c9157528f9cc255522"
+  },
+  "holiday-2029-04-08": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      30.316,
+      59.94
+    ],
+    "caption": "Петербург. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "408efa045612d40b7fb809590af0b93782a0718d89ba0105d9ca5f6a0a1520b8",
+    "question": null,
+    "sha256": "b61e5a7f94644c09630ea827759e1ac072aecaafedd0e8271bff6a9e9d37fef4"
+  },
+  "again29-050": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      -90.88,
+      32.35
+    ],
+    "caption": "Виксберг. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "2f940e3439f803e969c0c38b4bb336fd75d6ae56458f91f182447372d152abc7",
+    "question": "edition:again29-050-5",
+    "sha256": "7e4706539b40ec15ea2a54e225f4ddda0dd3ea9639ce67a4a7e0611dd9d97cbd"
+  },
+  "again29-110": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      -0.098,
+      51.514
+    ],
+    "caption": "Лондон. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "d94fd47f36c563519a1f5a42ab30cf38e87996626874960878637f53c2f217ae",
+    "question": null,
+    "sha256": "7e3e554990c50f806dbbdacef4c9188d90fcbaa5f4c88802c214de37543bc25e"
+  },
+  "order29-29": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      4.64,
+      52.38
+    ],
+    "caption": "Харлем. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "b4d1e6cfd2d0c41df849228bbfef7adc44543813d8524ef799d64a17d4adaa7e",
+    "question": "edition:order29-29-9",
+    "sha256": "06bcb8dc346727b66e964ac683301f19c337b2df21fad760f49023e3a6ca799b"
+  },
+  "holiday-2029-04-12": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      12.33,
+      45.43
+    ],
+    "caption": "Венеция. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "b5dd9e4afab8f3f3f6884c7aeed0b97e98a5ed4355a2879ff0f08d41fb505efb",
+    "question": null,
+    "sha256": "0485dd899b279425bcc9ae969b5ba623a6c946ffc5bd97a9ced1d376b42375db"
+  },
+  "again29-447": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      28.36,
+      54.32
+    ],
+    "caption": "Березина. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "f37e5bae06296b363ba09c3d4d5200322294e8031b0c84acd34db2e4c5900912",
+    "question": "edition:again29-447-9",
+    "sha256": "37ccb8f843e9ae5a5ed9730909330274ba278d6339e7a99e797bde415579ea8f"
+  },
+  "again29-381": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      -71.98,
+      -13.52
+    ],
+    "caption": "Куско. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "65070fc855336f72d7ebd9702468fac9b5cf6aeaf8dc5bd4e23be406da3605fd",
+    "question": null,
+    "sha256": "ab2fff20628e4dfda0c59b383920c447c6732ab5e7d97e2231792b6eda117f21"
+  },
+  "again29-022": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      55.53,
+      -21.12
+    ],
+    "caption": "Реюньон. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "ac110848f8b192cca6562c29bf9d650c59f83c8f545fb7665f9e7ae8f7af335b",
+    "question": "edition:again29-022-6",
+    "sha256": "5a5c7408a9a84bedde3281cb48f77d98b380952e2751466750f7067c9574c108"
+  },
+  "again29-260": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      30.9,
+      29.52
+    ],
+    "caption": "Каранис. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "8f765b8f26a7303b27c71091a212bd7235c9b820cc775a60f619714643d025e9",
+    "question": null,
+    "sha256": "cdff23567b74bdeafcb31730f5dafab4f9567880b8d30a86343a4df7d4ee92c0"
+  },
+  "order29-42": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      -71.06,
+      42.36
+    ],
+    "caption": "Бостон. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "efc4d8d19b59b8195f571f44d0d21c2272515e49dcd66e1b34e41bcf269badfa",
+    "question": "edition:order29-42-3",
+    "sha256": "b4252151b35d01314e30c29032c1a888d4faf5bd63d9d2741a9b89cd799c275f"
+  },
+  "again29-159": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      28.46,
+      43.364
+    ],
+    "caption": "Мыс Калиакрия. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "08278f8a8ae7cfc3d468936259c5a1e596ccc08e5bec0926affe113874cb638b",
+    "question": null,
+    "sha256": "2e7c2f42ce7907c1ce04e1ad3c0013a620fbae4c4ec5949197aaf6002119b3f1"
+  },
+  "again29-185": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      76.69,
+      12.42
+    ],
+    "caption": "Шрирангапатна. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "5f0e843d897dc516a4e2494b9b5d9d02f44e1830032262924d327190c6812ec6",
+    "question": "edition:again29-185-9",
+    "sha256": "5fa05e72ce662e7d4d7b2551c9a05421d798250d72fad74320cfc86624e24254"
+  },
+  "again29-229": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      67.61,
+      39.49
+    ],
+    "caption": "Пенджикент. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "edefd54974fbb81ab086189b6a210dd34fecc7bf9a944568be2a95456182d6d2",
+    "question": null,
+    "sha256": "5829ba08951fa8eddffbe2ea71dfd7c2f38ed1e08bca3100a601afcb24c35fe7"
+  },
+  "again29-400": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      4.37,
+      48.96
+    ],
+    "caption": "Район Шалона. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "92d8037952f406e04bcee2be4058713333b042d628275b74ccc29d4dfd79ad83",
+    "question": "edition:again29-400-4",
+    "sha256": "23eafc3a61695ca548dc2c393a6fdacc79cb0b17dcc78163839de54a9823d35e"
+  },
+  "again29-214": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      -71.98,
+      -13.509
+    ],
+    "caption": "Саксайуаман. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "d0d469567e081886e775dd49eda93d7c76cd62bae10f7a91af0916f9067a43bd",
+    "question": null,
+    "sha256": "9f356345c2503fb3048377e8d8d721234e7b6c4ffd4b343793812ed7b5d9259c"
+  },
+  "order29-55": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      -0.17,
+      51.507
+    ],
+    "caption": "Гайд-парк. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "e75f2b3ce881cc0331cc774b8b38bf7cba3fe10c9249d5760b8deb0f870ca7f0",
+    "question": "edition:order29-55-3",
+    "sha256": "2a860b9120d6e179ec64696a506792fd310b2c2afbfb09663eabeef10fd29130"
+  },
+  "again29-013": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      28.975,
+      41.006
+    ],
+    "caption": "Ипподром. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "2deade9c6519921c3c60c0811b92029de9644d2c6f1a8638849ab1cb6ed5fdd0",
+    "question": null,
+    "sha256": "c41ffbe7f8cfcaf4fdaa081be0b5f120729e6aaf6c36c108428b9b48a1974934"
+  },
+  "again29-192": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      12.49,
+      41.89
+    ],
+    "caption": "Рим. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "32fe79c1384a01777ed886c1f3a5871a1eef9815798a269b58b8d2752a5277c0",
+    "question": "edition:again29-192-4",
+    "sha256": "a81088edc2eefc5551b90d3437c7d8a64e03e4a2efeef4f58633d15a94f33654"
+  },
+  "again29-228": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      32.6,
+      46.63
+    ],
+    "caption": "Херсон. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "8e076c8e2cbcfdee8c4acdbb3d0fcbbba0e9c7119ae97f387613efb81a270142",
+    "question": null,
+    "sha256": "3d8ce4e4b532066f9483ef0f41542510fccf271e775aaa21fa9124eb6d3171c6"
+  },
+  "again29-039": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      7.71,
+      50.34
+    ],
+    "caption": "Бад-Эмс. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "e91d94269120e78dafc053a83802de1c74f8ada4c4db392e6a17f486de475a69",
+    "question": "edition:again29-039-4",
+    "sha256": "8d1b4a17eeb11e373960dbfd7ec69feb597578651e68e8e52374641504d2fde8"
+  },
+  "again29-430": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      31.24,
+      30.05
+    ],
+    "caption": "Каир. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "80eda7ab9db3fc91e8ba71234fa46d3b403e50c6f3e03ae7440be470740b87a6",
+    "question": null,
+    "sha256": "2876441680c09a074cf314d02381485a12e21dc48abd501f10c20fbed81ea88f"
+  },
+  "order29-08": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      0.34,
+      50.82
+    ],
+    "caption": "Певенси. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "f033ede4621ada3843917f1f2ae0edbaa3de9c3285dd335a6d74f07e79e58f62",
+    "question": "edition:order29-08-6",
+    "sha256": "04dedfe1e45ab965e69041fccc7933c6806e008d580fc19fb87fd88b5526f999"
+  },
+  "again29-207": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      79.92,
+      37.11
+    ],
+    "caption": "Хотан. Географический ориентир на современной карте без границ государств.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "efb77b9d1abe7891fc42fd40ee97bc8bb2d0c331f865e556b0b82966bf7c12f4",
+    "question": null,
+    "sha256": "7e29c13fb503f8825644875ed29ed3a74fd724a5ffe0e37d79c5d97687d731b2"
   }
 }

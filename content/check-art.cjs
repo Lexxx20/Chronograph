@@ -41,6 +41,15 @@ function artwork(days,verifyOnly=false){
       assert.equal(record.source,['decembrists', 'cinema', 'hantomb', 'electricity', 'beethoven', 'jester', 'election', 'chess', 'yorktown', 'excavation', 'picchu', 'phonograph', 'fleets', 'clocks', 'presses', 'historian', 'griffin', 'siege'].includes(name.slice(6,-4))?'Chronograph panoramas 2026-12-23':['polynesia', 'siberia', 'sitka', 'mexicoind', 'andescampaign', 'darial', 'danube', 'malacca', 'treatyports', 'napoleon', 'peipus', 'kulikovo', 'sejm', 'diplomacy', 'messolonghi', 'helsinki', 'lucerne', 'meiji', 'taino', 'cabildo', 'balkans', 'prussia', 'cable', 'toledo', 'pharos', 'han', 'ashoka', 'cairo', 'baghdad', 'normans', 'gupta', 'garibaldi', 'ottomans', 'plaza', 'fez', 'lepanto', 'ireland', 'grunwald', 'palmares', 'aachen', 'orleans', 'qin', 'kongo', 'quebec', 'impressionists', 'mills', 'pirates', 'university', 'cahokia', 'broadway', 'americas', 'yokohama', 'alexander', 'hoplites', 'london', 'hanse', 'scribe', 'samurai', 'marathas', 'truso'].includes(name.slice(6,-4))?'Chronograph panoramas 2026-12-22':'Chronograph panoramas 2026-12-21');
       assert.match(record.originalSha256,/^[a-f0-9]{64}$/);
       assert.ok(record.row>=1 && record.row<=6);
+      } else if (/^april-29-(?:0[1-9]|[12]\d|30)\.svg$/.test(name)) {
+      assert.equal(record.rights,'Project original');
+      assert.equal(record.source,'Chronograph April 2029:web/'+name);
+     } else if (/^march-29-(?:0[1-9]|[12]\d|3[01])\.svg$/.test(name)) {
+      assert.equal(record.rights,'Project original');
+      assert.equal(record.source,'Chronograph March 2029:web/'+name);
+     } else if (/^february-29-(?:0[1-9]|1\d|2[0-8])\.svg$/.test(name)) {
+      assert.equal(record.rights,'Project original');
+      assert.equal(record.source,'Chronograph February 2029:web/'+name);
      } else if (/^january-29-(?:0[1-9]|[12][0-9]|3[01])\.svg$/.test(name)) {
       assert.equal(record.rights,'Project original');
       assert.equal(record.source,'Chronograph January 2029:web/'+name);
