@@ -1,0 +1,3432 @@
+{
+  "holiday-2029-05-01": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      -71.317,
+      42.634
+    ],
+    "caption": "Лоуэлл. Географический ориентир к теме выпуска на карте без современных границ.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "5d067d9e0dac18c12be93b77cdf3ebe14f961dd76181667bce7f8030a8f747a2",
+    "question": "edition:holiday-2029-05-01-1",
+    "sha256": "a6a8d5067a5b05b44d9e580170348a1fcf8452370cbcd1ebebc4ac3c613f3d74"
+  },
+  "again29-325": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      6.95,
+      48.28
+    ],
+    "caption": "Сен-Дье. В Сен-Дье Вальдземюллер издал карту мира с названием «Америка».",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "7c2d0d2f55b1e9d61ad3cbd1e9a4c843d959d68d925e0bfea1f4b1840211a9fb",
+    "question": null,
+    "sha256": "66022b9f1c740e1812e7f5ef6acc86337b0d54a4498d252e69e0ed4ad2c45f87"
+  },
+  "again29-040": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -99.133,
+      19.433
+    ],
+    "caption": "Теночтитлан. На месте столицы ацтеков сегодня находится Мехико.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "c5ad8c03efe4f0046898275405c0529a8680f7b4c308cb2282858afe4214aa12",
+    "question": "edition:again29-040-1",
+    "sha256": "5287e4d47e17352c6195d28120655ca55bb464e48e2a89a01113557f2ed65137"
+  },
+  "again29-079": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      29.8925,
+      31.1975
+    ],
+    "caption": "Александрия. Александрия была столицей Египта при Птолемеях.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "90159c512f2506047677eca92c1402c46fc51638c0c89f0cfc47a25d70b6f2b1",
+    "question": null,
+    "sha256": "7da150b68f96e81c66c07f7fb4e5834ae01a33703b1c316209941ae2a9e15ef5"
+  },
+  "again29-446": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -0.12472,
+      51.49917
+    ],
+    "caption": "Вестминстер. Вестминстер в Лондоне служил местом заседаний английского парламента.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "8627a6361109240ce15e37642a9252b43b6177e3ff32811ae8d38e46e4b934db",
+    "question": "edition:again29-446-5",
+    "sha256": "66a2bf110445ba3386043bfcdfb5fbdf4b6a5a0a52b3b0de074ccd7f79d27f69"
+  },
+  "order29-21": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      31.27,
+      58.52
+    ],
+    "caption": "Великий Новгород. Географический ориентир к теме выпуска на карте без современных границ.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "488be9e3d26d2aff2d83628b435faf60a0f5eef1b6aa8bc3714d79bddebff21f",
+    "question": null,
+    "sha256": "1bec02d2b2d31ee8c186cc847e14e2ac68ae8a503762e534a40779e4ce6bb115"
+  },
+  "again29-048": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -3.935,
+      56.13
+    ],
+    "caption": "Стерлинг. Место сражения у Стерлингского моста в Шотландии.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "40d42af7850819f9f2ea6422dbb9771773eb5a5e5d79b71304cfe846129695f6",
+    "question": "edition:again29-048-1",
+    "sha256": "0bb712653cc189b497bb61c0e2dcccb836a1774506323134b6639b8245a7797b"
+  },
+  "again29-112": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -89.1425,
+      14.8375
+    ],
+    "caption": "Копан. Руины города майя на западе современного Гондураса.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "fd7422cfb7be268c741c0a52b211f3c723eec4a862e0a49bfe5f25c9802368ce",
+    "question": null,
+    "sha256": "e07def404083af26e19d06b4f6c36baaeb01c04b56df28931880a9cd39a617ba"
+  },
+  "holiday-2029-05-09": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      6.14694,
+      46.20167
+    ],
+    "caption": "Женева. В Женеве собрался комитет, ставший основой Международного комитета Красного Креста.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "ea6afc96238393d5caa1418efc17b9e0e91c1f78b3f2b255a1738c1248f04ffe",
+    "question": "edition:holiday-2029-05-09-10",
+    "sha256": "cb62689b05dc239e81b7f02a7b3a994e99a4cd69cd2fcb7cf3e9634f442304f5"
+  },
+  "again29-455": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      116.39083,
+      39.91583
+    ],
+    "caption": "Пекин. В Запретном городе в Пекине находились дворцовые покои императора Цяньлуна.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "c0b2237fae17a82d90064f55d5a70136171e3c2653f49fab3030f0d877ca479e",
+    "question": null,
+    "sha256": "c31ca4809fc143117d161f1a37d560812b25f556d5530fb06490a1f853704f44"
+  },
+  "again29-453": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -6.2975,
+      36.535
+    ],
+    "caption": "Гадир. На месте финикийского Гадира находится испанский Кадис.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "44e14cbdc7e355479f45c0729513adf41ec6ac80c3ba5d2643535a36460fe554",
+    "question": "edition:again29-453-2",
+    "sha256": "dbefac99b28be67dff1114f158a2df16244b8d30139a502c02ae2e836ea74b15"
+  },
+  "order29-34": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      -0.128,
+      51.507
+    ],
+    "caption": "Лондон. Географический ориентир к теме выпуска на карте без современных границ.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "8ecf0e8939c740f3c87c3bca91228bea9fa13f9512330d115462b9588df1db3d",
+    "question": null,
+    "sha256": "c94ae7871b5656e3caf26052ef180a73fe556df157a193c356e91f7444e6eb4e"
+  },
+  "again29-186": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      48.85944,
+      32.045
+    ],
+    "caption": "Шуштер. Шуштер на юго-западе Ирана. Здесь сохранилась сеть каналов и водяных мельниц.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "1a9d7491b50baa604345c54e9a5bcbe390cc5d664c2dbf23dd6a54184ee08529",
+    "question": "edition:again29-186-3",
+    "sha256": "ea0eb6769c20066477daf545d6fd3b9ed25f18a5d61daacc77c2a7344eb4ccf9"
+  },
+  "again29-386": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      39.818,
+      21.432
+    ],
+    "caption": "Мекка. Географический ориентир к теме выпуска на карте без современных границ.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "f663049ebc68ad47f391950c2f9e0ab542acd59a4101725b7440bb6fe1facd0f",
+    "question": null,
+    "sha256": "45ced51e0026e51d3bc5b99ed1be21c86693ec1bd46f902db0cdcb5ea0325ca7"
+  },
+  "again29-332": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      72.8775,
+      19.07611
+    ],
+    "caption": "Бомбей. Порт Бомбей на западе Индии сегодня называется Мумбаи.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "afbe12e9faa6210a6d573436a35031e63e812ba6e5bc18c2cc390fe61a37c6c8",
+    "question": "edition:again29-332-3",
+    "sha256": "77d2da2aa2838b4bd145aaa8b64f416adc6e5e60b6dec8cf6ff37b210089e797"
+  },
+  "again29-303": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      19.9354,
+      50.0546
+    ],
+    "caption": "Краков. Вавельский собор в Кракове, где хранились знамёна, захваченные при Грюнвальде.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "7e2589e4d50e0eca6ceba0be012353bac13466a531044c8e4d6fb2b8e73514d1",
+    "question": null,
+    "sha256": "5ff9a94037abe6dfb480ee45f40524081c40cd19218ef0ca39a21bc9f21bf8ab"
+  },
+  "order29-47": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -72.68833,
+      19.44556
+    ],
+    "caption": "Гонаив. Здесь 1 января 1804 года провозгласили независимость Гаити.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "0366b15b9707091b9c4dd7885a766a9b68e65e838f490123aa401cbee8a34cbd",
+    "question": "edition:order29-47-4",
+    "sha256": "141462e60ef1175c1b59135d2dd08eaf05fa32fc99ca93e5ae925caf8048695f"
+  },
+  "holiday-2029-05-18": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      30.31,
+      59.94
+    ],
+    "caption": "Санкт-Петербург. Географический ориентир к теме выпуска на карте без современных границ.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "0dfa14c8ef6f44dd64133bb6d9a5d15f13e5b0fdba3046302d70c82f8eefc403",
+    "question": null,
+    "sha256": "a71ac37a3801172608dcda0b7e00374271d9250e807a86f964d2ca52e4716e3b"
+  },
+  "again29-020": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      23.1743,
+      38.2647
+    ],
+    "caption": "Левктры. Район сражения в Беотии.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "0fd1ac633a69d9872e623bb7c738f2afce4a9e870899a5e6c60262c44bc3a955",
+    "question": "edition:again29-020-5",
+    "sha256": "b0ae12cf685c44e565a1a13b53081cd6f86700b38e9495afb8cb5687399ed3cb"
+  },
+  "again29-361": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -78.99667,
+      -2.90667
+    ],
+    "caption": "Томебамба. Этот город инков на территории современного Эквадора строили по образцу Куско.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "62de2b63eea619bf421afa9dc699a95ff2bf97250ec78d65852eab705d2813ba",
+    "question": null,
+    "sha256": "741c926fd03d502432da6ce70533840d8def30155c8b42f6f35febc6fe122b11"
+  },
+  "again29-259": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      1.3089,
+      51.1295
+    ],
+    "caption": "Дувр. В Дувре начался перелёт через Ла-Манш.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "af0732a2923657cd41d062a10628a03aece74304e717c574ee3349166b522df6",
+    "question": "edition:again29-259-1",
+    "sha256": "0ae18398974e3fcf2f4bc3da852765f8442a5aa1ea1cb2a93d319b93cf2420a4"
+  },
+  "again29-217": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      59.97,
+      57.91
+    ],
+    "caption": "Нижний Тагил. Географический ориентир к теме выпуска на карте без современных границ.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "01b4631f37aedf1a0a9e9c26fa1e05a5947ee66548b897d20f9e21c29a5d348c",
+    "question": null,
+    "sha256": "48c32038cf5685a4f943fd3e8ebfecfd4b57a10c6e76de1cfa207c4be0717523"
+  },
+  "again29-374": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      55.010165,
+      37.2604343
+    ],
+    "caption": "Горганская стена. Приблизительное положение одного из участков стены на севере Ирана.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "4b5d7df1296e9803e4c344bbf01aebfc162aae5ca5f22bcaa933c0eb590208e2",
+    "question": "edition:again29-374-4",
+    "sha256": "fcadb61eb3bdd41a5cf58d0635a0963e33231a67f1449c2f0b6565045f9c026f"
+  },
+  "holiday-2029-05-24": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      31.27,
+      58.52
+    ],
+    "caption": "Великий Новгород. Географический ориентир к теме выпуска на карте без современных границ.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "312d2259f472a9b04ed064a614f050d775e68411137890e090e2f73a952c07e5",
+    "question": null,
+    "sha256": "185d3b2b8bca5d2ec650c7297d7ea4f913abefdf82bb944ccbb6a98cbe1dce93"
+  },
+  "order29-60": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      2.35,
+      48.856
+    ],
+    "caption": "Париж. Географический ориентир к теме выпуска на карте без современных границ.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "47ac8139d43c14ba9834481aa96b924db93cd8beb2b826c69b4171d3ee4878fd",
+    "question": "edition:order29-60-1",
+    "sha256": "8d5c36cd48a5df50579586581651e091fe393ed798d402ed65a40442fada2ec5"
+  },
+  "again29-480": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      51.3897,
+      35.6889
+    ],
+    "caption": "Тегеран. Тегеран был одним из центров протестов против табачной концессии в Иране.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "8f78490b9fba5125630a592b42feb3536e9b3cc261827b5cb7251fa175fd503f",
+    "question": null,
+    "sha256": "a06baaf864545246a146e30671fd56b982b2382f275b3c43ef3dc937bf1a9804"
+  },
+  "again29-434": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      105.5,
+      30.5
+    ],
+    "caption": "Сычуань. Ориентир в Сычуаньской котловине. На рельефах ханьских гробниц из Сычуани показана добыча рассола.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "0f4ee15d0f13f2ea8dcf90e59e9022b109d515173010d3c7ac9fb0695dc9b22c",
+    "question": "edition:again29-434-6",
+    "sha256": "3094be1c2e9ee89994ebdb0003e51d5f457d8aaaf18b23a9f90af64423efc019"
+  },
+  "again29-233": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      16.36278,
+      56.66139
+    ],
+    "caption": "Кальмар. В этом шведском городе короновали Эрика Померанского.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "68f23cc970c080dda1110234974b714360f9c6f5bd7e2281a6b5cb739661754d",
+    "question": null,
+    "sha256": "84914176d667fe087df04a7342df22cbbeee6d10ba21d9d1254199278a8e1102"
+  },
+  "again29-227": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      23.5,
+      37.933
+    ],
+    "caption": "Саламин. У этого острова греческие и персидские корабли встретились в морском сражении.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "1909fe360d009567b4efb2d908c013c95fa18303cddb3ae6a857b1a6f0821c5f",
+    "question": "edition:again29-227-4",
+    "sha256": "8a6c42d1cda72323a2ffcac61ae87f34b5f6edb08380021bdb948d9e9e6214b7"
+  },
+  "again29-131": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      2.14167,
+      50.46361
+    ],
+    "caption": "Азенкур. Район сражения 1415 года на севере Франции.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "9fde9286d74a0c76871ec0aaa3732f43a2ef6fd0c85a9a6ae3ef84ae29991464",
+    "question": null,
+    "sha256": "c7c0d73ce6e38d5932a2fc2d33d4402387d9f294a2a7ddf8add3268fa74bbfa0"
+  },
+  "order29-13": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      0.17,
+      48.88
+    ],
+    "caption": "Нормандия. В 1259 году Генрих III признал потерю герцогства Нормандия.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "635ef519df52c94ae381c2d42e8fb7e620aa14dc9f6824b2de754f43918e44e1",
+    "question": "edition:order29-13-1",
+    "sha256": "6a1ea50a3fff92cd1666936d3add2e49c6dd51c255cac35d8883866d24ddab53"
+  },
+  "again29-465": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -89.5,
+      18.4
+    ],
+    "caption": "Земли майя. На полуострове Юкатан жили майя. Точка показывает один из регионов распространения их культуры.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "35f4a6ffe56fba708a6b20311f678d20f0ab932ccbf0d2bc7e68689b567fb0e3",
+    "question": null,
+    "sha256": "3c57700f9de20db60dbc40f3c074e9fd777dc0c43292b6be49cfe21bb73acf85"
+  },
+  "again29-288": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      34.2,
+      45.25
+    ],
+    "caption": "Крым. О статусе Крымского ханства в 1774 году и манифесте Екатерины II о присоединении полуострова в 1783 году.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "c40a677384f4907280b9e97b5acb6c245a38833a65510814d97f95afeb3bca21",
+    "question": "edition:again29-288-4",
+    "sha256": "12f6d7e01f8e84c33f56eabd50a178794e05a6ccee1d7e697b44dbdd0d1dd3fc"
+  },
+  "again29-457": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      45.412,
+      39.209
+    ],
+    "caption": "Нахичевань. Один из двух центров ханств, о которых шла речь в Туркманчайском договоре.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "a433ed5d4d1c19db0bac16dd3406aa18f25656e8e99b11bc341026fd16e49e01",
+    "question": null,
+    "sha256": "d3226461bc8745951dbcbd84a81f58ba817c1c9347b0b1dcb8709f6d0372b2b2"
+  },
+  "again29-208": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      79.83,
+      11.935
+    ],
+    "caption": "Арикамеду близ Пондичерри. Город Пондичерри служит ориентиром для поиска древнего порта на юго-восточном берегу Индии.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "aff026f7aea887b32cca5a7b41dd3efc8caab86a4c4cabb01a27d1d9fe554264",
+    "question": "edition:again29-208-2",
+    "sha256": "9a7516584a2a8f3fb290aa58b484ae290d4b637030792997af38b5de071d9e40"
+  },
+  "order29-26": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      2.35,
+      48.856
+    ],
+    "caption": "Париж. Здесь в августе 1572 года началась Варфоломеевская ночь.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "e45f79f98223273775893bae8ca7bf504d50ae04e747cdbcad1e4b0e3c730a0f",
+    "question": null,
+    "sha256": "c9f47122c7a3622d1b66d7aeb0cd66b144708e602b0a6e9c6bdd855f799381ee"
+  },
+  "holiday-2029-06-06": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      30.396944,
+      59.7175
+    ],
+    "caption": "Царское Село. Здесь в 1811 году открылся Лицей, в котором учился Пушкин.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "105936149b7f20096aade3dd46a5b6bb99f12a21d2a774b9b0db7d35cf3ef1d7",
+    "question": "edition:holiday-2029-06-06-1",
+    "sha256": "f7e2fdb4127e53053f6b84919bfd865aa541a75f64f55599158da1cb8c279d2c"
+  },
+  "again29-062": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      2.353,
+      48.858
+    ],
+    "caption": "Париж. Здесь 15 апреля 1874 года открылась первая выставка импрессионистов.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "59865000b00d9c2e733dbe2fbf5dda422823ffaeecc2ff69019bd2834c3dfea8",
+    "question": null,
+    "sha256": "ac77db6bff170cd64d23d4fa631641b59a82ac837c4149c577dd150d56204581"
+  },
+  "again29-146": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      114.348,
+      36.082
+    ],
+    "caption": "Хэнань. Метка у Аньяна. В бассейне Хуанхэ на территории нынешней провинции Хэнань находился один из центров бронзового века.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "5e6d442a35d058cbe30fbe2f0c09426c27ae3fdee7015893bb8775a77e3ee7da",
+    "question": "edition:again29-146-2",
+    "sha256": "c7d3cea28112419905d2e1734a2b7b916455d983f6ef24f56e28354d44b60d93"
+  },
+  "again29-024": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      34.57,
+      49.574
+    ],
+    "caption": "Полтава. В 1709 году после сражения под городом Карл XII бежал в Бендеры.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "f5283f176dd8865b8c0a76f7fb539d5e43396290df9ab520dd815bf5eae690c0",
+    "question": null,
+    "sha256": "c9275966500ffa21da2421b993dec03b6549169c2321c24bb1e12abfae3e9cb7"
+  },
+  "again29-249": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      114.355,
+      34.794
+    ],
+    "caption": "Кайфэн. В 1127 году чжурчжэни захватили эту столицу династии Сун.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "dbb43abb23c2a92ef0000311f2592edb4de77dad4f7db6565b51bb1e03b21e62",
+    "question": "edition:again29-249-1",
+    "sha256": "c0ef50225db592eaf0ad547501f918c95029ddd2798594a548e5253416f29fd5"
+  },
+  "again29-320": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      32.899,
+      24.088
+    ],
+    "caption": "Асуан. Неподалёку, в храмовом комплексе на острове Филе, в 1896 году нашли стелу Корнелия Галла.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "9cfa7946804c240dee832744392a187188f56b9f4e190c5c3ef1b8014fa0795e",
+    "question": null,
+    "sha256": "671612b044d7e8f5f7f1c06b763e4d7e30b1ecc261714b099f0ea67b73e7e6a2"
+  },
+  "holiday-2029-06-12": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      30.31,
+      59.94
+    ],
+    "caption": "Санкт-Петербург. Отсюда начиналась Царскосельская железная дорога.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "c21d27e49c9e85dc912f97b816e81cd1d551b8fb7503441e5fb4a83ab0cd237c",
+    "question": "edition:holiday-2029-06-12-9",
+    "sha256": "bbf7e20d98fb25ab0c6da11995d14a20eecd81e966bae7378d8d822edafb566c"
+  },
+  "again29-398": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      77.228,
+      28.672
+    ],
+    "caption": "Дели. В 1739 году войска Надир-шаха вступили в столицу Великих Моголов.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "2b7d0ae872a0e7983a3329731538bd0ded080f071323d922e60760c1fe875a0d",
+    "question": null,
+    "sha256": "159c49ab714fc148b8a6c3ff72ad3430430385629745a2482d2d049df1cacfb9"
+  },
+  "order29-39": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      30.31,
+      59.94
+    ],
+    "caption": "Санкт-Петербург. В 1741 году в столице произошёл переворот, в результате которого на престол вступила Елизавета Петровна.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "9a46544202994396b880258b8544200993f38022ba64f1e4bb7076edf0c39d9d",
+    "question": "edition:order29-39-3",
+    "sha256": "ccb55b0180312e61bdc6634cb0a534367d1bdf6ee284e9c17055a56c16c6bcdd"
+  },
+  "again29-015": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      131.91,
+      43.13
+    ],
+    "caption": "Владивосток. Близ города в мае 1891 года цесаревич Николай заложил первый камень Транссиба.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "9380b80e74ffc22f6a45cc976cfe031506eba505e796debba54304d0fe09afe5",
+    "question": null,
+    "sha256": "c1779c577908f188b8aba79d5d8b6df47bacf1ea05bbc9a79a39c7e53590a6ef"
+  },
+  "again29-134": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      12.8,
+      42.6
+    ],
+    "caption": "Италия. Здесь и в Германии в конце XIV века уже работали бумажные мельницы.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "527c2ed57973cbee034f9f329629576bee4be4ea54568dce2acaffae11de8f03",
+    "question": "edition:again29-134-7",
+    "sha256": "6112f8030276e90d2706e76f89e03a1122f66d80708ddfacf6c361382b79b221"
+  },
+  "again29-252": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      129.008,
+      35.097
+    ],
+    "caption": "Пусан. Через этот корейский порт в конце войны в 1598 году часть японских войск вернулась домой.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "cabdc5bd8e8bc3727c193f555adffe754fd25ae06903931a8ca5803f85afea0c",
+    "question": null,
+    "sha256": "189554c56d74e1db0f4d224c1e6e6491a3a8dcd3410bab04671bb1fcc5a04d01"
+  },
+  "again29-290": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      16.365,
+      48.202
+    ],
+    "caption": "Вена. В этом городе осенью 1866 года Австрия заключила мир с Италией.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "b680b43e77b19117aadbf922785690e86002c0b446f25140e116efdd1ca95632",
+    "question": "edition:again29-290-1",
+    "sha256": "3722dd1662490433c3877932530066ffcba37aaf92626454fa0aef9ed8e849f3"
+  },
+  "again29-016": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      28.977,
+      41.012
+    ],
+    "caption": "Константинополь. На берегу Босфора находилась столица Византии, которую в 1204 году взяли крестоносцы.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "f98e9dac9c465b3d0434a511b8aa0cd40e28a410304aee5f587110fb6a67ec1f",
+    "question": null,
+    "sha256": "73dff846c8a266cac04e285be0fd8e717e9286b10fa1d6aa63bc61938aebf6a8"
+  },
+  "order29-52": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      2.35,
+      48.856
+    ],
+    "caption": "Париж. В 1840 году останки Наполеона доставили в Дом инвалидов.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "c4517fe123f3e6639c8b0f72051f75affeea552ad0acaa78e6786d05a07e4f91",
+    "question": "edition:order29-52-1",
+    "sha256": "2832cd77f8b59d634a1ad022f2efaa5be77b4f7937d5d19ff462b63a652686f0"
+  },
+  "again29-488": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      8.7,
+      49.42
+    ],
+    "caption": "Гейдельберг. В 1860 году Кирхгоф и Бунзен открыли здесь цезий, исследуя минеральную воду из Дюркхайма.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "41b79a8d4355fbcf62bc73e1c9bc5a2d9db540bf011f914765c4306506232d76",
+    "question": null,
+    "sha256": "17fb879678af46702dd68f7b691c90ed525e131ea325500c71095825e12949d8"
+  },
+  "again29-425": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      137.8,
+      36.2
+    ],
+    "caption": "Япония. Родина Дэмбэя. Судно, на котором он плыл, попало в бурю.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "4a16c1346cdc9b4f68bc57746537792fe5796ae7c12829db8636c08414c891cb",
+    "question": "edition:again29-425-9",
+    "sha256": "4b3d9a0aa1e297e537cc4b21745a26cda0d576426761626706cec409da5c3a1e"
+  },
+  "again29-163": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -0.119,
+      51.502
+    ],
+    "caption": "Вестминстер. В этой части Лондона с января по март 1265 года заседал парламент Симона де Монфора.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "632730d1547fd5144856531b8c1190b433aa9d719a0ae6d359bc835189b73220",
+    "question": null,
+    "sha256": "85d8dbfb4af364e66886523bb9917e0237625d04aa928d6f528f9f2dcbdd7b58"
+  },
+  "again29-180": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      38.283,
+      34.55
+    ],
+    "caption": "Пальмира. Караванный город в сирийском оазисе. В его гробницах нашли около двух тысяч фрагментов шёлка.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "df418ec5b8baceafaad7474bd675a54944ad5c1eca6c5862b5690fe9b92bb650",
+    "question": "edition:again29-180-2",
+    "sha256": "90d416e27908f09b0d68b79bb6a703baa52df2662a31fc0a1a9454ad2df9633b"
+  },
+  "order29-05": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      39.578,
+      24.502
+    ],
+    "caption": "Медина. В 622 году Мухаммед переселился сюда из Мекки. Год хиджры стал отправной точкой мусульманского летосчисления.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "cfa85f1b44645b1ff0daab883b28785cea5baaf1477e6322f471174af45fc552",
+    "question": null,
+    "sha256": "e2d1681a883b48de0ce368df1e45e8f5f05506730fe4def599117ae46697127d"
+  },
+  "again29-125": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -99.133,
+      19.444
+    ],
+    "caption": "Мехико. После падения империи Максимилиана в столицу вернулся Бенито Хуарес.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "a0d242a806db7658c127ab72dfb0ef59bbce5c1d778b52082b1cf8fd575c468d",
+    "question": "edition:again29-125-4",
+    "sha256": "61ec34ccad3c3afda33c1ee549eecf72dce8de51d401bdc168dfc65009e930d4"
+  },
+  "again29-484": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      31.2,
+      30.1
+    ],
+    "caption": "Египет. Камбис сократил царские пожалования египетским храмам. Дарий I отменил это решение.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "4049e49254d41a9b2da7ea07d6d20f514670a11bdd37f69e4ac57c3f14c1572b",
+    "question": null,
+    "sha256": "e7e023c75314aeae70c069253c8a3146219cc66c67994d90d0060d557fe80ff0"
+  },
+  "again29-365": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -77.052,
+      -12.046
+    ],
+    "caption": "Лима. В 1544 году вице-король Бласко Нуньес Вела пытался здесь провести в жизнь Новые законы.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "4e2dc017741270fab54527b287637935d99078a142841559520fdd11b2cafa43",
+    "question": "edition:again29-365-2",
+    "sha256": "56d50817340063a4e5f4c2ad25027b0833a1b9bd40769e735b851fe6e1e8a49a"
+  },
+  "again29-061": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      108.893,
+      34.277
+    ],
+    "caption": "Чанъань. В столице династии Тан, на месте нынешнего Сианя, часто встречались караванные верблюды.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "7ff63fef2a8b0ae5799720c552f46c68a40ae2b387c0acc1e742f6c47f92e6ba",
+    "question": null,
+    "sha256": "22ffe07c7baaa6048af0168fb9659371d6bd20047526cca88daf4a5ff852ca6d"
+  },
+  "order29-18": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      14.42,
+      50.08
+    ],
+    "caption": "Прага. В 1419 году нападение на Новоместскую ратушу стало одним из первых событий Гуситских войн.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "9c15d1ad9e6aeb1111cf1cf609b0a2334b0c8fb4bdb2d6e671911381626183a5",
+    "question": "edition:order29-18-2",
+    "sha256": "0a6c791e0e796a67ccabaf9eb76c572acb408e48ef62a25dd275a580d5192890"
+  },
+  "again29-117": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -89.62361,
+      17.22194
+    ],
+    "caption": "Тикаль. Один из главных городов майя. Здесь сменился правитель в день прибытия чужеземного воина.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "cd9369a3327f8de78d34a2b0ec2b6ad7979b96d056bbf9d858e933cdcab4827a",
+    "question": null,
+    "sha256": "0fee1549580e45123fe73122f250d30f2a8bd3e6fc9f8dfef9763923919b75b5"
+  },
+  "again29-373": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      1.24999,
+      45.82998
+    ],
+    "caption": "Лимож. Сюда в Средние века поступали заказы на изделия с эмалями.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "5803cc74d41c5967ec934b1732bb50f130eb71b769c01c8b9835cbf6e8afd442",
+    "question": "edition:again29-373-2",
+    "sha256": "1b5ff5c023dd7001bae694710ba2507a66ebf15473664812d6420eea2168e2bb"
+  },
+  "again29-431": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      12.37778,
+      51.41778
+    ],
+    "caption": "Брейтенфельд. В Саксонии в 1631 году шведы и их союзники разбили имперскую армию.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "7b91da3896269752d5d98a25ec3967204811bbf9d9679d5cdedfd05420694f60",
+    "question": null,
+    "sha256": "d8304e18b92680eb6530e74d089d943ba110687cc01384d67c09a4c820e0a635"
+  },
+  "again29-019": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -71.07196,
+      42.33191
+    ],
+    "caption": "Бостон. В декабре 1773 года участники протеста поднялись на торговые суда в гавани.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "a3d6d5c9707fa2c0f5a069d28f214ac1bfbf816e4ec38adc60c2920f2a0e30c9",
+    "question": "edition:again29-019-1",
+    "sha256": "b446d3f303db0d068618871a80b3fcb1ce38bc74716f8d7a5cf215c8171fdc7c"
+  },
+  "again29-246": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      48.796028,
+      36.433972
+    ],
+    "caption": "Сольтание. Мавзолей Олджейту построили в столице ильханов в начале XIV века.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "1a40763c8b685d811485aa8565688a12e8189855114731b69ed44cc6ac9a6b8b",
+    "question": null,
+    "sha256": "705bca6b879ede1fb2a83d604c204e29a98c647f89d7ab71d84449e577f88f5f"
+  },
+  "again29-036": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      44.42111,
+      32.5425
+    ],
+    "caption": "Вавилон. После битвы при Гавгамелах Александр вошёл в этот город без боя.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "5af8a2237bd1b50b311e1fe6005c54f6f72df2a137729f0ccc77c86b67926c44",
+    "question": "edition:again29-036-7",
+    "sha256": "50afb11f02cfc2cc4ecfb88d22f938d556cf164e319f56f63279fd39796708ca"
+  },
+  "order29-31": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      4.49,
+      52.16
+    ],
+    "caption": "Лейден. Здесь впервые напечатали «Рассуждение о методе» Рене Декарта.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "99b566ffa7a3829ec73c9dc94414097338fd63a987b5daa84b31a491bcce9e5a",
+    "question": null,
+    "sha256": "75ce9e0b042f3c4721f5084e643a0e9944fe53d39accfda6e55247f072884ec8"
+  },
+  "holiday-2029-07-08": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      2.35299,
+      48.85809
+    ],
+    "caption": "Париж. Именно здесь во время семейного турне появились первые печатные сочинения Моцарта.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "a95f41b25c712c40827cfbb8eecaff2f0e7f3a7ee87f52d535b23289e4c0ee49",
+    "question": "edition:holiday-2029-07-08-7",
+    "sha256": "2fdf95e5175110860daeef667c7f23b519e3c22f36e20c31490bdda513e2990b"
+  },
+  "again29-454": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -77.05201,
+      -12.04607
+    ],
+    "caption": "Лима. В этом городе Хосе де Сан-Мартин 28 июля 1821 года провозгласил независимость Перу.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "44787f01791ca9d0ff633c5539375920a110bb8b2ea77621e5d0e8a0101972ad",
+    "question": null,
+    "sha256": "5ff80149ac670cd695f6ae76bfcacec0b55f12c6bc1411cb13b2d9d825cd32cf"
+  },
+  "again29-458": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      28.04028,
+      38.48833
+    ],
+    "caption": "Сарды. Здесь, в Малой Азии, заканчивался западный участок Царской дороги.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "e54fce22c7b172c2de85852610e6341c10ee49c4861da9098179fb6d2f953667",
+    "question": "edition:again29-458-3",
+    "sha256": "fbd1bcdfbea844665626fdd5fcfaef4adfaf7accb3c0a8900c60bdf6edd99356"
+  },
+  "again29-101": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      127.117,
+      36.45
+    ],
+    "caption": "Конджу. В этом городе Чосона при провинциальной канцелярии установили дождемер 1837 года.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "ad1c11fb7daa4d7ede2008cfc95f10528ba8a069edcbf42d38ad06e423d59ed0",
+    "question": null,
+    "sha256": "214b2405b8d384de62c7326ac914d32361d2083d924f3cb1045835a631586a1a"
+  },
+  "again29-032": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      94.66201,
+      40.14268
+    ],
+    "caption": "Дуньхуан. Недалеко от города в пещерах Могао обнаружили тайник с рукописями.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "83c7b7ef588a34521676615103c2e0f2262fe9e838d08bb83ddd7e043fe16ef0",
+    "question": "edition:again29-032-9",
+    "sha256": "82af6d584d45526a0b80e5623833e58f6ca794370e16b4ccad37f5087e896c98"
+  },
+  "again29-105": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      13.3996,
+      52.52376
+    ],
+    "caption": "Берлин. Заключённый здесь договор пересмотрел границы, намеченные в Сан-Стефано.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "94068452392e1819c165355c076fed82ea999c7b5f4d3801290c3bb1e2f928bb",
+    "question": null,
+    "sha256": "15460275db4862cb0c0347e925c716350e6654ee0a6317b18bb2221bd72a2542"
+  },
+  "again29-038": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      2.36917,
+      48.85333
+    ],
+    "caption": "Бастилия. Здесь стояла крепость, которую 14 июля 1789 года взяли штурмом.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "a28d651aeb90bbc42f733c606bb77b339ddb8059410b37fb192d431cc5241e1f",
+    "question": "edition:again29-038-1",
+    "sha256": "a31d2b8caf3bd28996cd7dd6a4f045b1fee3f910ee5bdc3db5e87e8e5d99a8fe"
+  },
+  "order29-44": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      2.13335,
+      48.80047
+    ],
+    "caption": "Версаль. 19 сентября 1783 года здесь состоялся полёт воздушного шара с тремя животными на борту.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "686cc5831cebad7264381f225aa3ef3216f4e64670ae716bcbdc7abfec2518b2",
+    "question": null,
+    "sha256": "767bc689dab89c59eaf7be1b3b9f788c5a5dfd6e14d69d5f1a2842d31b9bb05f"
+  },
+  "again29-479": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      2.35299,
+      48.85809
+    ],
+    "caption": "Париж. Здесь 30 марта 1856 года подписали договор, завершивший Крымскую войну.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "0f4e8406d087def90d5b3982ae7a045ad3fb4cd1ca60ec5e59808762c6e9db73",
+    "question": "edition:again29-479-6",
+    "sha256": "993966c24020de8791ff3bda63b5188df6a42184b3355c3f8f6ab964a2e2997d"
+  },
+  "again29-077": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      29.94805,
+      31.20197
+    ],
+    "caption": "Александрия. Автор письма рассказал, как отсюда его брат и нубийский царевич отправились на встречу с императором.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "4667f5f3ee1a2141978b7af08282870748422ea70bf1104ac72f8a3419c30786",
+    "question": null,
+    "sha256": "b5b94086cda16fde573f3f09c520ce6de787d83c6ebf811021e6e1cbb394dd8e"
+  },
+  "again29-263": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      17.7,
+      42.833
+    ],
+    "caption": "Стон. Рядом с городом Дубровницкая республика развивала соляные промыслы.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "5476dec6327585c37248776e1ba23bd6020e46cad7f3015f670b2b3aee26435e",
+    "question": "edition:again29-263-9",
+    "sha256": "ea0529b644f5545b5417716bce805253cb266b5e70e4b2ec8cef7e51ce1b2397"
+  },
+  "again29-023": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      2.35299,
+      48.85809
+    ],
+    "caption": "Париж. В дни после королевской свадьбы здесь начались массовые убийства гугенотов.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "193a763fb7c2ac106fb01735906ad442d3ac3bccc7d9b0f76f055747d1e595df",
+    "question": null,
+    "sha256": "0d4212ea0819fc1e5dd64b4d69cafcbf5a1dc95647b3676bc113e088f6760969"
+  },
+  "order29-57": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      37.61861,
+      55.76028
+    ],
+    "caption": "Большой театр. Место московской премьеры балета «Лебединое озеро».",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "1b9f5aec0f5f77985b51f46ac36f3c9932e42c7127dea2720de7a11f33be5836",
+    "question": "edition:order29-57-2",
+    "sha256": "c3c31489baf42d9c063ae946241df7806dec837c31fda8fe9d4d764842b4c2bc"
+  },
+  "again29-408": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      26.5667,
+      41.6667
+    ],
+    "caption": "Адрианополь. У этого города в апреле 1205 года Калоян нанёс поражение войскам Латинской империи.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "870d45dd7036f6c3322c1c6dd88f2ad8991823abf6aeaaaa0f9ff1c89107c9e9",
+    "question": null,
+    "sha256": "6c3636c8b090f0368aa763c13a936cd65328505625ea785bfcdbe1a74378fc87"
+  },
+  "again29-422": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      32.88944,
+      24.02083
+    ],
+    "caption": "Филе. Место древнего храма, где в 1896 году нашли стелу с надписями на трёх языках.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "029288b4aa04b732a9c4b01ffe90b44988d241273c4d3c6da8ee5e403a8ddf9b",
+    "question": "edition:again29-422-9",
+    "sha256": "242c561dc32e9c5d81e8bc053dc276f6a2eb7d680db8afe06dadfd5ae38b1595"
+  },
+  "again29-392": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      102.24646,
+      2.20641
+    ],
+    "caption": "Малакка. В 1641 году голландские войска вместе с отрядами Джохора отбили порт у португальцев.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "8bc0ff385e064afd772d5a2989a89715886e1a9dfb814c09f867d4924b5640f0",
+    "question": null,
+    "sha256": "fb8bdaf100f0fa77b8282b37bc374e6c0aeea3e0a02d13ddae94bb98d14a6b0c"
+  },
+  "again29-341": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -87.63107,
+      33.00467
+    ],
+    "caption": "Маундвилл. Археологический памятник на юге США. В центре поселения находилась большая площадь.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "ecf97a1c8000ad6aa07da43d9c10bad69dcebad9a809c6eb262b9a4d789d3c6b",
+    "question": "edition:again29-341-3",
+    "sha256": "afc22dfdf7ee4aa30cf4c8c0dc758dbee29594da8f53c00aa878d002e59aa2ef"
+  },
+  "order29-10": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      35.20663,
+      31.77841
+    ],
+    "caption": "Иерусалим. В 1099 году город захватили участники Первого крестового похода.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "a75f3f19178b6850567cfe533586befb5e28e6edc15140522b5fc858a6e94c45",
+    "question": null,
+    "sha256": "b10674a57d17bae004aed987b8b6762c9a149eaf98dbae2dcd4ae1c80c9b8611"
+  },
+  "again29-410": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      115.733,
+      -8.767
+    ],
+    "caption": "Ломбокский пролив. Здесь, между Бали и Ломбоком, проходит один из участков линии Уоллеса.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "b5bb30580f60bb066ad6f87f62900a7511f054874bae5b149754621d9666f011",
+    "question": "edition:again29-410-6",
+    "sha256": "954c42aca838a1391f8c9b332b55a734328bb95f4d4ff25f364bd5df46d7db0b"
+  },
+  "again29-247": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      13.933,
+      42.033
+    ],
+    "caption": "Сульмона. В античности этот город назывался Сульмон. Здесь родился поэт Овидий.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "fd6a5520bf9373fcb3297d59cda6527e889984808b1d9006cf57a28d3592467b",
+    "question": null,
+    "sha256": "b01156330a04d159f70c7184daf2fea4703f83d86e09e4ff4539acd27c39e0d2"
+  },
+  "again29-203": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -65.21857,
+      -26.81405
+    ],
+    "caption": "Тукуман. Здесь в 1816 году депутаты провозгласили независимость Соединённых провинций.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "8d0d5a8ee839b78113fab8d311e11a2a669bd85d9e99f4a6889bbb04c9c19c81",
+    "question": "edition:again29-203-2",
+    "sha256": "1034e1dd1b692ad7b7051ce08f264f3b36aa05e81a24e1c1ba8c24fc2eee029e"
+  },
+  "again29-417": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -98.24,
+      19.3125
+    ],
+    "caption": "Тлашкала. Ориентир на землях тлашкальтеков, которые стали союзниками Кортеса в войне против мешика.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "b52d8484d5faa70597d9d45f693b79b3247578ff418fccdea0cabb5b2dfca8fe",
+    "question": null,
+    "sha256": "a2cac7d1ef5f559809fa1b8659ce5e3246bbd96f254729c1433f09aee28379b7"
+  },
+  "again29-149": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -0.05001,
+      16.26659
+    ],
+    "caption": "Гао. В этом городе на реке Нигер находится гробница правителя Сонгай Аскии Мухаммеда.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "4a246cabf35fad1acd3dd079813b78ca940bc23070f96d86c9a102f1497d272a",
+    "question": "edition:again29-149-9",
+    "sha256": "04d6ea8ffe4358d5f1fd35635f6d1198344c1df94eb722b8abb7f596798ffc9f"
+  },
+  "again29-234": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      36.1923,
+      36.7525
+    ],
+    "caption": "Район Исса. В сражении против Александра Македонского погиб Сабак, персидский наместник Египта.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "fc0757b943cec03a05456e5883951ba34a9a0199de2c27d06d589062c32a9131",
+    "question": null,
+    "sha256": "ca928c0d8d8978aa78dbe590966fc1034cbc6c60d65b727f62d44e7bcdb497c3"
+  },
+  "order29-23": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      37.617,
+      55.755
+    ],
+    "caption": "Москва. Географический ориентир к теме выпуска на карте без современных границ.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "a8e548c61583b4905a9efba48e382e7d5418f8ee83267887135db265ca0a7b18",
+    "question": "edition:order29-23-1",
+    "sha256": "855629f4459b3278ac857b636cfa2a7f7a4aecb5d1d4711599d206f357c3e2fb"
+  },
+  "again29-342": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      129.075,
+      35.18
+    ],
+    "caption": "Пусан. Один из корейских портов, которые открылись для торговли с Японией.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "3adc48b56602ff8c90c8dc86bb81600acd1313f552632ae06dc71bcb2773e3df",
+    "question": null,
+    "sha256": "b701b0f2e93a431d6c6ffcd6c09f6c85ee769b1c6ce9409a25313a221559784e"
+  },
+  "again29-404": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      34.333,
+      61.783
+    ],
+    "caption": "Петрозаводск. Город вырос вокруг Петровского завода у Онежского озера.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "b69e3f87661b5bee770a4ece8f334e0e1c7acba4f0dc65526dd70c1e8b8414bd",
+    "question": "edition:again29-404-1",
+    "sha256": "1c00661b273e102ff0ed32e4b2b6b47b2c2265ff860d8ff601f8014219841247"
+  },
+  "again29-127": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      72.993,
+      21.712
+    ],
+    "caption": "Баригаза. Древний торговый порт на месте современного индийского Бхаруча.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "0b0741a872b9a974bdec79b82dc8a5d18e8905393857dfd78f195dc21e404bd4",
+    "question": null,
+    "sha256": "d3f1f8ab699bff824e901151417296ce33ce3f755a4fe9b69d63f0dac4ac81e2"
+  },
+  "again29-273": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      0.34,
+      46.58
+    ],
+    "caption": "Пуатье. Здесь Алиенора управляла герцогством Аквитанским.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "638af8b8c110f4ba63e592dab803c5ef67bb263a1c987b8f597fad8e2ffc402a",
+    "question": "edition:again29-273-2",
+    "sha256": "11cdb21430bc2896d43eccb7e6309409dd2c74c66aa06351c3003093175b4d02"
+  },
+  "again29-335": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -82.35889,
+      23.13667
+    ],
+    "caption": "Гавана. В гавани этого кубинского города взорвался броненосец «Мэн».",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "88a649642e37a2500d009afb9807c31f3919ce708984cdc74a95d70be7272605",
+    "question": null,
+    "sha256": "4b4f4649341e8213dc1bc5893abe55dd23564c034bc97bcde6f573b9c760f643"
+  },
+  "order29-36": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      30.31,
+      59.94
+    ],
+    "caption": "Санкт-Петербург. Географический ориентир к теме выпуска на карте без современных границ.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "665ed2bd064016d40317ba64ef2dff8380bf1da4221d173bd37ad07d0eb48bb0",
+    "question": "edition:order29-36-2",
+    "sha256": "4bcc496d0e9575ac3a85dc682ee0ad1072e35c1fe0bd8ec164cedb4e3e011029"
+  },
+  "again29-236": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      108.85833,
+      34.30833
+    ],
+    "caption": "Чанъань. Ориентир на равнине Гуаньчжун в бассейне Хуанхэ. Здесь изучали остатки древних злаков.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "15a8b3e24b924bb8260032ac901e70fd49979d7322f039801d64e608b4fac0e3",
+    "question": null,
+    "sha256": "c7d075254e2f688e0586e019eb32ddf59417a56c95a8dace144939b4ef965c18"
+  },
+  "again29-181": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      10.3233,
+      36.8528
+    ],
+    "caption": "Карфаген. Город на побережье Северной Африки, где в поэме Вергилия Дидона встретила Энея.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "c7365e85431e13e587be9b3548fef005a961f07d477619245826053962808a44",
+    "question": "edition:again29-181-9",
+    "sha256": "7bb5d7c214848d7806117cd72386e0f1cb6973f59f9aebd8f2d7014af7b5a58f"
+  },
+  "again29-059": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      30.30861,
+      59.9375
+    ],
+    "caption": "Петербург. Здесь Александр II подписал манифест об освобождении крестьян.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "58000321199b666ebca8b760c11056c8e9eccae6d96aae75f0b98a67ebe09217",
+    "question": null,
+    "sha256": "3317e439bf73f04e464f02366382e5b8aa57ef35aa488074340ffe51126e98bc"
+  },
+  "again29-452": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -98.84389,
+      19.6925
+    ],
+    "caption": "Теотиуакан. Древний город в центральной части современной Мексики.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "0d335e2e723804910c0ac62fe70dfbd851d50183560a6e6547ea4b7e5a3467d3",
+    "question": "edition:again29-452-10",
+    "sha256": "187bb7d11be0156167013a38524fa6c0b8b2757184ab7aff9beb486c253b46a8"
+  },
+  "order29-49": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      8.47,
+      49.5
+    ],
+    "caption": "Мангейм. Географический ориентир к теме выпуска на карте без современных границ.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "2251c3f50c324cfc5936e334895504078d6e1ab3d0c55277d7e528fbfa089f88",
+    "question": null,
+    "sha256": "c382b54066aaad88350a5a0255b2e0cc8c41e45ad615e028a7350c11610aea11"
+  },
+  "again29-104": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      18.64722,
+      45.94139
+    ],
+    "caption": "Мохач. Место сражения на юге современной Венгрии.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "1efab26ae5a8727951e9f3f6410bcc5f3c03c9f136196ec446b91486e555a8e1",
+    "question": "edition:again29-104-2",
+    "sha256": "09cdb7c934f9a8d617db4aeccbbcf3be47e952343c93eeb2cea5a3213ac93683"
+  },
+  "again29-188": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      118.55,
+      30.298
+    ],
+    "caption": "Цзиндэ. В этом уезде на территории нынешней провинции Аньхой служил Ван Чжэнь, автор труда о земледелии.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "ecb72dba2b0cb86e869f8a9d61797eb709b1d96f8005e8110f01b5fe9b5b0a57",
+    "question": null,
+    "sha256": "8cfd7af1fda404efda2bdda4f759975f0e5e8767a230091af4d5dd6f16b17c75"
+  },
+  "again29-029": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      2.35,
+      48.85306
+    ],
+    "caption": "Нотр-Дам. Собор, где проходила изображённая Давидом церемония.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "22723625bd2d1df73d4aae75f6ed8fa3e926f8237f108d6c5d4df00449d515d2",
+    "question": "edition:again29-029-3",
+    "sha256": "ab88e8ebac6e49550139b85c26cfdc6698eed977c02102b634b1d8ea87b86f32"
+  },
+  "again29-407": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -90.5491,
+      14.6328
+    ],
+    "caption": "Каминальхую. В гробницах этого древнего города обнаружены подвески и другие украшения.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "ae68f946d53202ea9263b9b316e02848b5d285391ebc09d6cb0ffe79307453a2",
+    "question": null,
+    "sha256": "5773d125545f0329c0375a07273590b1e35ba6da791112bfd3c4f2df8aa4fffb"
+  },
+  "again29-099": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      14.42,
+      50.08
+    ],
+    "caption": "Прага. Географический ориентир к теме выпуска на карте без современных границ.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "94426dc5f1a878cf8c286622eece41aa4938f09c62ff0042aeba179a9f998194",
+    "question": "edition:again29-099-1",
+    "sha256": "e69708b73d961f43c213692a1fb0369934eab43deb432bedd09435fd97b9f390"
+  },
+  "again29-443": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      21.12,
+      55.72
+    ],
+    "caption": "Клайпеда. Географический ориентир к теме выпуска на карте без современных границ.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "b4d0b9762083d22bcb1df86b1ea6090ae55b1d5be42b9023c443bbed4e3ba67a",
+    "question": null,
+    "sha256": "1fdd733b7b7c489da8febd2c1d1c082d4e35c030179e3ba2b557afd14e90b469"
+  },
+  "order29-02": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      112.4539,
+      34.6197
+    ],
+    "caption": "Лоян. После падения Хань город стал столицей царства Вэй.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "5549e3182e6a2ae2c6814b7b0a69926e9d332c06be23029a43d4fd8c6c0ee8ef",
+    "question": "edition:order29-02-2",
+    "sha256": "76160546b62b9fc55f7316d38a0d0bd7ed3e73d0ce28f67ddaf2acc9d29d8109"
+  },
+  "again29-148": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      35.84,
+      34.44
+    ],
+    "caption": "Триполи в Ливане. Географический ориентир к теме выпуска на карте без современных границ.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "0b7e762675e1a90b929f2862538e5b28115150ab6015ef8bde5796664cb93026",
+    "question": null,
+    "sha256": "7c4291f4d48c54c9a439009502f95a236bb3d80529cd98da7060f7885619d7ee"
+  },
+  "again29-089": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      37.620864,
+      55.741389
+    ],
+    "caption": "Москва. Третьяковская галерея находится в Лаврушинском переулке.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "99df28b8f1ffbbf1f39e9d32a23a79f5cb4e553566f1cd7d449c898594fe6685",
+    "question": "edition:again29-089-1",
+    "sha256": "7d35e13089180cace0129bd0bd89000c2eb656a3a7f4a0b65fc11afa3fa060f0"
+  },
+  "holiday-2029-08-22": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -6.2,
+      36.25
+    ],
+    "caption": "Трафальгар. Район морского сражения у берегов Испании.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "fdfbcb7c76f40719a1324bd2b9605abc04fa62b5967afcb853b5cc51959d740e",
+    "question": null,
+    "sha256": "03112cc346a98783b1cda36a702dcfdf42d49ac2218df1dc08297dbfba675860"
+  },
+  "again29-232": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      100.49417,
+      13.7525
+    ],
+    "caption": "Бангкок. Здесь построили новую столицу Сиама.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "357820f0b3718eeb5e95dd48beaadb91a4b6b2668b36f40858c9b4bb71034da6",
+    "question": "edition:again29-232-7",
+    "sha256": "ba66af7d41b01ee72beee42ed0540a655ea3c064ce14099dde78a9cafd49c59d"
+  },
+  "again29-472": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      29.8925,
+      31.1975
+    ],
+    "caption": "Александрия. Столица Египта при Птолемеях. Здесь выросла Арсиноя II, изображённая на монете.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "06167faad1b7f427d025048e57803995562153fd87953ad719465c13d82cefb8",
+    "question": null,
+    "sha256": "5a15db1977872e14e0a47398ab84018f0813013a47780fd8a626155bbc7b6e5a"
+  },
+  "order29-15": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -99.133,
+      19.433
+    ],
+    "caption": "Теночтитлан. Столица мешика на месте нынешнего Мехико.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "b9e10e8f3cc86dee893e8496675837ee98baf07602c963275d383c8dbb6ffd2b",
+    "question": "edition:order29-15-1",
+    "sha256": "b7d642716154dbbf17989867de70c42d198341a868a464fe9c1f2b2d5ea0509f"
+  },
+  "again29-141": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      39.04111,
+      12.03167
+    ],
+    "caption": "Лалибэла. Здесь, в эфиопском нагорье, церкви высекали прямо в скалах.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "0e9ba21ad4811eb044d76c26c325a8c90070e4e36351a3dd716f493a2172c0ea",
+    "question": null,
+    "sha256": "905e689dcb9fc451cdd7ef5584bc3b246327c907d5827a6eb627df1d4109f974"
+  },
+  "again29-476": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      16.3725,
+      48.2083
+    ],
+    "caption": "Вена. Здесь дипломаты обсуждали устройство Европы после Наполеоновских войн.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "44f0a1506873ea9f20f7e7b5d62ebda7313e336314f839ace85622adef6f91cd",
+    "question": "edition:again29-476-1",
+    "sha256": "6a9480b85b979d9849aa33e84f167b624440d260bd33a44463137c59d3be47d2"
+  },
+  "again29-003": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      29.8925,
+      31.1975
+    ],
+    "caption": "Александрия. Столица Птолемеев, где встретились Цезарь и Клеопатра.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "0cb5a583a73402efbb4aa22758a5feb39f6ebbda7560b27f1824c59a87935d2d",
+    "question": null,
+    "sha256": "73d9fb7cb96f05280afd59c0762974133c2d6aa82e439dcb37341af72d6603db"
+  },
+  "again29-204": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      102.24861,
+      2.19444
+    ],
+    "caption": "Малакка. Порт на берегу Малаккского пролива в современной Малайзии.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "751dd596d68ebe3c527ec1570a3e56f7bb3b25dfa66a941b53a9bef23dd9254f",
+    "question": "edition:again29-204-4",
+    "sha256": "85b338a120fa12a086627dfb88826eb10051c4ecb7859cd5e40a1a3a477d8ee5"
+  },
+  "order29-28": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      37.617,
+      55.755
+    ],
+    "caption": "Москва. Географический ориентир к теме выпуска на карте без современных границ.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "1159d9d7e30bd083bb52ffda185066de2f4cb6572832bc7e5d9db46c9c66d49e",
+    "question": null,
+    "sha256": "2c5153d6e98ff5379365eb94b41bdd1b07a96ad3dc25bf20cb6fc1abfc32785f"
+  },
+  "again29-369": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      135.820722,
+      34.471306
+    ],
+    "caption": "Асука. Ориентир в исторической области Ямато, где находился двор императрицы Суйко.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "164497456e0f84e773bd8b1011736ce727f8b0933c8ca2f9f83fe12c39aaed0c",
+    "question": "edition:again29-369-1",
+    "sha256": "fc71825ec8716340795a64a2e706be03eb542f50b9fc9402d8108b4cc5f45555"
+  },
+  "holiday-2029-09-01": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      30.31,
+      59.94
+    ],
+    "caption": "Санкт-Петербург. В Русском музее хранится серия портретов воспитанниц Смольного института работы Дмитрия Левицкого.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "b2846a615493476c65a28ead56ff6cefe7d0bbf929ca15b33230edcb558eb036",
+    "question": null,
+    "sha256": "f69c03576eee6e60408e00962215f6347710a5a64a78b0f13ada51f112042aa4"
+  },
+  "again29-274": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      110.6,
+      34.8
+    ],
+    "caption": "Китай. В китайском трактате «Математика в девяти книгах» собраны задачи о вычислениях в повседневной жизни.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "368a84272f6290c737b1ed7c6f979eebe42171ac424d07a175bbfb371b8b311c",
+    "question": "edition:again29-274-4",
+    "sha256": "c4ffae8e159bdc4c9ffe08aeb339da3079a6470c8532d914565450a33cc95d7c"
+  },
+  "again29-355": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -84.368,
+      33.739
+    ],
+    "caption": "Юг США. Точка в Джорджии, одном из южных штатов. Даже после принятия Пятнадцатой поправки чернокожие избиратели сталкивались с препятствиями на выборах.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "af68e3a98ae04e9d805c44cddb5eb322333e24a844d6523a96eb1fe5f012f29f",
+    "question": null,
+    "sha256": "2ea498958f886c42a1fed4840ba019eafbc55af04cb83d39f3d005eba9b9750e"
+  },
+  "again29-035": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      12.496,
+      41.9
+    ],
+    "caption": "Рим. В 800 году папа Лев III возложил на Карла Великого императорскую корону.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "48e5135241a9a2b20aa28ee889056d78f84f5c987bd98facc0002695f862b1c9",
+    "question": "edition:again29-035-2",
+    "sha256": "8a6a63c6818ad69ef52fb030d620f4e260897777bb6cf920b8b572a833a78fae"
+  },
+  "again29-348": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      37.617,
+      55.755
+    ],
+    "caption": "Москва. В XVI веке сюда по приглашению русского царя добрался английский мореплаватель Ричард Ченслер.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "d6f4f28c5dc598a7e18d3df76533b9d242981a94afc7881c0e965e9fa2bcb20b",
+    "question": null,
+    "sha256": "d95941e4e1368e46ebeefaded0fb29f74865690e0de27a5c899be046b371e321"
+  },
+  "order29-41": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -5.346,
+      36.128
+    ],
+    "caption": "Гибралтар. В 1713 году по Утрехтскому миру Испания уступила город и крепость Великобритании.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "a754ceb39d7e2b123b179c73e2adc5adbf4f50a98ade2fb0ac32f03a086726b6",
+    "question": "edition:order29-41-1",
+    "sha256": "17ef44c89636962b5418f06d54d952b8d52ece3266ceb40dd525f9fc6ff3469d"
+  },
+  "again29-126": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -43.212,
+      -22.907
+    ],
+    "caption": "Рио-де-Жанейро. Здесь в 1871 году подписали закон, по которому дети порабощённых женщин рождались свободными.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "8fba97783c29a298c4f3616e97f70d12c47e6aaff511dc5bbdb682c3856e46c5",
+    "question": null,
+    "sha256": "10639ab95dd641f53ab37b80e534a25fe6a38e96db1baae45d229d6dd11dd1e5"
+  },
+  "again29-382": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      99.65,
+      11.633333
+    ],
+    "caption": "Берег Сиама. Здесь, на восточном берегу Малайского полуострова, в 1868 году наблюдали солнечное затмение.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "657e1fd057ae187b5e59430b5fa9ef28170f69122756a8c272c2f007ddfad2c3",
+    "question": "edition:again29-382-2",
+    "sha256": "0b588d3cf269779a52e555f62da7d3e46c864709c09f2555d99ab010384d1d5c"
+  },
+  "again29-135": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      15.29,
+      37.07
+    ],
+    "caption": "Сиракузы. У этого города на Сицилии в 413 году до н. э. потерпело поражение афинское войско.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "e62f9aa62a553df9a3a08660eeca47a8be0c01f03a9427afb5ad48eb2d17ba7f",
+    "question": null,
+    "sha256": "b917c34c2f523a5d54696cd5c678252dccfea6e72fc8ad8dd8c679de4f9dfcd2"
+  },
+  "again29-307": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      12.8,
+      42.6
+    ],
+    "caption": "Италия. В 218 году до н. э. Ганнибал вторгся на Апеннинский полуостров через Альпы.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "65a38d33dcf2ab989cd62bfb08348c855a4494ec7047a2bc88b41767a01d0e51",
+    "question": "edition:again29-307-1",
+    "sha256": "9b2f4014b4faeda0ccecd9165bfd6d5139b5edbdc8a79c83825d46b3b4c7a975"
+  },
+  "again29-080": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -5.002,
+      34.057
+    ],
+    "caption": "Фес. В Марокко завершилась жизнь Боабдила, последнего правителя Гранадского эмирата.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "63a770abaad3382a448aa58981ab8ee56eeced395f0a200d7cd97f2b7bb6ebfb",
+    "question": null,
+    "sha256": "d44ef2cb56b33987192239e887c5fe743df968bb592e52f1be5229845a401689"
+  },
+  "again29-385": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -0.119,
+      51.502
+    ],
+    "caption": "Лондон. Виргинская компания из Лондона оплатила поездку Покахонтас в Англию в 1616 году.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "fb52c811ae935124598ef9ff2be101375bbf44d2e6666481833deffe4810549e",
+    "question": "edition:again29-385-5",
+    "sha256": "6ada53661781cea36a718b21d8dc6ea6d5234c6e1209fc04f2a298a13df5c913"
+  },
+  "order29-54": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      33.524,
+      44.604
+    ],
+    "caption": "Севастополь. Осада города в ходе Крымской войны длилась с осени 1854 года до сентября 1855 года.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "e3b6e3ce4665f729853d8a1fab2dc9a76dce2c983788954c5aada3760994c631",
+    "question": null,
+    "sha256": "b2fb2ab22dd2f9d02a040a30120be153f0b6e499b4bb0bea1e10becf44d3d010"
+  },
+  "again29-416": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      73.16,
+      19.25
+    ],
+    "caption": "Кальян. На западе Индии находился древний порт, за торговые доходы которого соперничали местные правители.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "dc0ed1a5edf122d51071a30fbb2fe8283321784107af4d45c0aad31f09e1fd57",
+    "question": "edition:again29-416-4",
+    "sha256": "15eebe6b62a80bd4610ddf9d2b7e8a974853b8b6aa418fdeca8b380d95065c10"
+  },
+  "again29-009": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      12.335,
+      45.439
+    ],
+    "caption": "Венеция. Власть выборного дожа ограничивали советы республики.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "cb29b1972986d02b6e8416a294772f0a2fc3258639549071825c26b11811cec0",
+    "question": null,
+    "sha256": "80d722b7e0912f6d248e2af5195c59ea0e4bc5658a159deebef4ee13cfe06b60"
+  },
+  "again29-471": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      2.35,
+      48.856
+    ],
+    "caption": "Париж. В 1783 году заключённый здесь мирный договор закрепил независимость США.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "3ab62a38dfc9adede20453778952aa05d294cfe47190cc0a75c7828969e69fde",
+    "question": "edition:again29-471-9",
+    "sha256": "df9ce5013c5e8ebac39ceba24f94994712db6441b87ad25bdebd164a7bbef9f0"
+  },
+  "again29-012": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      31.19,
+      30.01
+    ],
+    "caption": "Гиза. На плато Гиза в Египте находится пирамида Хеопса.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "330f46e2cab84bc04b64afbf1c1ced04f3590445c80493f3a1016f31a19b3f3b",
+    "question": null,
+    "sha256": "3245c41db71fad55fcb291c1679866582414f4cde3f9e2ee8e6d6ca1233de403"
+  },
+  "order29-07": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      30.52,
+      50.45
+    ],
+    "caption": "Киев. Летопись связывает захват города с походом князя Олега.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "ac5d443fb34bca93b2845ad612e39ff0ee2303fd9cb766643e240c5a3f200210",
+    "question": "edition:order29-07-1",
+    "sha256": "71bd586e5e8d4c350ad28bf246b4e08356c9fe584166cc1bed0764b24eef53e1"
+  },
+  "again29-489": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      23.73,
+      37.98
+    ],
+    "caption": "Афины. Полис возглавлял морской союз греческих городов, известный как Делосский.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "ac485887175d82d83e5c741f6d5b6de22c51021471208c7935e5a8f402899746",
+    "question": null,
+    "sha256": "f075bc5edd2233184b4ffbf56e2114e2a809944c2011b99c49dc9ab696f54b3a"
+  },
+  "again29-323": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      32.047,
+      54.783
+    ],
+    "caption": "Смоленск. Здесь археологи нашли кованые ножи XII–XIII веков.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "1b019d6b1f54b30bf2ca194bd454becc27aa70424d97634483f8c809b86c40bb",
+    "question": "edition:again29-323-4",
+    "sha256": "433e72e974c9d35a68d16532135c99a8aac41d034c498c7cd1192fc4d0179910"
+  },
+  "again29-219": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      30.314,
+      59.941
+    ],
+    "caption": "Санкт-Петербург. Здесь Александр II подписал манифест об освобождении крепостных крестьян.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "25816ade91eb8c984bdef5e73d0a60cd506804ce402c2082d242251a43b7d695",
+    "question": null,
+    "sha256": "a614143431077dda3ceeb367f29f1a814f3b2fbfcd308867b8b8c7e4820979ec"
+  },
+  "again29-467": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -74,
+      40.71
+    ],
+    "caption": "Нью-Йорк. Бруклинский мост пересекает Ист-Ривер.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "013c1780e56d29099b5e7ae0f2147bd6696da32f4fd80e5e667e563dd897a387",
+    "question": "edition:again29-467-7",
+    "sha256": "4b5e42611d1e6995bb49bb49530be07207e18ddab7a7f818be6cc57775169953"
+  },
+  "order29-20": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      20.466,
+      44.821
+    ],
+    "caption": "Белград. В 1456 году защитники города при поддержке Яноша Хуньяди отразили наступление османов.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "e0117d5ef98eabc04992ae9b9efe12c3a9a7881d0614a10c000f19fb1ef295bb",
+    "question": null,
+    "sha256": "fcc12ce47ef09492fef8a985d6bd44553ff54b55de98ab303d26f5b229edda45"
+  },
+  "again29-450": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      53.7,
+      32.2
+    ],
+    "caption": "Персия. Точка обозначает страну, платившую дань. Точное место гибели царя Пероза в походе неизвестно.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "30c433b46c20290647fe9c8d0f76763b74d43094817e46c821c2968b00be36d9",
+    "question": "edition:again29-450-2",
+    "sha256": "bd156cd70f461f353e32e5f406f8375836398cf2eda7f91d2bb391d61494137d"
+  },
+  "again29-463": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -90.029,
+      35.145
+    ],
+    "caption": "Миссисипи. Южнее нынешнего города Мемфиса в мае 1541 года отряд Эрнандо де Сото достиг реки.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "53631cb01402e232d8dfd800865ec12a3a05f64ae023c8a5461e153a48f24464",
+    "question": null,
+    "sha256": "74d735c27a6c019ab38d806fcfe7fa9a82f7b2e29596807f350bfa241736fb3c"
+  },
+  "again29-076": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      1.448,
+      43.622
+    ],
+    "caption": "Тулуза. В 844 году на этот город на юге Франции напали викинги.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "6279956809facc5013b6171fc41cb1c1170e33192995fdf472179971bfae2b6e",
+    "question": "edition:again29-076-1",
+    "sha256": "bae77eca627edd18c1e69359887e2103b22e68687c722cddf509e4eafd252de5"
+  },
+  "again29-487": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      21.005,
+      52.231
+    ],
+    "caption": "Варшава. Во время Январского восстания в этом городе действовало подпольное правительство.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "2561df5345326d876a86ffc4cf3831c8423f8e3bf93c9ebb31f5fb20a9dec949",
+    "question": null,
+    "sha256": "38d69b14282e0f002b1d35351482f1f78095da55ee8b53ccec84e3c7c2d5b4a9"
+  },
+  "again29-132": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      2.353,
+      48.858
+    ],
+    "caption": "Париж. Здесь в 1797 году Андре-Жак Гарнерен совершил спуск с воздушного шара на парашюте.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "91b5aaeef33f5407f870f707100910c1153732deae2d136745c117cc8b5c324b",
+    "question": "edition:again29-132-5",
+    "sha256": "209714f3158030b5b1a4155244dd80f4491ded3780ef635868c6c35980041cc2"
+  },
+  "order29-33": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -0.128,
+      51.507
+    ],
+    "caption": "Лондон. Здесь собирались члены Королевского общества, чтобы наблюдать опыты и обсуждать открытия.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "e27ef52bb3fa47097900097b98ceddc251307d449c8db16bcf57dc73614ab5f6",
+    "question": null,
+    "sha256": "63da4c9fe0cbd7a3823bd559fea283a15f4332d9e2664c5db5db8fbf0aa9aaea"
+  },
+  "again29-456": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -112.067,
+      33.448
+    ],
+    "caption": "Аризона. Метка показывает центральную часть современной Аризоны. В древности жители этого засушливого края прокладывали оросительные каналы.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "ba52f6fabb5b97f6ff906156c2b46aab0c820cab784ac930d0f9239c73048ffa",
+    "question": "edition:again29-456-3",
+    "sha256": "ef0e7c77a4f44b587efed0ef8ecd5877a94ed528f41859ee0f77c2cd6989f078"
+  },
+  "again29-008": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      16.36469,
+      48.20196
+    ],
+    "caption": "Вена. По заключённому здесь в октябре 1866 года миру Венецианская область перешла к Италии.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "faff1b669a40d914f0e40457c1ccd453cdcfe59e0459823b9f17a1432883bd95",
+    "question": null,
+    "sha256": "3c97d7fa45bcd4630cf1de4b4a7232343e4ea6f506c1ed119bc9f0059a3cac35"
+  },
+  "again29-418": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      106.82749,
+      -6.17247
+    ],
+    "caption": "Джакарта. В 1619 году сюда привезли порабощённых жителей островов Банда.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "1b4b8585bcb40b0f8b36eac22547ca997b1ca17f9b89c5daf1b8a716e4f421f5",
+    "question": "edition:again29-418-4",
+    "sha256": "54cacd8643e432a0ea4f59e6ff5b0ce978bd40f7af449831921a9b2ea8373aab"
+  },
+  "again29-360": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      29.94805,
+      31.20197
+    ],
+    "caption": "Александрия. В 88 году до н. э. горожане изгнали Птолемея X и призвали на престол его брата.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "0de66758970fac9778a4fbedb2441f0dbb186ba26cb65ae5aba9f7301deb269c",
+    "question": null,
+    "sha256": "f94c35adcecb06afe1824b18cd2801d4d47fa8aaee56cc8cc1421aa04d086492"
+  },
+  "order29-46": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      12.40998,
+      51.33541
+    ],
+    "caption": "Лейпциг. Здесь Иоганн Себастьян Бах провёл последние годы жизни.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "315c8bfc273ee6ba80abf87dafe62c3a8921bbb96e44cf44ded5404a55766dc2",
+    "question": "edition:order29-46-8",
+    "sha256": "d723662b3e2d0f071f90c274f4b4c704ded87c3e67a76766cb5cfcbb058c16d0"
+  },
+  "holiday-2029-10-05": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      37.52611,
+      54.07611
+    ],
+    "caption": "Ясная Поляна. В этой усадьбе Лев Толстой открыл школу для крестьянских детей.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "54a1ef2e628f16a53e1448a580142e86dbbb3e088b36ad412d40b1c1c5832721",
+    "question": null,
+    "sha256": "6574ccb8735b089f44c1382aae9e3de942d962203fda990facf427b1fb9e244d"
+  },
+  "again29-433": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -6.42361,
+      53.72306
+    ],
+    "caption": "Бойн. На берегах этой реки встретились армии Якова II и Вильгельма III.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "81f74b8ec28d23c4cd6c659999489df2f283a596145648bed95454282bfdfb41",
+    "question": "edition:again29-433-2",
+    "sha256": "98cc69922e7475dc95e15b98ca13e227cca001e50a9e2634fbc083bc5db14712"
+  },
+  "again29-451": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -89.6345333,
+      17.3935611
+    ],
+    "caption": "Уашактун. Здесь в Гватемале археологи описали комплекс построек майя, получивший название «группа E».",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "e6a8012f0836190751b6c8c1b6b85fcf5649674b8dd40866894501321f427398",
+    "question": null,
+    "sha256": "acf2d06c77d4464843c9b0a1ead88e2519d34eba9b48ed7cf844a231402e7120"
+  },
+  "again29-095": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      12.56833,
+      55.67611
+    ],
+    "caption": "Копенгаген. Во время стоянки в июле 1819 года Беллинсгаузен увеличил мясной паёк для команды.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "b5763e7d799f546892412179b82faedbce67aef0034c2089fefa85ebec0e7c1b",
+    "question": "edition:again29-095-2",
+    "sha256": "2ab234b3200732124319adb7f2e1f7bfb8f820dfdc67113c559337c0207a2f4a"
+  },
+  "again29-136": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      68.30278,
+      42.8525
+    ],
+    "caption": "Отрар. В этом городе Хорезмской державы по приказу местного правителя захватили товары купеческого каравана.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "92c30de600b33b20884db6fda375455420e6db36ade421767d21c695734b687e",
+    "question": null,
+    "sha256": "d69168cd7c027ec023e72c19a67c2d8a2484c6f9d00588eee136bc3467ed0856"
+  },
+  "order29-59": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      30.29611,
+      59.92556
+    ],
+    "caption": "Мариинский театр. Здесь зрители впервые увидели «Щелкунчика» и услышали одноактную оперу Чайковского «Иоланта».",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "d16856b88ce39dc4ddcf17e2cdb0bfcc56d3c3e45ac6efe9f4430dbb70a5be3f",
+    "question": "edition:order29-59-2",
+    "sha256": "2c975091ec35005212c2605642c28b52a8e290945f5956e319af1500d6f9eb42"
+  },
+  "again29-200": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      29.94805,
+      31.20197
+    ],
+    "caption": "Александрия. Канал до порта на озере Мареотис связывал Средиземное море с внутренними районами Египта.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "a3df942977d05245c431dff95ffec92009ad7e59984904581079f53d908005c7",
+    "question": null,
+    "sha256": "ea14229fa1f445324993c643f6fe837df07f8d589071f98ad1ca3a0428e2c447"
+  },
+  "again29-258": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -0.05001,
+      16.26659
+    ],
+    "caption": "Гао. Богатство торгового города привлекло внимание правителей Мали.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "e54ab9cf52e739dbb84176083623831cf2f52208d0942af02c489a95fbaa49db",
+    "question": "edition:again29-258-2",
+    "sha256": "0ea9572e92ea00c3e7465d6ae8b0b92c749d969f90c29b7fe486d14c29b0c150"
+  },
+  "again29-081": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      38.12111,
+      56.355
+    ],
+    "caption": "Деулино. Здесь в 1618 году заключили перемирие между Россией и Речью Посполитой.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "daf6306eca0e1d058873a9d7a238807de40750b9613c414bd4d3e7b6766c2a5b",
+    "question": null,
+    "sha256": "6a34894ce17b13c4021cfc7eba6e2ab0440a2ce86ec2be7722cf2477f5b09214"
+  },
+  "again29-028": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -0.9125,
+      53.9925
+    ],
+    "caption": "Стамфорд-Бридж. Место сражения на севере Англии.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "3e69bbf143a9ee0de1d220c77e852d02cee70131bc17e681c63e140e416d2122",
+    "question": "edition:again29-028-1",
+    "sha256": "5eb3274d334841d93e3ee34378b119dbfffd36e8a80ebcd6e0c04b0ade85b201"
+  },
+  "again29-396": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      12.48131,
+      41.8979
+    ],
+    "caption": "Рим. Юлий Цезарь изменил римский календарь. Его реформа вступила в силу в 45 году до н. э.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "cec85bf469300c252115adf115609e4503ed183ba7e69c984a303f9a0e34bf03",
+    "question": null,
+    "sha256": "8e46a38d992547a43cb971e71b6e0edb67e3ab8180f5d7b03a32b457c99fed24"
+  },
+  "again29-326": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      36.29805,
+      33.50198
+    ],
+    "caption": "Дамаск. В этом городе сестра Саладина основала медресе.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "f4371246d494207e8ca6a33b7d510827b609a009b1211a9bba345c2db43c43a1",
+    "question": "edition:again29-326-6",
+    "sha256": "3386576811f121b032ee5764d78c9e318c542282737cd0a6e69a7dab03f0e2fb"
+  },
+  "order29-12": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      12.5053,
+      41.8867
+    ],
+    "caption": "Латеран. В Латеранском дворце в Риме 11 ноября 1215 года открылся церковный собор.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "02602fa5a96ad191ea4b0ff89329e60ae4979492c37aefb6345b0c8f4e7cca5e",
+    "question": null,
+    "sha256": "211f6cf29449c1d2056f48529b291afd949a667fdae5a4d0b32092cc37700088"
+  },
+  "again29-196": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -72.68191,
+      41.77197
+    ],
+    "caption": "Хартфорд. Именно здесь напечатали кулинарную книгу Амелии Симмонс.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "f3ab5ae436b54072ed41c9ab636f5a5b5e8da85dfdd200ad93d0d9f7ad2e8d32",
+    "question": "edition:again29-196-5",
+    "sha256": "2c310025dfa308faf258deac1f436e68855234a15767bbaea6a064780e1fc430"
+  },
+  "again29-222": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      140.72889,
+      41.76861
+    ],
+    "caption": "Хакодате. Один из двух портов, которые Япония открыла для снабжения американских кораблей по договору 1854 года.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "6df2363ba1ef47a2326aba8892c3864a918967a891634217b3b0570820cbd655",
+    "question": null,
+    "sha256": "923483b6c10009b00ddab38b79101374088072fc62855103d5c2f6f8af072ebd"
+  },
+  "again29-344": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      73.63889,
+      32.82778
+    ],
+    "caption": "Район Гидаспа. На берегах реки, которую сегодня называют Джеламом, встретились армии Александра и Пора. Место битвы показано приблизительно.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "af13939716f359a899db8e30756da56d745a1320f26928738a3def7493aaf081",
+    "question": "edition:again29-344-5",
+    "sha256": "4152da04226d3613aa4b6ed68b8f11924a337971f305bfb7a3264496b37703a4"
+  },
+  "again29-172": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      11.07999,
+      49.44999
+    ],
+    "caption": "Нюрнберг. Здесь Мартин Бехайм вместе с художником Георгом Глоккендоном работал над земным глобусом.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "a7f619bef7bb528b15e5f10311e73bb8d914dd612110fa0349b94d2396887e7f",
+    "question": null,
+    "sha256": "739dff10cd7522a11cf4ee2e73f0526edb625a9c3bae14ff06b2be6bca6acb55"
+  },
+  "again29-160": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      30.41583,
+      59.72333
+    ],
+    "caption": "Царское Село. Перед отправкой экспедиции Лаксмана Екатерина II приняла здесь японского моряка Дайкокуя Кодаю.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "b0f01e34a341e6e189f6a8bc08540dc521f3b849d0834e8e384385cce846d3ef",
+    "question": "edition:again29-160-1",
+    "sha256": "3d603f652ff719a159dd80bfc655e0661dd98d018318070141baa839acbf8cdc"
+  },
+  "order29-25": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -6.35,
+      36.767
+    ],
+    "caption": "Санлукар. В этот испанский порт в 1522 году вернулась «Виктория», завершив первое кругосветное плавание.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "d9743850786e6e0996ba0e89655894ee1c2d64ca3b2c8798e6997ac20461465d",
+    "question": null,
+    "sha256": "6cf76ad76cf35e4c85cf8d8d4a1bb515771f146212372ca7616ae7a448d6bd01"
+  },
+  "again29-287": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      23.97833,
+      38.11806
+    ],
+    "caption": "Марафон. Под Марафоном афиняне одержали победу над персами.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "6a6c6acef5452e270bef835f2010f88d7facad94da1c49bbb8cc3c2622908d3f",
+    "question": "edition:again29-287-3",
+    "sha256": "972143ef8a322a1d4ecbbc78bb4c8eb84ed2687a2cb704057de6aa52d42daeb8"
+  },
+  "again29-438": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      14.42294,
+      50.08697
+    ],
+    "caption": "Прага. При основании Пражского университета в нём было четыре факультета.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "665f803164e0203db375f1711c659a7789c56a2d13558a49d7f7224188a6576f",
+    "question": null,
+    "sha256": "22259b6f1e289ea74132c5c0bec88631ec154cd8f3c8ce057cd6814d7f3e271b"
+  },
+  "again29-190": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      16.36469,
+      48.20196
+    ],
+    "caption": "Вена. В этом городе представители европейских держав подписали заключительный акт конгресса.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "8c3a838ee046c78381cf984ae5ff4013d75160d71951bde7d685169d96a725d3",
+    "question": "edition:again29-190-8",
+    "sha256": "08f2eab57e0bd36d1373c84fe3565f8d9d8b3cd7fc472e7a7c37c7ba7e4115e0"
+  },
+  "again29-120": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -72.2,
+      19.76
+    ],
+    "caption": "Север Гаити. Метка у города Кап-Аитьен служит ориентиром для севера бывшей колонии Сан-Доминго, где в 1791 году началось восстание.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "897b1658b523aa6630ba6fd8bf66ab66fce3961f4079f7f3191a472b08978cf5",
+    "question": null,
+    "sha256": "1250c2b47ad7dd94d8e0b48e1f78a60f54011e7a3ae189e02f595a7238025add"
+  },
+  "order29-38": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      2.1203,
+      48.8047
+    ],
+    "caption": "Версаль. В этом дворце родился будущий король Людовик XV.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "2ff74685c391f6082c6801fa4084a200f63b6b44568fe3ba4846aba696bdb5c2",
+    "question": "edition:order29-38-1",
+    "sha256": "da4e34a97ec02ed0677ff415430ed8bc1648cc7f258d7da034d3ec981dcad463"
+  },
+  "again29-435": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -89.2621694,
+      17.1335972
+    ],
+    "caption": "Наранхо. После победы над Караколем каменные памятники с надписями в этом городе майя переставляли и вывозили.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "c4be3fd5df2d079fce405697b4deebb15088bfdd49c9a577720db3a628335a85",
+    "question": null,
+    "sha256": "296c80e72e1fa3c8aa2821f80416a385b22a8359237cc3155ab0ccfcb9619287"
+  },
+  "again29-337": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      37.52611,
+      54.07611
+    ],
+    "caption": "Ясная Поляна. В эту усадьбу Толстой вернулся после ухода из университета.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "b98059beebab6955193e8e13c2da5fbb4926e664e11098519964e16c3b7b8eff",
+    "question": "edition:again29-337-10",
+    "sha256": "286c5838e77f6aecf55f3192011123b6c8e77d78a36763e8eaf483f901f57637"
+  },
+  "again29-137": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      29.94805,
+      31.20197
+    ],
+    "caption": "Александрия. Здесь римский наместник принимал под командование войска провинции Египет.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "e0e3e57602c6d995d843a46fc07b0480680188057cc2e38b4daa76334d397fcd",
+    "question": null,
+    "sha256": "3ce108965394a1f10a8340a1eac39aed15061f844533e9a7d89d3ba311648933"
+  },
+  "again29-441": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      120.153,
+      30.267
+    ],
+    "caption": "Ханчжоу. Один из крупнейших торговых городов при династии Сун.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "7642cdd7734b0a35e386d14669e59f29b6d6661b9daebd1e417b24318c1309bc",
+    "question": "edition:again29-441-1",
+    "sha256": "9ad0d3ea5a9d918604a28aaf72a237f4e4e5a7e62f08513dd8be945b2a47aee6"
+  },
+  "order29-51": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -4.14222,
+      50.37139
+    ],
+    "caption": "Плимут. Отсюда «Бигль» вышел в плавание с Чарлзом Дарвином на борту.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "b3d4d5ce70c82e32e7c199c5346391edf7b42b2e7a8e362bb4aa10d645d0f150",
+    "question": null,
+    "sha256": "9c3c95ea545960400e56a6652f2f90d673ed750aaeb1f92e4adba5fd584ecdc3"
+  },
+  "again29-338": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      37.617,
+      55.755
+    ],
+    "caption": "Москва. Географический ориентир к теме выпуска на карте без современных границ.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "24ce8d4fcb06575da41d35b3a474f1701a518c6acd0c56ebc30df5ee50b5e43e",
+    "question": "edition:again29-338-2",
+    "sha256": "11df216eaa0c4bcd1a74080cdd719fb300218c8fcc93e35d39e2afbd9e148e82"
+  },
+  "holiday-2029-11-04": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      38.1312,
+      56.31035
+    ],
+    "caption": "Троицкий монастырь. Монастырь находился на месте нынешней Троице-Сергиевой лавры в Сергиевом Посаде.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "6f2ac52e3c04d0ab4ed4c1947e8b4bf4f1382e743393984af688a9fbc28b2297",
+    "question": null,
+    "sha256": "e6b01bb582b80bda138aba0737b02d4355a9a6e118da709f7cd22ff16f802d9b"
+  },
+  "again29-178": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      135.83861,
+      34.69194
+    ],
+    "caption": "Нара. Здесь сохранилась древняя сокровищница Сёсоин.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "1b96813870b39bb5a4a355472e487ee52c6e2ca478bf5e6d9bf392b93a9dd48f",
+    "question": "edition:again29-178-5",
+    "sha256": "b8204d6abd48b523165dbffc11cbd702ffc14718c98eaf251487f59f95a22a7d"
+  },
+  "again29-133": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      88.37,
+      22.5675
+    ],
+    "caption": "Калькутта. В Калькутте в 1829 году приняли постановление о запрете сати для Бенгальского президентства.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "cec1d2e64a87ea4792602a62e87ee4be43ca70ebec6bb3226926d5a210823d62",
+    "question": null,
+    "sha256": "96cb8267652048c2690d326af190817d71f2b5d9dcd2e79792fe03ff6510d4ed"
+  },
+  "again29-477": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      35.18889,
+      48.18333
+    ],
+    "caption": "Днепровские пороги. Ориентировочная область порогов на пути князя Святослава.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "21e5f921ccbe3b6a479193ac8584a620fac4c314d017a033062cf53d81973259",
+    "question": "edition:again29-477-2",
+    "sha256": "106d44c7e069cac9a856971366b65b0dbdd7a5f3c40c76e17fbfc1be8a396390"
+  },
+  "again29-014": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      2.35,
+      48.856
+    ],
+    "caption": "Париж. Географический ориентир к теме выпуска на карте без современных границ.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "dbedee173e8383c65b7d848b10105bab7a9830c7b35c379f85c34e8953235f52",
+    "question": null,
+    "sha256": "6a5d7fefa15e5b2d67cda19fb6f43a5005efd02c86b2b8847120be52010d8ba0"
+  },
+  "again29-060": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -89.62361,
+      17.22194
+    ],
+    "caption": "Петен. Отмечен древний город майя на севере современной Гватемалы.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "aa4c57a5fc527d8dc1a40810799f0adec2d6ababba17655dcfa8b05669cb4d94",
+    "question": "edition:again29-060-9",
+    "sha256": "291889b9933140638430caf6557bcb21bcecb761f0cd5daa5d4e5daa7b32d8d0"
+  },
+  "order29-04": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      12.496,
+      41.9
+    ],
+    "caption": "Рим. Географический ориентир к теме выпуска на карте без современных границ.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "0f88122e1115b6dc8011beddb518aa9dc7c98ef4d6b31ebb49978460c97b131c",
+    "question": null,
+    "sha256": "5241a9a9ce610b4d2f1f41345459d157a70f71296af9ced477a3104f09666714"
+  },
+  "again29-068": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      33.5225,
+      44.605
+    ],
+    "caption": "Севастополь. В этом городе во время обороны работали хирург Пирогов и сёстры милосердия.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "22166698a5fdebc54a0dc2b6e4528a4b51105dbad141798b0b2c8732fce4d6b4",
+    "question": "edition:again29-068-2",
+    "sha256": "03171721a907151b251d97864c3ce765f16207a3e2444664382ece913e025cb0"
+  },
+  "again29-393": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -3.935,
+      56.13
+    ],
+    "caption": "Стерлинг. Район сражения у Стерлингского моста в Шотландии.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "5d2339fffaf6470abcf41f970739ff9ba33600c269fa543bc2c3f7bfaa20324a",
+    "question": null,
+    "sha256": "dab75a67089374c4e7ac041612665011bef5347eacc9866802433af36a9d04a9"
+  },
+  "again29-372": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      127.87639,
+      34.94528
+    ],
+    "caption": "Норян. Район сражения у южного побережья Кореи.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "5faaf1e059f12ce4f1e6b524e53525e014babb18cb624013467a1713e446d0f9",
+    "question": "edition:again29-372-5",
+    "sha256": "8129d903c08e06715380ce0a6a0aa738615add8638843862b98dd28a89cec2ba"
+  },
+  "again29-240": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      30.76833,
+      30.96472
+    ],
+    "caption": "Саис. Город в дельте Нила, откуда происходил Амиртей.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "e2b4e504beafb97691d3167855aebcc2e051a87bac35d699dc717f7740efc120",
+    "question": null,
+    "sha256": "4b47ff927348f779bb2c9dea5be7a54d6f6b7fc7bd804de64f14921db613ee8b"
+  },
+  "again29-109": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -90.06444,
+      38.65389
+    ],
+    "caption": "Кахокия. Поселение на территории современного штата Иллинойс.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "9850177f79969c1311f0982e1aa76e60154ca3e51922b4eaf10f4c7254faa7a9",
+    "question": "edition:again29-109-3",
+    "sha256": "1a8f982ba3b04e3356d686a4d38e3345866f23159137069c684929d8ae542b5d"
+  },
+  "order29-17": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      1.88778,
+      50.25639
+    ],
+    "caption": "Креси. Район сражения на севере Франции.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "5c302a0313111cf65443444de7cf6b9cb5fa43c0bae828807816fb9a7136d891",
+    "question": null,
+    "sha256": "3c62b42e212dc869d3b4d853beaff7e65aeb024efb453b8c2c275de10a92098f"
+  },
+  "again29-026": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -3.18917,
+      55.95333
+    ],
+    "caption": "Эдинбург. Здесь заседало сословное собрание в 1689 году.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "9a488225be7b91774c85b64036e8ab8443d23e09e9a25c6ab44ff1978e62cc69",
+    "question": "edition:again29-026-2",
+    "sha256": "65af78ce9f2b52acbefaa8059e700bb354ab4117c868b49119b540f13f7e0056"
+  },
+  "again29-174": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      37.617,
+      55.755
+    ],
+    "caption": "Москва. Географический ориентир к теме выпуска на карте без современных границ.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "ffb4f2375d33b75ba3c75a9b5ccd9bcf53e87e6b6963e19dfd4b3fbd08c46ff1",
+    "question": null,
+    "sha256": "dbb37bf0bef3e51fdb6bfc58f5491adf48037b23e725fac7516b9669af46e1db"
+  },
+  "again29-474": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      46.3,
+      38.067
+    ],
+    "caption": "Тебриз. Город в Иране, в окрестностях которого Газан финансировал строительство.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "8874a2f07103ebc807d0eecd54e5f48cf39b8c7b549562ece772d0ebee4fc2a6",
+    "question": "edition:again29-474-3",
+    "sha256": "8bc15b573f7d710a1f35d9e5e18e2cf3dbd5a528e1af2732c726f7ae96848f22"
+  },
+  "again29-113": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      29.68583,
+      36.12861
+    ],
+    "caption": "Улубурун. У этого мыса на юге современной Турции обнаружили затонувшее судно бронзового века.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "38eddecfea9085b670b95e30c44b5bd028334bbf3519bf2572cd5b5091a3f474",
+    "question": null,
+    "sha256": "06b947322599d56a1b74d77df3ca26d3876602457e2a55401a793a281d5a9393"
+  },
+  "order29-30": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      14.42,
+      50.08
+    ],
+    "caption": "Прага. Географический ориентир к теме выпуска на карте без современных границ.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "7e5c5ea9bf2731a15636a3e9f78c234d99351ce2303bb9c9c00a1104d307fd37",
+    "question": "edition:order29-30-1",
+    "sha256": "262f89bad1afd8d5743cf29795dc9d5fa9ab46b1ac80c7484b5b4d94e1143ed4"
+  },
+  "again29-481": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -65.75333,
+      -19.58917
+    ],
+    "caption": "Потоси. Город у серебряных рудников в Андах.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "229753fd01ee5c1825f0a7f8f3720dd2130c2027d37c31d528396512ae571bf1",
+    "question": null,
+    "sha256": "a2916874d897c80c241fc94305cf51f1b0be684ae8859e4e653ba7ad9e040daf"
+  },
+  "again29-006": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -87.62778,
+      41.88194
+    ],
+    "caption": "Чикаго. Здесь Джозефина Кокрейн показала своё изобретение.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "a9762bc64fd680bbb4402b914d5741384e19cf13210f7a866aa7e647b8688d8b",
+    "question": "edition:again29-006-7",
+    "sha256": "83ffe69a70a39e6d205b699671e3d1ad3c4ee55c468985b3e3bfbdcd1780dd05"
+  },
+  "again29-128": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      -98.23,
+      19.32
+    ],
+    "caption": "Тласкала. Географический ориентир к теме выпуска на карте без современных границ.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "8cc4ac74bcbc143e42aec4384f5d54bb8215b2676844dbb425162e27f97a02ae",
+    "question": null,
+    "sha256": "d4590aa6997d68fb00a45e2240b824a1ae206c662ce87e9ed4bb519d00acdacf"
+  },
+  "again29-209": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      113.852,
+      34.037
+    ],
+    "caption": "Сюйчан. В конце эпохи Хань Цао Цао перевёз сюда императорский двор.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "fa4b9bfb6e72ebb3c86c5afc4b12fe1237a30b9b33f51a3dbff31a7c36d5f03f",
+    "question": "edition:again29-209-10",
+    "sha256": "e55cec4be78ca3126fa341dee003b01578220182ea19c6c42164e874e8485285"
+  },
+  "order29-43": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      27.5,
+      43.983
+    ],
+    "caption": "Кайнарджа. Здесь в 1774 году подписали мирный договор России и Османской империи.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "c14ecc38929ea3d1a085974f7946b69379b65b2e5e59f2212e84031da094f10c",
+    "question": null,
+    "sha256": "e765ed7ca92773d5dc8b42f82b61508e0f8892858e4a1ed4d47a05a743827666"
+  },
+  "again29-151": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -0.0288,
+      51.5298
+    ],
+    "caption": "Боу. Район на востоке Лондона, где находилась спичечная фабрика.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "2997c1cd194c16426b560525dd9d84dfcf33dda6098f8d98b22f9c616504d745",
+    "question": "edition:again29-151-6",
+    "sha256": "d2810fe14ff05d756b3fea596b00c49d186f97619bace560cf161732b4f52b1d"
+  },
+  "again29-368": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-27",
+    "coords": [
+      13.4,
+      52.524
+    ],
+    "caption": "Берлин. Географический ориентир к теме выпуска на карте без современных границ.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "d0fc10d37eb4014779e6bd490242df3a9f8b501193c803f5b163364528412f73",
+    "question": null,
+    "sha256": "d63c97f08df855f4106657829e63e973022119a7efbbc523bad22ecd022f9f18"
+  },
+  "again29-041": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      130.55722,
+      31.59694
+    ],
+    "caption": "Кагосима. В этом городе на острове Кюсю родился Сайго Такамори.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "ae78522be92b5ffcd135cbb9a73ab66b08832e481c28ac358f38e1c70be85f29",
+    "question": "edition:again29-041-2",
+    "sha256": "01fe2ad149205da8e7f250398ade831c070241882d347bf4837ca69e0f64e804"
+  },
+  "again29-321": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -90.967,
+      16.9
+    ],
+    "caption": "Яшчилан. Город майя, где над дверным проёмом сооружения 23 находился рельеф с факелом.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "d4cb0779ed9ca23912a9c699b6eacc275f1e943d36229e02e6b72bbcc947db32",
+    "question": null,
+    "sha256": "b467caed54b7164604fe9d490ebf69df32edd4677faf9b7b0eb37b739586aaa6"
+  },
+  "again29-401": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      43.9,
+      33.2
+    ],
+    "caption": "Междуречье. На влажной глине в Месопотамии оттискивали знаки письма.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "ad4e1a98eac89f60b7490c78c04fc1471521d0e627885317d75f10001cc11f5e",
+    "question": "edition:again29-401-3",
+    "sha256": "d6ec064ab2d4738eb02fdc11838aaf3ed704d5c39e21177b4ff4040eab4a7216"
+  },
+  "again29-459": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      51.335,
+      51.271
+    ],
+    "caption": "Яицкий городок. Нынешний Уральск. В 1773 году Пугачёв обратился к казакам Яицкого войска от имени Петра III.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "561d917a20bc2661ac20c9500f458c04ad28470ea698d4197ff2fdcc7e279c9b",
+    "question": null,
+    "sha256": "ebb3850a4e3f9fa6523043f32e35914892a2fe0c34f8acf7a367cc64b9267668"
+  },
+  "order29-56": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      139.602,
+      35.431
+    ],
+    "caption": "Иокогама. В 1872 году город соединила с Токио первая железная дорога Японии.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "e657310967f13735c726e43fb9b2067de385bbe1d9110cafc65f5e8c17d0bf43",
+    "question": "edition:order29-56-2",
+    "sha256": "db73ef329c7381f545d6bfde9e8c83c8cef22c777c7bf25ec4c64fce7bde698f"
+  },
+  "again29-329": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      77.355,
+      16.21
+    ],
+    "caption": "Декан. Региональный ориентир для рассказа о соперничестве Чола и Западных Чалукьев. Точка условная.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "e3c54ccebb6780aba9622544c325ff4fcceacdcf0c366a8e929fc4ecfb9c893b",
+    "question": null,
+    "sha256": "233c33c8a3b04a954dc400f663987dd311b50f9c94bcd972898476e0a272c609"
+  },
+  "again29-098": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      85.128,
+      25.627
+    ],
+    "caption": "Паталипутра. В районе нынешней Патны располагалась столица индийского государства Маурьев.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "3b86fae81daccff9a44dfab03d76bf45fd4834f85f5810dbea0ced526883fe5e",
+    "question": "edition:again29-098-6",
+    "sha256": "491d4b2c2b31556740f9fe116fb9cc3e8aa47d3bf6d2223e0841343bde2bfc2b"
+  },
+  "again29-419": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -99.916,
+      16.85
+    ],
+    "caption": "Акапулько. В этот порт на тихоокеанском побережье Мексики прибывали корабли из Манилы.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "c25aec5532a23b7a5a004dd2ff124134e673fb6e4d89839925b769b24675057f",
+    "question": null,
+    "sha256": "88fe9b338de274e51d0cba725d33f2fc38d954fb75a630b03491b71ac9e90c6e"
+  },
+  "again29-084": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      23.88,
+      54.95
+    ],
+    "caption": "Каунас. В июне 1812 года войска Наполеона начали переправу через Неман в районе Каунаса.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "4ca9ad3c815cc9a47ce2f9301948c085d29598b71abb0d84828d67b5c547ff42",
+    "question": "edition:again29-084-1",
+    "sha256": "f9fcba1882af57069ab5cbeadfde804c63dd926d9995a27c543bbf27dacd2c02"
+  },
+  "order29-09": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      28.977,
+      41.012
+    ],
+    "caption": "Константинополь. В этом городе в 1054 году произошёл конфликт между папскими послами и патриархом.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "df03c2e0b3d7723d91028e7b63a4df0e08d37c5217eb0bc4d215934a13d89ccc",
+    "question": null,
+    "sha256": "072ea7f35788ff7df3dfbdac7e8d72bd769f0a3b7e309b86139b4f692d5e19b8"
+  },
+  "again29-007": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      12.496,
+      41.9
+    ],
+    "caption": "Рим. В столице империи Гален продолжил врачебную карьеру.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "d0022238ed196bde877ba66ca1b27eba350cd19f956851042bc746cef76a0908",
+    "question": "edition:again29-007-6",
+    "sha256": "4c2850d71bc029c30770cd6f56a24fddaf0f2c3c0c3486f31f4df34801c863fd"
+  },
+  "again29-074": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      30.52,
+      50.45
+    ],
+    "caption": "Киев. В начале XI века за власть в городе боролись Святополк и Ярослав.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "10dd17397ad8ba9a3fd014c6e1a43c3d499df17f4f0f72e7eb591ed612134909",
+    "question": null,
+    "sha256": "39239ac13540784cd1a2201c867f1ffdff9f100700210894108d20fc68ab7411"
+  },
+  "again29-350": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -0.119,
+      51.502
+    ],
+    "caption": "Лондон. Летом 1858 года горожан тревожили зловоние Темзы и распространение инфекций.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "ef6be344f3d761e73f2754d1fd0b7beb9deef22cd0bc94b0e2eeb9a0fe8e8be9",
+    "question": "edition:again29-350-3",
+    "sha256": "a2cc8cc7eb486f7b6615097616a3af17588740eb1b26eaa707275160db6776c7"
+  },
+  "holiday-2029-12-12": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -2,
+      53
+    ],
+    "caption": "Англия. В тексте Великой хартии вольностей указано место её утверждения, луг Раннимид между Виндзором и Стейнсом.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "68629e9b47abc6b1d9313dbe0d512607ab0f7da1399c8faed53a56ec7ac81a6f",
+    "question": null,
+    "sha256": "55f5dea96b422456722b6453eb9c389dc2976e663bf9c0cbf0f787b9a0808682"
+  },
+  "again29-367": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      4.535278,
+      43.947222
+    ],
+    "caption": "Пон-дю-Гар. Этот мост на юге нынешней Франции служил частью римского акведука.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "c948840984b2e2f226f79a62123521addfa4cd007702d4665e05b59a1f7b413c",
+    "question": "edition:again29-367-2",
+    "sha256": "e91853e9cab0a13788ef081a66e02e79405ab63f0944575288353999ccc1c812"
+  },
+  "order29-22": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      4.331,
+      50.835
+    ],
+    "caption": "Брюссель. Здесь во дворце Нассау в 1517 году Антонио де Беатис увидел триптих Босха.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "56f4f78e078b698fb5fd9b3daadcc432ea728e87b600151d05e7725588311f4a",
+    "question": null,
+    "sha256": "db8a44f23606e8b08d30e6677925ee5558bb448eac011fc38fc93ec6e58683fc"
+  },
+  "again29-448": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      127.00833,
+      37.27222
+    ],
+    "caption": "Сувон. Здесь в конце XVIII века возвели крепость Хвасон.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "c0a3a99ace38ef6e017e87aed5189a05fd31c3cd386d4b2aa957360ea3cdd76b",
+    "question": "edition:again29-448-1",
+    "sha256": "2b65329eb1e9f2b207c5f4aee118a40a7cc606338b2218b5e2dc389c822bf693"
+  },
+  "again29-253": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -2,
+      53
+    ],
+    "caption": "Англия. В средневековой Англии пруды для разведения рыбы часто устраивали при усадьбах и монастырях.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "3adc0430eb5fe66592993cadc9b50df7bd1caaf19f3bd8fe651aec7b56d62cd7",
+    "question": null,
+    "sha256": "bece6e7b82f85538eac8907709234220ae553d31a86a2f8259e944841a58ba74"
+  },
+  "again29-206": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -90.529,
+      14.623
+    ],
+    "caption": "Каминальхуйу. Памятник древней культуры майя находится в пределах современной столицы Гватемалы.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "9e43a73a0a0178697c454eacc45421518bd1a8dd84d8189641c5058bfcd3063a",
+    "question": "edition:again29-206-4",
+    "sha256": "83117e1452be53698293515e81056c3cd639753573321d63a3b2eb94a77c19aa"
+  },
+  "again29-018": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      166.28,
+      55
+    ],
+    "caption": "Остров Беринга. В XVIII веке сюда приходили промысловики за дорогими мехами.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "5e6729f8f6eea185cc84bd8cd666be7a2090e46f88ad930e54dc78a17c3de54e",
+    "question": null,
+    "sha256": "59293cd04e940382dd6db803069bdce1a6349034ee20256186cb4fc93aa4b3ea"
+  },
+  "again29-411": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      121.435,
+      31.218
+    ],
+    "caption": "Шанхай. От этого города к Усуну проложили железную дорогу.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "90ffdb87b30e255997ec9f5b560abcbd1ac4ce51a9271307c069fa5dd518fe0b",
+    "question": "edition:again29-411-2",
+    "sha256": "c1eec07bb075b3f20845dbc39b0e30d38d78caf8440b21bffacd9b12a806f017"
+  },
+  "order29-35": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      37.614,
+      55.754
+    ],
+    "caption": "Москва. В Оружейной палате Кремля сохранился двойной трон Ивана V и Петра I.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "070adb36af67281673b983906bf1c7b2dcea58ec39f17df5eab24a49f70016ef",
+    "question": null,
+    "sha256": "696e03f7e55cd4073c571771f83bc2b0dd67a830ecd9a781c089805f85d6b57c"
+  },
+  "again29-380": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      31.2,
+      30.1
+    ],
+    "caption": "Египет. Магас Киренский договорился о браке своей дочери с наследником египетского престола.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "23baa9ea967adb409b7582ec0acab631d03573cbca33b127b43e09abf9a769d1",
+    "question": "edition:again29-380-1",
+    "sha256": "55b951d1e32b4b29446566178806dc21dad8e4569342e91f36ab1af160fa57a4"
+  },
+  "again29-486": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      36.298,
+      33.502
+    ],
+    "caption": "Дамаск. В столице Омейядов правил халиф Абд аль-Малик, при котором изменился облик монет.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "7c6aa451bd02e664624141148775418685b2ade647007ded1e60d031d7c1f838",
+    "question": null,
+    "sha256": "959d9612bf78be65b626c22c0d60aa0d434726c1b31adc08d526ec2edd57113f"
+  },
+  "again29-421": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      16.37,
+      48.21
+    ],
+    "caption": "Вена. В 1683 году город выдержал осаду османской армии.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "79e7563ee87576848e726f3153c88828c24b31ef5df1f6865117f95be98d4b9b",
+    "question": "edition:again29-421-2",
+    "sha256": "e9250336874811e19c3ee92d0468815242c7df596edc3d80b455a8106819e17d"
+  },
+  "again29-389": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -72.682,
+      41.772
+    ],
+    "caption": "Хартфорд. В 1796 году здесь издали поваренную книгу Амелии Симмонс.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "e5fd9d122d8de51bba306bb2b5381e5aad7580057a674bb2cf6a534049a6369f",
+    "question": null,
+    "sha256": "e9e3989dd72a00defbc7ff5e9f0f93105e3f01ccdcadb657e0d52e5928f444d3"
+  },
+  "holiday-2029-12-25": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      12.8,
+      42.6
+    ],
+    "caption": "Италия. В 773 году Карл Великий осадил Павию, столицу лангобардов.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "99d67f771cdfcede4d02e7653966f8a99e2638f5c0a54f2449be54c5dbb8e18c",
+    "question": "edition:holiday-2029-12-25-3",
+    "sha256": "55e85c416a3c92d87d8a0c18efb15933d2cba458d8ebf61594e5975142e51585"
+  },
+  "again29-033": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      30.31,
+      59.94
+    ],
+    "caption": "Санкт-Петербург. В декабре 1825 года здесь произошло выступление против вступления Николая I на престол.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "9c0abd4f4d937c89523c01c5da0ac0ee40b01fc54551c9cd145845c55634f3b0",
+    "question": null,
+    "sha256": "a1f67fdba8386dc3f2d573e62e91bafafe0bf7a221a612f76826588c410d2f65"
+  },
+  "again29-021": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      10.67,
+      53.87
+    ],
+    "caption": "Любек. Северогерманский город был одним из главных торговых центров Ганзы.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "8afdb1607ab66caf5ff786330b103983313767231181bb94d3a9a0eaa42c69cf",
+    "question": "edition:again29-021-2",
+    "sha256": "df249799afa5b47b0f639b16db8fddc108f144a891e792bb0fdafd8efe77be96"
+  },
+  "order29-48": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      19.95,
+      60.18
+    ],
+    "caption": "Аландские острова. В 1809 году по итогам Русско-шведской войны архипелаг перешёл к России.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "49a6f6519c931344cd53acc5bedc7f79263d79d4b3286bd5cf81d614217428f3",
+    "question": null,
+    "sha256": "003e6a59c5eb2bb147822676022b90ed9b062f5c08445d8aef5c4b58e55191be"
+  },
+  "again29-490": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -99.133,
+      19.444
+    ],
+    "caption": "Мехико. Здесь в монастыре жила и работала поэтесса Хуана Инес де ла Крус.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "4e10b706b3d99fe6d0b9f94237d2c53f2952d4bb0f8b79f43e9af0e36518cec9",
+    "question": "edition:again29-490-2",
+    "sha256": "b5ae3a0d2268f489f2f2337dd608ce741ab702b9b80e1959d23dbe71c9071d14"
+  },
+  "again29-397": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      31.248,
+      30.052
+    ],
+    "caption": "Каир. Город был центром мамлюкской власти в Египте.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "bc4863bf791e0b40395a1325a6b1ea52dd4eedd8c396adeef652530e0d6a1279",
+    "question": null,
+    "sha256": "a12658558713b804a27463de8644c3be0ff217b3dd02637d7c4c4eab0448b4ab"
+  },
+  "holiday-2029-12-31": {
+    "source": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "rights": "Public Domain",
+    "checked": "2026-12-28",
+    "coords": [
+      -2.583,
+      51.45
+    ],
+    "caption": "Бристоль. Город лежит западнее Лондона. Местный полдень наступает примерно на одиннадцать минут позже лондонского.",
+    "layersSha256": "473e37a2c0f0498e875e2f4ad7fac5ad5490362139078f5954657236c9ba369a",
+    "svgSha256": "244a9c1fae4b4f82e4f406bc36201ad311558c814a50be631e95dbbf19694145",
+    "question": "edition:holiday-2029-12-31-6",
+    "sha256": "e1805d719295c46f325c8b3b4895b1f799ce28c6ab753c7077cf127273cd9045"
+  }
+}
