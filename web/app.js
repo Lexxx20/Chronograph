@@ -2882,19 +2882,30 @@ function prepareFeed({rows,archive,editions,weekly},restoring=false,pins=[]) {
     };
     if (!session && (['home','archive','progress','mistakes','favorites'].includes(renderedPage) ||
         /^daily-review-\d+$/.test(renderedPage))) render();
-    else if (!session && renderedPage==='settings') pendingFeed();
+    else if (!session && renderedPage==='settings') {
+      pendingFeed();
+      updateCalendarRange();
+    }
   };
 }
 const feedRepository=repositoryUrl.includes('__')?'Lexxx20/Chronograph':repositoryUrl.slice('https://github.com/'.length);
 const checkFeed=window.createQuizFeed('https://raw.githubusercontent.com/'+feedRepository+'/quiz-content/v1/',prepareFeed,message=>{
   feedStatus=message;
 },'calendar.json',Object.values(remoteCovers));
+function updateCalendarRange() {
+  const range=app.querySelector('#calendar-range');
+  if (!range) return;
+  const end=dailyDate(lastDailyDay,{day:'2-digit',month:'2-digit',year:'numeric'});
+  range.textContent=usingLocalPack ? `Выпуски загружены по ${end}` : `Встроенные выпуски по ${end}`;
+}
 function showSettings() {
   app.innerHTML = `<div class="quiz settings"><h1>Настройки</h1>
   <section class="panel"><h2>Оформление</h2><button class="secondary" data-action="theme" type="button"></button></section>
   <section class="panel">${referenceSettings()}</section>
+  <section class="panel"><h2>Календарь квизов</h2><p class="sub" id="calendar-range" role="status">Проверяем сохранённые выпуски…</p></section>
   ${isAndroidApp ? `<section class="panel"><h2>Версия ${appVersion}</h2><p class="sub">Обновление загружается с GitHub прямо в приложении. Установку нужно подтвердить в Android.</p><button class="primary" data-action="update" type="button">Проверить обновления</button></section>` : `<section class="panel"><h2>Установка на телефон</h2><p class="sub">На iPhone откройте приложение в Safari, нажмите «Поделиться» и выберите «На экран Домой». На Android в меню Chrome выберите «Установить приложение» или «Добавить на главный экран».</p><button class="secondary" data-action="install">Установить приложение</button><p class="meta" id="install-status" aria-live="polite"></p> <a class="secondary" href="${updateUrl}">Скачать APK</a></section>`}
   <section class="panel"><a class="source" href="#help">Справка</a></section></div>`;
+  checkFeed.restore.then(updateCalendarRange);
   applyTheme();
 }
 

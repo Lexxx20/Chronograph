@@ -27,6 +27,7 @@ async function test(){
   try {
     const page=await browser.newPage({serviceWorkers:'block',timezoneId:'America/New_York',viewport:{width:360,height:780}});
     page.setDefaultTimeout(8000);
+    page.setDefaultNavigationTimeout(120000);
     const errors=[];
     page.on('pageerror',err=>errors.push(err.message));
     let version=50139926792,offline=false;
@@ -53,6 +54,12 @@ async function test(){
     const history=()=>page.evaluate(()=>JSON.stringify(dailyResult(Date.UTC(2027,4,8)/86400000)));
     await clock('08T20:59:00');
     await page.goto('http://localhost/');
+    const range=page.locator('#calendar-range');
+    const endDate=extra=>new Date(Date.UTC(2026,11,11+pack.editions.length+extra))
+      .toISOString().slice(0,10).split('-').reverse().join('.');
+    await page.evaluate(()=>go('settings'));
+    assert.equal(await range.textContent(),'Встроенные выпуски по '+endDate(0));
+    await page.evaluate(()=>go('home'));
     await page.click('[data-play-day]');
     await send();
     assert.equal(await page.evaluate(()=>challenge(dayNumber()+1).id),a.id);
@@ -126,6 +133,22 @@ async function test(){
     await page.reload();
     await page.waitForFunction(()=>challenge().id==='replacement');
     await checkLegacy();
+    await page.evaluate(()=>go('settings'));
+    assert.equal(await range.textContent(),'Выпуски загружены по '+endDate(0));
+    offline=false;
+    await send(p=>p.editions.pop());
+    assert.equal(await range.textContent(),'Выпуски загружены по '+endDate(0));
+    await send(p=>{
+      const next=structuredClone(p.editions.at(-2));
+      next.id='next-day';
+      next.date=endDate(1).split('.').reverse().join('-');
+      p.editions.push(next);
+    },true);
+    const extended='Выпуски загружены по '+endDate(1);
+    assert.equal(await range.textContent(),extended);
+    offline=true;
+    await page.reload();
+    await page.waitForFunction(text=>document.getElementById('calendar-range')?.textContent===text,extended);
     assert.deepEqual(errors,[]);
     console.log('Calendar OK: deferred switch, moves, replacement, rename, Moscow midnight, offline, history, invalid feeds');
   } finally {await browser.close()}
