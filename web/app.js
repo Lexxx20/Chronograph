@@ -830,6 +830,25 @@ function warmCalendar(){
   warmCovers(upcoming);
   window.quizArt.warm(upcoming);
   fillPictures();
+  // On cold start the embedded calendar can be months behind the saved one.
+  // Wait for verification and resolve the window against the active editions.
+  checkFeed.restore.then(restored=>{
+    if(restored===false || pendingFeed)return;
+    const today=dayNumber();
+    if(lastPruneDay===today)return;
+    const index=Math.max(0,today-firstDailyDay);
+    // Older clients saved bytes without dates. Spare the past month on upgrade.
+    const keep=new Set();
+    for(const day of [...themedEditions.slice(Math.max(0,index-30),index+30),
+        session?.daily,challenge(readDraft()?.day)]){
+      if(day){
+        keep.add(day.visual?.data);
+        keep.add(coverDigest(day));
+      }
+    }
+    lastPruneDay=today;
+    return window.quizArt.prune(keep);
+  }).catch(()=>{lastPruneDay=null;});
 }
 function illustration(visual,reveal) {
   const author=visual.rights==='CC0'?'Метрополитен-музей · CC0':'Карта «Хронографа» · Natural Earth · Public Domain';
@@ -2807,6 +2826,7 @@ function showProgress() {
   profileTransfer.mount();
 }
 
+let lastPruneDay=null;
 let pendingFeed=null, feedStatus='Вопросы доступны без интернета.';
 let usingLocalPack=false;
 function prepareFeed({rows,archive,editions,weekly},restoring=false,pins=[]) {

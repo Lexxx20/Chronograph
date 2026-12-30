@@ -42,6 +42,12 @@ const {createHash}=require('node:crypto');
     localStorage.setItem('ignored-credential','not-for-export');
     const week=Date.UTC(2026,11,20)/86400000;
     localStorage.setItem('chronograph-weekly-v1-'+week,JSON.stringify({week,index:1,answers:[0],issue:window.weeklyIssues[0],first:null}));
+    for(const n of [520,521,522]){
+      const later=week+(n-1)*7;
+      localStorage.setItem('chronograph-weekly-v1-'+later,JSON.stringify({
+        week:later,index:1,answers:[0],issue:window.weeklyIssues[(n-1)%2],first:null
+      }));
+    }
   });
   await open(p);
   const event=p.waitForEvent('download');
@@ -49,6 +55,7 @@ const {createHash}=require('node:crypto');
   const file=fs.readFileSync(await (await event).path(),'utf8');
   assert(!file.includes('not-for-export'));
   const parsed=JSON.parse(file);
+  assert.equal(Object.keys(parsed.data).filter(k=>k.startsWith('chronograph-weekly-v1-')).length,4);
   const key='chronograph-rounds-v1';
   assert.equal(parsed.data[key].length,1);
   const q=await page(true);

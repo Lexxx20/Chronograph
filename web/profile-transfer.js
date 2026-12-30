@@ -33,7 +33,7 @@ const profileTransfer = (() => {
   }
   function checkWeek(k,w){
     const n=(w.week-Date.UTC(2026,11,13)/86400000)/7;
-    valid(integer(w.week)&&integer(n,520)&&(k===weekly||k===weekly+'-'+w.week));
+    valid(integer(w.week)&&Number.isInteger(n)&&n>=0&&(k===weekly||k===weekly+'-'+w.week));
     valid(list(w.answers,x=>x===0||x===1)&&w.answers.length<=10&&integer(w.index,w.answers.length)
       &&w.index+1>=w.answers.length&&(w.first===null||integer(w.first,10)));
     if('xp' in w)valid(integer(w.xp));

@@ -72,7 +72,6 @@ try {
       day.visual.data=images.get(id).toString('base64');
     }
     const size=[...images.values()].reduce((total,bytes)=>total+bytes.length,0);
-    assert.ok(size<=64*1024*1024);
     assert.deepEqual(validate(book),expected);
     assert.equal(split.patches.length,1);
     const [patch]=split.patches;

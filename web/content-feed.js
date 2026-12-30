@@ -11,7 +11,7 @@
     return {id,level};
   }
   function weekly(issues) {
-    requireValid(Array.isArray(issues) && issues.length>0 && issues.length<=520);
+    requireValid(Array.isArray(issues) && issues.length>0);
     const used=new Set();
     function unique(value) {
       requireValid(text(value) && value.length<=300 && !used.has(value.trim().toLowerCase()));
@@ -127,7 +127,7 @@
           const keys=store.getAllKeys();
           keys.onsuccess=()=>{
             for (const id of keys.result)
-              if (id!=='current' && !images.has(id)) store.delete(id);
+              if (validHash(id) && !images.has(id)) removePicture(store,id);
             for (const [id,asset] of images)
               if (!asset.stored) store.put(asset.bytes,id);
           };
@@ -235,7 +235,6 @@
     const used=new Set(days.map(day=>day.visual.data));
     for (const id of images.keys()) if (!used.has(id)) images.delete(id);
     const queue=[...used];
-    let size=0;
     async function worker(){
       while (queue.length) {
         const id=queue.pop();
@@ -247,38 +246,81 @@
           asset={bytes};
           images.set(id,asset);
         }
-        size+=asset.bytes.byteLength;
-        requireValid(size<=64*1024*1024);
       }
     }
     await Promise.all([worker(),worker(),worker()]);
     for (const day of days) day.visual.data=encodeImage(images.get(day.visual.data).bytes);
     return validate(pack);
   }
-  // Read only the requested picture, including pictures saved by previous clients.
-  function onePicture(id,bytes) {
+  // Keep the original raw bytes under their digest so older clients can read them.
+  const lastUse=id=>'used:'+id;
+  const keepFor=30*86400000;
+  function removePicture(store,id) {
+    store.delete(id);
+    store.delete(lastUse(id));
+  }
+  function pictureTransaction(mode,action) {
     return new Promise((resolve,reject)=>{
       const req=indexedDB.open('chronograph-content',1);
       req.onupgradeneeded=()=>req.result.createObjectStore('packs');
       req.onerror=req.onblocked=()=>reject(Error('Storage unavailable'));
       req.onsuccess=()=>{
         const db=req.result;
-        const tx=db.transaction('packs',bytes?'readwrite':'readonly');
-        const store=tx.objectStore('packs');
-        const op=bytes?store.put(bytes,id):store.get(id);
-        tx.oncomplete=()=>resolve(op.result);
-        tx.onabort=()=>reject(Error('Storage error'));
-        db.close();
+        try {
+          const tx=db.transaction('packs',mode);
+          const op=action(tx.objectStore('packs'));
+          tx.oncomplete=()=>resolve(op?.result);
+          tx.onabort=()=>reject(Error('Storage error'));
+        } catch(e) {reject(e);}
+        finally {db.close();}
       };
     });
   }
+  function markUsed(id,now,bytes) {
+    return pictureTransaction('readwrite',store=>{
+      if(bytes) {
+        store.put(bytes,id);
+        store.put(now,lastUse(id));
+      } else {
+        // A feed replacement may have retired this image since the read.
+        const key=store.getKey(id);
+        key.onsuccess=()=>{if(key.result)store.put(now,lastUse(id));};
+      }
+    }).catch(()=>{}); // A full cache must not prevent displaying the picture.
+  }
   function rollingArtwork(root) {
     const loading=new Map(), ready=new Map();
-    const local=id=>window.monthArt[id] || ready.get(id);
-    function remember(id,data){
-      ready.set(id,data);
+    function local(id) {
+      if(window.monthArt[id])return window.monthArt[id];
+      const item=ready.get(id);
+      if(item && item.used!==undefined && Date.now()-item.used>=86400000){
+        item.used=Date.now();
+        markUsed(id,item.used);
+      }
+      return item?.data;
+    }
+    function remember(id,data,used){
+      ready.set(id,{data,used});
       if(ready.size>36)ready.delete(ready.keys().next().value);
       return data;
+    }
+    async function prune(keep) {
+      const cutoff=Date.now()-keepFor;
+      await pictureTransaction('readwrite',store=>{
+        // Inspect keys and small timestamps only. The calendar and profile stay untouched.
+        const keys=store.getAllKeys();
+        keys.onsuccess=()=>{
+          for(const id of keys.result){
+            if(!validHash(id) || keep.has(id) || loading.has(id))continue;
+            const stamp=store.get(lastUse(id));
+            stamp.onsuccess=()=>{
+              if(loading.has(id) || stamp.result>cutoff || ready.get(id)?.used>cutoff)return;
+              removePicture(store,id);
+              ready.delete(id);
+            };
+          }
+        };
+      });
     }
     async function read(id) {
       if(window.bundledPictures?.includes(id)){
@@ -288,18 +330,22 @@
         requireValid(bytes.byteLength<=imageLimit && await hash(bytes)===id);
         return remember(id,encoded);
       }
-      let bytes=await onePicture(id).catch(()=>null);
+      let bytes=await pictureTransaction('readonly',store=>store.get(id)).catch(()=>null);
+      let downloaded=false;
       if(!(bytes instanceof ArrayBuffer) || bytes.byteLength>imageLimit || await hash(bytes)!==id){
         if(navigator.onLine===false)throw Error('Offline');
         bytes=await download(root+id+'.webp',imageLimit);
         requireValid(await hash(bytes)===id);
-        await onePicture(id,bytes).catch(()=>{});
+        downloaded=true;
       }
-      return remember(id,encodeImage(bytes));
+      const now=Date.now();
+      await markUsed(id,now,downloaded?bytes:undefined);
+      return remember(id,encodeImage(bytes),now);
     }
     function load(id){
       if(!validHash(id)) return Promise.reject(Error('Invalid artwork'));
-      if(local(id))return Promise.resolve(local(id));
+      const data=local(id);
+      if(data)return Promise.resolve(data);
       if(!loading.has(id)) loading.set(id,read(id).finally(()=>loading.delete(id)));
       return loading.get(id);
     }
@@ -312,7 +358,7 @@
         if(validHash(id))await load(id).catch(()=>{});
       }
     }
-    return {load,warm,local};
+    return {load,warm,local,prune};
   }
   window.validateWeekly=weekly;
   window.createQuizFeed=(root,prepare,status,manifestName='latest.json',coverIds=[])=>{
@@ -387,7 +433,10 @@
       prepare(data,cached.manifestName===manifestName)();
       version=cached.version;
       status('Загружены сохранённые вопросы.');
-    })().catch(()=>status('Используются вопросы из приложения.'));
+    })().catch(()=>{
+      status('Используются вопросы из приложения.');
+      return false; // Do not prune against the fallback calendar.
+    });
     async function check(manual=false) {
       if (busy || (!manual && Date.now()-lastCheck<3600000)) return;
       busy=true;

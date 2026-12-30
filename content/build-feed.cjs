@@ -55,7 +55,6 @@ function build(pack,dir,version,bases=[],legacyDir,manifestName='latest.json') {
     if (images.has(name)) return;
     images.add(name);
     total+=data.length;
-    if (total>64*1024*1024) throw Error('Image cache exceeds 64 MiB');
     write(name,data);
   }),true);
   const text=encode(split),sha256=hash(text);
